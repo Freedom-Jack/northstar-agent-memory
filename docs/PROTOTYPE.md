@@ -9,7 +9,7 @@ Northstar is meant to be a personal memory and focus layer for the AI you alread
 **Today, three of the eight build steps are done.**
 - You can measure how well plain memory baselines (no Northstar) answer questions about past chats. That is step 1.
 - The six stores, the event log and the write gate exist and are tested. That is step 2. Nothing writes memory into them yet.
-- Capture for Claude Code exists and is tested. That is step 3. **It is not installed in any Claude Code, and no real sessions have been imported.**
+- Capture for Claude Code exists and is tested. That is step 3. **It was installed in the author's Claude Code on 2026-11-29, and the author's saved sessions were imported on 2026-11-07** (71 sessions, 3,133 messages; 2 secrets removed).
 
 **Not built yet:** maintenance (step 4), memory delivery and the recall tool (step 5), focus (step 6), the overview (step 7), robustness and the purge saga (step 8), the Codex and chat-app connectors, and Windows. Nothing in Northstar gives a chat any memory yet.
 
@@ -25,7 +25,7 @@ DESIGN §10 sets eight steps, in this order. The rule is: **each part passes its
 |---|---|---|
 | 1 | Measurement harness and the baselines without Northstar | Built and tested. Stage 0 has run. |
 | 2 | Core: six stores, event log, write gate, invariants | Built and tested |
-| 3 | Capture for Claude Code | Built and tested. Not installed; no sessions imported. |
+| 3 | Capture for Claude Code | Done: installed 2026-11-29; saved sessions imported 2026-11-07. |
 | 4 | Maintenance: extract, integrate, refresh, check, rebuild, log; weekly restructuring; scheduled job | Not built |
 | 5 | Memory: search, routing, start notes, the strict gate, refill, the recall tool | Not built |
 | 6 | Focus: working memory, moments, the note, the blind check, the moves | Not built |
@@ -304,7 +304,7 @@ I18 (replay) is built as a function. For I19, a test keeps the numbers in `defau
 
 Code: `src/northstar_agent_memory/capture/` and the `plugin/` folder. Design: MEMORY-ARCHITECTURE §2.2 and §5.2, and `docs/design/components/connectors-claude-code-and-codex.md`.
 
-**It is built and tested. It is not installed in the author's Claude Code, and no real sessions have been imported.** Nothing is captured until you install it, name your personal folders, and the data folder passes the encryption check.
+**It is built, tested, and running on the author's Mac:** installed in Claude Code on 2026-11-29, after a one-time import of the author's saved sessions on 2026-11-07 (71 sessions, 3,133 messages). On any other machine, nothing is captured until you install it, name your personal folders, and the data folder passes the encryption check.
 
 ### The flow
 
@@ -411,7 +411,7 @@ uv run northstar capture uninstall --settings <path to settings.json> --dry-run
 
 ### What is not done
 
-- **Not installed** in the author's Claude Code, and **no real sessions imported.** The backfill is a one-time step that needs the user's go-ahead (GOAL, 2026-10-29).
+- **Installed** in the author's Claude Code on 2026-11-29 and **saved sessions imported** on 2026-11-07, both with the user's go-ahead (GOAL, 2026-10-29). Hooks apply to sessions started after the install.
 - The hook prints nothing. Delivering memory on `UserPromptSubmit` is step 5.
 - Paste demotion is not done. The connector design (§8) would treat a long multi-line segment, code fences or text that matches recent tool output as pasted, even without Claude Code's marker. Origin comes from Claude Code's markers only.
 - Codex and the chat apps have no connector. Windows is not supported.

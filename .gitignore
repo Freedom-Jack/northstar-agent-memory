@@ -16,3 +16,6 @@ wheels/
 runs/
 normal_use/
 settings.toml
+
+# Local app settings (a preview server with a path on this Mac); not for the public repository
+.claude/launch.json

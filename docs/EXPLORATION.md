@@ -9,7 +9,7 @@
 
 **Next:** build the baseline prototype in Claude Code on this Mac (DESIGN §9), in the order of DESIGN §10, starting with the measurement harness and the baseline without Northstar. Then measure it (DESIGN §8) and improve it by measuring. There are no more look-and-react rounds.
 
-**What is built (2026-11-07).** Steps 1 to 3 of DESIGN §10 (the measurement harness, the core, and capture for Claude Code) are built and tested; capture is not yet installed and no sessions are imported. What exists, how to run it and what is next: [`PROTOTYPE.md`](PROTOTYPE.md).
+**What is built (2026-11-07).** Steps 1 to 3 of DESIGN §10 (the measurement harness, the core, and capture for Claude Code) are built and tested. The user's saved sessions were imported on 2026-11-07 (71 sessions, 3,133 messages), and capture was installed in their Claude Code on 2026-11-29. What exists, how to run it and what is next: [`PROTOTYPE.md`](PROTOTYPE.md).
 
 **Stage 0, the harness and the baselines without Northstar (2026-11-04, done).** On the user's own plans through Claude Code and Codex headless (DESIGN §1.4). Claude Opus 5.5 answers; GPT-6.1 Sol judges, 8 answers a call. Results stay in the data root; these are aggregates.
 - **Judge test: passed.** LongMemEval: 0 of 101 wrong answers accepted (95% upper bound 3.7%), 40 of 40 right ones. Pilot persona: 8.7% of 115 wrong answers accepted, under the 10% bar, but 28.6% of partial answers, a weak spot to fix before the scenario bars count.

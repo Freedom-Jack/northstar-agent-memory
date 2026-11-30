@@ -12,7 +12,7 @@ It captures what you and your AIs say. It keeps your knowledge as structured, at
 
 People learn through AI chats, research, work and their own thinking. The result piles up as fragments: long chats lose the goal they were started for, and new chats start without what earlier chats established. Northstar is a system for that problem, not a set of habits.
 
-It is designed to do three jobs. Only capture, the first step of the third job, is built, and it is not installed yet (see [Status](#status)).
+It is designed to do three jobs. Only capture, the first step of the third job, is built and running so far (see [Status](#status)).
 
 1. **Focus.** In a long session, your own AI works out what the goal still needs and whether the work is getting worse. It speaks up rarely, answers you first, and acts only on your yes.
 2. **Memory.** A new chat gets the facts it lacks, as plain context, and often nothing at all. Northstar adds facts. It does not tell the AI how to behave.
@@ -37,7 +37,7 @@ The design is settled: [`DESIGN.md`](docs/design/revision-2026-10-23/DESIGN.md) 
 |---|---|---|
 | 1 | The measurement harness and the baselines without Northstar | **Done.** Stage 0 has run |
 | 2 | The core: six SQLite stores, the event log, the write gate, the invariants | **Done** |
-| 3 | Capture for Claude Code | **Built and tested. Not installed yet, and no sessions imported yet** |
+| 3 | Capture for Claude Code | **Done.** Installed on the author's Mac on 2026-11-29; saved sessions imported on 2026-11-07 (71 sessions, 3,133 messages) |
 | 4 | Maintenance | Next |
 | 5 | Memory: delivery to new chats and the recall tool | Later |
 | 6 | Focus | Later |
@@ -132,7 +132,7 @@ uv run northstar eval normal-use --projects-dir FOLDER
 
 ### Capture
 
-Capture records what is said in your Claude Code sessions, both sides, word for word. It is built and tested but **not installed in anything**: nothing is captured until you install it.
+Capture records what is said in your Claude Code sessions, both sides, word for word. Nothing is captured until you install it in your own Claude Code.
 
 **Installing capture changes your Claude Code settings. Do it only deliberately, with your own go-ahead.** Always use `--dry-run` first.
 
