@@ -36,30 +36,11 @@ def programs_folder():
     return Path(buffer.value)
 
 
-def _shortcut(action,file,**fields):
-    script=r"""
-$ErrorActionPreference='Stop'
-[Console]::InputEncoding=[Text.UTF8Encoding]::new($false)
-[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
-$p=[Console]::In.ReadToEnd() | ConvertFrom-Json
-$s=(New-Object -ComObject WScript.Shell).CreateShortcut($p.file)
-if($p.action -eq 'write'){
-  $s.TargetPath=$p.target
-  $s.Arguments=$p.arguments
-  $s.Description=$p.marker
-  $s.WorkingDirectory=$p.cwd
-  $s.Save()
-}
-@{target=$s.TargetPath;arguments=$s.Arguments;marker=$s.Description;cwd=$s.WorkingDirectory}|ConvertTo-Json -Compress
-"""
-    # Use the system component; a project-local PowerShell executable is never selected.
-    exe=Path(os.environ["SystemRoot"])/"System32/WindowsPowerShell/v1.0/powershell.exe"
-    result=subprocess.run([str(exe),"-NoProfile","-NonInteractive","-Command",script],
-                          input=json.dumps({"action":action,"file":str(file),**fields}),capture_output=True,
-                          encoding="utf-8",timeout=20,creationflags=subprocess.CREATE_NO_WINDOW)
-    if result.returncode:
-        raise OSError("Windows could not inspect or save the Start Menu shortcut")
-    return json.loads(result.stdout)
+def _shortcut(action, file, **fields):
+    # WScript.Shell can return an empty link for an existing Unicode filename
+    # outside the Windows ANSI code page. Use IShellLinkW and IPersistFile.
+    from .windows_link import shortcut
+    return shortcut(action, file, **fields)
 
 
 def _safe_entry(path):

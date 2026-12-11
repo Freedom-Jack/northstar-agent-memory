@@ -76,8 +76,9 @@ def mounted_pair(scratch):
     suffix=secrets.token_hex(6)
     plain_name,secure_name="NorthstarPlain"+suffix,"NorthstarSecure"+suffix
     image=scratch/"acceptance.dmg"
-    # A blank image uses -type UDIF (read/write). -format requires a source.
-    output(HDI,"create","-size","384m","-fs","APFS","-volname",plain_name,"-type","UDIF",image)
+    # A 384 MiB APFS container permits only the initial volume (-69493).
+    # Leave space for both the plaintext control and encrypted test volume.
+    output(HDI,"create","-size","2g","-fs","APFS","-volname",plain_name,"-type","UDIF",image)
     attached=plist(HDI,"attach","-nobrowse","-owners","on","-plist",image)
     origin=next((e["dev-entry"] for e in attached.get("system-entities",[])
                  if re.fullmatch(r"/dev/disk\d+",e.get("dev-entry",""))),None)

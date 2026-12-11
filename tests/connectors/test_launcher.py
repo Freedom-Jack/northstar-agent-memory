@@ -15,7 +15,19 @@ import pytest
 from northstar_agent_memory import launcher, operations, policy
 
 
-@pytest.mark.skipif(os.name!="nt",reason="real WScript.Shell .lnk")
+@pytest.mark.skipif(os.name != "nt", reason="native Windows Shell link")
+def test_shortcut_roundtrip_after_unicode_rename(tmp_path):
+    folder = tmp_path / "项目测试 – Δοκιμή"
+    folder.mkdir()
+    path = folder / "staged.lnk"
+    fields = dict(target=sys.executable, arguments='-I -m example "Café 会话 Ω 🚀"',
+                  marker="Northstar test", cwd=str(folder))
+    launcher._shortcut("write", path, **fields)
+    final = path.rename(folder / "Northstar 知识地图 — 今週 🧭 (a12345).lnk")
+    assert launcher._shortcut("read", final) == fields
+
+
+@pytest.mark.skipif(os.name!="nt",reason="native Windows Shell link")
 def test_native_windows_install_inspect_refuse_collision_and_remove(tmp_path):
     root=tmp_path/"data"
     project=policy.register(root,tmp_path)
