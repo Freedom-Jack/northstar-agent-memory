@@ -4,7 +4,7 @@
 
 在 Windows 上登记项目后运行 `northstar desk launcher --project .`，即可从开始菜单搜索 **Northstar 知识地图**。使用发行包时，从解压目录运行 `uv run --no-project --python 3.14 verify_release.py --install`。它核对摘要、从 wheel 安装并在临时项目验证，最后安装当前用户的命令。Windows 和 Ubuntu 的运行记录在验收矩阵中。macOS 的运行结果应以对应构建的原生回执为准。
 
-从这个 checkout 运行 `uv sync --locked --python 3.14`。可以用 `uv run northstar` 运行下面的每一个命令。安装已构建的 wheel 时使用 `uv tool install --python 3.14 dist/northstar_agent_memory-0.2.2-py3-none-any.whl`，再启动同一安装下的 `northstar`。连接器配置内保存安装时 Python 的绝对路径，移动或更换安装后重新执行相同的项目连接器安装命令。
+从这个 checkout 运行 `uv sync --locked --python 3.14`。可以用 `uv run northstar` 运行下面的每一个命令。安装已构建的 wheel 时使用 `uv tool install --python 3.14 dist/northstar_agent_memory-0.2.3-py3-none-any.whl`，再启动同一安装下的 `northstar`。连接器配置内保存安装时 Python 的绝对路径，移动或更换安装后重新执行相同的项目连接器安装命令。
 
 首次使用时先设置数据保护，再在授权的项目目录内运行 `northstar desk init .`，记下返回的 project ID。有关联的 Git worktree 共用项目身份，同名目录及不同机器各自登记。
 

@@ -2,7 +2,7 @@
 import hmac
 import json
 import os
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from importlib.resources import files
 import secrets
 import sys
@@ -11,6 +11,7 @@ import time
 import webbrowser
 
 from . import product
+from .loopback import LoopbackHTTPServer
 from .runtime_cli import decide
 
 
@@ -82,7 +83,7 @@ def make_server(root, project, session, *, bootstrap_ticket=None):
             except (ValueError,KeyError,TypeError,OSError,RuntimeError) as err:
                 self.send(400,json.dumps({"error":str(err)}).encode(),"application/json")
 
-    server = ThreadingHTTPServer(("127.0.0.1",0),Handler)
+    server = LoopbackHTTPServer(0, Handler)
     server.ticket_lock=threading.Lock()
     server.ticket=bootstrap_ticket.encode("ascii") if bootstrap_ticket else None
     server.last_activity=time.monotonic()

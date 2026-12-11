@@ -2,7 +2,7 @@
 
 Northstar 是个人本地记忆与专注工具。它从授权会话保留带来源的原话，整理项目目标、决定、理由和未决问题。新对话可以按任务取用这些材料，人可以在知识地图查看它们何时形成、如何变化，并回到原文或工作产物。
 
-**本地版本 0.2.2，2026-12-11。** Windows、macOS 和 Linux 使用同一套来源、版本和权限规则，各机器独立存放个人资料。Windows 上已登录的 Codex 可以取用前一会话的依据，Linux 单用户服务可在后台整理，并通过 SSH 阅读知识地图。macOS 使用 FileVault 或已解锁的加密 APFS 卷。各平台的运行记录和宿主限制见[逐项验收](docs/ACCEPTANCE.md)。[原始产品目标](docs/GOAL.md) · [早期设计](docs/design/revision-2026-10-23/DESIGN.md)
+**源码版本 0.2.3，2026-12-11。** Windows、macOS 和 Linux 使用同一套来源、版本和权限规则，各机器独立存放个人资料。Windows 上已登录的 Codex 可以取用前一会话的依据，Linux 单用户服务可在后台整理，并通过 SSH 阅读知识地图。macOS 使用 FileVault 或已解锁的加密 APFS 卷。各平台的运行记录和宿主限制见[逐项验收](docs/ACCEPTANCE.md)和[对应提交的 CI 结果](https://github.com/Freedom-Jack/northstar-agent-memory/actions/workflows/desktop.yml)。[原始产品目标](docs/GOAL.md) · [早期设计](docs/design/revision-2026-10-23/DESIGN.md)
 
 ## 从这里开始
 

@@ -182,6 +182,26 @@ def test_stdio_roundtrip_and_scope(project):
     assert all(r["error"]["code"] == -32602 for r in replies[3:])
 
 
+@pytest.mark.parametrize("endpoint", ["map", "mcp"])
+def test_loopback_startup_needs_no_name_resolution(project, monkeypatch, endpoint):
+    import socket
+    from northstar_agent_memory.reader_ui import make_server
+
+    root, pid, _ = project
+    def unexpected_lookup(*args):
+        pytest.fail("Local readers must bind even if reverse DNS is unavailable")
+    monkeypatch.setattr(socket, "getfqdn", unexpected_lookup)
+    if endpoint == "map":
+        service, url = make_server(root, pid, "local")
+        assert url.startswith(f"http://127.0.0.1:{service.server_port}/#")
+    else:
+        service = loopback(Server(root, pid, "local"), 0, "a" * 40)
+    with service:
+        assert service.server_address == (service.server_name, service.server_port)
+        assert service.server_name == "127.0.0.1"
+        assert service.server_port > 0
+
+
 def test_http_loopback(project):
     root, pid, _ = project
     secret = "a" * 40

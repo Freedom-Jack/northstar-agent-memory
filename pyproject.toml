@@ -1,6 +1,6 @@
 [project]
 name = "northstar-agent-memory"
-version = "0.2.2"
+version = "0.2.3"
 description = "Northstar: a memory and focus layer for the AI you already use"
 readme = "README.md"
 authors = [

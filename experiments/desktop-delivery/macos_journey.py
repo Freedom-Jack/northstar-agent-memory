@@ -152,7 +152,7 @@ def open_app(python,env,app,root,project,phrase,scratch):
     browser_cmd=shlex.join([str(python),"-I",str(browser_hook),str(transfer),"%s"])
     launch_env={**env,"NORTHSTAR_HOME":"","NORTHSTAR_TEST_MODE":"","BROWSER":browser_cmd}
     overrides=[part for name,value in launch_env.items() for part in ("--env",name+"="+value)]
-    output("/usr/bin/open","-n","-g",*overrides,app)
+    output("/usr/bin/open","-n","-g",*overrides,app,env=launch_env)
     deadline=time.monotonic()+35
     while not transfer.exists() and time.monotonic()<deadline:
         time.sleep(.1)
@@ -180,9 +180,12 @@ def open_app(python,env,app,root,project,phrase,scratch):
             return chromium.version
     finally:
         # Terminate only the observed direct parent of this test's browser callback.
-        if all(word in output("/bin/ps","-p",str(pid),"-o","command=").decode()
-               for word in ("northstar_agent_memory.launcher",str(root),project)):
-            os.kill(pid,signal.SIGTERM)
+        current = subprocess.run(["/bin/ps","-p",str(pid),"-o","command="], capture_output=True, timeout=10)
+        if current.returncode == 0 and current.stdout.decode() == proc:
+            try:
+                os.kill(pid,signal.SIGTERM)
+            except ProcessLookupError:
+                pass
 
 
 def exercise(python,plain,secure,scratch,receipt):
@@ -292,6 +295,7 @@ def main():
         if receipt["status"]=="running":
             receipt["status"]="failed"
         receipt["reason"]=re.sub(r"(https?://127\.0\.0\.1:\d+/#)[^\s'\"<>]+",r"\1[redacted]",str(error))[:750]
+        print(receipt.get("phase","preflight"), receipt["reason"], file=sys.stderr)
     args.output.write_text(json.dumps(receipt,ensure_ascii=True,indent=2)+"\n")
     return 0 if receipt["status"]=="passed" else 1
 

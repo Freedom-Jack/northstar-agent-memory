@@ -3,9 +3,10 @@
 import hmac
 import json
 import sys
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from northstar_agent_memory import __version__
+from northstar_agent_memory.loopback import LoopbackHTTPServer
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 LIMIT = 1024 * 1024
@@ -160,4 +161,4 @@ def loopback(server: Server, port: int, token: str):
 
         do_DELETE = do_GET
 
-    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    return LoopbackHTTPServer(port, Handler)

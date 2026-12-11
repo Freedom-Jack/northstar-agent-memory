@@ -61,19 +61,23 @@ jobs:
           $temp = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Temp'
           New-Item -ItemType Directory -Force -Path $temp | Out-Null
           "TEMP=$temp", "TMP=$temp" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-      - run: uv run --frozen pytest -q --junitxml=regression-results.xml
+      - name: Extract the shared candidate
+        shell: bash
+        id: extract
+        run: uv run --frozen python -m zipfile -e dist/release.zip dist/unpacked
       - name: Verify packaged installation and journey
         shell: bash
-        run: |
-          uv run --frozen python -m zipfile -e dist/release.zip dist/unpacked
-          uv run --frozen python -I dist/unpacked/Northstar-*/verify_release.py --install --output desktop-evidence.json
+        run: uv run --frozen python -I dist/unpacked/Northstar-*/verify_release.py --install --output desktop-evidence.json
       - name: Native macOS encrypted storage and LaunchServices map
-        if: runner.os == 'macOS'
+        if: "!cancelled() && runner.os == 'macOS' && steps.extract.outcome == 'success'"
         shell: bash
         run: |
           uv run --no-project --python 3.14 --with playwright playwright install chromium
           bundle=(dist/unpacked/Northstar-*)
           uv run --no-project --python 3.14 --with playwright python -I "${bundle[0]}/macos_journey.py" --bundle "${bundle[0]}" --output macos-native-evidence.json
+      - name: Run the full regression suite independently of the package journeys
+        if: "!cancelled()"
+        run: uv run --frozen pytest -q --junitxml=regression-results.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
