@@ -41,7 +41,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Mapping
 
-from northstar_agent_memory import config as config_module
+from northstar_agent_memory import config as config_module, paths
 from northstar_agent_memory.capture import origin, scope
 from northstar_agent_memory.capture.secrets import Finding, scrub, tally
 from northstar_agent_memory.core.history import HistoryConflict, SQLiteHistoryStore
@@ -65,6 +65,7 @@ class ProjectReport:
 @dataclass(slots=True)
 class BackfillReport:
     projects: list[ProjectReport] = field(default_factory=list)
+    updated_scopes: set[str] = field(default_factory=set)
     sessions_in_scope: int = 0
     sessions_out_of_scope: int = 0
     sessions_own_runs: int = 0  # started in Northstar's own folders (I24)
@@ -205,10 +206,6 @@ def _sort_key(s: ParsedSession) -> tuple:
     return (parse_time(s.first_timestamp) or _EARLIEST, parse_time(s.last_timestamp) or _EARLIEST, s.path)
 
 
-def _scope_of(cwd: str, config: Mapping[str, Any]) -> str:
-    return scope.project_scope(cwd, config) or "personal"
-
-
 # --- one session ---------------------------------------------------------------------------------------------
 
 
@@ -262,16 +259,15 @@ class _Writer:
 
     def __init__(self, store: SQLiteHistoryStore, config: Mapping[str, Any], report: BackfillReport) -> None:
         self.store = store
+        self.root = store.root or paths.data_root()
         self.config = config
         self.report = report
-        self.allowed: dict[str, bool] = {}
+        self.current_scope: str | None = None
 
     def allowed_cwd(self, cwd: str | None) -> bool:
         if not cwd:
             return True  # the session's own folder was already checked
-        if cwd not in self.allowed:
-            self.allowed[cwd] = scope.in_scope(cwd, self.config)
-        return self.allowed[cwd]
+        return scope.capture_scope(cwd, self.config,data_root=self.root) == self.current_scope
 
     def skip(self, reason: str, n: int = 1) -> None:
         self.report.not_captured[reason] += n
@@ -350,10 +346,19 @@ class _Writer:
     def write_session(self, parsed: ParsedSession, raw: _Raw, cwd: str) -> int:
         """Write one session's messages; returns how many were new."""
         sid = parsed.source.id
+        self.current_scope = scope.capture_scope(cwd,self.config,data_root=self.root)
+        if self.current_scope is None:
+            return 0
+        if (self.root/"profile.db").is_file():
+            from northstar_agent_memory.policy import settings
+            with settings(self.root) as profile:
+                if profile.execute("SELECT 1 FROM forgotten WHERE project=? AND source=?", (self.current_scope,sid)).fetchone():
+                    self.skip("source_forgotten")
+                    return 0
         seen: set[str] = set()
         items = self.items(parsed, raw, seen)
         info = self.store.get_source_info(sid)
-        if info is not None and info["kind"] != "chat":
+        if info is not None and (info["kind"] != "chat" or info["scope"] != self.current_scope):
             self.report.sessions_conflict += 1
             return 0
         title, found = scrub(parsed.source.title) if parsed.source.title else (None, [])
@@ -365,7 +370,7 @@ class _Writer:
         )
         with self.store.batch():
             if info is None:
-                self.store.add_source(source, scope=_scope_of(cwd, self.config))
+                self.store.add_source(source, scope=self.current_scope)
             written = self._append(sid, items, branch=None)
         for why, n in parsed.skipped.items():
             self.report.lines_skipped[why] += n
@@ -405,6 +410,7 @@ class _Writer:
                 self.report.messages_conflict += 1
                 continue
             if added:
+                self.report.updated_scopes.add(self.current_scope)
                 next_ordinal += 1
                 written += 1
                 self.report.messages_written += 1
@@ -416,9 +422,11 @@ class _Writer:
         """A subagent's last message on its own branch (§10.3), for sessions already in the store."""
         written = 0
         for final in finals:
-            if self.store.get_source_info(final.session_id) is None:
+            info = self.store.get_source_info(final.session_id)
+            if info is None:
                 self.skip("subagent_without_session")
                 continue
+            self.current_scope = info["scope"]
             if not self.allowed_cwd(final.cwd):
                 self.skip("out_of_scope_turn")
                 continue
@@ -476,7 +484,7 @@ def backfill(
             key = sid or path.stem
             if origin.inside_data_root(cwd):
                 own_ids.add(key)
-            elif cwd and scope.in_scope(cwd, cfg):
+            elif cwd and scope.in_scope(cwd, cfg,data_root=writer.root):
                 in_scope.append((path, cwd))
                 in_ids.add(key)
             else:

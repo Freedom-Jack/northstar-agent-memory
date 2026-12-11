@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+from northstar_agent_memory.capture.scope import project_id
+
+from northstar_agent_memory.capture.scope import project_id
+
 import json
 import random
 import string
@@ -131,7 +135,7 @@ def test_an_in_scope_session_is_written_word_for_word_with_roles_from_claude_cod
     report, _ = run(world)
     assert (report.sessions_in_scope, report.sessions_out_of_scope, report.messages_written) == (1, 0, 4)
     info = world.store.get_source_info(SID)
-    assert (info["kind"], info["app"], info["scope"], info["project"]) == ("chat", "claude-code", "project:energy-dash", "energy-dash")
+    assert (info["kind"], info["app"], info["scope"], info["project"]) == ("chat", "claude-code", project_id(world.dash), "energy-dash")
     assert info["started_at"] == stamp(1)
     msgs = stored(world)
     assert [(m.speaker, m.origin, m.agent, m.model_family) for m in msgs] == [
@@ -352,7 +356,7 @@ def test_a_session_that_grew_gets_only_its_new_lines(world):
 def test_it_matches_live_capture_by_the_transcript_lines_uuid(world):
     t = basic_session(world)
     uuid0 = f"{SID[:4]}-0001"
-    world.store.add_source(Source(id=SID, kind="chat", app="claude-code"), scope="project:energy-dash")
+    world.store.add_source(Source(id=SID, kind="chat", app="claude-code"), scope=project_id(world.dash))
     live = Message(
         id="live-1", source_id=SID, ordinal=0, speaker="user", text="We keep 1-minute readings for 7 days. Please add hourly averages.",
         origin="typed", agent="claude-code", meta={"uuid": uuid0},
@@ -367,7 +371,7 @@ def test_it_matches_live_capture_by_the_transcript_lines_uuid(world):
 
 def test_it_matches_a_live_message_that_has_no_uuid_by_speaker_and_exact_text(world):
     basic_session(world)
-    world.store.add_source(Source(id=SID, kind="chat", app="claude-code"), scope="project:energy-dash")
+    world.store.add_source(Source(id=SID, kind="chat", app="claude-code"), scope=project_id(world.dash))
     for i, (speaker, text, origin) in enumerate(
         [("user", "Good. Name the table hourly_avg.", "typed"), ("assistant", "Done: the table is hourly_avg.", "assistant_output")]
     ):
@@ -393,7 +397,7 @@ def test_a_stored_message_with_other_words_is_a_conflict_and_is_left_alone(world
 
 def test_a_session_id_already_stored_with_another_kind_is_counted_and_left_alone(world):
     basic_session(world)
-    world.store.add_source(Source(id=SID, kind="document", app="claude-code"), scope="project:energy-dash")
+    world.store.add_source(Source(id=SID, kind="document", app="claude-code"), scope=project_id(world.dash))
     report, _ = run(world)
     assert report.sessions_conflict == 1 and report.messages_written == 0
 
@@ -499,7 +503,7 @@ def test_the_progress_goes_nowhere_when_asked_and_prints_by_default(world, capsy
 def test_settings_come_from_the_users_settings_file_by_default(world, isolated_home):
     basic_session(world)
     (isolated_home / "data").mkdir(parents=True, exist_ok=True)
-    (isolated_home / "data" / "settings.toml").write_text(f'[capture]\npersonal_paths = ["{world.personal}"]\n', encoding="utf-8")
+    (isolated_home / "data" / "settings.toml").write_text(f'[capture]\npersonal_paths = ["{world.personal.as_posix()}"]\n', encoding="utf-8")
     report = backfill(world.root, world.store, progress=None)
     assert report.sessions_in_scope == 1 and report.messages_written == 4
 
@@ -511,7 +515,14 @@ def test_an_empty_or_missing_folder_is_fine(world, tmp_path):
 
 def test_the_evaluation_fixtures_import_and_import_again_unchanged(world):
     fixtures = Path(__file__).parent.parent / "eval" / "fixtures" / "claude_code"
-    config = {"capture": {"personal_paths": ["/home/demo/work"]}}
+    base = world.tmp / "fixture-work"
+    replay = world.tmp / "fixture-transcripts"
+    for source in fixtures.glob("*.jsonl"):
+        destination = replay / source.name
+        destination.parent.mkdir(parents=True,exist_ok=True)
+        destination.write_text(source.read_text(encoding="utf-8").replace("/home/demo/work",base.as_posix()),encoding="utf-8")
+    fixtures = replay
+    config = {"capture": {"personal_paths": [str(base)]}}
     first = backfill(fixtures, world.store, config=config, progress=None)
     assert first.sessions_in_scope >= 4 and first.messages_written > 20 and first.hidden_run is False
     before = dump(world)
@@ -561,7 +572,7 @@ def test_a_subagent_final_message_stored_live_is_not_stored_again_by_the_backfil
 
 def test_a_subagent_final_message_stored_under_the_old_branch_name_is_matched_by_its_text(world, live):
     final = "Final report: all done."
-    live.add_source(Source(id=SID, kind="chat", app="claude-code"), scope="project:energy-dash")
+    live.add_source(Source(id=SID, kind="chat", app="claude-code"), scope=project_id(world.dash))
     live.append_message(Message(id="old-1", source_id=SID, ordinal=0, speaker="assistant", text=final, origin="assistant_output",
                                 agent="claude-code", branch="subagent:agent-7"))
     t = Transcript(world.dash)

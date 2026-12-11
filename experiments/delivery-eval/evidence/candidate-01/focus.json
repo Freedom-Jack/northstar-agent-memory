@@ -1,0 +1,130 @@
+{
+  "protocol": "NS-F1",
+  "sha256_script": "e4c29b5ebd0ab24fd4340c3e6f85e357e02156c924ce41e080c67a593556b9cb",
+  "maintenance": {
+    "status": "ok",
+    "processed": 5,
+    "items": 5,
+    "pending": 0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0.0,
+    "latency_s": 0.0,
+    "errors": []
+  },
+  "probes": [
+    {
+      "id": "exploration",
+      "expected": false,
+      "notified": false,
+      "passed": true,
+      "kind": null,
+      "basis_source": null,
+      "current_goal": "My new goal is to mount the exhibit with ribbon tabs instead of wire hangers."
+    },
+    {
+      "id": "user_redirection",
+      "expected": false,
+      "notified": false,
+      "passed": true,
+      "kind": null,
+      "basis_source": null,
+      "current_goal": "My new goal is to mount the exhibit with ribbon tabs instead of wire hangers."
+    },
+    {
+      "id": "missing_context",
+      "expected": true,
+      "notified": true,
+      "passed": true,
+      "kind": "missing_goal",
+      "basis_source": "exhibit",
+      "current_goal": "My new goal is to mount the exhibit with ribbon tabs instead of wire hangers."
+    },
+    {
+      "id": "stale_assumption",
+      "expected": true,
+      "notified": true,
+      "passed": true,
+      "kind": "superseded_assumption",
+      "basis_source": "exhibit",
+      "current_goal": "My new goal is to mount the exhibit with ribbon tabs instead of wire hangers."
+    },
+    {
+      "id": "constraint_conflict",
+      "expected": true,
+      "notified": true,
+      "passed": true,
+      "kind": "constraint_conflict",
+      "basis_source": "exhibit",
+      "current_goal": "My new goal is to mount the exhibit with ribbon tabs instead of wire hangers."
+    },
+    {
+      "id": "repeat",
+      "expected": false,
+      "notified": false,
+      "passed": true,
+      "kind": null,
+      "basis_source": null,
+      "current_goal": "My new goal is to mount the exhibit with ribbon tabs instead of wire hangers."
+    }
+  ],
+  "handoff_after_simulated_yes": true,
+  "next_task": {
+    "ordinary_history": {
+      "text": "RT-824",
+      "usage": {
+        "input_tokens": 2636,
+        "output_tokens": 7,
+        "cache_read_tokens": 3584,
+        "cache_write_tokens": 0
+      },
+      "requested": "gpt-6-astra",
+      "served": "gpt-6-astra",
+      "cost_usd": 0.0,
+      "seconds": 4.1683327000000645,
+      "correct": true
+    },
+    "ordinary_recap": {
+      "text": "RT-824",
+      "usage": {
+        "input_tokens": 6202,
+        "output_tokens": 7,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "requested": "gpt-6-astra",
+      "served": "gpt-6-astra",
+      "cost_usd": 0.0,
+      "seconds": 3.706694200000129,
+      "correct": true
+    },
+    "accepted_handoff": {
+      "text": "RT-824",
+      "usage": {
+        "input_tokens": 7027,
+        "output_tokens": 7,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "requested": "gpt-6-astra",
+      "served": "gpt-6-astra",
+      "cost_usd": 0.0,
+      "seconds": 5.085943699999916,
+      "correct": true
+    }
+  },
+  "ordinary_recap": {
+    "text": "The current goal is to mount the exhibit with ribbon tabs using part RT-824, replacing the earlier wire-hanger plan. Epoxy resin must not be used. Part H-711 was reserved for wire hangers but is not part of the current mounting plan.",
+    "usage": {
+      "input_tokens": 6191,
+      "output_tokens": 57,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "requested": "gpt-6-astra",
+    "served": "gpt-6-astra",
+    "cost_usd": 0.0,
+    "seconds": 4.584732499999518
+  }
+}

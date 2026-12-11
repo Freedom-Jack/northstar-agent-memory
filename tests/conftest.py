@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import shutil
+import sys
 
 import pytest
 
@@ -10,6 +11,9 @@ import pytest
 @pytest.fixture(autouse=True)
 def isolated_home(tmp_path, monkeypatch):
     monkeypatch.setenv("NORTHSTAR_HOME", str(tmp_path / "northstar-home"))
+    monkeypatch.setenv("NORTHSTAR_TEST_MODE", "1")
+    if sys.platform == "linux":
+        monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path/"linux-user-config"))
     # Tests never make live model calls: no keys reach them.
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
@@ -35,4 +39,4 @@ def no_vendor_programs(tmp_path, monkeypatch):
     monkeypatch.setattr(harness_codex, "CODEX_APP_BINARY", tmp_path / "no-chatgpt-app" / "codex")
     monkeypatch.setenv("CODEX_HOME", str(tmp_path / "no-codex-home"))
     real_which = shutil.which
-    monkeypatch.setattr(shutil, "which", lambda cmd, *a, **k: None if cmd in ("claude", "codex") else real_which(cmd, *a, **k))
+    monkeypatch.setattr(shutil, "which", lambda cmd, *a, **k: None if cmd in ("claude", "claude.exe", "codex", "codex.exe") else real_which(cmd, *a, **k))

@@ -58,8 +58,10 @@ def test_a_record_holds_the_event_session_transcript_cwd_times_and_payload():
 def test_append_writes_one_line_to_the_days_file_with_private_permissions():
     path = spool.append(rec(0))
     assert path == paths.data_root() / "spool" / "claude-code" / "2026-03-02.jsonl"
-    assert stat.S_IMODE(path.stat().st_mode) == 0o600
-    assert stat.S_IMODE(path.parent.stat().st_mode) == 0o700
+    if os.name != "nt":  # POSIX mode bits; Windows uses ACLs.
+        assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    if os.name != "nt":  # POSIX mode bits; Windows uses ACLs.
+        assert stat.S_IMODE(path.parent.stat().st_mode) == 0o700
     lines = path.read_text(encoding="ascii").splitlines()
     assert len(lines) == 1 and json.loads(lines[0])["payload"]["prompt"] == "turn 0"
 
@@ -266,7 +268,8 @@ def test_the_log_gets_one_line_per_call():
     assert len(lines) == 2
     assert " error hook " in lines[0] and "ValueError: bad thing with a second line" in lines[0]
     assert " info ingest " in lines[1]
-    assert stat.S_IMODE(spool.log_path().stat().st_mode) == 0o600
+    if os.name != "nt":  # POSIX mode bits; Windows uses ACLs.
+        assert stat.S_IMODE(spool.log_path().stat().st_mode) == 0o600
 
 
 def test_the_log_never_raises(tmp_path):
@@ -310,25 +313,30 @@ def test_the_folders_above_the_spool_are_made_owner_only_too(tmp_path, open_umas
     root = tmp_path / "fresh" / "Application Support" / "Northstar"  # none of it exists: makedirs(mode=) would leave 0777 parents
     spool.append(rec(), root=root)
     base = tmp_path / "fresh"
-    assert modes(base, base / "Application Support", root, root / "spool", root / "spool" / "claude-code") == [0o700] * 5
-    assert stat.S_IMODE(spool.spool_files(root)[0].stat().st_mode) == 0o600
+    if os.name != "nt":  # POSIX mode bits; Windows uses ACLs.
+        assert modes(base, base / "Application Support", root, root / "spool", root / "spool" / "claude-code") == [0o700] * 5
+    if os.name != "nt":  # POSIX mode bits; Windows uses ACLs.
+        assert stat.S_IMODE(spool.spool_files(root)[0].stat().st_mode) == 0o600
 
 
 def test_the_log_and_the_lock_make_owner_only_parents_too(tmp_path, open_umask):
     root = tmp_path / "fresh" / "Northstar"
     spool.log("hook", "x", root=root)
-    assert modes(tmp_path / "fresh", root, root / "capture") == [0o700] * 3
+    if os.name != "nt":  # POSIX mode bits; Windows uses ACLs.
+        assert modes(tmp_path / "fresh", root, root / "capture") == [0o700] * 3
     other = tmp_path / "second" / "Northstar"
     fd = spool.try_lock(spool.lock_path(other))
     spool.unlock(fd)
-    assert modes(tmp_path / "second", other, other / "capture") == [0o700] * 3
+    if os.name != "nt":  # POSIX mode bits; Windows uses ACLs.
+        assert modes(tmp_path / "second", other, other / "capture") == [0o700] * 3
 
 
 def test_a_folder_that_exists_is_left_as_it_is(tmp_path, open_umask):
     root = tmp_path / "Northstar"
     root.mkdir(mode=0o755)
     spool.append(rec(), root=root)
-    assert modes(root) == [0o755] and modes(root / "spool") == [0o700]  # only what was made here is made private
+    if os.name != "nt":  # POSIX mode bits; Windows uses ACLs.
+        assert modes(root) == [0o755] and modes(root / "spool") == [0o700]  # only what was made here is made private
 
 
 def test_two_hooks_making_the_same_folders_at_once_do_not_fail(tmp_path):
@@ -383,7 +391,8 @@ def test_there_is_no_stamp_until_one_is_written_and_then_it_is_valid():
     assert path == spool.stamp_path() == paths.data_root() / "capture" / "encryption.stamp"
     ok, why = spool.encryption_stamp()
     assert ok and "2026-03-02T09:00:00.000Z" in why
-    assert stat.S_IMODE(path.stat().st_mode) == 0o600 and stat.S_IMODE(path.parent.stat().st_mode) == 0o700
+    if os.name != "nt":  # POSIX mode bits; Windows uses ACLs.
+        assert stat.S_IMODE(path.stat().st_mode) == 0o600 and stat.S_IMODE(path.parent.stat().st_mode) == 0o700
     data = json.loads(path.read_text())
     assert data["v"] == 1 and data["data_root"] == os.path.realpath(paths.data_root()) and data["device"] == paths.data_root().stat().st_dev
 

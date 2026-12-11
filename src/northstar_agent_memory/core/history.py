@@ -23,13 +23,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 import os
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Iterable, Iterator, Literal, Sequence
 
-from northstar_agent_memory.core import db
+from northstar_agent_memory.core import db, vault
 from northstar_agent_memory.core.ids import content_hash, new_id, utc_now
 from northstar_agent_memory.core.ports import StoredMessage, Watermark, WorkEvent
 from northstar_agent_memory.transcript import Message, Source
@@ -76,6 +77,7 @@ class SQLiteHistoryStore:
         self.root = root
         self.tenant_id = tenant_id
         self.conn = db.open_store("history", root)
+        self._volume_checked = False
 
     def close(self) -> None:
         self.conn.close()
@@ -92,6 +94,9 @@ class SQLiteHistoryStore:
     def _write(self) -> Iterator[sqlite3.Connection]:
         """One transaction, or a savepoint in the open `batch()`: a call that fails undoes its own rows even when the
         caller catches the error and keeps the batch going."""
+        if not self._volume_checked and isinstance(self.conn, sqlite3.Connection):
+            db.require_encryption(self.root)
+            self._volume_checked = True
         if self.conn.in_transaction:
             self.conn.execute("SAVEPOINT history_call")
             try:
@@ -113,7 +118,7 @@ class SQLiteHistoryStore:
 
     def _exists(self, table: str, key: str) -> bool:
         column = _KEY.get(table, "id")
-        return self.conn.execute(f"SELECT 1 FROM {table} WHERE {column} = ?", (key,)).fetchone() is not None
+        return self.conn.execute(f"SELECT 1 FROM {table} WHERE tenant_id=? AND {column}=?", (self.tenant_id,key)).fetchone() is not None
 
     # --- sources and messages --------------------------------------------------------------------------------
 
@@ -127,7 +132,7 @@ class SQLiteHistoryStore:
         if sensitivity not in SENSITIVITY_RANK:
             raise ValueError(f"sensitivity must be one of {tuple(SENSITIVITY_RANK)}, not {sensitivity!r}")
         with self._write() as conn:
-            stored = conn.execute("SELECT kind, scope, sensitivity FROM source WHERE id = ?", (source.id,)).fetchone()
+            stored = conn.execute("SELECT kind, scope, sensitivity FROM source WHERE tenant_id=? AND id=?", (self.tenant_id,source.id)).fetchone()
             if stored is not None:
                 if (stored["kind"], stored["scope"]) != (source.kind, scope):
                     raise HistoryConflict(
@@ -135,7 +140,7 @@ class SQLiteHistoryStore:
                         f" {source.kind} in {scope}"
                     )
                 if SENSITIVITY_RANK[sensitivity] > SENSITIVITY_RANK[stored["sensitivity"]]:
-                    conn.execute("UPDATE source SET sensitivity = ? WHERE id = ?", (sensitivity, source.id))
+                    conn.execute("UPDATE source SET sensitivity=? WHERE tenant_id=? AND id=?", (sensitivity,self.tenant_id,source.id))
                 return False
             conn.execute(
                 "INSERT INTO source (tenant_id, id, kind, app, account, project, title, started_at, scope, sensitivity,"
@@ -161,10 +166,10 @@ class SQLiteHistoryStore:
     def _append_message(self, conn: sqlite3.Connection, m: Message, fidelity: str) -> bool:
         branch = m.branch if m.branch is not None else DEFAULT_BRANCH
         wanted = (m.source_id, branch, m.ordinal, m.speaker, m.text, m.origin, m.agent, m.model_family)
-        by_id = conn.execute("SELECT * FROM message WHERE id = ?", (m.id,)).fetchone()
+        by_id = conn.execute("SELECT * FROM message WHERE tenant_id=? AND id=?", (self.tenant_id,m.id)).fetchone()
         found = by_id or conn.execute(
-            "SELECT * FROM message WHERE source_id = ? AND branch = ? AND ordinal = ? AND speaker = ?",
-            (m.source_id, branch, m.ordinal, m.speaker),
+            "SELECT * FROM message WHERE tenant_id=? AND source_id=? AND branch=? AND ordinal=? AND speaker=?",
+            (self.tenant_id,m.source_id, branch, m.ordinal, m.speaker),
         ).fetchone()
         if found is not None:
             have = tuple(found[k] for k in ("source_id", "branch", "ordinal", "speaker", "text", "origin", "agent", "model_family"))
@@ -206,7 +211,7 @@ class SQLiteHistoryStore:
     def append_work_event(self, event: WorkEvent) -> bool:
         """Append a work event. False if the id exists with the same content; `HistoryConflict` if it differs."""
         with self._write() as conn:
-            row = conn.execute("SELECT * FROM work_event WHERE id = ?", (event.id,)).fetchone()
+            row = conn.execute("SELECT * FROM work_event WHERE tenant_id=? AND id=?", (self.tenant_id,event.id)).fetchone()
             if row is not None:
                 if (row["source_id"], row["kind"], row["ref"], row["evidence"]) != (
                     event.source_id, event.kind, event.ref, event.evidence
@@ -229,13 +234,15 @@ class SQLiteHistoryStore:
         """Store a snapshot named by its SHA-256 and return the hash. The same bytes are stored once."""
         sha = hashlib.sha256(data).hexdigest()
         path = db.blob_path(sha, self.root)
+        if sys.platform == "darwin":
+            db.require_encryption(path)
         with self._write() as conn:
             if not path.exists():
                 path.parent.mkdir(parents=True, exist_ok=True)
                 tmp = path.with_name(f"{sha}.{os.getpid()}.tmp")
                 fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
                 with os.fdopen(fd, "wb") as fh:
-                    fh.write(data)
+                    fh.write(vault.protect(self.root,data))
                     fh.flush()
                     os.fsync(fh.fileno())
                 os.replace(tmp, path)
@@ -251,8 +258,10 @@ class SQLiteHistoryStore:
         if not self._exists("blob", sha256):
             return None
         path = db.blob_path(sha256, self.root)
+        if sys.platform == "darwin":
+            db.require_encryption(path)
         try:
-            data = path.read_bytes()
+            data = vault.unprotect(self.root,path.read_bytes())
         except FileNotFoundError:
             return None
         if hashlib.sha256(data).hexdigest() != sha256:
@@ -284,7 +293,7 @@ class SQLiteHistoryStore:
 
     def get_source(self, source_id: str) -> Source | None:
         """The source with its messages in (branch, ordinal) order."""
-        row = self.conn.execute("SELECT * FROM source WHERE id = ?", (source_id,)).fetchone()
+        row = self.conn.execute("SELECT * FROM source WHERE tenant_id=? AND id=?", (self.tenant_id,source_id)).fetchone()
         if row is None:
             return None
         return Source(
@@ -309,20 +318,20 @@ class SQLiteHistoryStore:
         return info
 
     def get_message(self, message_id: str) -> StoredMessage | None:
-        row = self.conn.execute("SELECT * FROM message WHERE id = ?", (message_id,)).fetchone()
+        row = self.conn.execute("SELECT * FROM message WHERE tenant_id=? AND id=?", (self.tenant_id,message_id)).fetchone()
         return _stored(row) if row else None
 
     def messages_for_source(self, source_id: str) -> list[StoredMessage]:
         """A source's messages in (branch, ordinal) order."""
         rows = self.conn.execute(
-            "SELECT * FROM message WHERE source_id = ? ORDER BY branch, ordinal, seq", (source_id,)
+            "SELECT * FROM message WHERE tenant_id=? AND source_id=? ORDER BY branch, ordinal, seq", (self.tenant_id,source_id)
         ).fetchall()
         return [_stored(r) for r in rows]
 
     def messages_since(self, seq: int | Watermark, limit: int = 1000) -> list[StoredMessage]:
         """Messages with `seq` above the given one (or a Watermark's message_seq), in seq order."""
         after = seq.message_seq if isinstance(seq, Watermark) else seq
-        rows = self.conn.execute("SELECT * FROM message WHERE seq > ? ORDER BY seq LIMIT ?", (after, limit)).fetchall()
+        rows = self.conn.execute("SELECT * FROM message WHERE tenant_id=? AND seq>? ORDER BY seq LIMIT ?", (self.tenant_id,after, limit)).fetchall()
         return [_stored(r) for r in rows]
 
     def watermark(self) -> Watermark:
@@ -357,13 +366,13 @@ class SQLiteHistoryStore:
                 keys = [
                     r["target_id"]
                     for r in conn.execute(
-                        "SELECT target_id FROM purge_authorization WHERE purge_id = ? AND target_table = ?",
-                        (purge_id, table),
+                        "SELECT target_id FROM purge_authorization WHERE tenant_id=? AND purge_id=? AND target_table=?",
+                        (self.tenant_id,purge_id, table),
                     )
                 ]
                 for key in keys:
-                    deleted += conn.execute(f"DELETE FROM {table} WHERE {column} = ?", (key,)).rowcount
-                    if table == "blob":
+                    deleted += conn.execute(f"DELETE FROM {table} WHERE tenant_id=? AND {column}=?", (self.tenant_id,key)).rowcount
+                    if table == "blob" and not conn.execute("SELECT 1 FROM blob WHERE sha256=?",(key,)).fetchone():
                         files.append(db.blob_path(key, self.root))
         for path in files:
             path.unlink(missing_ok=True)

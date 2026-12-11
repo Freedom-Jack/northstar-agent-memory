@@ -64,6 +64,51 @@ def fingerprint(c: Core) -> tuple:
     return (c.count("event"), c.count("item"), c.count("evidence"), c.count("event_subject"), replay.canonical_hash(c.memory, include_history=True))
 
 
+def test_gated_legacy_item_survives_notebook_upgrade_and_local_correction(core, store_root):
+    from northstar_agent_memory.maintenance import correct, maintain, records
+
+    assert core.gate.apply(sc.proposal(core.run_id,sc.yours_ops("decision-year-one"))).status == "applied"
+    original_hash = replay.canonical_hash(core.memory,include_history=True)
+    maintain(store_root,scopes=[sc.SCOPE])
+    matching = [r for r in records(store_root,scopes=[sc.SCOPE]) if r["message_id"]==sc.message_id(0)]
+    item, = matching
+    assert item["id"]=="legacy:decision-year-one" and item["source_quote"]=="log the meter readings to SQLite"
+    assert not records(store_root,scopes=[sc.SCOPE],source_ids=["not-authorized"])
+    correct(store_root,scope=sc.SCOPE,item_id=item["id"],action="replace",text="Use one private meter store.",expected_version=1)
+    assert any(r["id"]==item["id"] and r["text"]=="Use one private meter store." for r in records(store_root,scopes=[sc.SCOPE]))
+    correct(store_root,scope=sc.SCOPE,item_id=item["id"],action="retract")
+    assert not any(r["id"]==item["id"] for r in records(store_root,scopes=[sc.SCOPE]))
+    assert replay.canonical_hash(core.memory,include_history=True) == original_hash
+
+
+def test_exact_source_rebind_preserves_original_gate_local_edits_and_held_scope(core,store_root):
+    from northstar_agent_memory import operations, policy
+    from northstar_agent_memory.maintenance import correct, maintain, records
+    from northstar_agent_memory.transcript import Source
+
+    assert core.gate.apply(sc.proposal(core.run_id,sc.yours_ops("legacy-location"))).status == "applied"
+    original_hash = replay.canonical_hash(core.memory,include_history=True)
+    target = policy.register(store_root,store_root.parent)
+    core.history.add_source(Source("unrelated-session"),scope=sc.SCOPE)
+    maintain(store_root,scopes=[sc.SCOPE])
+    item_id = "legacy:legacy-location"
+    correct(store_root,scope=sc.SCOPE,item_id=item_id,action="replace",text="Preserve this correction.")
+    operations.claim_legacy(store_root,target,sc.SOURCE_ID)
+    operations.claim_legacy(store_root,target,sc.SOURCE_ID)
+    found, = [r for r in records(store_root,scopes=[target],source_ids=[sc.SOURCE_ID]) if r["id"]==item_id]
+    assert (found["scope"],found["version"],found["text"]) == (target,2,"Preserve this correction.")
+    assert core.history.get_source_info("unrelated-session")["scope"] == sc.SCOPE
+    assert not records(store_root,scopes=[sc.SCOPE])
+    assert replay.canonical_hash(core.memory,include_history=True)==original_hash
+    # Simulate a gate hold recorded later. Even direct legacy reads respect the old authority.
+    core.memory.execute("INSERT INTO scope(id,kind,held,held_seq,created_seq,seq_from) VALUES(?,'project',1,7,7,7)",
+                        (sc.SCOPE,))
+    assert not policy.enabled(store_root,target,"read")
+    assert not records(store_root,scopes=[target])
+    with pytest.raises(ValueError,match="held"):
+        operations.claim_legacy(store_root,target,"unrelated-session")
+
+
 # --- the chain ---------------------------------------------------------------------------------------------------
 
 

@@ -68,6 +68,7 @@ def test_a_missing_or_relative_working_folder_is_out_of_scope(home):
 
 def test_a_tilde_in_the_setting_is_expanded(home, monkeypatch):
     monkeypatch.setenv("HOME", str(home.parent))
+    monkeypatch.setenv("USERPROFILE", str(home.parent))
     repo = make_repo(home)
     assert scope.in_scope(repo, {"capture": {"personal_paths": ["~/personal"]}})
     assert not scope.in_scope(repo, {"capture": {"personal_paths": ["~/other"]}})
@@ -79,7 +80,7 @@ def test_a_worktree_under_a_personal_repository_is_in_scope(home):
     worktree.mkdir(parents=True)
     assert scope.in_scope(worktree, cfg(home))
     assert scope.in_scope(worktree / "src", cfg(home))
-    assert scope.project_scope(worktree, cfg(home)) == "project:energy-dash"
+    assert scope.project_scope(worktree, cfg(home)) == scope.project_id(repo)
 
 
 def test_symlinks_are_resolved_before_the_check(home, tmp_path):
@@ -170,20 +171,20 @@ def test_the_harness_marks_every_program_it_starts_with_the_same_marker(monkeypa
 
 def test_the_project_is_the_repository_that_holds_the_folder(home):
     repo = make_repo(home, "garden notes")
-    assert scope.project_scope(repo / "src", cfg(home)) == "project:garden-notes"
+    assert scope.project_scope(repo / "src", cfg(home)) == scope.project_id(repo)
 
 
 def test_without_a_repository_the_project_is_the_first_folder_below_the_personal_path(home):
     deep = home / "scratch" / "a" / "b"
     deep.mkdir(parents=True)
-    assert scope.project_scope(deep, cfg(home)) == "project:scratch"
-    assert scope.project_scope(home, cfg(home)) == "project:personal"
+    assert scope.project_scope(deep, cfg(home)) == scope.project_id(home / "scratch")
+    assert scope.project_scope(home, cfg(home)) == scope.project_id(home)
 
 
 def test_a_repository_at_the_personal_path_itself_names_the_project(home):
     (home / ".git").mkdir()
     (home / "src" / "pkg").mkdir(parents=True)
-    assert scope.project_scope(home / "src" / "pkg", cfg(home)) == "project:personal"
+    assert scope.project_scope(home / "src" / "pkg", cfg(home)) == scope.project_id(home)
 
 
 def test_out_of_scope_has_no_project(home, tmp_path):
@@ -224,6 +225,8 @@ def test_the_same_working_folder_is_out_of_scope_where_the_volume_tells_the_case
     personal = tmp_path / "Personal"
     make_repo(personal)
     assert scope.in_scope(personal / "energy-dash", cfg(personal))
+    if personal.samefile(tmp_path / "personal") if (tmp_path / "personal").exists() else False:
+        pytest.skip("this volume resolves both spellings to the same physical directory")
     assert not scope.in_scope(tmp_path / "personal" / "energy-dash", cfg(personal))
     assert not scope.in_scope(tmp_path / "PERSONAL", cfg(personal))
 
@@ -254,13 +257,13 @@ def test_unicode_spellings_of_one_folder_name_match_where_case_is_ignored(tmp_pa
 def test_the_project_is_found_whatever_the_case_of_the_working_folder(tmp_path, case_blind):
     personal = tmp_path / "Personal"
     repo = make_repo(personal, "Energy-Dash")
-    assert scope.project_scope(repo / "src", cfg(personal)) == "project:Energy-Dash"
+    assert scope.project_scope(repo / "src", cfg(personal)) == scope.project_id(repo)
     assert scope.project_scope(tmp_path / "personal" / "Energy-Dash" / "src", cfg(personal)) is not None
     # a folder spelled in another case still lands in a project named for the folder below the personal folder
     loose = personal / "Notes" / "deep"
     loose.mkdir(parents=True)
-    assert scope.project_scope(tmp_path / "PERSONAL" / "Notes" / "deep", cfg(personal)) == "project:Notes"
-    assert scope.project_scope(tmp_path / "PERSONAL", cfg(personal)) == "project:Personal"
+    assert scope.project_scope(tmp_path / "PERSONAL" / "Notes" / "deep", cfg(personal)) == scope.project_id(personal / "Notes")
+    assert scope.project_scope(tmp_path / "PERSONAL", cfg(personal)) == scope.project_id(personal)
 
 
 def test_a_worktree_folder_is_recognised_whatever_the_case(tmp_path, case_blind):
@@ -269,8 +272,8 @@ def test_a_worktree_folder_is_recognised_whatever_the_case(tmp_path, case_blind)
     tree = repo / ".claude" / "worktrees" / "feature"
     tree.mkdir(parents=True)
     spelled = tmp_path / "personal" / "energy-dash" / ".CLAUDE" / "Worktrees" / "feature"
-    assert scope.project_scope(tree, cfg(personal)) == "project:energy-dash"
-    assert scope.project_scope(spelled, cfg(personal)) == "project:energy-dash"
+    assert scope.project_scope(tree, cfg(personal)) == scope.project_id(repo)
+    assert scope.project_scope(spelled, cfg(personal)) == scope.project_id(repo)
 
 
 @pytest.mark.skipif(not (os.path.exists(os.path.expanduser("~")) and __import__("sys").platform == "darwin"), reason="macOS only")

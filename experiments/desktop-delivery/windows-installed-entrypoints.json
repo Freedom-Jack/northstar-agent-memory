@@ -1,0 +1,9 @@
+{
+  "wheel_sha256": "f402a1d7384019d1bb88e334e622284cc5be94bbf62ca38c385ede4f447589fd",
+  "start_menu_actual_launch": true,
+  "stable_user_tool_target": true,
+  "loopback_shell_http": 200,
+  "codex_workspace_stdio": true,
+  "claude_code_workspace_stdio": true,
+  "host_trust_changes": 0
+}

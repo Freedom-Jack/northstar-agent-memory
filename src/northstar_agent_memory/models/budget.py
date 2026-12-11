@@ -28,6 +28,7 @@ import json
 import logging
 import math
 import sqlite3
+from northstar_agent_memory.core import vault
 import threading
 from contextlib import closing
 from datetime import UTC, datetime
@@ -178,8 +179,9 @@ def _add_missing_columns(conn: sqlite3.Connection) -> None:
         if name not in columns:
             try:
                 conn.execute(f"ALTER TABLE calls ADD COLUMN {name} {kind}")
-            except sqlite3.OperationalError:  # another process added it first
-                pass
+            except conn.OperationalError:
+                if name not in {r[1] for r in conn.execute("PRAGMA table_info(calls)")}:
+                    raise
     conn.execute("UPDATE calls SET route = CASE family WHEN 'stub' THEN 'stub' ELSE 'api' END WHERE route IS NULL")
     conn.commit()
 
@@ -197,7 +199,7 @@ class CostLedger:
             _add_missing_columns(conn)
 
     def _connect(self) -> sqlite3.Connection:
-        return sqlite3.connect(self.db_path, timeout=30)
+        return vault.connect(self.db_path, timeout=30)
 
     def record(self, run_id: str, purpose: str, result: ModelResult, outcome: str = "ok", route: str = "api") -> None:
         """Add one live call. `outcome` is "ok" or the error a billed call raised; `route` is how the call
@@ -235,7 +237,7 @@ class CostLedger:
     def entries(self, run_id: str | None = None) -> list[dict]:
         where, args = ("WHERE run_id = ?", (run_id,)) if run_id is not None else ("", ())
         with closing(self._connect()) as conn:
-            conn.row_factory = sqlite3.Row
+            conn.row_factory = vault.row_factory(conn)
             rows = conn.execute(f"SELECT {_LEDGER_COLUMNS} FROM calls {where} ORDER BY id", args).fetchall()
         return [dict(row) for row in rows]
 

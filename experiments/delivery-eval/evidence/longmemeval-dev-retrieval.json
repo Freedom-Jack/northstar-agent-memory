@@ -1,0 +1,117 @@
+{
+  "dataset_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+  "script_sha256": "8f03a5663fb72afa7b6e058f050e4200d05d0bb7a66c8c3d54a8e4e68f046312",
+  "selection": "fixed first non-abstention dev item of each of four configured question types in release split order",
+  "items_frozen": [
+    "1cea1afa",
+    "08f4fc43",
+    "c18a7dc8",
+    "726462e0"
+  ],
+  "source": "LongMemEval_S cleaned",
+  "budget": 8000,
+  "candidate": "default local maintenance and actual scoped explicit pull",
+  "model_calls": 0,
+  "records": [
+    {
+      "id": "1cea1afa",
+      "type": "knowledge-update",
+      "visible_turns": 485,
+      "gold_after_cutoff": 0,
+      "product": {
+        "unique_delivered": 6,
+        "hits": 1,
+        "gold_turns": 2,
+        "all_observable_gold": false
+      },
+      "bm25_budget": {
+        "unique_delivered": 22,
+        "hits": 2,
+        "gold_turns": 2,
+        "all_observable_gold": true
+      },
+      "bm25_equal_turns": {
+        "unique_delivered": 6,
+        "hits": 1,
+        "gold_turns": 2,
+        "all_observable_gold": false
+      },
+      "product_seconds": 3.925
+    },
+    {
+      "id": "08f4fc43",
+      "type": "temporal-reasoning",
+      "visible_turns": 468,
+      "gold_after_cutoff": 0,
+      "product": {
+        "unique_delivered": 7,
+        "hits": 1,
+        "gold_turns": 2,
+        "all_observable_gold": false
+      },
+      "bm25_budget": {
+        "unique_delivered": 30,
+        "hits": 2,
+        "gold_turns": 2,
+        "all_observable_gold": true
+      },
+      "bm25_equal_turns": {
+        "unique_delivered": 7,
+        "hits": 2,
+        "gold_turns": 2,
+        "all_observable_gold": true
+      },
+      "product_seconds": 3.748
+    },
+    {
+      "id": "c18a7dc8",
+      "type": "multi-session",
+      "visible_turns": 509,
+      "gold_after_cutoff": 0,
+      "product": {
+        "unique_delivered": 7,
+        "hits": 0,
+        "gold_turns": 2,
+        "all_observable_gold": false
+      },
+      "bm25_budget": {
+        "unique_delivered": 27,
+        "hits": 0,
+        "gold_turns": 2,
+        "all_observable_gold": false
+      },
+      "bm25_equal_turns": {
+        "unique_delivered": 7,
+        "hits": 0,
+        "gold_turns": 2,
+        "all_observable_gold": false
+      },
+      "product_seconds": 3.93
+    },
+    {
+      "id": "726462e0",
+      "type": "single-session-user",
+      "visible_turns": 501,
+      "gold_after_cutoff": 0,
+      "product": {
+        "unique_delivered": 7,
+        "hits": 1,
+        "gold_turns": 1,
+        "all_observable_gold": true
+      },
+      "bm25_budget": {
+        "unique_delivered": 24,
+        "hits": 1,
+        "gold_turns": 1,
+        "all_observable_gold": true
+      },
+      "bm25_equal_turns": {
+        "unique_delivered": 7,
+        "hits": 1,
+        "gold_turns": 1,
+        "all_observable_gold": true
+      },
+      "product_seconds": 4.177
+    }
+  ]
+}

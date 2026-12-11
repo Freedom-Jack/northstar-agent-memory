@@ -63,6 +63,7 @@ from northstar_agent_memory.transcript import Source
 # "none" is the closed-book run (no history), which finds the questions that need memory; B3 is
 # the ceiling. Both are in every default set (DESIGN §8, "Questions that need memory").
 SYSTEMS = ("none", "B0", "B1", "B2", "B3", "B4")
+AVAILABLE_SYSTEMS = (*SYSTEMS, "state", "northstar")
 FATAL = (BudgetExceeded, NoCostCap, NoCredentials, ModelUnavailable)
 
 RUN_FILE = "run.json"
@@ -87,9 +88,11 @@ def baseline_classes() -> dict[str, type]:
 
 
 def make_baseline(name: str, port: ModelPort, family: str, token_budget: int | None = None) -> bl.Baseline:
-    if name not in SYSTEMS:
-        raise ValueError(f"unknown system {name!r}; the systems are {', '.join(SYSTEMS)}")
+    from northstar_agent_memory.eval.delivery import Northstar, ProjectState
+    if name not in AVAILABLE_SYSTEMS:
+        raise ValueError(f"unknown system {name!r}; the systems are {', '.join(AVAILABLE_SYSTEMS)}")
     classes = baseline_classes()
+    classes.update(northstar=Northstar, state=ProjectState)
     if name not in classes:
         raise ValueError(f"system {name!r} has no baseline class in baselines.py")
     return classes[name](port, family, token_budget=token_budget)
@@ -142,7 +145,7 @@ def _calls_for(system: str, item: QAItem, budget: int) -> list[_Call]:
         return [_Call("answerer", _answer_input(item, 0), ANSWER_OUT_TOKENS)]
     if system == "B0":
         return [_Call("answerer", _answer_input(item, min(history, bl.DEFAULT_MAX_CONTEXT)), ANSWER_OUT_TOKENS)]
-    if system == "B1":
+    if system in ("B1", "state", "northstar"):
         return [_Call("answerer", _answer_input(item, min(history, budget)), ANSWER_OUT_TOKENS)]
     if system == "B3":
         gold = set(item.evidence_message_ids)
@@ -250,9 +253,12 @@ def _end_line(path: Path) -> None:
 
 
 def write_json(path: Path, data: dict) -> None:
+    from northstar_agent_memory.legacy_storage import eval_destination
     path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
+    eval_destination(path)
+    eval_destination(tmp)
+    path.parent.mkdir(parents=True, exist_ok=True)
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     tmp.replace(path)
 
@@ -289,6 +295,8 @@ def load_judgements(out_dir: Path | str) -> list[Judgement]:
 
 class _Appender:
     def __init__(self, path: Path) -> None:
+        from northstar_agent_memory.legacy_storage import eval_destination
+        eval_destination(path)
         self.path = path
         self.lock = threading.Lock()
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -392,7 +400,8 @@ def answer_prompt_hash() -> str:
 def bars_in_force(config: dict) -> dict:
     """The bars the run is judged by, as the config holds them now (DESIGN §8)."""
     e = config["eval"]
-    return {"lme_margin_points": e["lme_margin_points"], "judge_false_accept_max": e["judge_false_accept_max"]}
+    return {"lme_margin_points": e["lme_margin_points"], "lme_gap_fraction": e.get("lme_gap_fraction", 0.5),
+            "judge_false_accept_max": e["judge_false_accept_max"]}
 
 
 _FINGERPRINT_LABELS = {
@@ -591,7 +600,11 @@ def run_qa(
     on_test = split_name == TEST_SPLIT or any(i.split == TEST_SPLIT for i in items)
     if on_test and not held_out:
         raise ValueError("a run on the test split is a held-out run: it needs held_out=True (--held-out)")
+    from northstar_agent_memory.legacy_storage import eval_destination
     out_dir = Path(out_dir)
+    eval_destination(out_dir)
+    if held_out_ledger is not None:
+        eval_destination(held_out_ledger)
     check = None
     if held_out:
         runs = Path(runs_root) if runs_root else eval_root() / "runs"
@@ -749,7 +762,8 @@ def _answer(baseline: bl.Baseline, item: QAItem) -> Prediction:
     A call that failed after the vendor billed it keeps its cost, so a failed item is not free.
     """
     try:
-        return baseline.answer(item)
+        from northstar_agent_memory.eval.delivery import observed
+        return baseline.answer(replace(item, haystack=observed(item.haystack, item.question_date)))
     except FATAL:
         raise
     except Exception as err:  # noqa: BLE001
@@ -910,8 +924,11 @@ def run_judge_check(
         "checked_at": _now(),
         "meta": asdict(meta),
     }
+    from northstar_agent_memory.legacy_storage import eval_destination
     out_dir = Path(out_dir)
+    eval_destination(out_dir)
     write_json(out_dir / JUDGE_CHECK_FILE, result)
     probe_file = out_dir / JUDGE_PROBES_FILE
+    eval_destination(probe_file)
     probe_file.write_text("".join(json.dumps(asdict(p), ensure_ascii=False) + "\n" for p in probes), encoding="utf-8")
     return result

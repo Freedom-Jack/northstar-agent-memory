@@ -706,6 +706,8 @@ class NormalUseReport:
     def save(self, path: Path | str | None = None, timelines: bool = False) -> Path:
         """Write the report; by default under the evaluation root, as it is personal data."""
         target = Path(path) if path else default_report_path()
+        from northstar_agent_memory.legacy_storage import eval_destination
+        eval_destination(target)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(self.to_json(timelines) + "\n", encoding="utf-8")
         return target

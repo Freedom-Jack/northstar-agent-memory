@@ -172,6 +172,15 @@ def list_commits(
     return commits
 
 
+def observed_head(workspace: Path) -> str | None:
+    """An observed commit ID to exclude from a new session's range; empty repositories have no HEAD."""
+    try:
+        tip = _git(workspace,"rev-parse","--verify","HEAD",timeout=1).strip()
+    except GitError:
+        return None
+    return tip if re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}",tip) else None
+
+
 def record_commits(
     store: SQLiteHistoryStore,
     source_id: str,
@@ -179,6 +188,7 @@ def record_commits(
     *,
     session_started_at: str | None = None,
     session_ended_at: str | None = None,
+    initial_head: str | None = None,
     evidence: str = "medium",
     timeout: float = DEFAULT_TIMEOUT_S,
     limit: int = DEFAULT_LIMIT,
@@ -210,7 +220,7 @@ def record_commits(
         return report
     try:
         report.repo = repo = repo_id(root, timeout)
-        last = last_seen(store, repo)
+        last = initial_head or last_seen(store, repo)
         start, end = _epoch(session_started_at), _epoch(session_ended_at)
         if last is None and start is None:
             report.skipped = "no_baseline"  # nothing seen and no session start to bound by: claim nothing
@@ -221,7 +231,9 @@ def record_commits(
         return report
 
     for commit in commits:
-        if start is not None and commit.committed_epoch < start:
+        # Git timestamps have one-second precision. A sampled starting SHA already
+        # excludes its history; a new commit in that same second is within our observation.
+        if start is not None and commit.committed_epoch < (int(start) if initial_head else start):
             continue
         if end is not None and commit.committed_epoch > end:
             continue

@@ -154,7 +154,10 @@ def capture(
     spawn: Callable[..., Any] | None = spawn_ingester,
 ) -> bool:
     """Handle one parsed event. True if a record was spooled. Raises on error; `main` swallows it."""
-    if event not in FIELDS:
+    if event not in FIELDS or scope.hidden_run(env):
+        return False
+    from northstar_agent_memory.core import vault
+    if vault.enrolled(root):
         return False
     session_id = data.get("session_id")
     cwd = data.get("cwd")
@@ -164,15 +167,23 @@ def capture(
         from northstar_agent_memory import config as config_module
 
         config = config_module.load()
-    if not scope.in_scope(cwd, config, data_root=root):
+    project = scope.capture_scope(cwd, config, data_root=root)
+    if not project:
         return False
+    from northstar_agent_memory.paths import data_root
+    profile = root or data_root()
+    if (profile / "profile.db").is_file():
+        from northstar_agent_memory.policy import settings
+        with settings(profile) as conn:
+            if conn.execute("SELECT 1 FROM forgotten WHERE project=? AND source=?", (project,session_id)).fetchone():
+                return False
     _progress.update(stage="stamp", event=event)
     valid, why = spool.encryption_stamp(root)
     if not valid:
         spool.log("hook", f"nothing was written: {why}", root=root)
         return False
 
-    loaded = spool.load_scrubber()
+    loaded = spool.load_scrubber(root)
     if loaded is None:
         spool.log("hook", "the secret scrubber could not be loaded: nothing was written", root=root)
         return False

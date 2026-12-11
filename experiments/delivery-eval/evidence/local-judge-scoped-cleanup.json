@@ -1,0 +1,8 @@
+{
+  "scope": "Dedicated ignored Qwen GGUF, llama.cpp ZIP and extracted runtime only",
+  "verified_deleted_bytes": 2647973152,
+  "downloaded_assets_removed": true,
+  "cached_calibration_ledger_retained": true,
+  "cached_d3_ledger_retained": true,
+  "finished_utc": "2026-12-11T17:39:38.7476427Z"
+}

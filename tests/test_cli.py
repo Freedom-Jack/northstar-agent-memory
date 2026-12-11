@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+import sys
 from dataclasses import replace
 from pathlib import Path
 
@@ -129,7 +130,7 @@ def test_doctor_reports_the_setup_and_never_a_key(capsys, monkeypatch):
     assert SECRET not in out
     assert f"data root: {data_root()}" in out
     assert "config version: " + northstar_config.load()["config_version"] in out
-    assert "FileVault: FileVault is On." in out
+    assert ("FileVault: FileVault is On." in out) == (sys.platform == "darwin")
     assert "anthropic: sdk-default" in out and "openai: env" in out
     assert "monthly cost cap: not used on the harness route" in out  # the shipped route is the harness
     assert "anthropic.answerer: claude-opus-5-5" in out
@@ -158,14 +159,16 @@ def stores_section(out: str) -> str:
     return out.split("stores:\n", 1)[1].split("route:", 1)[0]
 
 
-def test_doctor_lists_the_six_stores_and_creates_none(capsys):
+def test_doctor_lists_the_six_stores_and_creates_none(capsys,monkeypatch):
     from northstar_agent_memory.core import db
 
+    monkeypatch.setattr(cli.sys,"platform","darwin")
+    monkeypatch.setattr(core_db,"_is_test_run",lambda root: True)
     assert cli.run(["doctor"]) == 0
     section = stores_section(capsys.readouterr().out)
     for name in db.STORES:
         assert f"  {name}: not created yet\n" in section
-    assert "encryption at rest: satisfied (FileVault is On.)" in section
+    assert "isolated synthetic profile; macOS volume protection was not measured" in section
     assert not any(db.store_path(name).exists() for name in db.STORES)  # a check never creates a store
 
 
@@ -194,18 +197,25 @@ def test_doctor_says_when_a_store_cannot_be_read(capsys):
 
 
 def test_doctor_says_when_encryption_at_rest_is_not_satisfied(capsys, monkeypatch):
-    monkeypatch.setattr(cli, "filevault_status", lambda: "FileVault is Off.")
+    monkeypatch.setattr(cli.sys,"platform","darwin")
+    monkeypatch.setattr(core_db,"_is_test_run",lambda root: False)
+    monkeypatch.setattr(core_db,"_volume_info",lambda path: {"FilesystemType":"apfs","MountPoint":"/Volumes/Plain"})
     assert cli.run(["doctor"]) == 0
     section = stores_section(capsys.readouterr().out)
-    assert "encryption at rest: NOT satisfied (FileVault is Off.; real capture stays off until FileVault is on)" in section
-    assert "not enforced while NORTHSTAR_HOME is set" in section  # the tests' throwaway root is exempt
+    assert "encryption at rest: NOT satisfied" in section and "not on an encrypted volume" in section
+    assert "synthetic test exemption" not in section
 
 
-def test_encryption_at_rest_is_only_checked_on_macos(monkeypatch):
-    assert cli.encryption_at_rest() == (True, "FileVault is On.")
+def test_encryption_at_rest_reports_the_platform_check(monkeypatch):
+    monkeypatch.setattr(cli.sys,"platform","darwin")
+    monkeypatch.setattr(core_db,"_is_test_run",lambda root: False)
+    monkeypatch.setattr(core_db,"_volume_info",lambda path: {"FilesystemType":"apfs","MountPoint":"/Volumes/Vault",
+        "FileVault":True,"Encryption":True,"Locked":False,"CryptoMigrationOn":False})
+    assert cli.encryption_at_rest() == (True, "verified unlocked encrypted APFS volume")
     monkeypatch.setattr(cli.sys, "platform", "linux")
+    monkeypatch.setattr(core_db, "_is_test_run", lambda root: True)
     ok, detail = cli.encryption_at_rest()
-    assert not ok and "macOS only" in detail
+    assert not ok and "Linux filesystem protection was not measured" in detail
 
 
 def test_store_line_compares_the_schema_version_with_the_newest():
@@ -250,7 +260,7 @@ def program(path: Path) -> Path:
 def programs(tmp_path):
     """Claude Code and Codex named in settings, and a login file for Codex that holds secrets."""
     claude, codex = program(tmp_path / "apps" / "claude"), program(tmp_path / "apps" / "codex")
-    write_settings(f'[harness]\nclaude_binary = "{claude}"\ncodex_binary = "{codex}"\n')
+    write_settings(f'[harness]\nclaude_binary = {json.dumps(str(claude))}\ncodex_binary = {json.dumps(str(codex))}\n')
     return claude, codex
 
 
@@ -302,8 +312,9 @@ def test_doctor_says_what_is_signed_out_and_how_to_sign_in(capsys, monkeypatch, 
     answer_with(monkeypatch, Process(1, '{"loggedIn": false, "authMethod": "none"}', ""))
     assert cli.run(["doctor"]) == 0
     out = capsys.readouterr().out
-    assert f"    login: not signed in; sign in once with `{claude} auth login`" in out
-    assert "    login: no auth.json (not signed in, or the login is in the keychain); sign in through the ChatGPT app" in out
+    assert f"    login: not signed in; sign in once with `{cli.sign_in_command(claude)}`" in out
+    assert "    login: no auth.json; use `codex login status` to check the active credential store." in out
+    assert "`codex login --device-auth`" in out
 
 
 def test_doctor_says_when_claude_code_cannot_say_whether_it_is_signed_in(capsys, monkeypatch, programs):
@@ -334,8 +345,8 @@ def test_doctor_warns_when_the_login_is_not_the_plan(capsys, monkeypatch, progra
 def test_doctor_says_when_a_program_is_not_found(capsys):
     assert cli.run(["doctor"]) == 0  # nothing is installed in the isolated environment
     out = capsys.readouterr().out
-    assert "  claude: not found (Claude Code was not found: put `claude` on PATH, install the Claude app, or set harness.claude_binary in" in out
-    assert "  codex: not found (Codex was not found: put `codex` on PATH, install the ChatGPT app, or set harness.codex_binary in" in out
+    assert "  claude: not found (Claude Code was not found: put `claude` on PATH or set harness.claude_binary in" in out
+    assert "  codex: not found (Codex was not found: put `codex` on PATH or set harness.codex_binary in" in out
     assert "login:" not in out  # no program to ask, and the Codex login is only asked of a Codex that is there
 
 
@@ -770,6 +781,7 @@ def test_normal_use_refuses_the_home_folder(no_port, tmp_path, monkeypatch, caps
     (home / "Library").mkdir(parents=True)
     (home / "Library" / "notes.jsonl").write_text("{}\n")
     monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("USERPROFILE", str(home))
     assert cli.run(["eval", "normal-use", "--projects-dir", str(home)]) == 1
     err = capsys.readouterr().err
     assert "whole home folder" in err
@@ -846,7 +858,7 @@ def cap(tmp_path):
     (repo / ".git").mkdir(parents=True)
     work = tmp_path / "work" / "billing"
     work.mkdir(parents=True)
-    write_settings(f'[capture]\npersonal_paths = ["{personal}"]\n')
+    write_settings(f'[capture]\npersonal_paths = [{json.dumps(str(personal))}]\n')
     settings = tmp_path / "claude-home" / "settings.json"  # stands in for ~/.claude/settings.json
     settings.parent.mkdir()
     return type("Cap", (), {"personal": personal, "repo": repo, "work": work, "settings": settings, "tmp": tmp_path})

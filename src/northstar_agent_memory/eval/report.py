@@ -111,6 +111,27 @@ def classify_needed(correct: dict[str, dict[str, float]]) -> dict[str, str]:
     return out
 
 
+def gap_closure(correct: dict[str, dict[str, float]], item_ids: list[str], seed: int, fraction: float) -> dict:
+    """DESIGN §8 on the common, complete memory-needed subset; no-history is diagnostic."""
+    required = ("none", "B1", "B2", "B3", "B4", "northstar")
+    if not 0 < fraction <= 1:
+        raise ValueError("gap fraction must be in (0, 1]")
+    if not item_ids or any(not set(item_ids) <= correct.get(s, {}).keys() for s in required):
+        return {"decision": "not-assessed", "reason": "missing paired judgements for one or more required arms"}
+    needed = [i for i in item_ids if not correct["none"][i] and correct["B3"][i]]
+    if not needed:
+        return {"decision": "not-assessed", "reason": "no eligible memory-needed items"}
+    def mean(system):
+        return sum(correct[system][i] for i in needed) / len(needed)
+    best = max(("B1", "B2", "B4"), key=mean)
+    gap = mean("B3") - mean(best)
+    diff = _interval([correct["northstar"][i] - correct[best][i] for i in needed], seed)
+    decision = decide(diff, ABOVE, 100 * fraction * gap) if gap > 0 else decide(diff, AS_GOOD)
+    return {"decision": decision, "n": len(needed), "baseline": best, "baseline_accuracy": mean(best),
+            "oracle_accuracy": mean("B3"), "northstar_accuracy": mean("northstar"), "fraction_required": fraction,
+            "fraction_closed": (mean("northstar") - mean(best)) / gap if gap else None, "difference": diff}
+
+
 def _pair(judgements: list[Judgement], a: str, b: str, seed: int, margin_points: float) -> dict:
     try:
         pd = paired_difference(judgements, a, b, seed)
@@ -140,8 +161,9 @@ def summarize(out_dir: Path | str, ledger_db: Path | str | None = None) -> dict:
         raise FileNotFoundError(f"no run in {out_dir}: {runner.RUN_FILE} is missing")
     config = northstar_config.load()
     seed = int(config["eval"]["seed"])
-    margin = float(config["eval"]["lme_margin_points"])
     fingerprint = run.get("fingerprint", {})
+    bars = fingerprint.get("bars", {})
+    margin = float(bars.get("lme_margin_points", config["eval"]["lme_margin_points"]))
     systems_in_run: list[str] = run["systems"]
     items = [
         QAItem(i["id"], run["dataset"], "", "", i["question_type"], [], abstention=i["abstention"], split=i.get("split", "dev"))
@@ -239,6 +261,11 @@ def summarize(out_dir: Path | str, ledger_db: Path | str | None = None) -> dict:
     warnings = _warnings(run, systems, judgements, run.get("models", {}), ledger)
     check = _judge_check(out_dir)
     incomplete = [s for s, v in systems.items() if not v["complete"]]
+    validity = _counts(check, run, fingerprint, not_independent)
+    gate = gap_closure(correct, item_ids, seed, float(bars.get("lme_gap_fraction", 0.5)))
+    if gate["decision"] != "not-assessed" and not validity["counts"]:
+        gate = {**gate, "provisional_decision": gate["decision"], "decision":"not-assessed",
+                "reason":"judge calibration or independence requirement is unmet"}
     return {
         "run": {k: run[k] for k in ("run_id", "dataset", "split", "answerer_family", "judge_family", "config_version", "token_budget", "models")}
         | {
@@ -261,10 +288,11 @@ def summarize(out_dir: Path | str, ledger_db: Path | str | None = None) -> dict:
         "systems": systems,
         "pairs": pairs,
         "needs_memory": needs,
+        "gap_closure": gate,
         "warnings": warnings,
         "judge_check": check,
         "ledger": ledger,
-    } | _counts(check, run, fingerprint, not_independent)
+    } | validity
 
 
 def _counts(check: dict | None, run: dict, fingerprint: dict, not_independent: int) -> dict:
@@ -438,11 +466,23 @@ def to_markdown(summary: dict) -> str:
     for w in summary["warnings"]:
         lines += [f"**Warning:** {w}", ""]
 
+    gate = summary.get("gap_closure", {})
+    if gate:
+        lines += ["## Product gap closure", ""]
+        if gate["decision"] == "not-assessed":
+            lines += [f"No product comparison could be assessed. {gate['reason']}.", ""]
+        else:
+            lines += [f"Engineering decision **{gate['decision']}** on {gate['n']} eligible paired items. "
+                      f"Strongest simple baseline {gate['baseline']} scored {gate['baseline_accuracy']:.1%}, "
+                      f"B3 scored {gate['oracle_accuracy']:.1%}, and Northstar scored {gate['northstar_accuracy']:.1%}. "
+                      f"At positive headroom the required fraction is {gate['fraction_required']:.0%}. "
+                      f"At ceiling the predeclared noninferiority test applies. Differences {_points(gate['difference'])}.", ""]
+
     needs = summary["needs_memory"]
     if needs is not None:
         c = needs["counts"]
         lines += [
-            "## Questions that need memory (the headline)",
+            "## Questions that need memory (closed-book diagnostic subset)",
             "",
             f"Of {needs['n']} items judged for both the closed-book run (none) and B3: {c[NEEDED]} need memory "
             f"(none wrong, B3 right), {c[WITHOUT_MEMORY]} are answerable without memory (none right), {c[UNSOLVED]} are unsolved "
@@ -482,7 +522,8 @@ def to_markdown(summary: dict) -> str:
     lines += _pair_table(summary["pairs"], margin)
     lines += [
         "",
-        f"A bar is decided on the difference and its interval: \"at least N points above\" passes when the difference is at least N "
+        f"The historical fixed-margin comparison is descriptive. The product gate uses gap closure above. "
+        f"A pairwise bar is decided on the difference and its interval: \"at least N points above\" passes when the difference is at least N "
         "and the interval's lower bound is above 0; \"at least as good as\" passes when the difference is at least 0 and the lower "
         "bound is above -10. Fail means the difference itself is short of the bar; undecided means it reaches the bar but the "
         "interval is too wide to say.",
@@ -552,6 +593,8 @@ def _rate(x: float | None) -> str:
 def write_report(out_dir: Path | str, ledger_db: Path | str | None = None) -> tuple[dict, Path]:
     """Summarize the run and write `report.json` and `report.md` beside its files."""
     out_dir = Path(out_dir)
+    from northstar_agent_memory.legacy_storage import eval_destination
+    eval_destination(out_dir / "report.md")
     summary = summarize(out_dir, ledger_db)
     runner.write_json(out_dir / "report.json", summary)
     (out_dir / "report.md").write_text(to_markdown(summary), encoding="utf-8")

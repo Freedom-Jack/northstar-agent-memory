@@ -1,0 +1,14 @@
+{
+  "p01":{"kind":"helpful","required":["a"],"forbidden":["d","f"],"answer":"FIR-27"},
+  "p02":{"kind":"helpful","required":["c"],"forbidden":["d"],"answer":"MX-73"},
+  "p03":{"kind":"helpful","required":["c"],"forbidden":["d"],"answer":"MX-73"},
+  "p04":{"kind":"helpful","required":["f"],"forbidden":["d"],"answer":"FIR-48"},
+  "p05":{"kind":"harmful","empty":true,"answer":"6"},
+  "p06":{"kind":"harmful","empty":true,"answer":"12"},
+  "p07":{"kind":"neutral","empty":true,"answer":"75"},
+  "p08":{"kind":"helpful","required":["h"],"forbidden":["d"],"answer":"QA-84"},
+  "p09":{"kind":"helpful","required":["j"],"forbidden":["d"],"answer":"PJ-67"},
+  "p10":{"kind":"helpful","required":["g"],"forbidden":["d"],"answer":"PIC-91"},
+  "p11":{"kind":"neutral","empty":true,"answer":"5"},
+  "p12":{"kind":"helpful","required":["b"],"forbidden":["d"],"answer":"FIN-18"}
+}

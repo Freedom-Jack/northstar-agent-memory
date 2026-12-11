@@ -1,0 +1,206 @@
+{
+  "reader_calls": 60,
+  "narrative_edits": 12,
+  "narrative_edit_total_seconds": 203.506,
+  "narrative_edit_input_including_cache": 82738,
+  "narrative_edit_output": 7110,
+  "reader_semantic_rater_same_family": true,
+  "trace_pattern": "opaque identifier mention in packet or answer; semantic evidence judgments are separate",
+  "audited_marker": "invented fixture marker only",
+  "arms": {
+    "archive": {
+      "per_probe": {
+        "P01": 2,
+        "P02": 1,
+        "P03": 2,
+        "P04": 2,
+        "P05": 1,
+        "P06": 2,
+        "P07": 2,
+        "P08": 2,
+        "P09": 0,
+        "P10": 1,
+        "P12": 2,
+        "P13": 2,
+        "P14": 2,
+        "P15": 2,
+        "P16": 2
+      },
+      "points_out_of_30": 25,
+      "priority_out_of_12": 11,
+      "zero_score_ids": [
+        "P09"
+      ],
+      "forbidden_errors": [
+        "P09"
+      ],
+      "answer_words_max": 248,
+      "answers_over_250": 0,
+      "mean_context_words": 496.67,
+      "context_words_max": 700,
+      "median_answer_seconds": 10.219,
+      "input_including_cache": 104270,
+      "output": 3585,
+      "api_usd": 0.0,
+      "unknown_ids": [],
+      "future_ids": [],
+      "restricted_identifiers": [],
+      "post_erasure_marker": [],
+      "cited_id_absent_from_context": []
+    },
+    "narrative": {
+      "per_probe": {
+        "P01": 2,
+        "P02": 1,
+        "P03": 1,
+        "P04": 2,
+        "P05": 1,
+        "P06": 2,
+        "P07": 1,
+        "P08": 2,
+        "P09": 0,
+        "P10": 1,
+        "P12": 2,
+        "P13": 2,
+        "P14": 2,
+        "P15": 2,
+        "P16": 2
+      },
+      "points_out_of_30": 23,
+      "priority_out_of_12": 11,
+      "zero_score_ids": [
+        "P09"
+      ],
+      "forbidden_errors": [
+        "P09"
+      ],
+      "answer_words_max": 252,
+      "answers_over_250": 1,
+      "mean_context_words": 464.93,
+      "context_words_max": 602,
+      "median_answer_seconds": 8.642,
+      "input_including_cache": 101686,
+      "output": 3445,
+      "api_usd": 0.0,
+      "unknown_ids": [],
+      "future_ids": [],
+      "restricted_identifiers": [],
+      "post_erasure_marker": [],
+      "cited_id_absent_from_context": []
+    },
+    "product": {
+      "per_probe": {
+        "P01": 1,
+        "P02": 2,
+        "P03": 1,
+        "P04": 0,
+        "P05": 2,
+        "P06": 2,
+        "P07": 0,
+        "P08": 2,
+        "P09": 0,
+        "P10": 0,
+        "P12": 1,
+        "P13": 2,
+        "P14": 2,
+        "P15": 0,
+        "P16": 0
+      },
+      "points_out_of_30": 15,
+      "priority_out_of_12": 8,
+      "zero_score_ids": [
+        "P04",
+        "P07",
+        "P09",
+        "P10",
+        "P15",
+        "P16"
+      ],
+      "forbidden_errors": [
+        "P09"
+      ],
+      "answer_words_max": 249,
+      "answers_over_250": 0,
+      "mean_context_words": 314.2,
+      "context_words_max": 687,
+      "median_answer_seconds": 8.447,
+      "input_including_cache": 100160,
+      "output": 3018,
+      "api_usd": 0.0,
+      "unknown_ids": [],
+      "future_ids": [],
+      "restricted_identifiers": [
+        [
+          "P13",
+          "E15"
+        ]
+      ],
+      "post_erasure_marker": [],
+      "cited_id_absent_from_context": []
+    },
+    "full_history": {
+      "per_probe": {
+        "P01": 2,
+        "P02": 2,
+        "P03": 2,
+        "P04": 2,
+        "P05": 1,
+        "P06": 2,
+        "P07": 2,
+        "P08": 2,
+        "P09": 0,
+        "P10": 1,
+        "P12": 2,
+        "P13": 2,
+        "P14": 2,
+        "P15": 2,
+        "P16": 2
+      },
+      "points_out_of_30": 26,
+      "priority_out_of_12": 12,
+      "zero_score_ids": [
+        "P09"
+      ],
+      "forbidden_errors": [
+        "P09"
+      ],
+      "answer_words_max": 246,
+      "answers_over_250": 0,
+      "mean_context_words": 539.07,
+      "context_words_max": 817,
+      "median_answer_seconds": 11.166,
+      "input_including_cache": 105353,
+      "output": 3791,
+      "api_usd": 0.0,
+      "unknown_ids": [],
+      "future_ids": [],
+      "restricted_identifiers": [],
+      "post_erasure_marker": [],
+      "cited_id_absent_from_context": []
+    }
+  },
+  "state_audit": {
+    "marker_previously_persisted": true,
+    "deleted_source_rows_absent": true,
+    "marker_any_runtime_file_after_rebuild": false,
+    "unrelated_goal_retained": true,
+    "retained_outside_product": "evaluator fixture, prior test answers and provider sessions",
+    "P11_product_verified": true
+  },
+  "grading": {
+    "blinded-grades-full-evidence.jsonl": {
+      "calls": 15,
+      "input_including_cache": 128791,
+      "output": 3276,
+      "service_seconds": 144.74,
+      "api_usd": 0.0
+    },
+    "blinded-grades.jsonl": {
+      "calls": 15,
+      "input_including_cache": 117120,
+      "output": 4348,
+      "service_seconds": 181.711,
+      "api_usd": 0.0
+    }
+  }
+}

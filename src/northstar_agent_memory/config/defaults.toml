@@ -149,7 +149,8 @@ echo_overlap = 0.6             # a reply echoing this share of a delivered line 
 token_budget = 8000            # the context budget every system gets (note 09 §2)
 judge_false_accept_max = 0.10  # a judge counts only below this on wrong but on-topic answers
 judge_batch_size = 8           # answers the QA judge grades in one call (Codex adds ~10K tokens a call; DESIGN §1.4)
-lme_margin_points = 10         # Northstar must beat B1 and B2 by this on updates and time
+lme_margin_points = 10         # historical Stage 0 descriptive statistic only
+lme_gap_fraction = 0.5         # fraction of best feasible baseline to oracle gap
 seed = 20261028                # fixed seed for subset selection and splits
 
 [eval.longmemeval]

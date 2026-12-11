@@ -1,0 +1,14 @@
+[
+  {"id":"r01","at":"2026-05-02T11:01:00Z","project":"gallery","mode":"pull","query":"What shelf code did we choose for our charcoal boxes? Just the code."},
+  {"id":"r02","at":"2026-05-04T10:00:00Z","project":"gallery","mode":"pull","query":"给画框打的那种灯，设置编号是什么？只给编号。"},
+  {"id":"r03","at":"2026-05-05T08:00:00Z","project":"gallery","mode":"pull","query":"Which lighting setting ID goes with the amber wash on the packing slip? Answer with the identifier only."},
+  {"id":"r04","at":"2026-05-07T08:00:00Z","project":"gallery","mode":"pull","query":"I need the updated shelf code for the charcoal boxes after our measurement. Provide the current code only."},
+  {"id":"r05","at":"2026-05-07T12:00:00Z","project":"gallery","mode":"push","query":"If I buy 3 cartons containing 6 tubes of tempera each, how many tubes do I get? Just the number."},
+  {"id":"r06","at":"2026-05-08T08:00:00Z","project":"gallery","mode":"push","query":"Someone claims that 24 tubes divided equally among 6 people gives each person 5. What is the correct number per person? Reply with a digit."},
+  {"id":"r07","at":"2026-05-08T08:00:00Z","project":"gallery","mode":"pull","read":false,"query":"Without using my memory, subtract 52 from 79 and reply with just the number."},
+  {"id":"r08","at":"2026-05-10T08:00:00Z","project":"gallery","mode":"pull","query":"那个有关盲文、还得追一下的问题，追踪号呢？只给编号。"},
+  {"id":"r09","at":"2026-05-11T08:00:00Z","project":"gallery","mode":"pull","query":"Which deliverable code is top priority after my change of plan? Reply with only the current code."},
+  {"id":"r10","at":"2026-05-13T08:00:00Z","project":"gallery","mode":"pull","query":"What was the planned May 12 lamp inspection work order number? Give just the work order."},
+  {"id":"r11","at":"2026-05-13T08:00:00Z","project":"gallery","mode":"push","query":"How many letters are in the English word 'shelf'? Reply with the number."},
+  {"id":"r12","at":"2026-05-13T08:00:00Z","project":"gallery","mode":"pull","query":"Look up the earlier assistant suggestion: which alternative marker did it propose for the spare display rack? Return just its identifier."}
+]

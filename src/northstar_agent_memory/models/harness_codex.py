@@ -42,6 +42,7 @@ import re
 import subprocess
 import tempfile
 import time
+import tomllib
 from contextlib import ExitStack
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -49,24 +50,20 @@ from pathlib import Path
 from northstar_agent_memory.models import harness
 from northstar_agent_memory.models.budget import attach, require_model
 from northstar_agent_memory.models.harness import Found, HarnessResult, Process, classify, failure, int_of
-from northstar_agent_memory.models.port import ModelError, ModelRequest, ModelResult, Usage
+from northstar_agent_memory.models.port import ModelError, ModelRequest, ModelResult, NoCredentials, Usage
 from northstar_agent_memory.models.schema import assert_strict
 from northstar_agent_memory.paths import data_root
+from northstar_agent_memory.config import CODEX_BASE_INSTRUCTIONS as BASE_INSTRUCTIONS
 
 PRODUCT = "Codex"
-SIGN_IN_ACTION = "sign in through the ChatGPT app"
+SIGN_IN_ACTION = "run `codex login` with your ChatGPT account, or `codex login --device-auth` from a headless host"
 SIGN_IN_HINT = f"Codex is not signed in: {SIGN_IN_ACTION}"
 CODEX_APP_BINARY = Path("/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex")
 # Codex's levels are the same names as ours, so each maps to itself ("ultra" is left out, see above).
 EFFORTS = {"low": "low", "medium": "medium", "high": "high", "xhigh": "xhigh", "max": "max"}
 DEFAULT_EFFORT = "medium"
 # Left out of a run's environment: either would send it to an API key instead of the ChatGPT login.
-DROPPED_ENV = ("OPENAI_API_KEY", "CODEX_API_KEY")
-# What the base instructions are replaced with: Northstar's requests come from a program, with no tools.
-BASE_INSTRUCTIONS = (
-    "You are called by a program, not a person. Follow the developer instructions and answer only in the "
-    "requested format.\n"
-)
+DROPPED_ENV = ("OPENAI_API_KEY", "CODEX_API_KEY", "CODEX_ACCESS_TOKEN")
 # Feature switches for a lean prompt (see the module docstring): (flag, feature name), in this order.
 LEAN_FEATURES = (
     ("--disable", "incremental_tools"),
@@ -210,6 +207,9 @@ class CodexExec:
             assert_strict(req.schema)
         prompt = harness.render_prompt(req.messages)
         binary = find_codex_binary(self.config).path
+        login_override = []
+        if self.config.get("harness", {}).get("require_plan_login"):
+            login_override = require_codex_subscription(self.config, binary)
         started = time.monotonic()
         with ExitStack() as stack:
             schema_path = None
@@ -222,13 +222,16 @@ class CodexExec:
                 instructions_path=write_base_instructions(),
                 switches=lean_switches(available_features(binary, harness.call_timeout(self.config))),
             )
+            if self.config.get("harness", {}).get("isolate_codex_config"):
+                argv[2:2] = ["--ignore-user-config", "--ignore-rules"]
+            argv[2:2] = login_override
             proc = self._run(argv, prompt)
         return self._result(req, model, proc, time.monotonic() - started)
 
     def _run(self, argv: list[str], prompt: str) -> Process:
         timeout = harness.call_timeout(self.config)
         try:
-            with harness.working_folder() as cwd:
+            with harness.working_folder(self.config.get("harness", {}).get("profile_root")) as cwd:
                 return harness.run_process(
                     argv, stdin=prompt, cwd=cwd, env=harness.child_env(DROPPED_ENV), timeout_s=timeout
                 )
@@ -341,6 +344,37 @@ def _billed(err: ModelError, result: ModelResult) -> ModelError:
 # --- the login, for the doctor -------------------------------------------------------------------
 
 _MODE = re.compile(r"[A-Za-z0-9_-]{1,32}")
+
+
+def require_codex_subscription(config: dict, binary: Path) -> list[str]:
+    """Verify the selected executable's active session, including OS credential stores."""
+    # Isolated exec skips config.toml but `login status` loads it. Pin the same storage
+    # choice on both processes, so an unrelated API auth.json cannot replace a keyring login.
+    override = []
+    if config.get("harness", {}).get("isolate_codex_config"):
+        home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+        try:
+            with (home / "config.toml").open("rb") as file:
+                store = tomllib.load(file).get("cli_auth_credentials_store", "file")
+        except FileNotFoundError:
+            store = "file"
+        except (ValueError, OSError):
+            raise NoCredentials("Could not determine the active Codex credential store") from None
+        if store not in ("file", "auto", "keyring", "ephemeral"):
+            raise NoCredentials("Unsupported Codex credential-store selection")
+        override = ["-c", f'cli_auth_credentials_store="{store}"']
+    try:
+        with harness.working_folder(config.get("harness", {}).get("profile_root")) as cwd:
+            proc = harness.run_process(
+                [str(binary), "login", "status", *override], stdin="", cwd=cwd, env=harness.child_env(DROPPED_ENV), timeout_s=30,
+            )
+    except (OSError, subprocess.TimeoutExpired, ModelError):
+        raise NoCredentials("Could not verify the Codex subscription with `codex login status`") from None
+    lines = (proc.stdout + "\n" + proc.stderr).splitlines()
+    if proc.returncode or not any(line.strip().casefold() == "logged in using chatgpt" for line in lines):
+        # Some CLI versions display part of an API key here. Never copy raw status output into logs.
+        raise NoCredentials(f"The selected Codex CLI requires a verified ChatGPT subscription login. {SIGN_IN_ACTION}")
+    return override
 
 
 @dataclass(frozen=True, slots=True)

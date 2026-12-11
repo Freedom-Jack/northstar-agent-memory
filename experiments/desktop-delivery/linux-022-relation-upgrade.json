@@ -1,0 +1,52 @@
+{
+  "driver_sha256": "ee0a357738a100b9f9a4f7428aa1757ea8165f45956db8cebfa5e2e2b25589e0",
+  "platform": "Linux",
+  "python": "3.14.7",
+  "vault_provider": "linux-mounted-secret",
+  "wheels": [
+    {
+      "version": "0.2.1",
+      "sha256": "ec59a2c40c64200e53407b383594b665734a1db05d3e61ca0d049ab68535fed3",
+      "installed_package_files_matched": 110
+    },
+    {
+      "version": "0.2.2",
+      "sha256": "c6c34a1006f8dbc13821c946808e18ccafe9ee8dc5ae1c785ea042cd2c739089",
+      "installed_package_files_matched": 110
+    }
+  ],
+  "phases": {
+    "create": {
+      "old_schema": 2,
+      "zero_model_calls": true
+    },
+    "migrate": {
+      "schema": 3,
+      "legacy_origin": "legacy_snapshot",
+      "same_state_retry_added_events": 0
+    },
+    "backup": {
+      "encrypted_archive_verified": true,
+      "original_removed_from_active_location": true
+    },
+    "restore": {
+      "cold_restore": true
+    },
+    "reopen": {
+      "restored_events": 3,
+      "ordered_states": [
+        "confirmed",
+        "rejected",
+        "confirmed"
+      ],
+      "exact_rows_recovered": true,
+      "prior_candidate_withheld_as_unknown": true,
+      "scope_and_as_of_verified": true,
+      "foreign_key_violations": 0,
+      "sqlite_and_cipher_integrity": "ok",
+      "sqlcipher_version": "4.20.0 community",
+      "plaintext_database_headers": 0
+    }
+  },
+  "constraints_sha256": "ed19d9fd47e57c96b9a876ccdd2fd0d62200cbe550e27afed76d30a1a13ca990"
+}

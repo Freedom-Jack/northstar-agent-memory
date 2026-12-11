@@ -270,7 +270,7 @@ class Projector:
             raise ProjectionError(f"{env.type} at seq {env.seq}: payload does not fit its schema: {err}") from err
         try:
             handler(conn, env, payload)
-        except sqlite3.IntegrityError as err:
+        except conn.IntegrityError as err:
             raise ProjectionError(f"{env.type} at seq {env.seq}: {err}") from err
 
     def _new(self, conn: sqlite3.Connection, table: str, seq: int, values: dict[str, Any]) -> None:

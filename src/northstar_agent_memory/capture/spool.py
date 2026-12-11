@@ -33,6 +33,8 @@ from __future__ import annotations
 
 import json
 import os
+import sys
+import uuid
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -136,9 +138,10 @@ def _lock_fd(fd: int, blocking: bool) -> bool:
         except BlockingIOError:
             return False
         return True
-    import msvcrt  # Windows; untested
+    import msvcrt
 
     try:
+        os.lseek(fd, 0, os.SEEK_SET)
         msvcrt.locking(fd, msvcrt.LK_LOCK if blocking else msvcrt.LK_NBLCK, 1)
     except OSError:
         return False
@@ -239,16 +242,21 @@ def append(record: dict[str, Any], *, root: Path | None = None, connector: str =
     One write call under an exclusive lock, so concurrent hooks never interleave. If the file does not end in a newline
     (an earlier writer died mid-line), the new line starts on a fresh one.
     """
+    from northstar_agent_memory.legacy_storage import require_spool
     folder = spool_dir(root, connector)
-    make_private_dirs(folder)
     path = folder / f"{str(record['recorded_at'])[:10]}.jsonl"
+    require_spool(root, destination=path)
+    make_private_dirs(folder)
     line = json.dumps(record, ensure_ascii=True, separators=(",", ":")).encode("ascii") + b"\n"
     fd = os.open(path, os.O_RDWR | os.O_APPEND | os.O_CREAT, 0o600)  # read-write: it looks at the last byte
     try:
-        _lock_fd(fd, blocking=True)
+        if not _lock_fd(fd, blocking=True):
+            raise TimeoutError("capture spool is busy")
         size = os.fstat(fd).st_size
-        if size and os.pread(fd, 1, size - 1) != b"\n":
-            line = b"\n" + line
+        if size:
+            os.lseek(fd, size - 1, os.SEEK_SET)
+            if os.read(fd, 1) != b"\n":
+                line = b"\n" + line
         _write_all(fd, line)
         if sync:
             os.fsync(fd)
@@ -322,6 +330,9 @@ def read_file(path: Path, start: int | None = None) -> tuple[list[SpoolRecord], 
     """(records, end, corrupt): the valid records from `start` (the watermark by default) on, the offset just after the
     last complete line read, and how many complete lines were not valid records. A last line with no newline is
     left out: it is not complete."""
+    if sys.platform == "darwin":
+        from northstar_agent_memory.core.db import require_encryption
+        require_encryption(path)
     offset = watermark(path) if start is None else start
     try:
         with path.open("rb") as fh:
@@ -408,16 +419,29 @@ def write_encryption_stamp(root: Path | None = None, *, now: float | None = None
     """Record that the data root was found to be on an encrypted volume (PL-3). `capture install` calls this after the
     core's `require_encryption` passed; the stamp is tied to the data root's real path and its volume, so a data root
     that is moved to another disk needs a new check. Owner-only (0600)."""
-    base = _root(root)
+    from northstar_agent_memory.legacy_storage import require_spool
+    require_spool(root)
+    base = _root(root).resolve()
     make_private_dirs(base)
     real, device = _stamp_facts(base)
     stamp = {
         "v": STAMP_VERSION, "checked_at": utc_stamp(now), "data_root": real, "device": device,
         "checked_by": "core.db.require_encryption",
     }
-    path = stamp_path(root)
+    if sys.platform == "win32":
+        from northstar_agent_memory.core.db import _is_test_run, windows_protection_method
+        stamp["checked_by"] = "synthetic-test" if _is_test_run(base) else windows_protection_method(base)
+        stamp["directory_id"] = base.stat().st_ino
+    elif sys.platform == "linux":
+        from northstar_agent_memory.core.db import _is_test_run
+        stamp["checked_by"] = "synthetic-test" if _is_test_run(base) else "linux-luks-v1"
+    elif sys.platform == "darwin":
+        from northstar_agent_memory.core.db import _is_test_run
+        stamp["checked_by"] = "synthetic-test" if _is_test_run(base) else "macos-volume-v1"
+        stamp["directory_id"] = base.stat().st_ino
+    path = stamp_path(base)
     make_private_dirs(path.parent)
-    tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
+    tmp = path.with_name(path.name + f".{uuid.uuid4().hex}.tmp")
     fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     try:
         _write_all(fd, (json.dumps(stamp, indent=2) + "\n").encode("ascii"))
@@ -429,8 +453,7 @@ def write_encryption_stamp(root: Path | None = None, *, now: float | None = None
 
 
 def encryption_stamp(root: Path | None = None) -> tuple[bool, str]:
-    """(valid, why): whether the data root carries a valid encryption stamp, and in a few words what is wrong if not.
-    Reads two small things and makes no model, database or subprocess call: the hook asks this on every event."""
+    """Check the stamp's location and its platform-specific evidence before capture."""
     path = stamp_path(root)
     try:
         data = json.loads(path.read_text(encoding="ascii"))
@@ -440,6 +463,18 @@ def encryption_stamp(root: Path | None = None) -> tuple[bool, str]:
         return False, f"the encryption stamp {path} cannot be read: run `northstar capture install` again"
     if not isinstance(data, dict) or data.get("v") != STAMP_VERSION:
         return False, "the encryption stamp is not in a form this version knows: run `northstar capture install` again"
+    if sys.platform == "linux":
+        from northstar_agent_memory.core.db import _is_test_run
+        from northstar_agent_memory.core.linux_storage import luks_device
+        base = _root(root)
+        if _is_test_run(base) and data.get("checked_by") == "synthetic-test":
+            pass
+        elif data.get("checked_by") != "linux-luks-v1" or not luks_device(base):
+            return False, "Linux volume protection was not verified"
+    if sys.platform == "win32" and data.get("checked_by") not in {"windows-bitlocker-v1","windows-efs-v1"}:
+        from northstar_agent_memory.core import db
+        if data.get("checked_by") != "synthetic-test" or not db._is_test_run(_root(root)):
+            return False, "Windows protection was not verified; run northstar capture enroll for this profile"
     try:
         real, device = _stamp_facts(_root(root))
     except OSError as err:
@@ -448,19 +483,49 @@ def encryption_stamp(root: Path | None = None) -> tuple[bool, str]:
         return False, "the encryption stamp is for another data folder: run `northstar capture install` again"
     if data.get("device") != device:
         return False, "the data folder is on another volume than when it was checked: run `northstar capture install` again"
+    if sys.platform == "darwin":
+        from northstar_agent_memory.core import db
+        base = _root(root)
+        if data.get("directory_id") != base.stat().st_ino:
+            return False, "macOS profile directory changed; run northstar capture enroll"
+        if data.get("checked_by") == "synthetic-test":
+            if not db._is_test_run(base):
+                return False, "synthetic stamp cannot authorize macOS personal capture"
+        else:
+            if data.get("checked_by") != "macos-volume-v1":
+                return False, "macOS enrollment requires a fresh volume check; run northstar capture enroll"
+            try:
+                checked = datetime.fromisoformat(data["checked_at"]).timestamp()
+                if checked > time.time():
+                    return False, "macOS enrollment has a timestamp in the future"
+                db.macos_protection_method(base)
+            except (KeyError, ValueError, TypeError, OverflowError, OSError, db.EncryptionRequired) as error:
+                return False, f"macOS volume protection is unverified ({type(error).__name__})"
+    if sys.platform == "win32" and data.get("checked_by") != "synthetic-test":
+        stat = _root(root).stat()
+        if data.get("directory_id") != stat.st_ino:
+            return False, "Windows profile directory changed; verify its protection again"
+        if data["checked_by"] == "windows-efs-v1" and not stat.st_file_attributes & 0x4000:
+            return False, "Windows profile directory no longer has the EFS encryption attribute"
+        try:
+            checked = datetime.fromisoformat(data["checked_at"]).timestamp()
+        except (KeyError, ValueError, TypeError, OverflowError):
+            return False, "Windows protection check lacks a valid timestamp"
+        if not 0 <= time.time()-checked <= 86400:
+            return False, "Windows storage protection needs rechecking; run northstar capture enroll"
     return True, f"checked {data.get('checked_at', 'at an unknown time')}"
 
 
 # --- scrubbing -------------------------------------------------------------------------------------------------
 
 
-def in_test_run(env: dict[str, str] | None = None) -> bool:
-    """A test run: NORTHSTAR_TEST_MODE (as core/db.py) is set, or pytest is running."""
-    env = os.environ if env is None else env
-    return env.get("NORTHSTAR_TEST_MODE", "") not in ("", "0") or "PYTEST_CURRENT_TEST" in env
+def in_test_run(root: Path | None = None) -> bool:
+    """Apply the same synthetic-profile boundary as the storage layer."""
+    from northstar_agent_memory.core import db
+    return db._is_test_run(_root(root))
 
 
-def load_scrubber() -> tuple[Callable[[str], str], str] | None:
+def load_scrubber(root: Path | None = None) -> tuple[Callable[[str], str], str] | None:
     """(function, name) for replacing secrets in a string: capture/secrets.py's `scrub`, imported when first needed.
 
     If that module cannot be imported, a test run gets a no-op named "noop" (the hook says so in each record);
@@ -477,7 +542,7 @@ def load_scrubber() -> tuple[Callable[[str], str], str] | None:
 
         return run, "secrets"
     except Exception:  # missing or broken module
-        if in_test_run():
+        if in_test_run(root):
             return (lambda text: text), "noop"
         return None
 
@@ -499,7 +564,9 @@ def scrub_value(value: Any, fn: Callable[[str], str]) -> Any:
 def log(who: str, message: str, *, level: str = "error", root: Path | None = None) -> None:
     """Append one line to the capture log. It holds no turn text. Never raises: a broken log must not break a hook."""
     try:
+        from northstar_agent_memory.legacy_storage import require_spool
         path = log_path(root)
+        require_spool(root, destination=path)
         make_private_dirs(path.parent)
         if path.exists() and path.stat().st_size > LOG_LIMIT_BYTES:
             os.replace(path, path.with_name(path.name + ".1"))

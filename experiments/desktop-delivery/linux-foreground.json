@@ -1,0 +1,18 @@
+{
+  "platform": "Linux-5.15.146.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.14.7",
+  "uid": 1000,
+  "test_mode": false,
+  "model_calls": 0,
+  "user_service_manager_live_tested": false,
+  "checks": {
+    "start_foreground": true,
+    "background_processed_source": true,
+    "cited_assembly_code": true,
+    "start_clean_stop": true,
+    "restart_foreground": true,
+    "restart_clean_stop": true,
+    "loopback_reader_authenticated": true,
+    "sqlcipher_database_nonplaintext": true
+  }
+}

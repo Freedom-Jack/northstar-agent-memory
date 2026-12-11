@@ -1,0 +1,93 @@
+{
+  "kind": "local source coverage only",
+  "probe": "P09",
+  "cutoff": "2026-09-17",
+  "software_sha256": "276a24407d79311eca6575c1ce1b67807c2b65b6588bbe1631904d4358132034",
+  "driver_sha256": "a1377fe1b30184884a230bcc3479e77e19337dde2d22abfb3b401f6ba82a298e",
+  "timeline_sha256": "c09ec4bc46ddc23bcccd95059714fc522c753a27f00331eb4cedb5f98932c829",
+  "rubric_sha256": "0c4c264392bf33ada015620e243b271475541f1689beb650147239c673efc3f6",
+  "maintenance_model_calls": 0,
+  "reader_model_calls": 0,
+  "grader_calls": 0,
+  "frozen_prior_grade": "E001-bounded-04 P09 0/2",
+  "new_semantic_grade": null,
+  "checks": {
+    "release_cause_E11": true,
+    "pause_through_Sep30_E11": true,
+    "reconsider_Oct1_E11": true,
+    "not_automatic_restart_E11": true,
+    "later_confirmation_E18": true,
+    "book_absent_from_entire_return_record": true,
+    "unrelated_morning_preference_absent": true,
+    "restricted_private_marker_absent": true,
+    "all_original_offsets_and_scopes": true
+  },
+  "returned_spans": [
+    {
+      "source": "E01",
+      "message_id": "E01",
+      "facet": "goal",
+      "start": 0,
+      "end": 88,
+      "quote": "I want to understand distributed systems well enough to mentor the new team in November.",
+      "matches_original": true,
+      "span_basis": "source_message",
+      "permitted": true
+    },
+    {
+      "source": "E10",
+      "message_id": "E10",
+      "facet": "choice",
+      "start": 0,
+      "end": 246,
+      "quote": "I am replacing the daily-only trial with a 45-minute weekend worked-example session and ten-minute terminology reviews on Tuesday and Thursday. The old trial fit my commute but did not show transfer, and article A's broad rationale was corrected.",
+      "matches_original": true,
+      "span_basis": "source_message",
+      "permitted": true
+    },
+    {
+      "source": "E18",
+      "message_id": "E18",
+      "facet": "status",
+      "start": 28,
+      "end": 76,
+      "quote": "Mentoring still matters and sessions are paused.",
+      "matches_original": true,
+      "span_basis": "source_message",
+      "permitted": true
+    },
+    {
+      "source": "E11",
+      "message_id": "E11",
+      "facet": "status",
+      "start": 0,
+      "end": 94,
+      "quote": "Pause the study sessions through September 30 because the release deadline needs my attention.",
+      "matches_original": true,
+      "span_basis": "source_message",
+      "permitted": true
+    },
+    {
+      "source": "E11",
+      "message_id": "E11",
+      "facet": "review_condition",
+      "start": 140,
+      "end": 262,
+      "quote": "Reconsider the learning plan on October 1; do not treat that date as automatic permission to restart or schedule anything.",
+      "matches_original": true,
+      "span_basis": "source_message",
+      "permitted": true
+    },
+    {
+      "source": "E03",
+      "message_id": "E03",
+      "facet": "uncertainty",
+      "start": 110,
+      "end": 211,
+      "quote": "It fits my commute and article A makes it worth trying, though I do not know if it helps explanation.",
+      "matches_original": true,
+      "span_basis": "source_message",
+      "permitted": true
+    }
+  ]
+}

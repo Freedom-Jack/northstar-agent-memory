@@ -1,0 +1,90 @@
+{
+  "matched": 9,
+  "expected": 9,
+  "sessions": [
+    {
+      "receipt": "native-control-01.json",
+      "case": "establish",
+      "session_hash": "1b8a34a8f5f39079263a374f16099cff129a31cf16e48e1199e5f64be453f3ed",
+      "models_in_turn_context": [
+        "gpt-6.2-astra"
+      ],
+      "northstar_tools_reporting_error": []
+    },
+    {
+      "receipt": "native-control-01.json",
+      "case": "fresh_resume",
+      "session_hash": "143c8139ed4ca2eb9eefbb9b576e23fb8fc664f968d6b1f69dc1aa35fa96651a",
+      "models_in_turn_context": [
+        "gpt-6.2-astra"
+      ],
+      "northstar_tools_reporting_error": []
+    },
+    {
+      "receipt": "native-control-01.json",
+      "case": "fresh_objective",
+      "session_hash": "6a9d65132cd60c0109957c15c0be4067ab5b0c9cf945644e29274fe9078b04ed",
+      "models_in_turn_context": [
+        "gpt-6.2-astra"
+      ],
+      "northstar_tools_reporting_error": []
+    },
+    {
+      "receipt": "native-paired-01.json",
+      "case": "establish",
+      "session_hash": "5996bcb009d90e92009313a4ef143d713a8b088efdd90ebcd455feae9eadc314",
+      "models_in_turn_context": [
+        "gpt-6.2-astra"
+      ],
+      "northstar_tools_reporting_error": []
+    },
+    {
+      "receipt": "native-paired-01.json",
+      "case": "without_northstar",
+      "session_hash": "cb7eee3da0fc82e5f3d52ca8c4e8dd9e46643372abbcb83cfaa835f45af5af77",
+      "models_in_turn_context": [
+        "gpt-6.2-astra"
+      ],
+      "northstar_tools_reporting_error": []
+    },
+    {
+      "receipt": "native-paired-01.json",
+      "case": "with_northstar",
+      "session_hash": "861f518db75f28ab753a50669e4c326e412ecbeab1c2845485f7800b30d035a3",
+      "models_in_turn_context": [
+        "gpt-6.2-astra"
+      ],
+      "northstar_tools_reporting_error": [
+        "overview",
+        "recall"
+      ]
+    },
+    {
+      "receipt": "native-paired-02.json",
+      "case": "establish",
+      "session_hash": "7cf09fe9b739a3eb33cd8f774c9f715b2f9e3976135231dabc7e8df0ed9121a4",
+      "models_in_turn_context": [
+        "gpt-6.2-astra"
+      ],
+      "northstar_tools_reporting_error": []
+    },
+    {
+      "receipt": "native-paired-02.json",
+      "case": "without_northstar",
+      "session_hash": "c13998bcf509bb4450dbc5856580d5fcb3238b6daf194d59360f9c08a7baeaf0",
+      "models_in_turn_context": [
+        "gpt-6.2-astra"
+      ],
+      "northstar_tools_reporting_error": []
+    },
+    {
+      "receipt": "native-paired-02.json",
+      "case": "with_northstar",
+      "session_hash": "d920fc8c828c5b25acbe6949c93c20bb15ce78bbcdd5ca97f7943c5e4f29feb1",
+      "models_in_turn_context": [
+        "gpt-6.2-astra"
+      ],
+      "northstar_tools_reporting_error": []
+    }
+  ]
+}

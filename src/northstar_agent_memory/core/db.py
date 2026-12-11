@@ -14,12 +14,12 @@ import re
 import sqlite3
 import subprocess
 import sys
-import tempfile
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator, Mapping
 
 from northstar_agent_memory import paths
+from northstar_agent_memory.core import vault
 from northstar_agent_memory.core.ids import utc_now
 
 STORES = ("history", "memory", "working", "index", "overview", "runs")
@@ -49,73 +49,192 @@ _BOOT_MOUNTS = ("/", "/System/Volumes/Data")
 
 
 def _fdesetup_status() -> str:
-    result = subprocess.run(["fdesetup", "status"], capture_output=True, text=True, timeout=10, check=False)
+    result = subprocess.run(["/usr/bin/fdesetup", "status"], capture_output=True, text=True, timeout=10, check=True)
     return result.stdout
 
 
 def _volume_device(path: Path) -> str:
     """The device node of the volume that holds `path` (or the nearest folder above it that exists), from `df`."""
-    probe = path
+    probe = path.resolve()
     while not probe.exists() and probe != probe.parent:
         probe = probe.parent
-    result = subprocess.run(["df", "-P", str(probe)], capture_output=True, text=True, timeout=10, check=False)
+    result = subprocess.run(["/bin/df", "-P", str(probe)], capture_output=True, text=True, timeout=10, check=False)
     lines = result.stdout.strip().splitlines()
-    if result.returncode != 0 or len(lines) < 2 or not lines[-1].split()[0].startswith("/dev/"):
+    if result.returncode != 0 or len(lines) < 2 or not re.fullmatch(r"/dev/disk\d+(s\d+)*", lines[-1].split()[0]):
         raise ValueError(f"could not find the volume that holds {probe}")
     return lines[-1].split()[0]
 
 
-def _volume_info(path: Path) -> dict[str, Any]:
-    """`diskutil info -plist` for the volume that holds `path`: its encryption, lock state and mount point."""
-    result = subprocess.run(
-        ["diskutil", "info", "-plist", _volume_device(path)], capture_output=True, timeout=10, check=False
-    )
+def _diskutil(*args) -> dict[str, Any]:
+    result = subprocess.run(["/usr/sbin/diskutil", *args], capture_output=True, timeout=10, check=False)
     info = plistlib.loads(result.stdout)
+    if not isinstance(info, dict):
+        raise ValueError("malformed diskutil response")
     if result.returncode != 0 or "Error" in info:
         raise ValueError(f"diskutil could not describe the volume: {info.get('ErrorMessage') or result.returncode}")
     return info
 
 
-def _temp_roots() -> list[Path]:
-    names = [tempfile.gettempdir(), "/tmp", "/var/tmp", "/private/tmp", "/private/var/tmp"]
-    return [Path(n).resolve() for n in names]
+def _volume_info(path: Path) -> dict[str, Any]:
+    """Match a mounted device to its APFS encryption state. DMG container encryption is separate."""
+    device = _volume_device(path)
+    info = _diskutil("info", "-plist", device)
+    ident = info.get("DeviceIdentifier")
+    if ident != device.removeprefix("/dev/") or not info.get("MountPoint"):
+        raise ValueError("diskutil could not match the mounted profile device")
+    if info.get("MountPoint") in _BOOT_MOUNTS or info.get("FilesystemType") != "apfs":
+        return info
+    container = info.get("APFSContainerReference", "")
+    if not isinstance(container,str) or not re.fullmatch(r"disk\d+", container):
+        raise ValueError("diskutil could not identify the mounted APFS container")
+    data = _diskutil("apfs", "list", "-plist", container)
+    containers = data.get("Containers")
+    if not isinstance(containers, list):
+        raise ValueError("missing APFS container inventory")
+    rows = [v for c in containers if isinstance(c,dict) and c.get("ContainerReference")==container
+            and isinstance(c.get("Volumes"),list) for v in c["Volumes"]
+            if isinstance(v,dict) and v.get("DeviceIdentifier")==ident]
+    if len(rows) != 1 or (info.get("VolumeUUID") and info["VolumeUUID"] != rows[0].get("APFSVolumeUUID")):
+        raise ValueError("diskutil could not match the APFS volume in its container")
+    return {**info, **{k:rows[0].get(k) for k in ("FileVault","Locked","Encryption","CryptoMigrationOn")}}
+
+
+def _darwin_temp(path: Path) -> bool:
+    resolved = path.resolve()
+    if any(folder in resolved.parents for folder in (Path("/private/tmp"),Path("/private/var/tmp"))):
+        return True
+    base = Path("/private/var/folders")
+    if not resolved.is_relative_to(base):
+        return False
+    parts = resolved.relative_to(base).parts
+    return len(parts) >= 4 and parts[2] == "T"
+
+
+def _windows_temp(path: Path) -> bool:
+    """Only accept a child of the current user's Windows local Temp directory."""
+    import ctypes
+    if os.name != "nt":
+        return False
+    local = ctypes.create_unicode_buffer(32768)
+    if ctypes.windll.shell32.SHGetFolderPathW(None, 28, None, 0, local):  # CSIDL_LOCAL_APPDATA
+        return False
+    return (Path(local.value) / "Temp") in path.resolve().parents
 
 
 def _is_test_run(root: Path) -> bool:
-    """A test run: the test marker is set, or the data root lies inside a temporary folder (symlinks resolved, so a
-    link inside /tmp that points at a real folder does not count). A bare NORTHSTAR_HOME elsewhere does not."""
-    if os.environ.get(TEST_MARKER, "") not in ("", "0"):
-        return True
-    if not os.environ.get("NORTHSTAR_HOME"):
+    """Synthetic storage needs an explicit marker and a platform-owned temporary location."""
+    if os.environ.get(TEST_MARKER) != "1":
         return False
-    resolved = root.resolve()
-    return any(resolved.is_relative_to(temp) for temp in _temp_roots())
+    if sys.platform == "darwin":
+        return _darwin_temp(root)
+    if sys.platform == "linux":
+        return any(folder in root.resolve().parents for folder in (Path("/tmp"), Path("/var/tmp")))
+    return sys.platform == "win32" and _windows_temp(root)
+
+
+def windows_volume_protected(root: Path) -> bool:
+    """Check the actual mount point, including a junction to a different drive. Never request key protectors."""
+    import ctypes
+    probe = root.resolve()
+    while not probe.exists() and probe != probe.parent:
+        probe = probe.parent
+    mount = ctypes.create_unicode_buffer(32768)
+    if not ctypes.windll.kernel32.GetVolumePathNameW(str(probe), mount, len(mount)):
+        raise EncryptionRequired("Windows could not resolve the profile volume")
+    drive = mount.value.rstrip("\\")
+    if not re.fullmatch("[A-Za-z]:", drive):
+        raise EncryptionRequired("enroll a local drive-letter BitLocker volume for this profile")
+    ps = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
+    script = ("$ErrorActionPreference='Stop'; "
+              f"$v=Get-BitLockerVolume -MountPoint '{drive}'; "
+              "if($v.VolumeStatus -eq 'FullyEncrypted' -and $v.ProtectionStatus -eq 'On' "
+              "-and $v.LockStatus -eq 'Unlocked'){exit 0}else{exit 4}")
+    try:
+        result = subprocess.run([str(ps), "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", script],
+                                capture_output=True, timeout=15, check=False,
+                                creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+    except (OSError, subprocess.SubprocessError) as err:
+        raise EncryptionRequired("Windows BitLocker check unavailable; run northstar capture enroll for this profile") from err
+    if result.returncode not in (0,4):
+        raise EncryptionRequired("Windows could not verify BitLocker; run northstar capture enroll once in an elevated terminal for this user's profile")
+    return result.returncode == 0
+
+
+def windows_efs_tree(root: Path) -> bool:
+    """Verify a pre-existing EFS directory and all its files. Inspection never changes encryption."""
+    if os.name != "nt" or not root.is_dir():
+        return False
+    import ctypes
+    from ctypes import wintypes
+    status = wintypes.DWORD()
+    fn = ctypes.windll.advapi32.FileEncryptionStatusW
+    fn.argtypes = [wintypes.LPCWSTR,ctypes.POINTER(wintypes.DWORD)]
+    fn.restype = wintypes.BOOL
+    def encrypted(path):
+        return bool(fn(str(path),ctypes.byref(status)) and status.value==1)
+    if not encrypted(root):
+        return False
+    def reraises(error):
+        raise error
+    try:
+        for parent,dirs,files in root.walk(on_error=reraises):
+            for name in [*dirs,*files]:
+                path = parent/name
+                if path.is_symlink() or path.is_junction() or not encrypted(path):
+                    return False
+    except OSError:
+        return False
+    return True
+
+
+def windows_protection_method(root: Path) -> str:
+    if windows_efs_tree(root):
+        return "windows-efs-v1"
+    if windows_volume_protected(root):
+        return "windows-bitlocker-v1"
+    raise EncryptionRequired("use a fully BitLocker-protected volume or an existing EFS-encrypted profile tree")
 
 
 def require_encryption(root: Path | None = None) -> None:
-    """On macOS, raise unless the data root is on an encrypted volume (PL-3).
-
-    The check is skipped only in a test run: the test marker `NORTHSTAR_TEST_MODE` is set, or NORTHSTAR_HOME points
-    inside a temporary folder. NORTHSTAR_HOME alone moves a real data root and does not skip it. A data root
-    counts as encrypted when it is on the boot volume and FileVault is on, or when `diskutil info` shows its volume
-    as an encrypted, unlocked APFS volume (an encrypted disk image mounted for the data root works the same way).
-    Any failure to find out is a refusal. Off macOS the platform's own adapter decides.
-    """
+    """Require platform-verified protection at this destination unless the platform's synthetic exemption applies."""
     root = paths.data_root() if root is None else root
-    if sys.platform != "darwin" or _is_test_run(root):
+    if _is_test_run(root):
         return
+    if sys.platform == "linux":
+        from .linux_storage import luks_device
+        if not luks_device(root):
+            raise EncryptionRequired("Linux storage protection is unverified; use northstar capture enroll --vault --create-key for a fresh local profile, --vault for an independent mounted key, or a directly mounted LUKS filesystem")
+        return
+    if sys.platform == "win32":
+        from northstar_agent_memory.capture.spool import encryption_stamp, stamp_path, write_encryption_stamp
+        if not encryption_stamp(root)[0]:
+            if stamp_path(root).is_file():
+                write_encryption_stamp(root)  # renew a prior enrollment only after a fresh OS check succeeds
+            else:
+                windows_protection_method(root)
+        return
+    if sys.platform != "darwin":
+        raise EncryptionRequired("no storage protection provider is available for this platform")
+    macos_protection_method(root)
+
+
+def macos_protection_method(root: Path) -> str:
+    """Return OS evidence for this destination. Unknown types/states and in-progress migrations abstain."""
     try:
         info = _volume_info(root)
-        if info.get("Locked"):
+        if info.get("Locked") is True:
             raise EncryptionRequired(f"the volume holding {root} is locked")
-        if info.get("FileVault"):
-            return  # an encrypted APFS volume: the boot volume under FileVault, or an encrypted disk image mounted
-        if info.get("MountPoint") in _BOOT_MOUNTS and "FileVault is On" in _fdesetup_status():
-            return
+        if info.get("FilesystemType") == "apfs" and info.get("CryptoMigrationOn") in (None,False):
+            if info.get("MountPoint") in _BOOT_MOUNTS:
+                if _fdesetup_status().strip() == "FileVault is On.":
+                    return "FileVault verified on the profile's startup volume"
+            elif (info.get("FileVault") is True and info.get("Encryption") is True
+                  and info.get("Locked") is False and info.get("CryptoMigrationOn") is False):
+                return "verified unlocked encrypted APFS volume"
     except (OSError, subprocess.SubprocessError, ValueError, plistlib.InvalidFileException) as err:
         raise EncryptionRequired(f"could not check that {root} is encrypted: {err}") from err
     raise EncryptionRequired(
-        f"{root} is not on an encrypted volume: turn FileVault on, or keep the data folder on an encrypted disk image"
+        f"{root} is not on an encrypted volume: use a FileVault-protected startup volume or a verified encrypted APFS volume"
     )
 
 
@@ -161,17 +280,18 @@ def open_store(name: str, root: Path | None = None) -> sqlite3.Connection:
     With no `root` the real data root is used, and then on macOS it must be on an encrypted volume (require_encryption).
     The connection is in autocommit mode: write inside `transaction(conn)`.
     """
-    if root is None:
+    if root is None and not vault.enrolled():
         require_encryption()
     path = store_path(name, root)
     path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(path, isolation_level=None, timeout=BUSY_TIMEOUT_MS / 1000)
-    conn.row_factory = sqlite3.Row
+    conn = vault.connect(path, root=root, isolation_level=None, timeout=BUSY_TIMEOUT_MS / 1000)
+    conn.row_factory = vault.row_factory(conn)
     try:
         conn.execute("PRAGMA journal_mode=WAL")
         conn.execute(f"PRAGMA synchronous={SYNCHRONOUS[name]}")
         conn.execute("PRAGMA secure_delete=ON")
         conn.execute("PRAGMA foreign_keys=ON")
+        conn.execute("PRAGMA temp_store=MEMORY")
         conn.execute(f"PRAGMA busy_timeout={BUSY_TIMEOUT_MS}")
         migrate(conn, name)
     except BaseException:

@@ -1,0 +1,19 @@
+{
+  "environment": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.7",
+  "northstar": "0.2.0",
+  "synthetic": true,
+  "external_model_calls": 0,
+  "elapsed_s": 76.66,
+  "checks": {
+    "capture_to_map_to_source": true,
+    "correction_visible_in_fresh_process": true,
+    "worker_pause_restart_catchup": true,
+    "backup_restore_rebuild": {
+      "files": 4,
+      "identical_view": true
+    },
+    "selective_forgetting": true,
+    "full_erasure_preserves_external_backup": true
+  }
+}

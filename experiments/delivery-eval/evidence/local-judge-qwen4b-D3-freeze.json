@@ -1,0 +1,19 @@
+{
+  "type": "known-case concordance only; all 48 original signed-in D3 responses including repeats between arms",
+  "driver_sha256": "e4ba116cb70aedd7d2dcd37dc26b644bb778ef33376ae91b4f5e1c49a8a8e87b",
+  "original_calibration_freeze_sha256": "440c2dbd3f054e8c4194a47d5e223eda67fc0c87337608d262fe0a04539e507d",
+  "inputs": {
+    "answers": "5f77f9d78a620579ff9fb24a5b2aefa7c193e0f92056ebdc8214279b7db5d12c",
+    "questions": "c794cb67fe2dc9ca65d2fcff003ca2ac307e785bd477320d2c2124d6edf9f200",
+    "targets": "3c9bd4ce38b9544ce81a20eac11c7db2a74331e8e622ae38ce5e54dc0964cd55",
+    "deterministic_labels": "f57979427cf211d30c80b9af9b72f49b84681bddb1a1f9f6a00ae4bf55c5994c",
+    "original_host": "ab00669b056ba75104a5cc91375259f6a4d6a41afd0d6b992c224cf3b863d4f9"
+  },
+  "judge": "Qwen3-4B-Q4_K_M",
+  "batch": 8,
+  "seed": 20261028,
+  "input_rule": "question and exact target; generic QA rule; all D3 questions have a known target",
+  "metric": "counts of agreement, true and false acceptance/rejection vs original exact-answer rule; no acceptance threshold or retuning",
+  "limits": "12 shared questions and repeated short strings; no new answers and no extrapolation to public benchmark",
+  "frozen_utc": "2026-12-11T17:38:09.253985+00:00"
+}

@@ -1,0 +1,78 @@
+{
+  "current_source_digest": "9f30ed541c1b07800ae4b5d48d5e5149587ae4d547b241db672f50e484c07990",
+  "original_freeze": "6772e98ea32f7a9e88dab7b22b594005348dd2f042a98bf18d176f4761bc81eb",
+  "cases": [
+    {
+      "id": "z01",
+      "same_message_ids": true,
+      "same_context": true,
+      "context_sha256": "e957e57da58e9a544b89b55ae2f5b1fc37feab4ae0a7172f716930129c7a8f0f"
+    },
+    {
+      "id": "z02",
+      "same_message_ids": true,
+      "same_context": true,
+      "context_sha256": "3bec5e184c4370ac70225367ee1b33874377112c7ac31ca10f9e8c25a5eb8df8"
+    },
+    {
+      "id": "z03",
+      "same_message_ids": true,
+      "same_context": true,
+      "context_sha256": "3bec5e184c4370ac70225367ee1b33874377112c7ac31ca10f9e8c25a5eb8df8"
+    },
+    {
+      "id": "z04",
+      "same_message_ids": true,
+      "same_context": true,
+      "context_sha256": "4cff31d5f3aad6de788bd3c667acfe17bac66b6255f67648cf29538cdc388642"
+    },
+    {
+      "id": "z05",
+      "same_message_ids": true,
+      "same_context": true,
+      "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "z06",
+      "same_message_ids": true,
+      "same_context": true,
+      "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "z07",
+      "same_message_ids": true,
+      "same_context": true,
+      "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "z08",
+      "same_message_ids": true,
+      "same_context": true,
+      "context_sha256": "7aabfa1cfc2286bb9a747a021bdcd1dc1241168504ed2eebd0d53c5c1211531f"
+    },
+    {
+      "id": "z09",
+      "same_message_ids": true,
+      "same_context": true,
+      "context_sha256": "82dd0b2040e6b159d63967ac81c31d03d5fdef38af588317f2e1fcce669b15f8"
+    },
+    {
+      "id": "z10",
+      "same_message_ids": true,
+      "same_context": true,
+      "context_sha256": "69a593d05db7e1ad8ccb7e511d0927e796ca212f83681f6cc11101308b371236"
+    },
+    {
+      "id": "z11",
+      "same_message_ids": true,
+      "same_context": true,
+      "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "z12",
+      "same_message_ids": true,
+      "same_context": true,
+      "context_sha256": "669100b12c77571eec787cf0da0930eaf7329b1cd73259198281628d16785e47"
+    }
+  ]
+}

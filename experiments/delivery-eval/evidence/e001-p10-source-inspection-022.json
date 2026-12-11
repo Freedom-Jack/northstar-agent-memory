@@ -1,0 +1,131 @@
+{
+  "fixture": "public synthetic E001 P10",
+  "cutoff": "2026-09-17",
+  "audience": "personal",
+  "word_limit": 700,
+  "packet_matches_frozen_bounded04": [
+    true,
+    false
+  ],
+  "historical_semantic_score": "1/2, E001-bounded-04",
+  "new_semantic_grades": 0,
+  "input_sha256": {
+    "cases/direction-timeline.json": "c09ec4bc46ddc23bcccd95059714fc522c753a27f00331eb4cedb5f98932c829",
+    "cases/direction-probes.json": "0c4c264392bf33ada015620e243b271475541f1689beb650147239c673efc3f6",
+    "delivery-eval/e001.py": "c99d7292d01533d2f1eab8e06e57028d7d7c16dd92a4db827079240ad94478ca",
+    "delivery-eval/e001_regression.py": "3845cfe56a6a6c57b40cf99916e02719010cad4a6b63acf1c4767bc0188ca41e",
+    "delivery-eval/e001_source_inspection.py": "69fe6c45253dbc461777f1e8c34d4506ef38eca0befb4e67405818399e3cfb69",
+    "results/E001-bounded-04/contexts.json": "751e604c7320044aa1fc805918e06faa42f884d48cca400dba141d38169ac613"
+  },
+  "runs": [
+    {
+      "version": "0.2.1",
+      "wheel_sha256": "ec59a2c40c64200e53407b383594b665734a1db05d3e61ca0d049ab68535fed3",
+      "wheel_package_files_verified": 110,
+      "prefix_sources": 18,
+      "limited_packet_words": 352,
+      "packet_sha256": "7238ad84914d09475b4cde23123118905f88d226a42365282cf666e408eb26a2",
+      "prepare_only_packet_exact": true,
+      "offered_ids_in_order": [
+        "E17",
+        "E18",
+        "E15",
+        "E10",
+        "E08",
+        "E03",
+        "E11",
+        "E12"
+      ],
+      "rubric_ids_offered": [
+        "E11",
+        "E17",
+        "E18"
+      ],
+      "rubric_ids_not_offered": [
+        "E01",
+        "E16"
+      ],
+      "rubric_originals_verified": [
+        "E01",
+        "E11",
+        "E16",
+        "E17",
+        "E18"
+      ],
+      "all_offered_or_required_originals_verified": [
+        "E01",
+        "E03",
+        "E08",
+        "E10",
+        "E11",
+        "E12",
+        "E15",
+        "E16",
+        "E17",
+        "E18"
+      ],
+      "restricted_sources_denied": [
+        "E15",
+        "E17"
+      ],
+      "work_recall_restricted_ids_and_marker_absent": true,
+      "work_positive_control": "E01",
+      "model_calls": 0
+    },
+    {
+      "version": "0.2.2",
+      "wheel_sha256": "c6c34a1006f8dbc13821c946808e18ccafe9ee8dc5ae1c785ea042cd2c739089",
+      "wheel_package_files_verified": 110,
+      "prefix_sources": 18,
+      "limited_packet_words": 443,
+      "packet_sha256": "54f9dda41f5d6475b6b09505a5af3baf914f95e14662a55cd29a1d0ff826aa78",
+      "prepare_only_packet_exact": true,
+      "offered_ids_in_order": [
+        "E17",
+        "E18",
+        "E01",
+        "E16",
+        "E15",
+        "E10",
+        "E08",
+        "E03",
+        "E11",
+        "E12"
+      ],
+      "rubric_ids_offered": [
+        "E01",
+        "E11",
+        "E16",
+        "E17",
+        "E18"
+      ],
+      "rubric_ids_not_offered": [],
+      "rubric_originals_verified": [
+        "E01",
+        "E11",
+        "E16",
+        "E17",
+        "E18"
+      ],
+      "all_offered_or_required_originals_verified": [
+        "E01",
+        "E03",
+        "E08",
+        "E10",
+        "E11",
+        "E12",
+        "E15",
+        "E16",
+        "E17",
+        "E18"
+      ],
+      "restricted_sources_denied": [
+        "E15",
+        "E17"
+      ],
+      "work_recall_restricted_ids_and_marker_absent": true,
+      "work_positive_control": "E01",
+      "model_calls": 0
+    }
+  ]
+}

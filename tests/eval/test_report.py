@@ -280,7 +280,7 @@ def test_the_headline_is_every_systems_accuracy_over_the_questions_that_need_mem
     assert pair(s, "B3", "B1", needs=True)["n"] == 3  # the pairs follow the run's order of systems
     assert pair(s, "none", "B3", needs=True)["difference"]["estimate"] == -1.0
     md = report.to_markdown(s)
-    assert md.index("## Questions that need memory (the headline)") < md.index("## Accuracy on the")
+    assert md.index("## Questions that need memory (closed-book diagnostic subset)") < md.index("## Accuracy on the")
     assert "3 need memory (none wrong, B3 right), 2 are answerable without memory (none right), 5 are unsolved" in md
     assert "| B1 | 3 | 33.3%" in md
 

@@ -421,7 +421,8 @@ def test_not_signed_in_says_to_sign_in_through_the_chatgpt_app(cfg, monkeypatch,
     install(monkeypatch, process)
     with pytest.raises(NoCredentials) as info:
         complete(cfg)
-    assert str(info.value) == "Codex is not signed in: sign in through the ChatGPT app"
+    assert "`codex login` with your ChatGPT account" in str(info.value)
+    assert "`codex login --device-auth`" in str(info.value)
 
 
 @pytest.mark.parametrize(
@@ -509,7 +510,7 @@ def test_a_program_named_in_settings_comes_first(tmp_path, config, monkeypatch):
 
 
 def test_codex_on_path_comes_before_the_one_in_the_app(tmp_path, config, monkeypatch):
-    on_path = f.make_program(tmp_path / "path" / "codex")
+    on_path = f.make_program(tmp_path / "path" / ("codex.exe" if os.name == "nt" else "codex"))
     monkeypatch.setattr(shutil, "which", REAL_WHICH)
     monkeypatch.setenv("PATH", str(tmp_path / "path"))
     monkeypatch.setattr(harness_codex, "CODEX_APP_BINARY", f.make_program(tmp_path / "app" / "codex"))
@@ -537,10 +538,47 @@ def test_a_program_in_settings_that_is_not_there_is_an_error_not_a_fallback(tmp_
 
 
 def test_nothing_found_says_where_to_put_the_program(config):
-    with pytest.raises(HarnessNotFound, match=r"Codex was not found: put `codex` on PATH, install the ChatGPT app, or set harness\.codex_binary in "):
+    with pytest.raises(HarnessNotFound, match=r"Codex was not found: put `codex` on PATH or set harness\.codex_binary in "):
         find_codex_binary(config)
     with pytest.raises(HarnessNotFound):
         CodexExec(f.with_openai(config)).complete(f.make_req(family="openai"))  # builds without it; fails at the first call
+
+
+@pytest.mark.parametrize("status", [
+    Process(0,"",f"Logged in using an API key - {SECRET}"), Process(1,"","Not logged in"), Process(0,"unknown",""),
+])
+def test_project_subscription_rejects_non_plan_before_prompt(cfg,monkeypatch,status):
+    from northstar_agent_memory.maintenance import harness_port
+    fake=install(monkeypatch,status)
+    with pytest.raises(NoCredentials) as failed:
+        harness_port(cfg).complete(f.make_req(family="openai"))
+    assert len(fake.calls)==1 and fake.calls[0]["argv"][1:]==["login","status"]
+    assert fake.calls[0]["stdin"]=="" and SECRET not in str(failed.value)
+
+
+def test_project_subscription_uses_cli_status_for_keychain_or_file(cfg,monkeypatch):
+    from northstar_agent_memory.maintenance import harness_port
+    fake=install(monkeypatch,Process(0,"","Logged in using ChatGPT\n"),f.codex_ok("yes"))
+    assert harness_port(cfg).complete(f.make_req(family="openai")).text=="yes"
+    assert fake.calls[0]["argv"][1:]==["login","status"] and fake.calls[1]["argv"][1]=="exec"
+
+
+@pytest.mark.parametrize("setting", ["file", "auto", "keyring"])
+def test_isolated_subscription_uses_one_credential_store_for_status_and_exec(cfg, monkeypatch, tmp_path, setting):
+    from northstar_agent_memory.maintenance import harness_port
+    isolated = tmp_path / "codex-home"
+    isolated.mkdir()
+    (isolated / "config.toml").write_text(
+        f'cli_auth_credentials_store="{setting}"\nmodel_provider="private-provider-fixture"\n'
+    )
+    monkeypatch.setenv("CODEX_HOME", str(isolated))
+    cfg["harness"]["isolate_codex_config"] = True
+    fake = install(monkeypatch, Process(0, "", "Logged in using ChatGPT\n"), f.codex_ok("yes"))
+    assert harness_port(cfg).complete(f.make_req(family="openai")).text == "yes"
+    select = f'cli_auth_credentials_store="{setting}"'
+    assert fake.calls[0]["argv"][1:] == ["login", "status", "-c", select]
+    assert select in fake.calls[1]["argv"] and "--ignore-user-config" in fake.calls[1]["argv"]
+    assert "private-provider-fixture" not in " ".join(fake.calls[1]["argv"])
 
 
 # --- the login, for the doctor ---------------------------------------------------------------------
@@ -571,6 +609,7 @@ def test_codex_home_defaults_to_dot_codex_in_the_home_folder(tmp_path, monkeypat
     write_auth(tmp_path / "home" / ".codex", '{"auth_mode": "apikey"}')
     monkeypatch.delenv("CODEX_HOME")
     monkeypatch.setenv("HOME", str(tmp_path / "home"))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path / "home"))
     assert codex_login() == CodexLogin(True, "apikey")
 
 

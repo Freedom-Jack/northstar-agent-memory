@@ -27,6 +27,7 @@ answered carries its tokens (budget.attach).
 from __future__ import annotations
 
 import json
+import os
 import re
 import shlex
 import subprocess
@@ -47,7 +48,7 @@ from northstar_agent_memory.models.harness import (
     failure,
     int_of,
 )
-from northstar_agent_memory.models.port import ModelError, ModelRefused, ModelRequest, ModelResult, Usage
+from northstar_agent_memory.models.port import ModelError, ModelRefused, ModelRequest, ModelResult, NoCredentials, Usage
 from northstar_agent_memory.models.schema import assert_strict
 
 PRODUCT = "Claude Code"
@@ -115,6 +116,8 @@ def find_claude_binary(config: dict) -> Found:
 
 
 def sign_in_command(binary: Path | str) -> str:
+    if os.name == "nt":
+        return "& '" + str(binary).replace("'", "''") + "' auth login"
     return shlex.join([str(binary), "auth", "login"])
 
 
@@ -170,6 +173,10 @@ class ClaudeCodeHeadless:
             assert_strict(req.schema)
         prompt = harness.render_prompt(req.messages)
         binary = find_claude_binary(self.config).path
+        if self.config.get("harness", {}).get("require_plan_login"):
+            login = claude_login(self.config, binary=binary)
+            if not login.signed_in or login.method not in {"claude.ai", "oauth_token"}:
+                raise NoCredentials(f"A verified claude.ai subscription login is required. Use `{sign_in_command(binary)}`.")
         argv = command(binary, req, model)
         started = time.monotonic()
         proc = self._run(argv, prompt, environment(req))
@@ -178,7 +185,7 @@ class ClaudeCodeHeadless:
     def _run(self, argv: list[str], prompt: str, env: dict[str, str]) -> Process:
         timeout = harness.call_timeout(self.config)
         try:
-            with harness.working_folder() as cwd:
+            with harness.working_folder(self.config.get("harness", {}).get("profile_root")) as cwd:
                 return harness.run_process(argv, stdin=prompt, cwd=cwd, env=env, timeout_s=timeout)
         except subprocess.TimeoutExpired:
             raise ModelError(f"{PRODUCT} did not finish within {timeout:g} s and was stopped") from None
@@ -319,15 +326,15 @@ class ClaudeLogin:
     note: str = ""
 
 
-def claude_login(config: dict) -> ClaudeLogin:
+def claude_login(config: dict, *, binary: Path | None = None) -> ClaudeLogin:
     """Ask the program whether it is signed in (a local command; no model is called). It runs in the same
     environment a call would, so it reports the login a call would use."""
     try:
-        binary = find_claude_binary(config).path
+        binary = binary or find_claude_binary(config).path
     except HarnessNotFound:
         return ClaudeLogin(None, note="no program to ask")
     try:
-        with harness.working_folder() as cwd:
+        with harness.working_folder(config.get("harness", {}).get("profile_root")) as cwd:
             proc = harness.run_process(
                 [str(binary), "auth", "status"],
                 stdin="",

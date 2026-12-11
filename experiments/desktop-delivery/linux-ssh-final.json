@@ -1,0 +1,22 @@
+{
+  "observed_date": "2026-12-11",
+  "platform": "Ubuntu 24.04 WSL2, ordinary northstar test account",
+  "distribution": "0.2.0",
+  "verified_installed_package_files": 110,
+  "wheel_sha256": "f402a1d7384019d1bb88e334e622284cc5be94bbf62ca38c385ede4f447589fd",
+  "transport": "OpenSSH 9.6p1 local forwarding, fixed same-port 127.0.0.1 listener",
+  "server": "Disposable OpenSSH daemon on guest IPv4 loopback, with its only permitted destination set to the synthetic map",
+  "client": "Separate Linux user/network namespace with only a loopback device. A private Unix socket relayed the SSH transport into the guest server namespace.",
+  "ephemeral_keys": true,
+  "host_key_verification": "strict; generated trusted host key, fixture-only public key",
+  "direct_client_connection_before_and_after": "refused",
+  "map_shell_http": 200,
+  "authorized_overview_http": 200,
+  "synthetic_source_round_trip": true,
+  "chromium_version": "160.0.8195.19",
+  "browser_search_and_open_source": true,
+  "storage_mode": "SQLCipher with a separate synthetic 0400 mounted key",
+  "source": "linux_ssh_journey.py",
+  "reproduce": "From the installed release's Python on Linux: python -I linux_ssh_journey.py --wheel /path/to/northstar_agent_memory-0.2.0-py3-none-any.whl --sshd /absolute/path/to/sshd --browser-python /path/to/playwright-venv/bin/python. The optional browser environment needs its matching Chromium installation. The user must be able to start an unprivileged network namespace.",
+  "boundary": "One local Linux guest with isolated client and server network stacks. Public-cloud ingress, another physical client, and a logged-in vendor chat were outside this run."
+}

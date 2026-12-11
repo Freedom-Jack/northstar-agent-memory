@@ -1,0 +1,165 @@
+{
+  "corpus_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+  "split_sha256": "8fd4b297557ce5951b5ddba931fa2dc4ba59e2afd0851eb9832d4b1d608426dd",
+  "source": "repository runner preflight plus observed prefixes",
+  "context_budget": 8000,
+  "includes_state": true,
+  "model_calls": 0,
+  "gold_answer_fields_decoded": 0,
+  "tokenizer_gguf_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "estimator_output_budget_per_answer": 120,
+  "results": {
+    "dev": {
+      "items": 50,
+      "B0_items": 50,
+      "visible_sessions": 2220,
+      "unique_B4_serialized_session_inputs": 2220,
+      "B0_question_user_message_chars_per_token_estimate": {
+        "min": 9569,
+        "median": 141446.5,
+        "max": 147152,
+        "sum": 6707722,
+        "above_32768": 48,
+        "above_131072": 44
+      },
+      "arms": {
+        "none": {
+          "predictions": 50,
+          "calls": 50,
+          "estimated_input": 15789,
+          "estimated_output": 6000
+        },
+        "B0": {
+          "predictions": 50,
+          "calls": 50,
+          "estimated_input": 6721163,
+          "estimated_output": 6000
+        },
+        "B1": {
+          "predictions": 50,
+          "calls": 50,
+          "estimated_input": 415789,
+          "estimated_output": 6000
+        },
+        "B2": {
+          "predictions": 50,
+          "calls": 200,
+          "estimated_input": 719956,
+          "estimated_output": 24000
+        },
+        "B3": {
+          "predictions": 50,
+          "calls": 50,
+          "estimated_input": 68142,
+          "estimated_output": 6000
+        },
+        "B4": {
+          "predictions": 50,
+          "calls": 2270,
+          "estimated_input": 7715534,
+          "estimated_output": 811918
+        },
+        "state": {
+          "predictions": 50,
+          "calls": 50,
+          "estimated_input": 415789,
+          "estimated_output": 6000
+        },
+        "northstar": {
+          "predictions": 50,
+          "calls": 50,
+          "estimated_input": 415789,
+          "estimated_output": 6000
+        }
+      },
+      "B0_question_user_message_Qwen_tokenizer": {
+        "min": 7250,
+        "median": 109214.5,
+        "max": 111681,
+        "sum": 5162789,
+        "above_32768": 48,
+        "above_131072": 0
+      },
+      "prediction_rows": 400,
+      "minimum_one_call_per_prediction_plus_B4_build": 2620,
+      "planned_calls_with_four_B2_steps": 2770,
+      "nominal_batches_for_all_predictions_at_eight": 50
+    },
+    "test": {
+      "items": 202,
+      "B0_items": 60,
+      "visible_sessions": 9026,
+      "unique_B4_serialized_session_inputs": 9026,
+      "B0_question_user_message_chars_per_token_estimate": {
+        "min": 28922,
+        "median": 142610.5,
+        "max": 149094,
+        "sum": 8189572,
+        "above_32768": 59,
+        "above_131072": 54
+      },
+      "arms": {
+        "none": {
+          "predictions": 202,
+          "calls": 202,
+          "estimated_input": 64428,
+          "estimated_output": 24240
+        },
+        "B0": {
+          "predictions": 60,
+          "calls": 60,
+          "estimated_input": 8205681,
+          "estimated_output": 7200
+        },
+        "B1": {
+          "predictions": 202,
+          "calls": 202,
+          "estimated_input": 1680428,
+          "estimated_output": 24240
+        },
+        "B2": {
+          "predictions": 202,
+          "calls": 808,
+          "estimated_input": 2911184,
+          "estimated_output": 96960
+        },
+        "B3": {
+          "predictions": 202,
+          "calls": 202,
+          "estimated_input": 298233,
+          "estimated_output": 24240
+        },
+        "B4": {
+          "predictions": 202,
+          "calls": 9228,
+          "estimated_input": 31142123,
+          "estimated_output": 3273454
+        },
+        "state": {
+          "predictions": 202,
+          "calls": 202,
+          "estimated_input": 1680428,
+          "estimated_output": 24240
+        },
+        "northstar": {
+          "predictions": 202,
+          "calls": 202,
+          "estimated_input": 1680428,
+          "estimated_output": 24240
+        }
+      },
+      "B0_question_user_message_Qwen_tokenizer": {
+        "min": 23398,
+        "median": 109784.5,
+        "max": 112380,
+        "sum": 6296635,
+        "above_32768": 59,
+        "above_131072": 0
+      },
+      "prediction_rows": 1474,
+      "minimum_one_call_per_prediction_plus_B4_build": 10500,
+      "planned_calls_with_four_B2_steps": 11106,
+      "nominal_batches_for_all_predictions_at_eight": 185
+    }
+  }
+}

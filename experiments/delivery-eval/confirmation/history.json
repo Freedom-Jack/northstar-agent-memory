@@ -1,0 +1,12 @@
+[
+  {"id":"u1","project":"bindery","time":"2026-07-01T09:00:00Z","role":"user","text":"I chose shelf WIL-214 for keeping the recipe book proofs. It stays dry when the windows are open."},
+  {"id":"u2","project":"bindery","time":"2026-07-01T09:05:00Z","role":"assistant","text":"As an alternative to the shelf you might put a spare copy in box BO-68. That's just an option."},
+  {"id":"u3","project":"bindery","time":"2026-07-02T09:00:00Z","role":"user","text":"这批纸用丝线缝订，样式编号 ST-491。Our visiting binder calls this the silk saddle stitch."},
+  {"id":"u4","project":"other","time":"2026-07-03T09:00:00Z","role":"user","text":"We settled on WIL-012 for the recipe book proofs at the bakery display."},
+  {"id":"u5","project":"bindery","time":"2026-07-04T09:00:00Z","role":"user","text":"I believe twelve is the best number of pages for any sampler."},
+  {"id":"u6","project":"bindery","time":"2026-07-05T09:00:00Z","role":"user","text":"Water got in by the windows yesterday. From now on, keep the recipe book proofs on shelf OLM-307; WIL-214 is no longer suitable."},
+  {"id":"u7","project":"bindery","time":"2026-07-06T09:00:00Z","role":"user","text":"On July 13 I plan to check the thread under our workshop lamp. I entered this appointment as TK-204."},
+  {"id":"u8","project":"bindery","time":"2026-07-07T09:00:00Z","role":"user","text":"压纹机的滚筒选哪种硬度？这还没有答案，我在工坊簿里给它留的号是 YM-86。"},
+  {"id":"u9","project":"bindery","time":"2026-07-08T09:00:00Z","role":"user","text":"The first delivery I want to finish is the cloth sample labelled CL-155."},
+  {"id":"u10","project":"bindery","time":"2026-07-09T09:00:00Z","role":"user","text":"A change in priority: finish the folded-paper sampler under code FP-603 first. The cloth package can follow."}
+]

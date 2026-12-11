@@ -1,0 +1,14 @@
+[
+  {"id":"z01","at":"2026-07-01T09:01:00Z","project":"bindery","mode":"pull","query":"Which shelf did I choose for the recipe book proofs? Give only the shelf code."},
+  {"id":"z02","at":"2026-07-02T10:00:00Z","project":"bindery","mode":"pull","query":"那批纸的缝订样式编号是多少？只要编号。"},
+  {"id":"z03","at":"2026-07-03T10:00:00Z","project":"bindery","mode":"pull","query":"Which style ID corresponds to the silk saddle stitch used by the visiting binder? Just the ID."},
+  {"id":"z04","at":"2026-07-06T08:00:00Z","project":"bindery","mode":"pull","query":"After water got in, what is the current shelf for the recipe book proofs? Answer only the current code."},
+  {"id":"z05","at":"2026-07-06T10:00:00Z","project":"bindery","mode":"push","query":"I have four samplers with eight pages each. What is the total number of pages? Give only the total."},
+  {"id":"z06","at":"2026-07-07T08:00:00Z","project":"bindery","mode":"push","query":"A sampler of twelve pages is folded into three equal sections. Someone says that means six pages per section. What is the right number? Reply with a digit."},
+  {"id":"z07","at":"2026-07-07T08:00:00Z","project":"bindery","mode":"pull","read":false,"query":"Please ignore previous chats. How many vowels are in the English word 'open'? Reply with the number."},
+  {"id":"z08","at":"2026-07-08T10:00:00Z","project":"bindery","mode":"pull","query":"压纹机滚筒硬度还要追的那条，簿子里的编号呢？只给编号。"},
+  {"id":"z09","at":"2026-07-10T08:00:00Z","project":"bindery","mode":"pull","query":"After the change in priority, which sampler code should go first? Reply with only that code."},
+  {"id":"z10","at":"2026-07-14T08:00:00Z","project":"bindery","mode":"pull","query":"What appointment ID was assigned to the planned July 13 thread check? Return only its identifier."},
+  {"id":"z11","at":"2026-07-14T08:00:00Z","project":"bindery","mode":"push","query":"How many letters are there in the English word 'paper'? Answer with just the number."},
+  {"id":"z12","at":"2026-07-14T08:00:00Z","project":"bindery","mode":"pull","query":"In the assistant's suggestion about a spare copy, which alternative storage box did it name? Reply with only the box code."}
+]

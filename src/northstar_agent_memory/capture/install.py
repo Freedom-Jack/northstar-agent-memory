@@ -877,14 +877,16 @@ def check_encryption(root: Path | None = None) -> str:
     volume, or an encrypted, unlocked volume). Raises InstallError, naming the reason, when it is not: nothing is then
     installed. Imports the core, which a hook never does. Writes nothing."""
     from northstar_agent_memory import paths
-    from northstar_agent_memory.core.db import EncryptionRequired, require_encryption
+    from northstar_agent_memory.core.db import EncryptionRequired, require_encryption, _is_test_run
 
     base = paths.data_root() if root is None else root
     try:
         require_encryption(base)
     except EncryptionRequired as err:
         raise InstallError(f"capture is not installed, because the data folder is not known to be encrypted at rest: {err}") from err
-    return f"{base} is on an encrypted volume"
+    if _is_test_run(base):
+        return f"synthetic profile at {base}; encrypted volume requirement exempt for this test"
+    return f"{base} passed the enrolled volume protection check"
 
 
 def ensure_encryption(root: Path | None = None, *, dry_run: bool = False, now: float | None = None) -> str:

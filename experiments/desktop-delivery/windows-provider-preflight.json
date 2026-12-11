@@ -1,0 +1,11 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "version": "codex-cli 0.177.0-alpha.2.1",
+  "active_local_chatgpt_login": "accepted",
+  "isolated_negative_controls": {
+    "no_login": "refused",
+    "saved_api_key": "refused"
+  },
+  "model_requests": 0,
+  "credential_values_saved_to_receipt": false
+}

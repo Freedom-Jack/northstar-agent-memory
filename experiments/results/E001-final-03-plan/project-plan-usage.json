@@ -1,0 +1,6 @@
+{
+  "durable_calls": 13,
+  "input_including_cache": 83016,
+  "output": 1539,
+  "daily_cap": 32
+}

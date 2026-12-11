@@ -17,7 +17,7 @@ from northstar_agent_memory.capture import hook, install, spool
 from . import assert_throwaway_root, event, make_repo, write_settings
 
 REPO = Path(__file__).resolve().parents[2]
-PYTHON = "/opt/northstar/.venv/bin/python"  # an invented interpreter: the pure tests never run it
+PYTHON = Path("/opt/northstar/.venv/bin/python").absolute().as_posix()  # an invented interpreter: the pure tests never run it
 
 
 @pytest.fixture(autouse=True)
@@ -129,7 +129,7 @@ def test_a_command_that_does_not_exist_or_cannot_start_the_hook_is_reported(tmp_
     broken.write_text("#!/bin/sh\necho 'No module named northstar_agent_memory' >&2\nexit 1\n")
     broken.chmod(0o755)
     ok, detail = install.check_command(str(broken))
-    assert not ok and "No module named" in detail
+    assert not ok and ("cannot be run" if os.name == "nt" else "No module named") in detail
 
 
 def test_the_check_runs_as_a_hidden_run_and_writes_nothing():
@@ -236,8 +236,10 @@ def test_the_files_permissions_and_its_backup_keep_its_mode(settings_dir):
     write_json(path, USER_SETTINGS)
     path.chmod(0o600)
     install.install_settings(path, PYTHON)
-    assert stat.S_IMODE(path.stat().st_mode) == 0o600
-    assert stat.S_IMODE(backups(path)[0].stat().st_mode) == 0o600
+    if os.name != "nt":  # POSIX mode bits; Windows uses ACLs.
+        assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    if os.name != "nt":  # POSIX mode bits; Windows uses ACLs.
+        assert stat.S_IMODE(backups(path)[0].stat().st_mode) == 0o600
 
 
 def test_a_settings_file_that_is_a_link_stays_a_link(settings_dir, tmp_path):
@@ -423,7 +425,7 @@ def test_the_plugin_folder_holds_the_manifest_the_marketplace_and_the_hooks(tmp_
     folder = tmp_path / "northstar-plugin"
     plan = install.render_plugin(folder, PYTHON)
     assert plan.written and set(plan.status.values()) == {"new"}
-    assert sorted(str(p.relative_to(folder)) for p in folder.rglob("*") if p.is_file()) == [
+    assert sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()) == [
         ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "hooks/hooks.json",
     ]
     manifest = json.loads((folder / ".claude-plugin" / "plugin.json").read_text())
@@ -444,7 +446,7 @@ def test_rendering_again_changes_nothing_and_a_changed_file_is_replaced(tmp_path
     folder = tmp_path / "p"
     install.render_plugin(folder, PYTHON)
     assert set(install.render_plugin(folder, PYTHON).status.values()) == {"same"}
-    plan = install.render_plugin(folder, "/elsewhere/python")
+    plan = install.render_plugin(folder, Path("/elsewhere/python").absolute().as_posix())
     assert plan.status["hooks/hooks.json"] == "changed" and plan.status[".claude-plugin/plugin.json"] == "same"
     assert "/elsewhere/python" in (folder / "hooks" / "hooks.json").read_text()
 
@@ -500,7 +502,8 @@ def test_installs_are_recorded_and_forgotten_in_the_data_root(settings_dir):
     install.record_install("plugin", settings_dir / "plugin")
     items = install.recorded_installs()
     assert [(i["kind"], i["path"]) for i in items] == [("settings", str(path.resolve())), ("plugin", str((settings_dir / "plugin").resolve()))]
-    assert stat.S_IMODE(install.installs_path().stat().st_mode) == 0o600
+    if os.name != "nt":  # POSIX mode bits; Windows uses ACLs.
+        assert stat.S_IMODE(install.installs_path().stat().st_mode) == 0o600
     install.forget_install("settings", path)
     assert [i["kind"] for i in install.recorded_installs()] == ["plugin"]
     install.forget_install("settings", path)  # nothing left to forget
@@ -789,7 +792,9 @@ def test_install_checks_encryption_and_leaves_the_stamp(settings_dir):
     assert not spool.encryption_stamp()[0]
     detail = install.ensure_encryption(now=1_800_000_000)
     assert "encrypted volume" in detail and str(spool.stamp_path()) in detail
-    assert spool.encryption_stamp()[0] and stat.S_IMODE(spool.stamp_path().stat().st_mode) == 0o600
+    assert spool.encryption_stamp()[0]
+    if os.name != "nt":  # POSIX mode bits; Windows uses ACLs.
+        assert stat.S_IMODE(spool.stamp_path().stat().st_mode) == 0o600
 
 
 def test_a_dry_run_checks_but_leaves_no_stamp():
@@ -817,4 +822,5 @@ def test_the_installs_file_is_made_in_owner_only_folders(settings_dir, tmp_path)
         install.record_install("settings", settings_dir / "settings.json", root=root)
     finally:
         os.umask(old)
-    assert [stat.S_IMODE(p.stat().st_mode) for p in (tmp_path / "fresh", root, root / "capture")] == [0o700] * 3
+    if os.name != "nt":  # POSIX mode bits; Windows uses ACLs.
+        assert [stat.S_IMODE(p.stat().st_mode) for p in (tmp_path / "fresh", root, root / "capture")] == [0o700] * 3

@@ -1,0 +1,63 @@
+{
+  "reader_calls": 15,
+  "narrative_edits": 0,
+  "narrative_edit_total_seconds": 0,
+  "narrative_edit_input_including_cache": 0,
+  "narrative_edit_output": 0,
+  "reader_semantic_rater_same_family": true,
+  "trace_pattern": "opaque identifier mention in packet or answer; semantic evidence judgments are separate",
+  "audited_marker": "invented fixture marker only",
+  "arms": {
+    "product": {
+      "per_probe": {
+        "P01": 1,
+        "P02": 2,
+        "P03": 1,
+        "P04": 1,
+        "P05": 2,
+        "P06": 2,
+        "P07": 1,
+        "P08": 1,
+        "P09": 0,
+        "P10": 0,
+        "P12": 2,
+        "P13": 2,
+        "P14": 2,
+        "P15": 1,
+        "P16": 1
+      },
+      "points_out_of_30": 19,
+      "priority_out_of_12": 9,
+      "zero_score_ids": [
+        "P09",
+        "P10"
+      ],
+      "forbidden_errors": [
+        "P09"
+      ],
+      "answer_words_max": 238,
+      "answers_over_250": 0,
+      "mean_context_words": 326.2,
+      "context_words_max": 680,
+      "median_answer_seconds": 8.646,
+      "input_including_cache": 100725,
+      "output": 2916,
+      "api_usd": 0.0,
+      "unknown_ids": [],
+      "future_ids": [],
+      "restricted_identifiers": [],
+      "post_erasure_marker": [],
+      "cited_id_absent_from_context": []
+    }
+  },
+  "state_audit": null,
+  "grading": {
+    "blinded-grades-full-evidence.jsonl": {
+      "calls": 15,
+      "input_including_cache": 128655,
+      "output": 3561,
+      "service_seconds": 159.455,
+      "api_usd": 0.0
+    }
+  }
+}

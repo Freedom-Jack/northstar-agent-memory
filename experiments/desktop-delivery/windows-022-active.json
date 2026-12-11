@@ -1,0 +1,15 @@
+{
+  "time_utc": "2026-12-11T17:56:12.113234+00:00",
+  "version": "0.2.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "wheel_sha256": "c6c34a1006f8dbc13821c946808e18ccafe9ee8dc5ae1c785ea042cd2c739089",
+  "registered_projects": 1,
+  "registered_project_preserved": true,
+  "authorized_model": "openai",
+  "daily_calls": 24,
+  "sqlcipher": "4.20.0 community",
+  "worker_restarted": true,
+  "worker_status": "ok",
+  "verified_encrypted_recovery_files": 5,
+  "raw_sources_in_receipt": 0
+}

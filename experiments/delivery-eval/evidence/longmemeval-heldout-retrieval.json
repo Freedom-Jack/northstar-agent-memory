@@ -1,0 +1,193 @@
+{
+  "protocol_sha256": "a4a68bfa10d8575d0315bd8d9719dc3556f8ac620c0479da1fa2003c8484a1f4",
+  "wheel_sha256": "f402a1d7384019d1bb88e334e622284cc5be94bbf62ca38c385ede4f447589fd",
+  "verified_package_files": 110,
+  "private_scoring_rows_sha256": "d3985709ae51317765364aafed1a4c0e058333bf13ed609bdb551cf4dfabf91a",
+  "completed_utc": "2026-12-11T17:20:32.879516+00:00",
+  "parallel_workers": 3,
+  "prior_completed_rows": 0,
+  "elapsed_s_this_run": 364.47,
+  "reported_maintenance_model_calls": 0,
+  "answerer_calls": 0,
+  "judge_calls": 0,
+  "metered_usd": 0,
+  "candidate_network_and_model_processes_blocked": true,
+  "total": 202,
+  "eligible_nonabstention": 175,
+  "nonabstention_future_only": 7,
+  "nonabstention_without_marks_anywhere": 0,
+  "abstention_count": 20,
+  "abstention_with_observable_marks": 4,
+  "visible_turns_over_question_histories": 93188,
+  "items_containing_future_turns": 37,
+  "removed_future_turns": 6356,
+  "items_with_future_marks": 17,
+  "removed_future_marks": 24,
+  "visible_marked_turn_occurrences_on_eligible": 321,
+  "eligible": {
+    "product": {
+      "hits": 218,
+      "all_evidence_items": 105,
+      "selected_turns": 1241,
+      "nonempty": 175
+    },
+    "bm25_8k": {
+      "hits": 287,
+      "all_evidence_items": 149,
+      "selected_turns": 4503,
+      "nonempty": 175
+    },
+    "bm25_equal_turns": {
+      "hits": 229,
+      "all_evidence_items": 110,
+      "selected_turns": 1241,
+      "nonempty": 175
+    }
+  },
+  "abstention_packet_diagnostic": {
+    "product": {
+      "hits": 4,
+      "all_evidence_items": 3,
+      "selected_turns": 132,
+      "nonempty": 20
+    },
+    "bm25_8k": {
+      "hits": 5,
+      "all_evidence_items": 4,
+      "selected_turns": 576,
+      "nonempty": 20
+    },
+    "bm25_equal_turns": {
+      "hits": 5,
+      "all_evidence_items": 4,
+      "selected_turns": 132,
+      "nonempty": 20
+    }
+  },
+  "by_eligible_question_type": {
+    "knowledge-update": {
+      "items": 62,
+      "marks": 123,
+      "arms": {
+        "product": {
+          "hits": 95,
+          "all_evidence_items": 38,
+          "selected_turns": 443,
+          "nonempty": 62
+        },
+        "bm25_8k": {
+          "hits": 118,
+          "all_evidence_items": 57,
+          "selected_turns": 1585,
+          "nonempty": 62
+        },
+        "bm25_equal_turns": {
+          "hits": 103,
+          "all_evidence_items": 45,
+          "selected_turns": 443,
+          "nonempty": 62
+        }
+      }
+    },
+    "multi-session": {
+      "items": 30,
+      "marks": 77,
+      "arms": {
+        "product": {
+          "hits": 39,
+          "all_evidence_items": 9,
+          "selected_turns": 219,
+          "nonempty": 30
+        },
+        "bm25_8k": {
+          "hits": 64,
+          "all_evidence_items": 22,
+          "selected_turns": 794,
+          "nonempty": 30
+        },
+        "bm25_equal_turns": {
+          "hits": 39,
+          "all_evidence_items": 6,
+          "selected_turns": 219,
+          "nonempty": 30
+        }
+      }
+    },
+    "single-session-user": {
+      "items": 30,
+      "marks": 31,
+      "arms": {
+        "product": {
+          "hits": 26,
+          "all_evidence_items": 25,
+          "selected_turns": 202,
+          "nonempty": 30
+        },
+        "bm25_8k": {
+          "hits": 30,
+          "all_evidence_items": 29,
+          "selected_turns": 788,
+          "nonempty": 30
+        },
+        "bm25_equal_turns": {
+          "hits": 28,
+          "all_evidence_items": 27,
+          "selected_turns": 202,
+          "nonempty": 30
+        }
+      }
+    },
+    "temporal-reasoning": {
+      "items": 53,
+      "marks": 90,
+      "arms": {
+        "product": {
+          "hits": 58,
+          "all_evidence_items": 33,
+          "selected_turns": 377,
+          "nonempty": 53
+        },
+        "bm25_8k": {
+          "hits": 75,
+          "all_evidence_items": 41,
+          "selected_turns": 1336,
+          "nonempty": 53
+        },
+        "bm25_equal_turns": {
+          "hits": 59,
+          "all_evidence_items": 32,
+          "selected_turns": 377,
+          "nonempty": 53
+        }
+      }
+    }
+  },
+  "release_token_estimate_all_items": {
+    "product": {
+      "total": 202640,
+      "max": 7417
+    },
+    "bm25_8k": {
+      "total": 1609292,
+      "max": 7996
+    }
+  },
+  "wall_seconds_under_concurrent_load": {
+    "product_total_s": {
+      "median": 5.3905,
+      "sum": 1046.194
+    },
+    "preparation_s": {
+      "median": 4.6952,
+      "sum": 902.882
+    },
+    "product_query_s": {
+      "median": 0.5354,
+      "sum": 110.266
+    },
+    "bm25_total_s": {
+      "median": 0.0222,
+      "sum": 4.554
+    }
+  }
+}

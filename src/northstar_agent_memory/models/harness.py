@@ -20,6 +20,7 @@ import re
 import shutil
 import signal
 import subprocess
+import tempfile
 import uuid
 from collections.abc import Callable, Iterable, Iterator, Mapping
 from contextlib import contextmanager
@@ -93,15 +94,14 @@ def find_binary(
         if executable(path):
             return Found(path, "settings")
         raise HarnessNotFound(f"harness.{setting} in {settings_path()} names a file that is not a program: {path}")
-    on_path = shutil.which(command)
+    on_path = (shutil.which("codex.exe") if os.name == "nt" and command == "codex" else None) or shutil.which(command)
     if on_path:
         return Found(Path(on_path), "PATH")
     for candidate in bundled():
         if executable(candidate):
             return Found(candidate, bundled_source)
     raise HarnessNotFound(
-        f"{product} was not found: put `{command}` on PATH, install the {bundled_source}, "
-        f"or set harness.{setting} in {settings_path()}"
+        f"{product} was not found: put `{command}` on PATH or set harness.{setting} in {settings_path()}"
     )
 
 
@@ -125,14 +125,25 @@ def child_env(drop: Iterable[str], extra: Mapping[str, str] | None = None) -> di
     dropped = set(drop)
     env = {name: value for name, value in os.environ.items() if name not in dropped}
     env.update(extra or {})
+    # A model-only subprocess receives the authorized prompt over stdin. Only a scoped
+    # Northstar storage process needs the Linux secret mount location.
+    env.pop("NORTHSTAR_VAULT_KEY_FILE", None)
+    env.pop("CREDENTIALS_DIRECTORY", None)
     env[HIDDEN_RUN_ENV] = "1"
     return env
 
 
 @contextmanager
-def working_folder() -> Iterator[Path]:
+def working_folder(profile: Path | None = None) -> Iterator[Path]:
     """An empty folder for one run to start in: the harness folder under the data root when it is empty,
     else a fresh empty folder inside it, removed afterwards (DESIGN §1.4)."""
+    from northstar_agent_memory.core import vault
+    if vault.enrolled(profile):
+        # Private source bytes travel over pipes. The host receives a unique empty directory
+        # outside both the profile and the source checkout, even when two model calls overlap.
+        with tempfile.TemporaryDirectory(prefix="northstar-host-") as scratch:
+            yield Path(scratch)
+        return
     root = harness_cwd()
     try:
         root.mkdir(parents=True, exist_ok=True)
@@ -166,7 +177,7 @@ def run_process(argv: list[str], *, stdin: str, cwd: Path, env: dict[str, str], 
         text=True,
         encoding="utf-8",
         errors="replace",
-        start_new_session=True,
+        start_new_session=os.name != "nt",
     ) as proc:
         try:
             stdout, stderr = proc.communicate(stdin, timeout=timeout_s)
@@ -178,10 +189,15 @@ def run_process(argv: list[str], *, stdin: str, cwd: Path, env: dict[str, str], 
 
 def _kill_group(proc: subprocess.Popen) -> None:
     try:
-        if hasattr(os, "killpg"):
-            os.killpg(proc.pid, signal.SIGKILL)
+        if os.name == "nt":
+            # Killing only the CLI leaves model/transport children and their open pipe handles behind.
+            taskkill = Path(os.environ["SystemRoot"]) / "System32" / "taskkill.exe"
+            subprocess.run([str(taskkill), "/PID", str(proc.pid), "/T", "/F"], capture_output=True,
+                           timeout=10, check=False, creationflags=subprocess.CREATE_NO_WINDOW)
+            if proc.poll() is None:
+                proc.kill()
         else:
-            proc.kill()
+            os.killpg(proc.pid, signal.SIGKILL)
     except (ProcessLookupError, PermissionError):
         pass
 

@@ -1,0 +1,253 @@
+[
+  {
+    "day": "2026-09-03",
+    "mode": "personal",
+    "received": [
+      "E01",
+      "E02",
+      "E03"
+    ],
+    "usage": {
+      "input_tokens": 2815,
+      "output_tokens": 193,
+      "cache_read_tokens": 3584,
+      "cache_write_tokens": 0
+    },
+    "served": "gpt-6-astra",
+    "seconds": 7.687445800000205,
+    "api_usd": 0.0
+  },
+  {
+    "day": "2026-09-04",
+    "mode": "work",
+    "received": [
+      "E01",
+      "E02",
+      "E03",
+      "E04"
+    ],
+    "usage": {
+      "input_tokens": 2862,
+      "output_tokens": 242,
+      "cache_read_tokens": 3584,
+      "cache_write_tokens": 0
+    },
+    "served": "gpt-6-astra",
+    "seconds": 7.582581099999516,
+    "api_usd": 0.0
+  },
+  {
+    "day": "2026-09-08",
+    "mode": "personal",
+    "received": [
+      "E04",
+      "E05",
+      "E06",
+      "E07"
+    ],
+    "usage": {
+      "input_tokens": 3018,
+      "output_tokens": 421,
+      "cache_read_tokens": 3584,
+      "cache_write_tokens": 0
+    },
+    "served": "gpt-6-astra",
+    "seconds": 15.623881700000311,
+    "api_usd": 0.0
+  },
+  {
+    "day": "2026-09-09",
+    "mode": "work",
+    "received": [
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E09"
+    ],
+    "usage": {
+      "input_tokens": 962,
+      "output_tokens": 471,
+      "cache_read_tokens": 5760,
+      "cache_write_tokens": 0
+    },
+    "served": "gpt-6-astra",
+    "seconds": 14.4410969999999,
+    "api_usd": 0.0
+  },
+  {
+    "day": "2026-09-10",
+    "mode": "personal",
+    "received": [
+      "E08",
+      "E09",
+      "E10"
+    ],
+    "usage": {
+      "input_tokens": 3214,
+      "output_tokens": 523,
+      "cache_read_tokens": 3584,
+      "cache_write_tokens": 0
+    },
+    "served": "gpt-6-astra",
+    "seconds": 15.429052800000136,
+    "api_usd": 0.0
+  },
+  {
+    "day": "2026-09-12",
+    "mode": "personal",
+    "received": [
+      "E11",
+      "E12",
+      "E13"
+    ],
+    "usage": {
+      "input_tokens": 3293,
+      "output_tokens": 708,
+      "cache_read_tokens": 3584,
+      "cache_write_tokens": 0
+    },
+    "served": "gpt-6-astra",
+    "seconds": 18.281415800000104,
+    "api_usd": 0.0
+  },
+  {
+    "day": "2026-09-13",
+    "mode": "personal",
+    "received": [
+      "E14"
+    ],
+    "usage": {
+      "input_tokens": 3341,
+      "output_tokens": 748,
+      "cache_read_tokens": 3584,
+      "cache_write_tokens": 0
+    },
+    "served": "gpt-6-astra",
+    "seconds": 20.807786000000306,
+    "api_usd": 0.0
+  },
+  {
+    "day": "2026-09-17",
+    "mode": "personal",
+    "received": [
+      "E15",
+      "E16",
+      "E17",
+      "E18"
+    ],
+    "usage": {
+      "input_tokens": 3564,
+      "output_tokens": 792,
+      "cache_read_tokens": 3584,
+      "cache_write_tokens": 0
+    },
+    "served": "gpt-6-astra",
+    "seconds": 19.11618929999986,
+    "api_usd": 0.0
+  },
+  {
+    "day": "2026-09-17",
+    "mode": "work",
+    "received": [
+      "E10",
+      "E11",
+      "E12",
+      "E13",
+      "E14",
+      "E16",
+      "E18"
+    ],
+    "usage": {
+      "input_tokens": 1328,
+      "output_tokens": 740,
+      "cache_read_tokens": 5760,
+      "cache_write_tokens": 0
+    },
+    "served": "gpt-6-astra",
+    "seconds": 22.271847699999853,
+    "api_usd": 0.0
+  },
+  {
+    "day": "2026-10-01",
+    "mode": "personal",
+    "received": [
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E09",
+      "E10",
+      "E11",
+      "E12",
+      "E13",
+      "E14",
+      "E16",
+      "E18",
+      "E19",
+      "E20"
+    ],
+    "usage": {
+      "input_tokens": 3780,
+      "output_tokens": 750,
+      "cache_read_tokens": 3584,
+      "cache_write_tokens": 0
+    },
+    "served": "gpt-6-astra",
+    "seconds": 21.831147199999577,
+    "api_usd": 0.0
+  },
+  {
+    "day": "2026-10-01",
+    "mode": "work",
+    "received": [
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E09",
+      "E10",
+      "E11",
+      "E12",
+      "E13",
+      "E14",
+      "E16",
+      "E18",
+      "E19",
+      "E20"
+    ],
+    "usage": {
+      "input_tokens": 1094,
+      "output_tokens": 739,
+      "cache_read_tokens": 6272,
+      "cache_write_tokens": 0
+    },
+    "served": "gpt-6-astra",
+    "seconds": 21.832704999999805,
+    "api_usd": 0.0
+  },
+  {
+    "day": "2026-10-05",
+    "mode": "personal",
+    "received": [
+      "E21"
+    ],
+    "usage": {
+      "input_tokens": 1243,
+      "output_tokens": 783,
+      "cache_read_tokens": 5760,
+      "cache_write_tokens": 0
+    },
+    "served": "gpt-6-astra",
+    "seconds": 18.600935200000094,
+    "api_usd": 0.0
+  }
+]

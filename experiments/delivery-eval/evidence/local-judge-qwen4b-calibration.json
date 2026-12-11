@@ -1,0 +1,47 @@
+{
+  "protocol_sha256": "440c2dbd3f054e8c4194a47d5e223eda67fc0c87337608d262fe0a04539e507d",
+  "private_request_ledger_sha256": "c212e6074849e0d718048c38361b8c18808b4a124e29b10060f4bf8579160cfe",
+  "model": "Qwen3-4B-Q4_K_M",
+  "family": "qwen",
+  "served_model": "Qwen3-4B-Q4_K_M",
+  "model_load_seconds": 35.978,
+  "wall_seconds_this_run": 239.814,
+  "model_call_seconds": 202.849,
+  "local_requests": 20,
+  "new_requests_this_run": 20,
+  "cached_requests_this_run": 0,
+  "input_tokens": 28246,
+  "output_tokens": 7562,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "process_peak_working_set_bytes": 5433987072,
+  "temporary_assets_bytes": 2647973152,
+  "gpu_mib_whole_device": {
+    "before_load": 10,
+    "after_load": 3634,
+    "end_of_grading": 3680
+  },
+  "offline": true,
+  "external_inference_calls": 0,
+  "metered_cost_usd": 0,
+  "final_test_answers_read": 0,
+  "release_calibration_verdict": "passed",
+  "n_positive": 50,
+  "n_negative": 103,
+  "false_accept_count": 10,
+  "false_accept_rate": 0.0970873786407767,
+  "false_accept_wilson_upper95": 0.16955584251394223,
+  "true_accept_rate": 0.98,
+  "negatives_by_kind": {
+    "wrong_on_topic": 50,
+    "vague": 36,
+    "stale": 9,
+    "partial": 8
+  },
+  "false_accept_rates_by_kind": {
+    "wrong_on_topic": 0.1,
+    "vague": 0.1111111111111111,
+    "stale": 0.1111111111111111,
+    "partial": 0.0
+  },
+  "calibration_limit": "reference-grounded independently authored development probes; no human validation and no final semantic QA run"
+}

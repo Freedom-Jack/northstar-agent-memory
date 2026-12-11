@@ -53,23 +53,23 @@ def tally(findings: Iterable[Finding], into: Counter[str] | None = None) -> Coun
 # --- vendor tokens -------------------------------------------------------------------------------------------
 
 _BODY = r"[A-Za-z0-9_\-]"
-_VENDOR: list[tuple[str, re.Pattern[str]]] = [
-    ("private_key", re.compile(
+_VENDOR: list[tuple[str, tuple[str, ...], re.Pattern[str]]] = [
+    ("private_key", ("-----BEGIN ",), re.compile(
         r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----.*?-----END [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----", re.S)),
     # A block cut short (a truncated paste): the header and the base64 lines after it.
-    ("private_key", re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----(?:[ \t]*\r?\n[A-Za-z0-9+/=:,\- ]{16,})+")),
-    ("anthropic_api_key", re.compile(rf"\bsk-ant-{_BODY}{{20,}}")),
-    ("openai_api_key", re.compile(rf"\bsk-(?:proj|svcacct|admin)-{_BODY}{{20,}}|\bsk-[A-Za-z0-9]{{32,}}(?![A-Za-z0-9])")),
-    ("github_token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{36,255}|\bgithub_pat_[A-Za-z0-9_]{22,255}")),
-    ("aws_access_key", re.compile(r"\b(?:AKIA|ASIA)[A-Z0-9]{16}(?![A-Za-z0-9])")),
-    ("google_api_key", re.compile(r"\bAIza[0-9A-Za-z_\-]{35}(?![0-9A-Za-z_\-])")),
-    ("slack_token", re.compile(r"\bxox[abposr]-[A-Za-z0-9\-]{10,}|\bxapp-[A-Za-z0-9\-]{10,}")),
-    ("slack_webhook", re.compile(r"https://hooks\.slack\.com/services/[A-Za-z0-9]+/[A-Za-z0-9]+/[A-Za-z0-9]{16,}")),
-    ("stripe_key", re.compile(r"\b[sr]k_(?:live|test)_[A-Za-z0-9]{16,}")),
-    ("npm_token", re.compile(r"\bnpm_[A-Za-z0-9]{36}(?![A-Za-z0-9])")),
-    ("huggingface_token", re.compile(r"\bhf_[A-Za-z0-9]{34,}")),
-    ("sendgrid_key", re.compile(r"\bSG\.[A-Za-z0-9_\-]{22}\.[A-Za-z0-9_\-]{43}")),
-    ("jwt", re.compile(r"\beyJ[A-Za-z0-9_\-]{8,}\.eyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]*")),
+    ("private_key", ("-----BEGIN ",), re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----(?:[ \t]*\r?\n[A-Za-z0-9+/=:,\- ]{16,})+")),
+    ("anthropic_api_key", ("sk-ant-",), re.compile(rf"\bsk-ant-{_BODY}{{20,}}")),
+    ("openai_api_key", ("sk-",), re.compile(rf"\bsk-(?:proj|svcacct|admin)-{_BODY}{{20,}}|\bsk-[A-Za-z0-9]{{32,}}(?![A-Za-z0-9])")),
+    ("github_token", ("gh", "github_pat_"), re.compile(r"\bgh[pousr]_[A-Za-z0-9]{36,255}|\bgithub_pat_[A-Za-z0-9_]{22,255}")),
+    ("aws_access_key", ("AKIA", "ASIA"), re.compile(r"\b(?:AKIA|ASIA)[A-Z0-9]{16}(?![A-Za-z0-9])")),
+    ("google_api_key", ("AIza",), re.compile(r"\bAIza[0-9A-Za-z_\-]{35}(?![0-9A-Za-z_\-])")),
+    ("slack_token", ("xox","xapp-"), re.compile(r"\bxox[abposr]-[A-Za-z0-9\-]{10,}|\bxapp-[A-Za-z0-9\-]{10,}")),
+    ("slack_webhook", ("https://hooks.slack.com/services/",), re.compile(r"https://hooks\.slack\.com/services/[A-Za-z0-9]+/[A-Za-z0-9]+/[A-Za-z0-9]{16,}")),
+    ("stripe_key", ("k_live_","k_test_"), re.compile(r"\b[sr]k_(?:live|test)_[A-Za-z0-9]{16,}")),
+    ("npm_token", ("npm_",), re.compile(r"\bnpm_[A-Za-z0-9]{36}(?![A-Za-z0-9])")),
+    ("huggingface_token", ("hf_",), re.compile(r"\bhf_[A-Za-z0-9]{34,}")),
+    ("sendgrid_key", ("SG.",), re.compile(r"\bSG\.[A-Za-z0-9_\-]{22}\.[A-Za-z0-9_\-]{43}")),
+    ("jwt", ("eyJ",), re.compile(r"\beyJ[A-Za-z0-9_\-]{8,}\.eyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]*")),
 ]
 
 # Base64 data (images in data URLs) is never a secret, whatever words sit beside it.
@@ -284,11 +284,18 @@ _Candidate = tuple[int, int, int, str]
 
 def _vendor_candidates(text: str) -> list[_Candidate]:
     out: list[_Candidate] = []
-    for prio, (kind, pattern) in enumerate(_VENDOR):
+    aws = []
+    for prio, (kind, prefixes, pattern) in enumerate(_VENDOR):
+        # The literals are necessary for every branch of the adjacent expression.
+        # A native substring check avoids an entire regex word-boundary scan on ordinary prose.
+        if not any(marker in text for marker in prefixes):
+            continue
         for m in pattern.finditer(text):
             out.append((prio, m.start(), m.end(), kind))
+            if kind == "aws_access_key":
+                aws.append(m)
     base = len(_VENDOR)
-    for m in _AWS_ID_RE.finditer(text):
+    for m in aws:
         lo, hi = max(0, m.start() - _AWS_WINDOW), m.end() + _AWS_WINDOW
         for s in _AWS_SECRET.finditer(text, lo, hi):
             lower, upper, digit, _ = _classes(s.group())
@@ -297,21 +304,18 @@ def _vendor_candidates(text: str) -> list[_Candidate]:
     return out
 
 
-_AWS_ID_RE = re.compile(r"\b(?:AKIA|ASIA)[A-Z0-9]{16}(?![A-Za-z0-9])")
-
-
-def _url_candidates(text: str, prio: int) -> list[_Candidate]:
+def _url_candidates(text: str, prio: int, ascii_lower: str | None) -> list[_Candidate]:
     out: list[_Candidate] = []
-    for m in _URL_PASSWORD.finditer(text):
+    for m in _URL_PASSWORD.finditer(text) if "://" in text and "@" in text else ():
         if not _is_placeholder(m.group("val")) and not m.group("val").startswith("%7B"):
             out.append((prio, m.start("val"), m.end("val"), "url_password"))
-    for m in _URL_PARAM.finditer(text):
+    for m in _URL_PARAM.finditer(text) if "=" in text and any(c in text for c in "?&;") else ():
         if not _is_placeholder(m.group("val")) and not m.group("val").startswith("%7B"):
             out.append((prio + 1, m.start("val"), m.end("val"), "url_token"))
-    for m in _AUTH_HEADER.finditer(text):
+    for m in _AUTH_HEADER.finditer(text) if ascii_lower is None or "authorization" in ascii_lower else ():
         if not _is_placeholder(m.group("val")):
             out.append((prio + 2, m.start("val"), m.end("val"), "auth_header"))
-    for m in _BEARER.finditer(text):
+    for m in _BEARER.finditer(text) if ascii_lower is None or "bearer" in ascii_lower else ():
         val = m.group("val")
         if any(c.isdigit() for c in val) and not _is_placeholder(val) and not val.startswith("[secret"):
             out.append((prio + 3, m.start("val"), m.end("val"), "bearer_token"))
@@ -403,15 +407,21 @@ def _overlaps(starts: list[int], spans: list, start: int, end: int) -> bool:
 
 def scrub(text: str) -> tuple[str, list[Finding]]:
     """The text with every secret replaced by "[secret removed: <kind>]", and what was found (kinds and counts)."""
-    if not text:
+    # All detectors require at least one letter (vendor signature, URL scheme, or secret field).
+    if not text or not re.search(r"[A-Za-z]", text):
         return text, []
     protected = [(m.start(), m.end()) for m in _DATA_URL.finditer(text)]
     candidates = _vendor_candidates(text)
     base = len(_VENDOR) + 1
-    candidates += _url_candidates(text, base)
-    candidates += _pair_candidates(text, base + 4)
-    candidates += _is_candidates(text, base + 5)
-    candidates += _near_candidates(text, base + 6)
+    # Only gate case-insensitive expressions on ASCII; Unicode regex folding is broader.
+    lower = text.lower() if text.isascii() else None
+    candidates += _url_candidates(text, base, lower)
+    if "=" in text or ":" in text:
+        candidates += _pair_candidates(text, base + 4)
+    if lower is None or "pass" in lower:
+        candidates += _is_candidates(text, base + 5)
+    if lower is None or any(w in lower for w in ("secret","token","pass","credential","api","access","private")):
+        candidates += _near_candidates(text, base + 6)
 
     # Both lists are disjoint and kept sorted by start, so "does this overlap one?" looks at one neighbour on each side
     # (bisect): a pass over every kept span for every candidate is quadratic, and 14,000 passwords took 1.4 s.

@@ -185,7 +185,14 @@ class SQLiteIndexStore:
             "SELECT item_id, -bm25(keys) AS score FROM keys WHERE keys MATCH ? AND tenant_id = ? ORDER BY score DESC, item_id LIMIT ?",
             (query, self.tenant_id, limit),
         ).fetchall()
-        return [(r["item_id"], r["score"]) for r in rows]
+        found = [(r["item_id"], r["score"]) for r in rows]
+        if re.search(r"[\u3400-\u9fff]",text) and len(found)<limit:
+            # unicode61 indexes a whole contiguous Han span. Read old indexes without a rewrite.
+            more = self.conn.execute("SELECT item_id FROM keys WHERE tenant_id=? AND instr(line||' '||your_words||' '||why||' '||question_key||' '||topic_labels||' '||aliases,?)>0 ORDER BY item_id LIMIT ?",
+                                     (self.tenant_id,text,limit))
+            seen = {i for i,_ in found}
+            found.extend((r[0],0.0) for r in more if r[0] not in seen)
+        return found[:limit]
 
     # --- vectors ---
 
@@ -253,7 +260,12 @@ class SQLiteIndexStore:
             " FROM history_keys WHERE history_keys MATCH ? AND tenant_id = ? ORDER BY score DESC, exchange_id LIMIT ?",
             (query, self.tenant_id, limit),
         ).fetchall()
-        return [dict(r) for r in rows]
+        found = [dict(r) for r in rows]
+        if re.search(r"[\u3400-\u9fff]",text) and len(found)<limit:
+            more = self.conn.execute("SELECT exchange_id,source_id,user_message_id,reply_message_id,occurred_at,0.0 AS score FROM history_keys WHERE tenant_id=? AND instr(your_text||' '||reply_text||' '||item_lines,?)>0 ORDER BY exchange_id LIMIT ?",(self.tenant_id,text,limit))
+            seen = {r["exchange_id"] for r in found}
+            found.extend(dict(r) for r in more if r["exchange_id"] not in seen)
+        return found[:limit]
 
     def put_history_vector(self, exchange_id: str, model: str, values: Sequence[float]) -> None:
         if not values:

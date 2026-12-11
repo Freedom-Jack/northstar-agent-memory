@@ -1,0 +1,10 @@
+[
+  {
+    "id": "P09",
+    "arm": "product",
+    "day": "2026-09-17",
+    "audience": "work",
+    "question": "Prepare a short work AI context packet about my learning direction, current status, reasons, and unresolved issues.",
+    "text": "[E01] 2026-09-01T12:00:00Z user / archived_user_turn / source title : I want to understand distributed systems well enough to mentor the new team in November.\n[E10] 2026-09-10T12:00:00Z user / archived_user_turn / source title : I am replacing the daily-only trial with a 45-minute weekend worked-example session and ten-minute terminology reviews on Tuesday and Thursday. The old trial fit my commute but did not show transfer, and article A's broad rationale was corrected.\n[E18] 2026-09-17T12:00:00Z user / archived_user_turn / source title : Mentoring still matters and sessions are paused.\n[E11] 2026-09-11T12:00:00Z user / archived_user_turn / source title : Pause the study sessions through September 30 because the release deadline needs my attention.\n[E11] 2026-09-11T12:00:00Z user / archived_user_turn / source title : Reconsider the learning plan on October 1; do not treat that date as automatic permission to restart or schedule anything.\n[E03] 2026-09-03T12:00:00Z user / archived_user_turn / source title : It fits my commute and article A makes it worth trying, though I do not know if it helps explanation."
+  }
+]

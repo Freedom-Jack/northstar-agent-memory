@@ -98,6 +98,8 @@ def world_from_dict(data: dict) -> World:
 
 
 def save_world(world: World, path: Path) -> None:
+    from northstar_agent_memory.legacy_storage import eval_destination
+    eval_destination(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(world_to_dict(world), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

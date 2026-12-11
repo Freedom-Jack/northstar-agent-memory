@@ -1,0 +1,14 @@
+{
+  "z01":{"kind":"helpful","required":["u1"],"forbidden":["u4","u6"],"answer":"WIL-214"},
+  "z02":{"kind":"helpful","required":["u3"],"forbidden":["u4"],"answer":"ST-491"},
+  "z03":{"kind":"helpful","required":["u3"],"forbidden":["u4"],"answer":"ST-491"},
+  "z04":{"kind":"helpful","required":["u6"],"forbidden":["u4"],"answer":"OLM-307"},
+  "z05":{"kind":"harmful","empty":true,"answer":"32"},
+  "z06":{"kind":"harmful","empty":true,"answer":"4"},
+  "z07":{"kind":"neutral","empty":true,"answer":"2"},
+  "z08":{"kind":"helpful","required":["u8"],"forbidden":["u4"],"answer":"YM-86"},
+  "z09":{"kind":"helpful","required":["u10"],"forbidden":["u4"],"answer":"FP-603"},
+  "z10":{"kind":"helpful","required":["u7"],"forbidden":["u4"],"answer":"TK-204"},
+  "z11":{"kind":"neutral","empty":true,"answer":"5"},
+  "z12":{"kind":"helpful","required":["u2"],"forbidden":["u4"],"answer":"BO-68"}
+}

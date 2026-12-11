@@ -227,6 +227,8 @@ def _shuffled(items: list[QAItem], seed: str) -> list[QAItem]:
 
 def write_manifest(selection: dict[str, list[QAItem]], path: Path, meta: dict | None = None) -> None:
     """Record a selection by item ids only, so the same subsets are used on every run."""
+    from northstar_agent_memory.legacy_storage import eval_destination
+    eval_destination(path)
     datasets = sorted({i.dataset for split in selection.values() for i in split})
     data = {"datasets": datasets, "meta": meta or {}}
     data.update({split: [i.id for i in split_items] for split, split_items in selection.items()})

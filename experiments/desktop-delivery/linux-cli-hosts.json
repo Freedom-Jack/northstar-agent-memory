@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-11",
+  "environment": "Ubuntu 24.04 x86_64 on WSL2, new temporary homes",
+  "claude": {
+    "binary_sha256": "a2df1f41bb00250992926420d0063f89b127cb81abdd284dbefb80c50ff1d026",
+    "anthropic_gpg_signature_verified": true,
+    "version": "2.1.332 (Claude Code)",
+    "native_elf": true,
+    "auth_status_exit": 1,
+    "logged_in": false,
+    "project_get_exit": 0,
+    "project_found": true,
+    "project_status": ["Status: ⏸ Pending approval (run `claude` to approve)"],
+    "local_add_exit": 0,
+    "local_get_exit": 0,
+    "local_health": ["Status: ✔ Connected"]
+  },
+  "codex": {
+    "package_integrity_verified": true,
+    "package_integrity": "sha512-Mc+UOWLJuphmX1b19+VbfEF1nGslYIhrI5Rpn69LRFDmadZiC3GyfcV76y7VbT/7mh8/Kvkz9RRvtkceho5VGQ==",
+    "binary_sha256": "601d7a778446c76f8d1df3521d5a72b4a302fd758785f07d533e6ae185230b40",
+    "version": "codex-cli 0.177.1",
+    "native_elf": true,
+    "login_status_exit": 1,
+    "logged_out_reported": true,
+    "project_get_exit": 0,
+    "project_found": true,
+    "project_enabled": true,
+    "registration_type": "stdio"
+  },
+  "uid": 1000,
+  "model_calls": 0,
+  "vault_sqlcipher": "4.20.0 community"
+}

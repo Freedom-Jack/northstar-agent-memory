@@ -18,7 +18,7 @@ from urllib.parse import quote
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from northstar_agent_memory.core import db
+from northstar_agent_memory.core import db, vault
 from northstar_agent_memory.core.events import EventEnvelope
 from northstar_agent_memory.core.projector import Projector, dump
 from northstar_agent_memory.core.reader import HISTORY_TABLES, event_from_row
@@ -58,14 +58,14 @@ def append_event(conn: sqlite3.Connection, envelope: EventEnvelope, *, tenant_id
 def _query(conn: sqlite3.Connection, sql: str, args: tuple = ()) -> sqlite3.Cursor:
     """Run a read on any connection and get rows by column name, whatever the connection's own row factory."""
     cursor = conn.cursor()
-    cursor.row_factory = sqlite3.Row
+    cursor.row_factory = vault.row_factory(conn)
     return cursor.execute(sql, args)
 
 
 def scratch_store(path: Path | str = ":memory:") -> sqlite3.Connection:
     """An empty, migrated memory.db: in memory by default, or at `path`. Rows come back as sqlite3.Row."""
-    conn = sqlite3.connect(path, isolation_level=None)
-    conn.row_factory = sqlite3.Row
+    conn = vault.connect(path, isolation_level=None)
+    conn.row_factory = vault.row_factory(conn)
     conn.execute("PRAGMA foreign_keys=ON")
     db.migrate(conn, "memory")
     return conn
@@ -97,8 +97,8 @@ def rebuild_from(
 
 def rebuild(memory_db_path: Path | str) -> sqlite3.Connection:
     """A fresh in-memory memory.db rebuilt from the event log of the memory.db at `memory_db_path` (opened read-only)."""
-    source = sqlite3.connect(f"file:{quote(Path(memory_db_path).resolve().as_posix())}?mode=ro", uri=True)
-    source.row_factory = sqlite3.Row
+    source = vault.connect(memory_db_path,read_only=True)
+    source.row_factory = vault.row_factory(source)
     try:
         return rebuild_from(source)
     finally:

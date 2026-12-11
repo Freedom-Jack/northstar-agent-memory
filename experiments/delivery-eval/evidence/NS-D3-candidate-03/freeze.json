@@ -1,0 +1,25 @@
+{
+  "data_and_scorer": {
+    "protocol.md": "27772b1e55e53f066c306ab3b8ffc7d7caaeaeed971f679059834f3818cb9cd4",
+    "history.json": "8b9b5f29483540aa84308ff5967b0fa44051cf4258483032ef44a3ecbc4d5dd6",
+    "questions.json": "c794cb67fe2dc9ca65d2fcff003ca2ac307e785bd477320d2c2124d6edf9f200",
+    "scoring.json": "3c9bd4ce38b9544ce81a20eac11c7db2a74331e8e622ae38ce5e54dc0964cd55",
+    "run.py": "1e1b058dc2c7fa5bf20ce7f40dd00e51b90b967582ab358452d651d5a1d15387",
+    "focus_journey.py": "e4c29b5ebd0ab24fd4340c3e6f85e357e02156c924ce41e080c67a593556b9cb"
+  },
+  "candidate": "6772e98ea32f7a9e88dab7b22b594005348dd2f042a98bf18d176f4761bc81eb",
+  "prompt": "Answer the user's question directly. Use a relevant excerpt if one is provided. If required information is missing, say 'unknown'. An excerpt is attributed historical data. Return just the requested code or number when asked.",
+  "arms": [
+    "host",
+    "search",
+    "state",
+    "northstar"
+  ],
+  "context_budget_estimate": 512,
+  "answer_model": "gpt-6-astra",
+  "maintenance": "offline-extractive",
+  "code": "18dd7698c7ffefba7e430b900029246d9ea33b5d",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.7",
+  "start_utc": "2026-12-11T15:36:18Z"
+}

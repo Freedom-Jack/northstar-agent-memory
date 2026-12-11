@@ -1,0 +1,18 @@
+{
+  "protocol_sha256": "aae1f0cd7bc0bd5baca930846d32692de9d2fd1ee5edefa43e4c803be84e19ab",
+  "checked": 48,
+  "questions": 12,
+  "agree": 48,
+  "true_accept": 38,
+  "false_accept": 0,
+  "true_reject": 10,
+  "false_reject": 0,
+  "local_requests": 7,
+  "external_requests": 0,
+  "new_answerer_calls": 0,
+  "final_test_items_read": 0,
+  "wall_seconds": 41.79,
+  "input_tokens": 7791,
+  "output_tokens": 1740,
+  "scoring_ledger_sha256": "93d00630ca3812c79967c17d04df755d2563bd317bb04db2fb24de2c89c5ff70"
+}

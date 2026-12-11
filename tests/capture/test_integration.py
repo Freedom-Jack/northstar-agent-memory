@@ -282,7 +282,7 @@ def test_8_a_turn_whose_scrub_was_cut_short_is_recovered_from_the_transcript_wit
         raise Killed
 
     real = spool.load_scrubber
-    spool.load_scrubber = lambda: (never, "secrets")
+    spool.load_scrubber = lambda root: (never, "secrets")
     try:
         data = event("UserPromptSubmit", repo, transcript_path=str(transcript), prompt=f"Use the token {FAKE_TOKEN} for the sync.", prompt_id="p1")
         with pytest.raises(Killed):
@@ -326,6 +326,8 @@ def test_9_without_the_stamp_nothing_is_written_and_after_install_it_is(tmp_path
 def test_10_a_path_in_another_case_follows_the_platform_through_the_hook_and_the_ingester(repo, monkeypatch, insensitive):
     monkeypatch.setattr(scope, "CASE_INSENSITIVE", insensitive)
     other_case = type(repo)(str(repo).replace("personal", "PERSONAL"))
+    if not insensitive and other_case.exists() and other_case.samefile(repo):
+        pytest.skip("requires a case-sensitive volume")
     data = event("UserPromptSubmit", other_case, prompt="Keep the readings.", prompt_id="p1")
     hook.main(["UserPromptSubmit"], stdin=io.StringIO(json.dumps(data)), env={hook.NO_SPAWN_ENV: "1"}, spawn=None)
     written = [x for x in spool.read_pending() if not spool.is_marker(x)]

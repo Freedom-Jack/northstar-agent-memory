@@ -1,0 +1,27 @@
+{
+  "environment": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.7",
+  "northstar": "0.2.1",
+  "synthetic": true,
+  "external_model_calls": 0,
+  "elapsed_s": 12.56,
+  "checks": {
+    "sqlcipher": "4.20.0 community",
+    "capture_to_map_to_source": true,
+    "browser": {
+      "engine": "msedge",
+      "version": "158.0.4370.61",
+      "topic_search_source_correct": true,
+      "reload_and_as_of": true
+    },
+    "correction_visible_in_fresh_process": true,
+    "worker_pause_restart_catchup": true,
+    "live_and_backup_canary_absent": true,
+    "backup_restore_rebuild": {
+      "files": 4,
+      "identical_view": true
+    },
+    "selective_forgetting": true,
+    "full_erasure_preserves_external_backup": true
+  }
+}

@@ -685,7 +685,7 @@ def test_the_run_keeps_a_fingerprint_of_what_it_was_made_with(config, tmp_path):
     assert fp["models"] == {"stub.answerer": "stub-answerer", "stub.judge": "stub-judge"}
     assert fp["answer_prompt_hash"] == runner.answer_prompt_hash() and fp["judge_prompt_hash"] == jd.prompt_hash()
     assert (fp["git_commit"], fp["git_dirty"]) == ("c0ffee0123", False)
-    assert fp["bars"] == {"lme_margin_points": 10, "judge_false_accept_max": 0.10}
+    assert fp["bars"] == {"lme_margin_points": 10, "lme_gap_fraction": 0.5, "judge_false_accept_max": 0.10}
     assert fp["system_params"] == {}
     run_json = runner.load_run(tmp_path / "run")
     assert run_json["config_version"] == fp["config_version"] and run_json["models"] == fp["models"]

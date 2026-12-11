@@ -92,6 +92,9 @@ def build_port(
 ) -> ModelPort:
     """The recorded, budget-guarded port for one run. Databases default to paths under eval_root().
     `route` overrides the configured one; `run_budget_usd` applies only on the "api" route."""
+    from northstar_agent_memory.legacy_storage import eval_destination
+    eval_destination(record_db or eval_root() / RECORD_DB)
+    eval_destination(ledger_db or eval_root() / LEDGER_DB)
     router = FamilyRouter(config, route)
     recorder = RecordingPort(
         router,

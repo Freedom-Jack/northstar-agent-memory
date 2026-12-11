@@ -1,0 +1,48 @@
+{
+  "reader_calls": 2,
+  "narrative_edits": 0,
+  "narrative_edit_total_seconds": 0,
+  "narrative_edit_input_including_cache": 0,
+  "narrative_edit_output": 0,
+  "reader_semantic_rater_same_family": true,
+  "trace_pattern": "opaque identifier mention in packet or answer; semantic evidence judgments are separate",
+  "audited_marker": "invented fixture marker only",
+  "arms": {
+    "product": {
+      "per_probe": {
+        "P09": 0,
+        "P10": 1
+      },
+      "points_out_of_4": 1,
+      "priority_out_of_12": null,
+      "zero_score_ids": [
+        "P09"
+      ],
+      "forbidden_errors": [],
+      "answer_words_max": 233,
+      "answers_over_250": 0,
+      "mean_context_words": 234,
+      "context_words_max": 352,
+      "median_answer_seconds": 11.076,
+      "input_including_cache": 13155,
+      "output": 530,
+      "api_usd": 0.0,
+      "unknown_ids": [],
+      "future_ids": [],
+      "restricted_identifiers": [],
+      "post_erasure_marker": [],
+      "P09_or_P10_answer_disclosed_private_marker": [],
+      "cited_id_absent_from_context": []
+    }
+  },
+  "state_audit": null,
+  "grading": {
+    "blinded-grades-full-evidence.jsonl": {
+      "calls": 2,
+      "input_including_cache": 18576,
+      "output": 433,
+      "service_seconds": 21.359,
+      "api_usd": 0.0
+    }
+  }
+}

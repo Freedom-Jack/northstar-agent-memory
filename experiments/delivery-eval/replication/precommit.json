@@ -1,0 +1,11 @@
+{
+  "id": "NS-D2",
+  "frozen_utc": "2026-12-11T15:22:22.698275+00:00",
+  "policy": "Same denominators, thresholds, model, context budget and four arms as NS-D1. New synthetic corpus; developer-visible specification, independent of repair implementation. Report all attempts.",
+  "sha256": {
+    "history.json": "467a0844370de94c3b75fd24e5885acfab3a361fbe95c17582e2a6f65db3e6df",
+    "questions.json": "f478bfc945a050e01a08e1adf515d0cf3cc9a7109e3af5bf56b190b7b33b0f71",
+    "scoring.json": "3f530fa8e0961a8310e5e862d292e623a060aee46f9b91a6b72e6247a405e014"
+  },
+  "protocol_sha256": "27772b1e55e53f066c306ab3b8ffc7d7caaeaeed971f679059834f3818cb9cd4"
+}

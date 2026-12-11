@@ -1,0 +1,7 @@
+{
+  "binary_sha256": "583d607f3edbd96a29623ee14758594b3108965332513b951be53d03cd7d1f22",
+  "version": "codex-cli 0.177.0-alpha.2.1",
+  "isolate_codex_config": true,
+  "route": "subscription",
+  "effort": "low"
+}

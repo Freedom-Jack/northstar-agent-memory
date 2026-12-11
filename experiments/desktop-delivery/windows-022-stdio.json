@@ -1,0 +1,19 @@
+{
+  "installed_version": "0.2.2",
+  "platform": "win32",
+  "model_calls": 0,
+  "entries": {
+    "codex": {
+      "registered_command_matched": true,
+      "initialize": true,
+      "server_version": "0.2.2",
+      "advertised_tools": 7
+    },
+    "claude-code": {
+      "registered_command_matched": true,
+      "initialize": true,
+      "server_version": "0.2.2",
+      "advertised_tools": 7
+    }
+  }
+}

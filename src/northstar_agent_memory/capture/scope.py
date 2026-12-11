@@ -24,7 +24,15 @@ Python's standard library and paths.py only: the hook runs on every event and pa
 from __future__ import annotations
 
 import os
-import re
+import hashlib
+import hmac
+import platform
+import uuid
+import secrets
+import stat
+import tempfile
+from contextlib import closing
+from functools import lru_cache
 import sys
 import unicodedata
 from pathlib import Path
@@ -104,11 +112,112 @@ def _owner(cwd: object, config: Mapping[str, Any], data_root: Path | None) -> tu
 
 def in_scope(cwd: object, config: Mapping[str, Any], *, data_root: Path | None = None) -> bool:
     """Whether a session working in `cwd` is captured (§7). `data_root` is for tests; it defaults to paths.data_root()."""
-    return _owner(cwd, config, data_root) is not None
+    return capture_scope(cwd, config, data_root=data_root) is not None
 
 
-def _slug(name: str) -> str:
-    return re.sub(r"[^A-Za-z0-9._-]+", "-", name).strip("-.") or "root"
+def capture_scope(cwd, config, *, data_root=None):
+    key = project_scope(cwd, config, data_root=data_root)
+    root = data_root or paths.data_root()
+    if key and (root / "profile.db").is_file():
+        from northstar_agent_memory.policy import settings
+        with settings(root) as db:
+            row = db.execute("SELECT capture FROM project WHERE id=?", (key,)).fetchone()
+            if row and not row[0]:
+                return None
+    return key
+
+
+@lru_cache(maxsize=4)
+def _os_machine_key(system):
+    if system == "win32":
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\Cryptography") as key:
+            return winreg.QueryValueEx(key, "MachineGuid")[0]
+    if system == "linux":
+        for location in ("/etc/machine-id", "/var/lib/dbus/machine-id"):
+            try:
+                raw = Path(location).read_text(encoding="ascii").strip()
+                value = bytes.fromhex(raw)
+            except (OSError, ValueError):
+                continue
+            if len(raw) == 32 and len(value) == 16 and any(value):
+                return hmac.digest(b"Northstar local project identity v1", value, "sha256").hex()
+        return None
+    return _legacy_machine_key()
+
+
+@lru_cache(maxsize=16)
+def _local_installation_key(folder):
+    """Minimal containers and WSL may have neither machine-id nor a stable hardware address."""
+    folder.mkdir(mode=0o700,exist_ok=True,parents=True)
+    file = folder/"installation-id"
+    if not os.path.lexists(file):
+        with tempfile.NamedTemporaryFile(dir=folder,delete=False) as handle:
+            stage = Path(handle.name)
+            handle.write(secrets.token_bytes(32))
+        try:
+            os.link(stage,file)
+        except FileExistsError:
+            pass
+        finally:
+            stage.unlink(missing_ok=True)
+    fd = os.open(file,os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd,"rb") as handle:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_size != 32 or info.st_uid != os.geteuid() or info.st_mode & 0o077:
+            raise ValueError("invalid owner, mode or format on local Northstar installation-id")
+        return hmac.digest(b"Northstar local installation v1",handle.read(32),"sha256").hex()
+
+
+def machine_key() -> str:
+    if sys.platform == "linux":
+        folder = paths.xdg_home("XDG_CONFIG_HOME",".config")/"northstar"
+        # A minimal image may later acquire a system machine-id. Keep the
+        # identity it already issued to projects and bound host configs.
+        if os.path.lexists(folder/"installation-id"):
+            return _local_installation_key(folder)
+        return _os_machine_key("linux") or _local_installation_key(folder)
+    return _os_machine_key(sys.platform)
+
+
+@lru_cache(maxsize=1)
+def _legacy_machine_key():
+    return f"{platform.node()}:{uuid.getnode():012x}"
+
+
+def project_id(folder: Path, *, data_root: Path | None = None) -> str:
+    """Local repository identity. Only accept linked worktrees with a reciprocal Git pointer."""
+    folder = folder.expanduser().resolve()
+    marker = folder / ".git"
+    if marker.is_file():
+        pointer = marker.read_text(encoding="utf-8").strip()
+        if pointer.startswith("gitdir: "):
+            admin = (folder / pointer[8:]).resolve()
+            backlink, common = admin / "gitdir", admin / "commondir"
+            if backlink.is_file() and common.is_file():
+                owner = (admin / common.read_text(encoding="utf-8").strip()).resolve()
+                if (admin / backlink.read_text(encoding="utf-8").strip()).resolve() == marker and owner.name == ".git" and admin.parent == owner / "worktrees":
+                    folder = owner.parent
+    def scoped(key):
+        material = "\0".join((key, *_key(folder)))
+        return "project:" + hashlib.sha256(material.encode()).hexdigest()[:32]
+
+    current = scoped(machine_key())
+    if sys.platform == "linux":
+        # A 0.2 preview install may have used its hostname and MAC. Only honor that ID
+        # if it derives from this machine and canonical workspace and was actually registered.
+        root = data_root if data_root is not None else paths.data_root()
+        if (root/"profile.db").is_file():
+            from ..core import vault
+            with closing(vault.connect(root/"profile.db",root=root,read_only=True)) as db:
+                if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='project'").fetchone():
+                    # Avoid enumerating adapters on every short-lived hook. Stable
+                    # current bindings are overwhelmingly the common case.
+                    if not db.execute("SELECT 1 FROM project WHERE id=?", (current,)).fetchone():
+                        old = scoped(_legacy_machine_key())
+                        if db.execute("SELECT 1 FROM project WHERE id=?", (old,)).fetchone():
+                            return old
+    return current
 
 
 def project_scope(cwd: object, config: Mapping[str, Any], *, data_root: Path | None = None) -> str | None:
@@ -135,10 +244,10 @@ def project_scope(cwd: object, config: Mapping[str, Any], *, data_root: Path | N
     probe = resolved
     while True:
         if (probe / ".git").exists():
-            return "project:" + _slug(probe.name)
+            return project_id(probe, data_root=data_root)
         if _key(probe) == home or probe == probe.parent:
             break
         probe = probe.parent
     if here == home:
-        return "project:" + _slug(personal.name)
-    return "project:" + _slug(resolved.parts[len(personal.parts)])  # the first folder below the personal folder
+        return project_id(personal, data_root=data_root)
+    return project_id(personal / resolved.parts[len(personal.parts)], data_root=data_root)

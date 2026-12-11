@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from northstar_agent_memory.capture.scope import project_id
+
 import json
 import os
 import subprocess
@@ -83,7 +85,7 @@ def test_a_session_becomes_one_source_and_its_messages_in_order(repo):
     result = ingest.drain(reconcile=False)
     info, messages = stored()
     assert (result.records, result.messages, result.sources) == (8, 7, 1)
-    assert (info["id"], info["kind"], info["app"], info["scope"], info["sensitivity"]) == (SESSION, "chat", "claude-code", "project:energy-dash", "normal")
+    assert (info["id"], info["kind"], info["app"], info["scope"], info["sensitivity"]) == (SESSION, "chat", "claude-code", project_id(repo), "normal")
     assert info["project"] == str(repo) and info["started_at"].startswith("2026-03-02T")
     assert info["meta"]["start_kind"] == "startup" and info["meta"]["model"] == "claude-opus-5-5" and info["meta"]["capture_from"] == ""
 
@@ -153,7 +155,8 @@ def test_a_session_that_moves_to_another_personal_project_keeps_its_source_and_s
     result = ingest.drain(reconcile=False)
     assert result.errors == 0 and result.sources == 1
     info, messages = stored()
-    assert info["scope"] == "project:energy-dash" and len(messages) == 2
+    assert info["scope"] == project_id(repo) and len(messages) == 1
+    assert result.out_of_scope == 1
 
 
 def test_a_subagents_final_message_is_kept_on_its_own_branch(repo):
@@ -322,8 +325,7 @@ def test_text_is_scrubbed_again_on_the_way_in(repo):
 def test_with_no_scrubber_nothing_is_written(repo, monkeypatch):
     put("UserPromptSubmit", repo, T0, prompt="hello")
     monkeypatch.setitem(sys.modules, "northstar_agent_memory.capture.secrets", None)
-    monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
-    monkeypatch.delenv("NORTHSTAR_TEST_MODE", raising=False)
+    monkeypatch.setattr(spool, "in_test_run", lambda root: False)
     result = ingest.drain(reconcile=False)
     assert result.messages == 0 and spool.has_pending()
     assert not (paths.data_root() / "history.db").exists()
@@ -602,14 +604,14 @@ def test_turns_made_after_leaving_the_personal_folders_are_not_reconciled(repo, 
     result = ingest.drain(now=T0 + 200)
     assert (result.reconciled, result.mismatches, result.errors) == (0, 0, 0)
     assert "Acme" not in everything_stored() and "4411" not in everything_stored()
-    # Back in a personal folder (another one is also fine), the same session is reconciled again.
+    # A second authorized project still must not leak into this source.
     other = make_repo(repo.parent, "garden-notes")
     with open(transcript, "a") as fh:
         for line in (t_user("Back home.", T0 + 100, "u3", cwd=str(other)), t_assistant("Welcome back.", T0 + 110, "a4", cwd=str(other))):
             fh.write(json.dumps(line) + "\n")
     put("SessionEnd", repo, T0 + 300, reason="other", **kw)
-    assert ingest.drain(now=T0 + 400).reconciled == 2
-    assert [s.message.text for s in reconciled()] == ["Back home.", "Welcome back."]
+    assert ingest.drain(now=T0 + 400).reconciled == 0
+    assert not reconciled()
     assert "Acme" not in everything_stored()
 
 

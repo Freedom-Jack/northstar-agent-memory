@@ -1,0 +1,36 @@
+{
+  "platform": "Linux-5.15.146.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "uid": 1000,
+  "pid1": "systemd",
+  "preexisting_linger": true,
+  "restart_scope": "dedicated WSL distro only",
+  "before": {
+    "boot_id_sha256": "af773794f4049015ceb8b4f0be4df3cfc91f52bfd515de07afd179fa8d74491e",
+    "pid_namespace": "pid:[4026532258]",
+    "pid1_start_ticks": 79732
+  },
+  "after": {
+    "boot_id_sha256": "af773794f4049015ceb8b4f0be4df3cfc91f52bfd515de07afd179fa8d74491e",
+    "pid_namespace": "pid:[4026532258]",
+    "pid1_start_ticks": 134595
+  },
+  "installed_modules_compared": 91,
+  "wheel_sha256": "f402a1d7384019d1bb88e334e622284cc5be94bbf62ca38c385ede4f447589fd",
+  "unit_sha256": "2807acccd70800ccff0d10e19d9c954ec4ab66cf34524c7465fc8fa65f70c7d4",
+  "model_calls": 0,
+  "checks": {
+    "new_guest_instance": true,
+    "enabled_before": true,
+    "inactive_before": true,
+    "no_main_pid_before": true,
+    "no_records_before": true,
+    "same_unit_hash": true,
+    "enabled_after": true,
+    "active_without_explicit_start": true,
+    "queued_source_maintained_before_first_recall": true,
+    "manager_pid_matches_owning_worker": true,
+    "same_private_token_and_message_id": true,
+    "unique_unit_removed": true,
+    "private_profile_and_key_removed": true
+  }
+}

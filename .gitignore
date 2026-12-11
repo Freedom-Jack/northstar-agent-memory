@@ -17,5 +17,31 @@ runs/
 normal_use/
 settings.toml
 
-# Local app settings (a preview server with a path on this Mac); not for the public repository
+# Project bindings carry local paths and private project identifiers.
 .claude/launch.json
+/.claude/settings.local.json
+/.codex/config.toml
+/.codex/hooks.json
+/.mcp.json
+.env
+.env.*
+!.env.example
+
+# Private handoff material and personal runtime data
+/Northstar_Research_and_Build_*/
+/Northstar_Research_and_Build_*.zip
+/03_RESEARCH_DOSSIER.md
+/05_CODEX_EXECUTION_BRIEF.md
+/06_ACCEPTANCE_AND_EVIDENCE.md
+/sources/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite-journal
+*.sqlite3
+*.sqlite3-*
+vault.key
+vault.dpapi
+vault.keyfile
+/.local/

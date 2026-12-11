@@ -1,0 +1,11 @@
+{
+  "id": "NS-D3",
+  "frozen_utc": "2026-12-11T15:34:53.270954+00:00",
+  "policy": "Final prospective family. Original NS-D1 denominators, thresholds, model, context budget and four arms. Preserve all three first-look results; waves conditioned on earlier failures are not iid. No additional waves chosen on observed score.",
+  "sha256": {
+    "history.json": "8b9b5f29483540aa84308ff5967b0fa44051cf4258483032ef44a3ecbc4d5dd6",
+    "questions.json": "c794cb67fe2dc9ca65d2fcff003ca2ac307e785bd477320d2c2124d6edf9f200",
+    "scoring.json": "3c9bd4ce38b9544ce81a20eac11c7db2a74331e8e622ae38ce5e54dc0964cd55"
+  },
+  "protocol_sha256": "27772b1e55e53f066c306ab3b8ffc7d7caaeaeed971f679059834f3818cb9cd4"
+}

@@ -1,5 +1,6 @@
 """Claude Code's headless mode as a model port. No program is ever started: harness.run_process is faked."""
 
+import json
 import os
 import shutil
 import subprocess
@@ -54,6 +55,26 @@ def install(monkeypatch, *replies) -> f.FakeProcess:
 
 def complete(cfg, **kw):
     return ClaudeCodeHeadless(cfg).complete(f.make_req(**kw))
+
+
+@pytest.mark.parametrize("method",["api_key","api_key_helper","third_party","unknown"])
+def test_project_subscription_rejects_non_plan_before_prompt(cfg,monkeypatch,method):
+    from northstar_agent_memory.maintenance import harness_port
+    response=Process(0,json.dumps({"loggedIn":True,"authMethod":method,"secret":SECRET}),"")
+    fake=install(monkeypatch,response)
+    with pytest.raises(NoCredentials) as failed:
+        harness_port(cfg,family="anthropic").complete(f.make_req())
+    assert len(fake.calls)==1 and fake.calls[0]["argv"][1:]==["auth","status"]
+    assert fake.calls[0]["stdin"]=="" and SECRET not in str(failed.value)
+
+
+@pytest.mark.parametrize("method",["claude.ai","oauth_token"])
+def test_project_subscription_accepts_native_or_headless_oauth(cfg,monkeypatch,method):
+    from northstar_agent_memory.maintenance import harness_port
+    response=Process(0,json.dumps({"loggedIn":True,"authMethod":method}),"")
+    fake=install(monkeypatch,response,f.claude_ok("ready"))
+    assert harness_port(cfg,family="anthropic").complete(f.make_req()).text=="ready"
+    assert len(fake.calls)==2 and fake.calls[1]["argv"][1]=="-p"
 
 
 # --- the command ---------------------------------------------------------------------------------
@@ -316,7 +337,8 @@ def test_not_signed_in_says_how_to_sign_in_with_the_program_that_would_run(cfg, 
     install(monkeypatch, f.claude_failed("Not logged in · Please run /login"))
     with pytest.raises(NoCredentials) as info:
         complete(cfg)
-    assert str(info.value) == f"Claude Code is not signed in: sign in once with `'{program}' auth login`"
+    quoted = "& '" + str(program).replace("'", "''") + "'" if os.name == "nt" else f"'{program}'"
+    assert str(info.value) == f"Claude Code is not signed in: sign in once with `{quoted} auth login`"
 
 
 @pytest.mark.parametrize(
@@ -443,7 +465,7 @@ def test_nothing_from_the_environment_reaches_a_message(cfg, monkeypatch):
 
 def test_a_program_named_in_settings_comes_first(tmp_path, config, monkeypatch):
     named = f.make_program(tmp_path / "named" / "claude")
-    on_path = f.make_program(tmp_path / "path" / "claude")
+    on_path = f.make_program(tmp_path / "path" / ("claude.exe" if os.name == "nt" else "claude"))
     monkeypatch.setattr(shutil, "which", lambda cmd, *a, **k: str(on_path))
     monkeypatch.setattr(harness_claude, "bundled_copies", lambda: [f.make_program(tmp_path / "app" / "claude")])
     found = find_claude_binary(f.with_programs(config, claude=named))
@@ -460,7 +482,7 @@ def test_a_program_in_settings_that_is_not_there_is_an_error_not_a_fallback(tmp_
 
 
 def test_claude_on_path_comes_before_the_one_in_the_app(tmp_path, config, monkeypatch):
-    on_path = f.make_program(tmp_path / "path" / "claude")
+    on_path = f.make_program(tmp_path / "path" / ("claude.exe" if os.name == "nt" else "claude"))
     monkeypatch.setattr(shutil, "which", REAL_WHICH)
     monkeypatch.setenv("PATH", str(tmp_path / "path"))
     monkeypatch.setattr(harness_claude, "bundled_copies", lambda: [f.make_program(tmp_path / "app" / "claude")])
@@ -477,6 +499,7 @@ def test_the_newest_copy_bundled_with_the_app_is_used_and_versions_compare_as_nu
     (root / "not-a-version" / "zzz").mkdir(parents=True)
     (root / "2.2.0" / "empty-build").mkdir(parents=True)  # newest, but holds no program
     monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("USERPROFILE", str(home))
     monkeypatch.setattr(harness_claude, "bundled_copies", REAL_BUNDLED_COPIES)
     found = find_claude_binary(config)
     assert found.path == root / "2.1.309" / "bbb" / tail and found.source == "Claude app"
@@ -491,11 +514,12 @@ def test_the_newest_build_of_a_version_is_tried_first(tmp_path, monkeypatch):
     os.utime(root / "old", (1_000_000, 1_000_000))
     os.utime(root / "new", (2_000_000, 2_000_000))
     monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("USERPROFILE", str(home))
     assert REAL_BUNDLED_COPIES() == [new, old]
 
 
 def test_nothing_found_says_where_to_put_the_program(config, tmp_path):
-    with pytest.raises(HarnessNotFound, match=r"Claude Code was not found: put `claude` on PATH, install the Claude app, or set harness\.claude_binary in "):
+    with pytest.raises(HarnessNotFound, match=r"Claude Code was not found: put `claude` on PATH or set harness\.claude_binary in "):
         find_claude_binary(config)
     with pytest.raises(HarnessNotFound):
         ClaudeCodeHeadless(config).complete(f.make_req())  # the adapter builds without it and fails at the first call

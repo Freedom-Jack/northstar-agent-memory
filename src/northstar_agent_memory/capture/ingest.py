@@ -186,6 +186,9 @@ class State:
 
     def __init__(self, root: Path | None) -> None:
         self.path = spool.state_path(root)
+        if sys.platform == "darwin":
+            from northstar_agent_memory.core.db import require_encryption
+            require_encryption(self.path)
         self.sessions: dict[str, dict[str, Any]] = {}
         try:
             data = json.loads(self.path.read_text(encoding="utf-8"))
@@ -195,6 +198,8 @@ class State:
             pass
 
     def save(self, now: float) -> None:
+        from northstar_agent_memory.legacy_storage import require_spool
+        require_spool(self.path.parent.parent, destination=self.path)
         self.sessions = {k: v for k, v in self.sessions.items() if now - v.get("last_at", now) < STATE_KEEP_S}
         spool.make_private_dirs(self.path.parent)
         tmp = self.path.with_name(f"state.json.{os.getpid()}.tmp")
@@ -256,7 +261,7 @@ class _Writer:
     def _project_scope(self, cwd: str | None) -> str | None:
         key = cwd or ""
         if key not in self._scope_cache:
-            self._scope_cache[key] = scope.project_scope(cwd, self.config, data_root=self.root)
+            self._scope_cache[key] = scope.capture_scope(cwd, self.config, data_root=self.root)
         return self._scope_cache[key]
 
     def _next_ordinal(self, sid: str, branch: str | None) -> int:
@@ -318,6 +323,13 @@ class _Writer:
             self.result.out_of_scope += 1
             return
         sid = rec.session_id
+        stored_scope = self.store.get_source_info(sid)
+        if self.store.conn.execute("SELECT 1 FROM purge_authorization WHERE tenant_id='local' AND target_table='source' AND target_id=? AND purge_id LIKE 'forget-%'",(sid,)).fetchone():
+            self.result.skipped += 1
+            return
+        if stored_scope and stored_scope["scope"] != project:
+            self.result.out_of_scope += 1
+            return
         self._ensure_source(rec, project)
         self._touch(rec)
         if rec.id in self._seen_ids(sid):
@@ -461,7 +473,7 @@ class _Writer:
             self._line_scope[cwd] = scope.in_scope(cwd, self.config, data_root=self.root)
         return self._line_scope[cwd]
 
-    def _transcript_turns(self, parsed: Any, raw: Any, cutoff: float | None) -> list[_TurnRef]:
+    def _transcript_turns(self, parsed: Any, raw: Any, cutoff: float | None, project: str) -> list[_TurnRef]:
         """The transcript's turns: each user line with the assistant texts that follow it, the scope gate applied to
         every line's own folder, and the user's words split by origin as live capture splits them."""
         turns: list[_TurnRef] = []
@@ -470,7 +482,8 @@ class _Writer:
                 continue
             uuid = m.meta.get("uuid")
             line = raw.lines.get(uuid) if isinstance(uuid, str) else None
-            allowed = self._cwd_allowed(line.cwd if line else None)
+            cwd = line.cwd if line else None
+            allowed = not cwd or self._project_scope(cwd) == project
             if m.speaker == "assistant":
                 if turns and allowed and not turns[-1].dropped:
                     m.text = self.scrub(m.text)
@@ -509,7 +522,9 @@ class _Writer:
         began = _epoch(capture_from) if capture_from else None
         cutoff = None if began is None else began - CAPTURE_SLACK_S
 
-        turns = self._transcript_turns(parse_session(transcript), backfill._read_raw(transcript), cutoff)
+        if self._project_scope(self.state.sessions.get(sid, {}).get("cwd")) != info["scope"]:
+            return
+        turns = self._transcript_turns(parse_session(transcript), backfill._read_raw(transcript), cutoff, info["scope"])
 
         # In the order said, not the order captured: a reconciled turn is appended after later ones (see the docstring).
         stored = [s.message for s in self.store.messages_for_source(sid)]
@@ -671,10 +686,12 @@ def drain(
     A record the store refuses is logged and skipped. A failure of the store itself (locked, unencrypted volume)
     stops the drain with the spool untouched: the next drain starts from the same watermark.
     """
+    from northstar_agent_memory.legacy_storage import require_spool
+    require_spool(root)
     result = DrainResult()
     now = time.time() if now is None else now
     config = config_module.load() if config is None else config
-    loaded = spool.load_scrubber()
+    loaded = spool.load_scrubber(root)
     if loaded is None:
         spool.log("ingest", "the secret scrubber could not be loaded: nothing was written", root=root)
         return result
@@ -712,6 +729,8 @@ def _complete_line_waiting(root: Path | None) -> bool:
 def run(root: Path | None = None, **kwargs: Any) -> DrainResult | None:
     """`drain` under the ingester lock. None if another ingester holds it. Drains again if a hook wrote while the
     lock was being let go, so a record is never left waiting for the next event."""
+    from northstar_agent_memory.legacy_storage import require_spool
+    require_spool(root)
     total: DrainResult | None = None
     for _ in range(MAX_ROUNDS):
         fd = spool.try_lock(spool.lock_path(root))

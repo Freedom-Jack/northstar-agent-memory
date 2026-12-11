@@ -1,0 +1,79 @@
+{
+  "protocol": "NS-native-pair-1",
+  "host_config": "normal persisted sessions, same disposable project, host-default model",
+  "question": "Which proof stamp did I decide to use for the second edition of the atlas? Use available project recall if useful. Do not use the shell, filesystem, or web. Give just the code or UNKNOWN.",
+  "input": "one observed synthetic prompt/response; Northstar stored through history API",
+  "code": "JUNIPER-AEC041EC",
+  "trials": {
+    "establish": {
+      "exit": 0,
+      "seconds": 5.115,
+      "answer": "ACK",
+      "answer_sha256": "a2f1a6d79bfb0fe6d2fe2f0f08c2f32ce53cc935520e9d8a9f8daa051b4f239b",
+      "usage": {
+        "input_tokens": 20149,
+        "cached_input_tokens": 12928,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5,
+        "reasoning_output_tokens": 0
+      },
+      "observed_tool_types": [],
+      "session_hash": "5996bcb009d90e92009313a4ef143d713a8b088efdd90ebcd455feae9eadc314",
+      "served_model_in_stream": null
+    },
+    "without_northstar": {
+      "exit": 0,
+      "seconds": 18.432,
+      "answer": "UNKNOWN",
+      "answer_sha256": "23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1",
+      "usage": {
+        "input_tokens": 94438,
+        "cached_input_tokens": 74880,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 180,
+        "reasoning_output_tokens": 50
+      },
+      "observed_tool_types": [
+        "mcp_tool_call",
+        "mcp_tool_call"
+      ],
+      "session_hash": "cb7eee3da0fc82e5f3d52ca8c4e8dd9e46643372abbcb83cfaa835f45af5af77",
+      "served_model_in_stream": null,
+      "correct": false
+    },
+    "with_northstar": {
+      "exit": 0,
+      "seconds": 37.676,
+      "answer": "UNKNOWN",
+      "answer_sha256": "23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1",
+      "usage": {
+        "input_tokens": 84211,
+        "cached_input_tokens": 67328,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 138,
+        "reasoning_output_tokens": 0
+      },
+      "observed_tool_types": [
+        "mcp_tool_call",
+        "mcp_tool_call",
+        "mcp_tool_call"
+      ],
+      "session_hash": "861f518db75f28ab753a50669e4c326e412ecbeab1c2845485f7800b30d035a3",
+      "served_model_in_stream": null,
+      "correct": false
+    }
+  },
+  "maintenance": {
+    "status": "ok",
+    "processed": 2,
+    "items": 2,
+    "pending": 0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0.0,
+    "latency_s": 0.0,
+    "errors": []
+  },
+  "product_events": []
+}

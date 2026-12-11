@@ -1,0 +1,16 @@
+{
+  "platform": "Linux-5.15.146.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "version": "0.2.1",
+  "failed_cases_before_fix": 2,
+  "passed_before_fix": 3267,
+  "skipped_before_fix": 14,
+  "initial_error_type": "ZoneInfoNotFoundError",
+  "initial_error_key": "Pacific/Auckland",
+  "os_zone_file_present": false,
+  "installed_tzdata": "2026.6",
+  "converted_samples": [
+    "2026-01-02T01:30:00+13:00",
+    "2026-07-02T00:30:00+12:00"
+  ],
+  "full_regression_after_fix": "linux-021-regression.txt"
+}

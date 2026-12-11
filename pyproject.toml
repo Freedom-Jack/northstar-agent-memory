@@ -1,6 +1,6 @@
 [project]
 name = "northstar-agent-memory"
-version = "0.1.0"
+version = "0.2.2"
 description = "Northstar: a memory and focus layer for the AI you already use"
 readme = "README.md"
 authors = [
@@ -11,6 +11,9 @@ dependencies = [
     "anthropic>=2.3.0",
     "numpy>=2.5.4",
     "openai>=3.41.0",
+    "tzdata",
+    "sqlcipher3==0.6.5; sys_platform == 'win32' or sys_platform == 'linux'",
+    "cryptography>=46; sys_platform == 'linux'",
 ]
 
 [project.scripts]

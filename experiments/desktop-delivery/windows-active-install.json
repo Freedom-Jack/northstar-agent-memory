@@ -1,0 +1,12 @@
+{
+  "time_utc": "2026-12-11T16:48:47.496169+00:00",
+  "wheel_sha256": "f402a1d7384019d1bb88e334e622284cc5be94bbf62ca38c385ede4f447589fd",
+  "registered_project_preserved": true,
+  "authorized_model": "openai",
+  "daily_calls": 24,
+  "scope": "registered project",
+  "sqlcipher": "4.20.0 community",
+  "worker_restarted": true,
+  "worker_status": "ok",
+  "raw_sources_in_receipt": 0
+}

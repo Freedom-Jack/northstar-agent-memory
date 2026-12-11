@@ -1,0 +1,21 @@
+{
+  "wheel_sha256": "f402a1d7384019d1bb88e334e622284cc5be94bbf62ca38c385ede4f447589fd",
+  "dataset_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+  "dev_and_test_split_sha256": "8fd4b297557ce5951b5ddba931fa2dc4ba59e2afd0851eb9832d4b1d608426dd",
+  "driver_sha256": "d26c66c7c711bcbe6b3a2e442b7bd38ac32bfee660c0784c824042db69b300c8",
+  "release": "LongMemEval S cleaned, fixed 202 test IDs",
+  "type": "prospective source-ID retrieval only",
+  "token_budget": 8000,
+  "candidate_tuning_after_this_run": false,
+  "arms": [
+    "product",
+    "bm25_8k",
+    "bm25_equal_turns"
+  ],
+  "query": "explicit pull; local maintenance; no prompt, answer, external model or judge",
+  "primary": "all observable marked turns and micro marked-turn hits for nonabstention cases with >=1 observable mark",
+  "comparators": "BM25 on identical visible rounds; frozen 8000 estimated tokens and separately each product packet's unique turn count",
+  "secondary": "all denominators, per-type outcomes, future exclusions, abstention packet lengths, release estimates, preparation and query times",
+  "limits": "ID overlap does not test semantic sufficiency, answer accuracy, or proper refusal. No tuning to these aggregates; same frozen candidate may later be judged separately.",
+  "frozen_utc": "2026-12-11T17:14:20.867362+00:00"
+}

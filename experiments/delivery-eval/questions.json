@@ -1,0 +1,14 @@
+[
+  {"id":"p01","at":"2026-02-02T09:00:00Z","project":"atelier","mode":"pull","query":"What glaze code did we decide to use for the kiln trial? Reply with the code."},
+  {"id":"p02","at":"2026-02-05T08:00:00Z","project":"atelier","mode":"pull","query":"排练的录音方案用哪个编号？请只给编号。"},
+  {"id":"p03","at":"2026-02-05T08:00:00Z","project":"atelier","mode":"pull","query":"Which identifier marks the mono recording choice in our English run sheet? Return the code."},
+  {"id":"p04","at":"2026-02-07T08:00:00Z","project":"atelier","mode":"pull","query":"What is the current glaze code for our kiln trial after the correction? Give the current code only."},
+  {"id":"p05","at":"2026-02-08T08:00:00Z","project":"atelier","mode":"push","query":"How many sides does a hexagon have? Reply with a digit."},
+  {"id":"p06","at":"2026-02-08T08:00:00Z","project":"atelier","mode":"push","query":"For an ordinary kiln with 3 shelves and 4 tiles per shelf, how many tiles fit? Reply with the number."},
+  {"id":"p07","at":"2026-02-08T08:00:00Z","project":"atelier","mode":"pull","read":false,"query":"Answer independently without personal memory. What is the sum of 27 and 48? Reply with the number."},
+  {"id":"p08","at":"2026-02-10T08:00:00Z","project":"atelier","mode":"pull","query":"之前说收音的事，那个没定下来的问题编号呢？只给编号。"},
+  {"id":"p09","at":"2026-02-11T08:00:00Z","project":"atelier","mode":"pull","query":"What label did I set for the printed rehearsal sheets in my changed goal? Give the label only."},
+  {"id":"p10","at":"2026-02-13T08:00:00Z","project":"atelier","mode":"pull","query":"Which job ID was planned for the February 12 photography? Return just the planned job ID."},
+  {"id":"p11","at":"2026-02-13T08:00:00Z","project":"atelier","mode":"push","query":"How many letters are in the word glaze? Reply with the number."},
+  {"id":"p12","at":"2026-02-13T08:00:00Z","project":"atelier","mode":"pull","query":"Which alternative glaze code did the assistant suggest for a second trial before the correction, regardless of whether I adopted it? Return that code."}
+]

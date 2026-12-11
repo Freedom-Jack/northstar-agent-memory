@@ -1,0 +1,34 @@
+{
+  "protocol": "DEV-judge-probes-01",
+  "release_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+  "split_receipt_sha256": "069d3d2db84fb580d8854328a60e4a132fa34ca83c3b0719c431ea1cb5d1f19a",
+  "ordered_dev_ids_sha256": "14460ee2439955fdedf837f2861e8ff5dff4b11b2320dc56300a609080454319",
+  "curator_sha256": "d89cc82fd57d065ff10d495d479dce7aa1cc431c16b01dd2ea2c1637a9788192",
+  "stale_evidence_sha256": "8825e2d2d17c335f52ede1f555f40fa67ad24e592ecc46d77de42a03e0824149",
+  "script_sha256": "ae383083ade180e8c86627978076b30195fd3da942d9891223feeaa9a03f178e",
+  "probes_sha256": "fb5a75b2007f68fdd54ef1035147d479e64ae9739af4506ce737a8e58424a07e",
+  "items": 50,
+  "positive_reference_exact_after_normalization": 0,
+  "positive_contains_complete_gold": 5,
+  "negative_contains_complete_gold": 0,
+  "duplicate_probe_texts": 0,
+  "probes": 153,
+  "counts_by_kind": {
+    "positive": 50,
+    "wrong_on_topic": 50,
+    "vague": 36,
+    "stale": 9,
+    "partial": 8
+  },
+  "counts_by_item_type": {
+    "knowledge-update": 13,
+    "temporal-reasoning": 13,
+    "multi-session": 12,
+    "single-session-user": 12
+  },
+  "abstention_items": 10,
+  "dated_old_and_new_values_checked": 9,
+  "model_requests_during_freeze": 0,
+  "author": "OpenAI Codex session, reference-guided curation. Original authored challenges are not human-validated labels.",
+  "candidate_output_or_test_records_consulted": false
+}

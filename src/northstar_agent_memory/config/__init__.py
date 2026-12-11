@@ -15,6 +15,12 @@ from typing import Any
 
 from northstar_agent_memory.paths import data_root
 
+# Fixed generated configuration used by the headless harness and fresh-profile enrollment.
+CODEX_BASE_INSTRUCTIONS = (
+    "You are called by a program, not a person. Follow the developer instructions and answer only in the "
+    "requested format.\n"
+)
+
 
 def _merge(base: dict, override: dict) -> dict:
     out = dict(base)

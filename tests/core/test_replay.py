@@ -7,6 +7,7 @@ appends its events. Seeds are fixed. Every fixture is invented.
 from __future__ import annotations
 
 import json
+import os
 import random
 import sqlite3
 
@@ -459,9 +460,13 @@ def stream(seed: int, conn, *, before_purge: int = 150, after_purge: int = 70) -
 def sims(tmp_path_factory):
     """One finished random stream per seed, each in its own memory.db."""
     built = {}
-    for seed in SEEDS:
-        conn = db.open_store("memory", tmp_path_factory.mktemp(f"sim{seed}"))
-        built[seed] = stream(seed, conn)
+    # Module setup runs before the function-scoped isolated_home fixture. Declare the
+    # exemption just while constructing these invented streams in pytest's temporary roots.
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv(db.TEST_MARKER, "1")
+        for seed in SEEDS:
+            conn = db.open_store("memory", tmp_path_factory.mktemp(f"sim{seed}"))
+            built[seed] = stream(seed, conn)
     yield built
     for sim in built.values():
         sim.log.conn.close()
@@ -836,7 +841,7 @@ def test_a_batch_that_removes_a_stance_replays(memory):
 def test_rebuild_reads_a_path_with_characters_a_uri_would_misread(tmp_path):
     from northstar_agent_memory.core.replay import rebuild, scratch_store
 
-    path = tmp_path / "odd #1 ? dir" / "memory.db"
+    path = tmp_path / ("odd #1 %23 dir" if os.name == "nt" else "odd #1 ? dir") / "memory.db"
     path.parent.mkdir()
     conn = scratch_store(path)
     conn.close()

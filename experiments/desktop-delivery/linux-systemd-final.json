@@ -1,0 +1,29 @@
+{
+  "platform": "Linux-5.15.146.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "uid": 1000,
+  "pid1": "systemd",
+  "manager_version": "systemd 255 (255.4-1ubuntu8.19)",
+  "python": "3.14.7",
+  "package_version": "0.2.0",
+  "wheel_hash_from_install_metadata": null,
+  "wheel_sha256": "f402a1d7384019d1bb88e334e622284cc5be94bbf62ca38c385ede4f447589fd",
+  "packaged_modules_compared": 91,
+  "unit_sha256": "2807acccd70800ccff0d10e19d9c954ec4ab66cf34524c7465fc8fa65f70c7d4",
+  "exec_path_override_for_installation": false,
+  "model_calls": 0,
+  "test_mode": false,
+  "checks": {
+    "installed_sources_match_wheel": true,
+    "packaged_fragment_loaded": true,
+    "owner_only_umask": true,
+    "first_pid_is_manager_main_pid": true,
+    "one_pending_source_processed": true,
+    "restart_replaced_main_pid": true,
+    "restart_left_no_backlog": true,
+    "recall_after_restart_cites_source": true,
+    "sqlcipher_database_nonplaintext": true,
+    "service_inactive_after_stop": true,
+    "stop_released_writer_lock": true,
+    "actual_runtime_unit_removed": true
+  }
+}

@@ -31,7 +31,7 @@ from northstar_agent_memory.paths import harness_cwd
 
 
 def py(code: str) -> list[str]:
-    return [sys.executable, "-I", "-c", code]
+    return [sys.executable, "-I", "-X", "utf8", "-c", code]
 
 
 # --- running a program (real, harmless child processes) -----------------------------------------------
@@ -66,6 +66,19 @@ def test_a_timeout_stops_everything_the_program_started(tmp_path):
     with pytest.raises(subprocess.TimeoutExpired):
         real_run_process(py(parent), stdin="", cwd=tmp_path, env=dict(os.environ), timeout_s=3)
     pid = int(pid_file.read_text())
+    if os.name == "nt":
+        import _winapi
+        try:
+            handle = _winapi.OpenProcess(0x00100000, False, pid)  # SYNCHRONIZE: wait only
+        except OSError as err:
+            if err.winerror != 87:  # ERROR_INVALID_PARAMETER: process has already exited
+                raise
+        else:
+            try:
+                assert _winapi.WaitForSingleObject(handle, 10_000) == 0, "grandchild did not exit"
+            finally:
+                _winapi.CloseHandle(handle)
+        return
     for _ in range(100):
         try:
             os.kill(pid, 0)
@@ -194,6 +207,14 @@ def test_the_child_environment_drops_what_it_is_told_and_adds_what_it_is_given(m
     env = child_env(["NORTHSTAR_DROP", "NOT_SET_AT_ALL"], {"NORTHSTAR_ADD": "3"})
     assert "NORTHSTAR_DROP" not in env and env["NORTHSTAR_KEEP"] == "2" and env["NORTHSTAR_ADD"] == "3"
     assert "NORTHSTAR_DROP" in os.environ
+
+
+def test_model_only_child_cannot_inherit_vault_mount_location(monkeypatch):
+    for key in ("NORTHSTAR_VAULT_KEY_FILE", "CREDENTIALS_DIRECTORY"):
+        monkeypatch.setenv(key, "/synthetic/secret")
+        assert key not in child_env([])
+        assert key not in child_env([], {key: "/synthetic/override"})
+        assert os.environ[key] == "/synthetic/secret"
 
 
 @pytest.mark.parametrize(("setting", "expected"), [(None, 600.0), (30, 30.0), ("1.5", 1.5), (0, None), (-1, None)])

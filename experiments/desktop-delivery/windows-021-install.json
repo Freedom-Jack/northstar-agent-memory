@@ -1,0 +1,31 @@
+{
+  "environment": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.7",
+  "northstar": "0.2.1",
+  "synthetic": true,
+  "external_model_calls": 0,
+  "elapsed_s": 9.189,
+  "checks": {
+    "sqlcipher": "4.20.0 community",
+    "capture_to_map_to_source": true,
+    "headless_reader": {
+      "unauthenticated_status": 403,
+      "source_read": true,
+      "correction": true
+    },
+    "correction_visible_in_fresh_process": true,
+    "worker_pause_restart_catchup": true,
+    "live_and_backup_canary_absent": true,
+    "backup_restore_rebuild": {
+      "files": 4,
+      "identical_view": true
+    },
+    "selective_forgetting": true,
+    "full_erasure_preserves_external_backup": true
+  },
+  "per_user_runtime_files_matched": 110,
+  "wheel_sha256": "ec59a2c40c64200e53407b383594b665734a1db05d3e61ca0d049ab68535fed3",
+  "installed_in_fresh_environment": true,
+  "fresh_runtime_files_matched": 110,
+  "per_user_tool_installed": true
+}

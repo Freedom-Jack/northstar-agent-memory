@@ -209,8 +209,9 @@ def test_secrets_are_replaced_before_the_spool_is_written(repo):
 
 def test_without_the_scrubber_a_real_run_writes_nothing_and_says_so_in_the_log(repo, monkeypatch, spawns):
     monkeypatch.setitem(sys.modules, "northstar_agent_memory.capture.secrets", None)
-    monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
-    monkeypatch.delenv("NORTHSTAR_TEST_MODE", raising=False)
+    # Select the normal scrubber policy without invalidating the isolated volume's
+    # independent storage authorization. Exercise the real failed module import.
+    monkeypatch.setattr(spool, "in_test_run", lambda root: False)
     assert run("Stop", event("Stop", repo, last_assistant_message=f"key {FAKE_TOKEN}"), spawn=spawns) == 0
     assert not (paths.data_root() / "spool").exists() and spawns.calls == 0
     assert "scrubber could not be loaded" in spool.log_path().read_text()
@@ -500,7 +501,7 @@ def test_a_text_free_marker_is_spooled_before_the_scrub_and_the_record_names_it(
         return text
 
     real = spool.load_scrubber
-    spool.load_scrubber = lambda: (spy, "secrets")
+    spool.load_scrubber = lambda root: (spy, "secrets")
     try:
         run("UserPromptSubmit", event("UserPromptSubmit", repo, prompt=prompt, permission_mode="default"))
     finally:
@@ -540,7 +541,7 @@ def test_a_scrub_that_never_finishes_leaves_the_marker_and_no_record(repo):
         raise Killed
 
     real = spool.load_scrubber
-    spool.load_scrubber = lambda: (never, "secrets")
+    spool.load_scrubber = lambda root: (never, "secrets")
     try:
         with pytest.raises(Killed):
             hook.capture("UserPromptSubmit", event("UserPromptSubmit", repo, prompt="a long prompt " * 1000), {}, spawn=None)
@@ -559,7 +560,7 @@ STUCK_SCRUB = textwrap.dedent(
         re.match(r"(a+)+$", "a" * 60 + "b")
         return text
 
-    spool.load_scrubber = lambda: (stuck, "secrets")
+    spool.load_scrubber = lambda root: (stuck, "secrets")
     hook.arm_watchdog(0.3)
     code = hook.main(["UserPromptSubmit"], stdin=io.StringIO(sys.argv[1]), env={"NORTHSTAR_CAPTURE_NO_SPAWN": "1"}, spawn=None)
     sys.exit(code + 7)  # reached only if the watchdog did not end the process
@@ -602,6 +603,8 @@ def test_the_watchdog_says_what_the_hook_was_doing(repo, monkeypatch):
 def test_cancelling_the_watchdog_puts_the_signal_handler_back(repo):
     import signal
 
+    if not hasattr(signal, "SIGALRM"):
+        pytest.skip("Unix interval timer; Windows uses the watchdog thread")
     before = signal.getsignal(signal.SIGALRM)
     dog = hook.arm_watchdog(5, lambda code: None)
     dog.cancel()
@@ -671,7 +674,8 @@ def test_the_spools_folders_are_owner_only_parents_included(repo):
     run("Stop", event("Stop", repo, last_assistant_message="x"))
     root = paths.data_root()
     for folder in (root / "spool", root / "spool" / "claude-code", root / "capture"):
-        assert stat.S_IMODE(folder.stat().st_mode) == 0o700, folder
+        if os.name != "nt":  # POSIX mode bits; Windows uses ACLs.
+            assert stat.S_IMODE(folder.stat().st_mode) == 0o700, folder
 
 
 # --- with the ingester ----------------------------------------------------------------------------------------------

@@ -1,0 +1,12 @@
+[Unit]
+Description=Northstar personal memory maintenance
+
+[Service]
+Type=exec
+ExecStart=%h/.local/bin/northstar desk worker
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+
+[Install]
+WantedBy=default.target

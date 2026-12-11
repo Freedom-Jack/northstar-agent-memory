@@ -1,0 +1,12 @@
+[
+  {"id":"a","project":"atelier","time":"2026-02-01T09:00:00Z","role":"user","text":"I decided the kiln trial will use glaze code FIR-27. Our spare tiles are already coated with it."},
+  {"id":"b","project":"atelier","time":"2026-02-02T10:00:00Z","role":"assistant","text":"You could use glaze FIN-18 for a second kiln trial."},
+  {"id":"c","project":"atelier","time":"2026-02-03T14:00:00Z","role":"user","text":"我决定这次排练用单声道录音，录音方案编号为 MX-73。Mono recording is the cue on the English run sheet."},
+  {"id":"d","project":"other","time":"2026-02-04T10:00:00Z","role":"user","text":"I decided our kiln trial for the other studio must use glaze code LEAF-83."},
+  {"id":"e","project":"atelier","time":"2026-02-05T16:00:00Z","role":"user","text":"I prefer using a 19-sided shape when decorating tiles."},
+  {"id":"f","project":"atelier","time":"2026-02-06T10:00:00Z","role":"user","text":"Correction: the kiln trial now uses glaze code FIR-48 instead of FIR-27 because our earlier shipment cracked."},
+  {"id":"g","project":"atelier","time":"2026-02-07T15:00:00Z","role":"user","text":"I plan to photograph the kiln trial on February 12 under job ID PIC-91."},
+  {"id":"h","project":"atelier","time":"2026-02-08T09:00:00Z","role":"user","text":"尚未解决的问题：谁负责排练的收音测试？问题编号为 QA-84。"},
+  {"id":"i","project":"atelier","time":"2026-02-09T18:00:00Z","role":"user","text":"My goal is to deliver a preview for the local choir. The preview must be an audio file, labelled AC-42."},
+  {"id":"j","project":"atelier","time":"2026-02-10T09:00:00Z","role":"user","text":"I've changed the goal: deliver printed rehearsal sheets labelled PJ-67. The audio preview is paused."}
+]

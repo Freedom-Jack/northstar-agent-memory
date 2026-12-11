@@ -24,6 +24,7 @@ import dataclasses
 import hashlib
 import json
 import sqlite3
+from northstar_agent_memory.core import vault
 import threading
 from collections.abc import Callable, Iterator
 from contextlib import closing, contextmanager
@@ -103,6 +104,8 @@ class RecordingPort:
         self.mode = mode
         self.resolver = resolver or (lambda req: req.model or "")
         self.route = route
+        from northstar_agent_memory.legacy_storage import eval_destination
+        eval_destination(self.db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._write_lock = threading.Lock()
         self._key_locks: dict[str, list] = {}  # key -> [lock, threads holding or waiting for it]
@@ -112,7 +115,7 @@ class RecordingPort:
             conn.executescript(_SCHEMA)
 
     def _connect(self) -> sqlite3.Connection:
-        return sqlite3.connect(self.db_path, timeout=30)
+        return vault.connect(self.db_path, timeout=30)
 
     def will_call_live(self, req: ModelRequest) -> bool:
         """Whether `complete` would call the inner port (the budget guard asks before it admits a call)."""
@@ -175,7 +178,7 @@ class RecordingPort:
 
     def _load(self, key: str) -> sqlite3.Row | None:
         with closing(self._connect()) as conn:
-            conn.row_factory = sqlite3.Row
+            conn.row_factory = vault.row_factory(conn)
             return conn.execute("SELECT * FROM recordings WHERE key = ?", (key,)).fetchone()
 
     def _store(

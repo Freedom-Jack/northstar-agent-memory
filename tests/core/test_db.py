@@ -186,7 +186,8 @@ def test_a_second_writer_waits_then_fails_with_busy(store_root):
 
 def volume(**fields):
     """What `diskutil info` says about a volume, as `_volume_info` returns it."""
-    return {"FileVault": False, "Locked": False, "MountPoint": "/Volumes/Plain", **fields}
+    return {"FilesystemType":"apfs", "Encryption":True, "CryptoMigrationOn":False,
+            "FileVault":False, "Locked":False, "MountPoint":"/Volumes/Plain", **fields}
 
 
 @pytest.fixture
@@ -195,6 +196,7 @@ def real_root(monkeypatch, tmp_path):
     monkeypatch.delenv("NORTHSTAR_HOME")
     monkeypatch.delenv(db.TEST_MARKER, raising=False)
     monkeypatch.setattr(sys, "platform", "darwin")
+    monkeypatch.setattr(db, "_darwin_temp", lambda root: tmp_path.resolve() in root.resolve().parents)
     monkeypatch.setattr(db, "_fdesetup_status", lambda: "FileVault is Off.\n")
     monkeypatch.setattr(db, "_volume_info", lambda path: volume())
     return tmp_path
@@ -226,7 +228,7 @@ def test_a_link_inside_a_temporary_folder_does_not_make_a_real_root_temporary(mo
         db.require_encryption()
 
 
-def test_the_test_marker_skips_the_check(monkeypatch, real_root):
+def test_darwin_requires_both_test_marker_and_temporary_path(monkeypatch, real_root):
     with pytest.raises(db.EncryptionRequired):
         db.require_encryption()
     for off in ("", "0"):
@@ -234,13 +236,16 @@ def test_the_test_marker_skips_the_check(monkeypatch, real_root):
         with pytest.raises(db.EncryptionRequired):
             db.require_encryption()
     monkeypatch.setenv(db.TEST_MARKER, "1")
-    db.require_encryption()
+    with pytest.raises(db.EncryptionRequired):
+        db.require_encryption()
+    db.require_encryption(real_root/"synthetic")
 
 
 def test_a_real_root_needs_an_encrypted_volume(monkeypatch, real_root):
     with pytest.raises(db.EncryptionRequired):
         db.require_encryption()
     monkeypatch.setattr(db, "_volume_info", lambda path: volume(FileVault=True, MountPoint="/System/Volumes/Data"))
+    monkeypatch.setattr(db, "_fdesetup_status", lambda: "FileVault is On.\n")
     db.require_encryption()  # FileVault on the boot volume
     monkeypatch.setattr(db, "_volume_info", lambda path: volume(FileVault=True, MountPoint="/Volumes/Vault"))
     db.require_encryption()  # an encrypted disk image mounted for the data root
@@ -291,16 +296,59 @@ def test_encryption_check_failing_to_run_is_a_refusal(monkeypatch, real_root):
         db.require_encryption()
 
 
-def test_encryption_is_left_to_the_platform_adapter_off_macos(monkeypatch, real_root):
+def test_windows_encryption_checks_the_volume_and_rejects_unprotected_storage(monkeypatch, real_root):
     monkeypatch.setattr(sys, "platform", "win32")
-    db.require_encryption()
+    monkeypatch.setattr(db,"windows_efs_tree",lambda root: False)
+    monkeypatch.setattr(db,"windows_volume_protected",lambda root: False)
+    with pytest.raises(db.EncryptionRequired,match="BitLocker"):
+        db.require_encryption(real_root)
+    monkeypatch.setattr(db,"windows_volume_protected",lambda root: True)
+    db.require_encryption(real_root)
 
+
+@pytest.mark.skipif(sys.platform!="win32",reason="Windows encryption enrollment binds NTFS directory and volume identifiers")
+def test_windows_enrollment_rejects_legacy_synthetic_expired_and_restored_stamps(monkeypatch,tmp_path):
+    import json
+    import time
+    from northstar_agent_memory.capture import spool
+
+    path = spool.write_encryption_stamp(tmp_path)
+    synthetic = json.loads(path.read_text())
+    assert synthetic["checked_by"] == "synthetic-test"
+    monkeypatch.delenv("NORTHSTAR_HOME")
+    monkeypatch.delenv(db.TEST_MARKER)
+    assert not spool.encryption_stamp(tmp_path)[0]
+    old = dict(synthetic,checked_by="core.db.require_encryption")
+    path.write_text(json.dumps(old))
+    assert not spool.encryption_stamp(tmp_path)[0]
+
+    monkeypatch.setattr(db,"windows_protection_method",lambda root:"windows-bitlocker-v1")
+    spool.write_encryption_stamp(tmp_path,now=time.time()-90_000)
+    assert not spool.encryption_stamp(tmp_path)[0]
+    spool.write_encryption_stamp(tmp_path)
+    assert spool.encryption_stamp(tmp_path)[0]
+    current = json.loads(path.read_text())
+    path.write_text(json.dumps(dict(current,directory_id=-1)))
+    assert not spool.encryption_stamp(tmp_path)[0]
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="uses the Windows Known Folder API")
+def test_windows_synthetic_storage_requires_both_explicit_intent_and_native_temp(tmp_path, monkeypatch):
+    ordinary = Path(__file__).resolve().parent / "uncreated-profile"
+    monkeypatch.delenv(db.TEST_MARKER)
+    assert not db._is_test_run(tmp_path)
+    monkeypatch.setenv(db.TEST_MARKER, "false")
+    assert not db._is_test_run(tmp_path)
+    monkeypatch.setenv(db.TEST_MARKER, "1")
+    assert db._is_test_run(tmp_path)
+    monkeypatch.setenv("TEMP", str(ordinary.parent))
+    assert not db._is_test_run(ordinary)
 
 def fake_run(outputs):
     """A stand-in for subprocess.run that answers by program name."""
 
     def run(argv, **kwargs):
-        out, code = outputs[argv[0]]
+        out, code = outputs[Path(argv[0]).name]
         return subprocess.CompletedProcess(argv, code, stdout=out, stderr=b"")
 
     return run
@@ -309,21 +357,25 @@ def fake_run(outputs):
 def test_the_volume_is_found_with_df_then_described_by_diskutil(monkeypatch, tmp_path):
     import plistlib
 
-    plist = plistlib.dumps({"FileVault": True, "MountPoint": "/Volumes/Vault", "Locked": False})
+    plist = plistlib.dumps({"DeviceIdentifier":"disk9s1","FilesystemType":"apfs","APFSContainerReference":"disk9",
+                            "FileVault": True, "MountPoint": "/Volumes/Vault", "Locked": False})
+    apfs = plistlib.dumps({"Containers":[{"ContainerReference":"disk9","Volumes":[{"DeviceIdentifier":"disk9s1",
+          "FileVault":True,"Encryption":True,"Locked":False,"CryptoMigrationOn":False}]}]})
     seen = []
 
     def run(argv, **kwargs):
         seen.append(argv)
-        if argv[0] == "df":
+        if argv[0] == "/bin/df":
             return subprocess.CompletedProcess(argv, 0, stdout="Filesystem 512-blocks Used Available Capacity Mounted on\n/dev/disk9s1 10 5 5 50% /Volumes/Vault\n", stderr="")
-        return subprocess.CompletedProcess(argv, 0, stdout=plist, stderr=b"")
+        return subprocess.CompletedProcess(argv, 0, stdout=apfs if argv[1] == "apfs" else plist, stderr=b"")
 
     monkeypatch.setattr(subprocess, "run", run)
     target = tmp_path / "not" / "made" / "yet"  # the data root may not exist yet: its nearest folder is asked
     info = db._volume_info(target)
     assert info["FileVault"] is True and info["MountPoint"] == "/Volumes/Vault"
-    assert seen[0] == ["df", "-P", str(tmp_path)]
-    assert seen[1] == ["diskutil", "info", "-plist", "/dev/disk9s1"]
+    assert seen[0] == ["/bin/df", "-P", str(tmp_path.resolve())]
+    assert seen[1] == ["/usr/sbin/diskutil", "info", "-plist", "/dev/disk9s1"]
+    assert seen[2] == ["/usr/sbin/diskutil", "apfs", "list", "-plist", "disk9"]
 
 
 def test_a_volume_that_cannot_be_found_or_described_is_a_value_error(monkeypatch, tmp_path):
@@ -351,9 +403,20 @@ def test_open_store_on_the_real_root_needs_encryption_and_makes_no_file_without_
     assert not (paths.data_root() / "history.db").exists()
 
 
-def test_an_explicit_root_skips_the_encryption_check(monkeypatch, store_root):
-    monkeypatch.setattr(db, "require_encryption", lambda: (_ for _ in ()).throw(AssertionError("not called")))
-    db.open_store("history", store_root).close()
+def test_explicit_root_applies_the_platform_storage_gate(monkeypatch, store_root):
+    checked = []
+    def refuse(root=None):
+        checked.append(root)
+        raise db.EncryptionRequired("unverified volume")
+    monkeypatch.setattr(db, "require_encryption", refuse)
+    if sys.platform in ("linux","darwin"):
+        with pytest.raises(db.EncryptionRequired, match="unverified"):
+            db.open_store("history", store_root)
+        assert checked == [store_root/"history.db" if sys.platform == "darwin" else store_root]
+        assert not (store_root/"history.db").exists()
+    else:
+        db.open_store("history", store_root).close()
+        assert not checked
 
 
 # --- blobs ----------------------------------------------------------------------------------------------------------

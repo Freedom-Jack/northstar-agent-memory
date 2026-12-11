@@ -1,0 +1,101 @@
+{
+  "scenario": "AC14 live Codex, automatic plan maintenance, human reader and encrypted restore",
+  "started_utc": "2026-12-11T15:57:45.389852+00:00",
+  "version": "0.2.0",
+  "platform": "win32",
+  "script_sha256": "f7f04c6c8f776c17b68dc067c22e1e52b571ff15e75f9981ad9b4c5d23f1ae2f",
+  "data": "synthetic",
+  "consent": "explicit desk init, OpenAI subscription, only this temporary project",
+  "budget": {
+    "normal_codex_turns": 2,
+    "daily_background_focus_and_lookup_attempts": 6,
+    "API_keys_used": false
+  },
+  "checks": {
+    "worker_started_by_capture": true,
+    "two_new_model_threads": true,
+    "answers_delivered": true,
+    "host_recovered_unseen_identifier": true,
+    "real_host_opened_map_and_source": true,
+    "two_distinct_sources_with_completed_model_extraction": true,
+    "authenticated_reader_opened_map_and_original_then_corrected": true,
+    "fresh_process_sees_corrected_decision": true,
+    "within_plan_allowance": true,
+    "worker_stopped": true,
+    "backup_verified": true,
+    "restored_fresh_process_matches_prior_state": true,
+    "original_source_preserved_after_correction": true,
+    "profile_snapshot_restored_canaries_absent_at_rest": true
+  },
+  "sqlcipher": "4.20.0 community",
+  "codex_version": "codex-cli 0.177.0-alpha.2.1",
+  "background_units": [
+    {
+      "source": 1,
+      "model_requested": "gpt-6-luna",
+      "input_tokens": 6327,
+      "output_tokens": 15,
+      "attempts": 1
+    },
+    {
+      "source": 2,
+      "model_requested": "gpt-6-luna",
+      "input_tokens": 6346,
+      "output_tokens": 15,
+      "attempts": 1
+    }
+  ],
+  "host_turns": [
+    {
+      "seconds": 3.38,
+      "usage": {
+        "input_tokens": 13120,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 23,
+        "reasoning_output_tokens": 0
+      },
+      "calls": []
+    },
+    {
+      "seconds": 14.14,
+      "usage": {
+        "input_tokens": 69982,
+        "cached_input_tokens": 50432,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 222,
+        "reasoning_output_tokens": 0
+      },
+      "calls": [
+        {
+          "tool": "overview",
+          "success": true,
+          "status": "completed",
+          "error_code": null
+        },
+        {
+          "tool": "overview",
+          "success": true,
+          "status": "completed",
+          "error_code": null
+        },
+        {
+          "tool": "source",
+          "success": true,
+          "status": "completed",
+          "error_code": null
+        }
+      ]
+    }
+  ],
+  "plan_meter": [
+    {
+      "calls": 2,
+      "inp": 12673,
+      "out": 30
+    }
+  ],
+  "backup_files": 5,
+  "elapsed_seconds": 72.33,
+  "passed": true
+}

@@ -1,0 +1,9 @@
+{
+  "version": "0.2.2",
+  "wheel_sha256": "c6c34a1006f8dbc13821c946808e18ccafe9ee8dc5ae1c785ea042cd2c739089",
+  "real_project_start_menu_launch": true,
+  "stable_interpreter": true,
+  "new_loopback_shell_http": 200,
+  "account_content_queried": false,
+  "model_calls": 0
+}

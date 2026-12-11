@@ -1,0 +1,205 @@
+{
+  "version": "0.2.2",
+  "wheel_sha256": "c6c34a1006f8dbc13821c946808e18ccafe9ee8dc5ae1c785ea042cd2c739089",
+  "runtime_files_matched": 110,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "time_utc": "2026-12-11T17:54:16.996572+00:00",
+  "synthetic_only": true,
+  "driver_sha256": "52455f1fc11cc825a4a59bde3453a37e143245a65a02a451e88adacbdd75738d",
+  "protocol_sha256": "5e37d119f868b6e670476cb712cb488cffde9bed7fdd5091f856650501a4e0ba",
+  "external_model_calls": 0,
+  "controlled_utc_dates": true,
+  "checks": {
+    "current_confirmed_heading": {
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    "current_both_link_endpoints": {
+      "actual": [
+        1,
+        1
+      ],
+      "expected": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "current_click_source_shows_correct_text": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "current_source_edit_enabled": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "current_pending_actions_enabled": {
+      "actual": [
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true
+      ],
+      "passed": true
+    },
+    "before_creation_relation_absent": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "before_creation_pending_absent": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "before_creation_future_endpoint_absent": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "precreation_browser_no_reason_or_write_actions_1100px": {
+      "actual": [
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "precreation_browser_no_reason_or_write_actions_600px": {
+      "actual": [
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "passed": true
+    },
+    "before_confirmation_not_formal": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "before_confirmation_pending_only": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "dated_review_has_no_mutation_buttons": {
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    "after_confirmation_historical_heading": {
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    "after_confirmation_correct_both_link_endpoints": {
+      "actual": [
+        1,
+        1
+      ],
+      "expected": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    "after_confirmation_relation_api": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "after_confirmation_no_longer_pending": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "historical_source_authentic": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "historical_source_mutation_controls_absent": {
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    "before_dismissal_pending": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "after_dismissal_no_pending": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "after_dismissal_never_formal": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "scope_excludes_hidden_endpoint_current": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "scope_excludes_hidden_endpoint_2024-01-03": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "return_to_current_restores_confirmed_and_review": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "stale_live_response_cannot_override_dated_map": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "dated_decide_HTTP_refused": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "dated_decide_did_not_change_current_state": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "dated_correction_HTTP_refused": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "dated_correction_did_not_change_current_state": {
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    "browser_uncaught_errors": {
+      "actual": [],
+      "expected": [],
+      "passed": true
+    }
+  },
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.61"
+  },
+  "passed": 31,
+  "total": 31
+}

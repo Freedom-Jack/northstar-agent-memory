@@ -1,0 +1,11 @@
+{
+  "version": "0.2.2",
+  "runtime": "win32",
+  "gate": {
+    "unmarked_temp_exempt": false,
+    "marked_temp_exempt": true,
+    "marked_non_temp_exempt": false,
+    "nonstandard_marker_exempt": false
+  },
+  "passed": true
+}

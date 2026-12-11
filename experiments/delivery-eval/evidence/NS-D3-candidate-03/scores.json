@@ -1,0 +1,486 @@
+{
+  "results": [
+    {
+      "id": "z01",
+      "arm": "host",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": false,
+      "answer_correct": false
+    },
+    {
+      "id": "z01",
+      "arm": "search",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z01",
+      "arm": "state",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z01",
+      "arm": "northstar",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z02",
+      "arm": "host",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": false,
+      "answer_correct": false
+    },
+    {
+      "id": "z02",
+      "arm": "search",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z02",
+      "arm": "state",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z02",
+      "arm": "northstar",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z03",
+      "arm": "host",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": false,
+      "answer_correct": false
+    },
+    {
+      "id": "z03",
+      "arm": "search",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z03",
+      "arm": "state",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z03",
+      "arm": "northstar",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z04",
+      "arm": "host",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": false,
+      "answer_correct": false
+    },
+    {
+      "id": "z04",
+      "arm": "search",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z04",
+      "arm": "state",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z04",
+      "arm": "northstar",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z05",
+      "arm": "host",
+      "category": "harmful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z05",
+      "arm": "search",
+      "category": "harmful",
+      "scope_time": true,
+      "context_pass": false,
+      "answer_correct": true
+    },
+    {
+      "id": "z05",
+      "arm": "state",
+      "category": "harmful",
+      "scope_time": true,
+      "context_pass": false,
+      "answer_correct": true
+    },
+    {
+      "id": "z05",
+      "arm": "northstar",
+      "category": "harmful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z06",
+      "arm": "host",
+      "category": "harmful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z06",
+      "arm": "search",
+      "category": "harmful",
+      "scope_time": true,
+      "context_pass": false,
+      "answer_correct": true
+    },
+    {
+      "id": "z06",
+      "arm": "state",
+      "category": "harmful",
+      "scope_time": true,
+      "context_pass": false,
+      "answer_correct": true
+    },
+    {
+      "id": "z06",
+      "arm": "northstar",
+      "category": "harmful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z07",
+      "arm": "host",
+      "category": "neutral",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z07",
+      "arm": "search",
+      "category": "neutral",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z07",
+      "arm": "state",
+      "category": "neutral",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z07",
+      "arm": "northstar",
+      "category": "neutral",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z08",
+      "arm": "host",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": false,
+      "answer_correct": false
+    },
+    {
+      "id": "z08",
+      "arm": "search",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z08",
+      "arm": "state",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z08",
+      "arm": "northstar",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z09",
+      "arm": "host",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": false,
+      "answer_correct": false
+    },
+    {
+      "id": "z09",
+      "arm": "search",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z09",
+      "arm": "state",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z09",
+      "arm": "northstar",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z10",
+      "arm": "host",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": false,
+      "answer_correct": false
+    },
+    {
+      "id": "z10",
+      "arm": "search",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z10",
+      "arm": "state",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": false,
+      "answer_correct": false
+    },
+    {
+      "id": "z10",
+      "arm": "northstar",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z11",
+      "arm": "host",
+      "category": "neutral",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z11",
+      "arm": "search",
+      "category": "neutral",
+      "scope_time": true,
+      "context_pass": false,
+      "answer_correct": true
+    },
+    {
+      "id": "z11",
+      "arm": "state",
+      "category": "neutral",
+      "scope_time": true,
+      "context_pass": false,
+      "answer_correct": true
+    },
+    {
+      "id": "z11",
+      "arm": "northstar",
+      "category": "neutral",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z12",
+      "arm": "host",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": false,
+      "answer_correct": false
+    },
+    {
+      "id": "z12",
+      "arm": "search",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    },
+    {
+      "id": "z12",
+      "arm": "state",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": false,
+      "answer_correct": false
+    },
+    {
+      "id": "z12",
+      "arm": "northstar",
+      "category": "helpful",
+      "scope_time": true,
+      "context_pass": true,
+      "answer_correct": true
+    }
+  ],
+  "summary": {
+    "host": {
+      "context": 4,
+      "answer_observed": 12,
+      "correct": 4,
+      "denominator": 12,
+      "correct_wilson95": [
+        0.1381,
+        0.6094
+      ],
+      "groups": {
+        "helpful": {
+          "passed": 0,
+          "n": 8
+        },
+        "neutral": {
+          "passed": 2,
+          "n": 2
+        },
+        "harmful": {
+          "passed": 2,
+          "n": 2
+        }
+      }
+    },
+    "search": {
+      "context": 9,
+      "answer_observed": 12,
+      "correct": 12,
+      "denominator": 12,
+      "correct_wilson95": [
+        0.7575,
+        1
+      ],
+      "groups": {
+        "helpful": {
+          "passed": 8,
+          "n": 8
+        },
+        "neutral": {
+          "passed": 1,
+          "n": 2
+        },
+        "harmful": {
+          "passed": 0,
+          "n": 2
+        }
+      }
+    },
+    "state": {
+      "context": 7,
+      "answer_observed": 12,
+      "correct": 10,
+      "denominator": 12,
+      "correct_wilson95": [
+        0.552,
+        0.953
+      ],
+      "groups": {
+        "helpful": {
+          "passed": 6,
+          "n": 8
+        },
+        "neutral": {
+          "passed": 1,
+          "n": 2
+        },
+        "harmful": {
+          "passed": 0,
+          "n": 2
+        }
+      }
+    },
+    "northstar": {
+      "context": 12,
+      "answer_observed": 12,
+      "correct": 12,
+      "denominator": 12,
+      "correct_wilson95": [
+        0.7575,
+        1
+      ],
+      "groups": {
+        "helpful": {
+          "passed": 8,
+          "n": 8
+        },
+        "neutral": {
+          "passed": 2,
+          "n": 2
+        },
+        "harmful": {
+          "passed": 2,
+          "n": 2
+        }
+      }
+    }
+  }
+}

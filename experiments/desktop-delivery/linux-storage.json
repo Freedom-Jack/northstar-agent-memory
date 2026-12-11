@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-11",
+  "environment": {
+    "distribution": "Ubuntu 24.04",
+    "kernel": "5.15.146.1-microsoft-standard-WSL2",
+    "architecture": "x86_64",
+    "glibc": "2.39",
+    "python": "3.14.7",
+    "sqlcipher": "4.20.0",
+    "cryptography": "51.0.1",
+    "cryptsetup_package": "2:2.7.0-1ubuntu4.2"
+  },
+  "vault": {
+    "uid": 1000,
+    "command": "python -m pytest -q tests/core/test_linux_vault.py",
+    "passed": 15,
+    "elapsed_seconds": 9.39,
+    "synthetic_exemption_for_production_journey": false,
+    "fresh_cli_after_original_erasure_and_key_remount": true,
+    "restored_source_id_and_verbatim_text": true,
+    "missing_or_wrong_external_key_rejected": true,
+    "backup_file_scan_no_clear_key_or_synthetic_source_marker": true
+  },
+  "luks": {
+    "command": "python -I experiments/desktop-delivery/linux_luks_probe.py",
+    "ephemeral_backing_bytes": 67108864,
+    "loop_backing_inode_matched": true,
+    "luks2_mounted": true,
+    "root_volume_gate": true,
+    "project_registration_reopened": true,
+    "adjacent_plain_storage_rejected": true,
+    "uid_1000_gate": false
+  }
+}

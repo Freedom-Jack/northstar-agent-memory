@@ -36,6 +36,7 @@ from northstar_agent_memory.capture import ingest as capture_ingest
 from northstar_agent_memory.capture import install as capture_install
 from northstar_agent_memory.capture import scope, spool
 from northstar_agent_memory.core import db as core_db
+from northstar_agent_memory.core import vault
 from northstar_agent_memory.core.history import SQLiteHistoryStore
 from northstar_agent_memory.eval import longmemeval as lme
 from northstar_agent_memory.eval import normal_use, report, runner
@@ -88,7 +89,7 @@ def add_allow_repo_path(parser: argparse.ArgumentParser) -> None:
 def filevault_status() -> str:
     """The first line of `fdesetup status`, or why it could not be read."""
     try:
-        proc = subprocess.run(["fdesetup", "status"], capture_output=True, text=True, timeout=10, check=False)
+        proc = subprocess.run(["/usr/bin/fdesetup", "status"], capture_output=True, text=True, timeout=10, check=True)
     except (OSError, subprocess.SubprocessError):
         return "unknown (fdesetup is not available)"
     lines = (proc.stdout or proc.stderr).strip().splitlines()
@@ -97,12 +98,42 @@ def filevault_status() -> str:
 
 def encryption_at_rest() -> tuple[bool, str]:
     """Whether the data folder is encrypted at rest, as real capture needs it (PL-3, MEMORY-ARCHITECTURE §3.1)."""
+    if sys.platform == "linux":
+        root = data_root()
+        try:
+            if vault.enrolled(root):
+                return True, f"Linux mounted secret + SQLCipher {vault.verify(root)}; protected stores and snapshots"
+            if core_db._is_test_run(root):
+                return False, "isolated synthetic profile; Linux filesystem protection was not measured"
+            core_db.require_encryption(root)
+            return True, "verified directly mounted LUKS filesystem"
+        except (core_db.EncryptionRequired, vault.VaultError, OSError) as error:
+            return False, str(error)
+    if sys.platform == "win32":
+        root = data_root()
+        try:
+            if vault.enrolled(root):
+                return True, f"Windows current-user DPAPI + SQLCipher {vault.verify(root)}; protected stores and snapshots"
+        except (vault.VaultError,OSError) as error:
+            return False, str(error)
+        if core_db._is_test_run(root):
+            return False, "synthetic test profile; BitLocker was not measured"
+        if spool.encryption_stamp(root)[0]:
+            return True, "Windows volume enrollment matches this profile"
+        try:
+            method = core_db.windows_protection_method(root)
+        except core_db.EncryptionRequired as err:
+            return False, str(err)
+        return True, "verified " + ("EFS directory tree" if method=="windows-efs-v1" else "BitLocker volume")
     if sys.platform != "darwin":
         return False, "not checked: this check reads FileVault, which is macOS only"
-    status = filevault_status()
-    if "FileVault is On" in status:
-        return True, status
-    return False, f"{status}; real capture stays off until FileVault is on"
+    root = data_root()
+    if core_db._is_test_run(root):
+        return False, "isolated synthetic profile; macOS volume protection was not measured"
+    try:
+        return True, core_db.macos_protection_method(root)
+    except core_db.EncryptionRequired as err:
+        return False, str(err)
 
 
 def _bytes(n: int) -> str:
@@ -124,12 +155,12 @@ def store_report(root: Path) -> list[dict]:
         if entry["present"]:
             entry["size"] = sum(p.stat().st_size for p in (path, path.with_name(path.name + "-wal")) if p.exists())
             try:
-                conn = sqlite3.connect(f"file:{quote(path.resolve().as_posix())}?mode=ro", uri=True)
+                conn = vault.connect(path,root=root,read_only=True)
                 try:
                     entry["version"] = core_db.current_version(conn, name)
                 finally:
                     conn.close()
-            except sqlite3.Error as err:
+            except (sqlite3.Error,vault.VaultError,core_db.EncryptionRequired) as err:
                 entry["error"] = str(err)
         report.append(entry)
     return report
@@ -155,7 +186,7 @@ def print_stores() -> None:
     for entry in store_report(data_root()):
         print(store_line(entry))
     satisfied, detail = encryption_at_rest()
-    enforced = "" if not os.environ.get("NORTHSTAR_HOME") else "; not enforced while NORTHSTAR_HOME is set"
+    enforced = "; synthetic test exemption" if core_db._is_test_run(data_root()) else ""
     print(f"  encryption at rest: {'satisfied' if satisfied else 'NOT satisfied'} ({detail}){enforced}")
 
 
@@ -192,7 +223,7 @@ def _codex_login_line() -> str:
     if login.file_found is None:
         return "auth.json could not be read"
     if not login.file_found:
-        return f"no auth.json (not signed in, or the login is in the keychain); {CODEX_SIGN_IN_ACTION}"
+        return f"no auth.json; use `codex login status` to check the active credential store. To sign in, {CODEX_SIGN_IN_ACTION}"
     return f"auth_mode {login.mode}" if login.mode else "auth.json holds no auth_mode"
 
 
@@ -222,7 +253,8 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     print(f"data root: {data_root()}  ({'exists' if data_root().exists() else 'not created yet'})")
     settings = northstar_config.settings_path()
     print(f"settings file: {settings}  ({'present' if settings.exists() else 'absent: defaults only'})")
-    print(f"FileVault: {filevault_status()}")
+    if sys.platform == "darwin":
+        print(f"FileVault: {filevault_status()}")
     print_stores()
     print_capture(config, full=False)
     try:
@@ -386,11 +418,11 @@ def load_items(dataset: str, split: str) -> list[QAItem]:
 
 
 def parse_systems(text: str) -> list[str]:
-    by_lower = {s.lower(): s for s in runner.SYSTEMS}  # "b3" and "B3" are one system; "none" stays lower case
+    by_lower = {s.lower(): s for s in runner.AVAILABLE_SYSTEMS}
     names = [by_lower.get(s.strip().lower(), s.strip()) for s in text.split(",") if s.strip()]
-    bad = [n for n in names if n not in runner.SYSTEMS]
+    bad = [n for n in names if n not in runner.AVAILABLE_SYSTEMS]
     if bad or not names:
-        raise CliError(f"systems must be some of {', '.join(runner.SYSTEMS)}; got {text!r}")
+        raise CliError(f"systems must be some of {', '.join(runner.AVAILABLE_SYSTEMS)}; got {text!r}")
     return list(dict.fromkeys(names))
 
 
@@ -612,7 +644,7 @@ def history_report(root: Path) -> dict | None:
     if not path.exists():
         return None
     try:
-        conn = sqlite3.connect(f"file:{quote(path.resolve().as_posix())}?mode=ro", uri=True)
+        conn = vault.connect(path,root=root,read_only=True)
         try:
             rows = conn.execute(
                 "SELECT s.app, COUNT(DISTINCT s.id), COUNT(m.id) FROM source s LEFT JOIN message m ON m.source_id = s.id GROUP BY s.app"
@@ -620,7 +652,7 @@ def history_report(root: Path) -> dict | None:
             newest = conn.execute("SELECT MAX(occurred_at) FROM message").fetchone()[0]
         finally:
             conn.close()
-    except sqlite3.Error:
+    except (sqlite3.Error,vault.VaultError):
         return None
     return {"apps": {app or "unknown": (sources, messages) for app, sources, messages in rows}, "newest": newest}
 
@@ -732,7 +764,37 @@ def _print_plan(plan, dry_run: bool) -> None:
         print(line)
 
 
+def cmd_capture_enroll(args: argparse.Namespace) -> int:
+    root = data_root()
+    try:
+        create_key = getattr(args,"create_key",False)
+        if create_key and not getattr(args,"vault",False):
+            raise ValueError("--create-key requires --vault")
+        if getattr(args,"vault",False):
+            version = vault.enroll(root, create_key=create_key)
+            provider = "Linux mounted secret" if sys.platform == "linux" else "Windows current-user DPAPI"
+            print(f"Vault verified for {root} using SQLCipher {version} and {provider}.")
+            return 0
+        if args.efs:
+            from .core.enrollment import enroll_efs
+            count = enroll_efs(root)
+            print(f"Windows EFS verified {count} profile objects. Keep a password-protected EFS certificate backup using cipher /x.")
+        if sys.platform != "win32" or core_db._is_test_run(root):
+            capture_install.check_encryption(root)
+        print(f"Volume enrollment saved for {root}: {spool.write_encryption_stamp(root)}")
+    except (core_db.EncryptionRequired, capture_install.InstallError, ValueError, OSError, sqlite3.Error) as err:
+        raise CliError(str(err)) from err
+    return 0
+
+
 def cmd_capture_install(args: argparse.Namespace) -> int:
+    from .legacy_storage import require_spool
+    try:
+        require_spool(data_root())
+    except core_db.EncryptionRequired as exc:
+        raise CliError(f"capture is not installed, because the data folder is not known to be encrypted at rest: {exc}") from exc
+    except ValueError as exc:
+        raise CliError(str(exc)) from exc
     config = northstar_config.load()
     kind = "settings" if args.settings else "plugin"
     try:
@@ -794,7 +856,7 @@ def cmd_capture_ingest(args: argparse.Namespace) -> int:
         return 0
     try:
         result = capture_ingest.run()
-    except core_db.EncryptionRequired as err:
+    except (core_db.EncryptionRequired, ValueError) as err:
         raise CliError(str(err)) from err
     if result is None:
         print("another ingester is running now; nothing done")
@@ -816,6 +878,7 @@ class _DryRunStore:
 
     def __init__(self, store: SQLiteHistoryStore) -> None:
         self._store = store
+        self.root = data_root()  # use this profile's capture controls even when rows use a disposable database
 
     def __getattr__(self, name: str):
         return getattr(self._store, name)
@@ -829,7 +892,8 @@ def backfill_dry_run(folder: Path, config: dict, progress):
     """Count what `backfill` would do. With a history.db, its rows are read inside a transaction that is rolled back;
     without one, a scratch store in a folder under the data root is used and removed (no row is ever committed)."""
     with ExitStack() as stack:
-        if core_db.store_path("history", data_root()).exists():
+        from .core import vault
+        if core_db.store_path("history", data_root()).exists() or vault.enrolled(data_root()):
             store = stack.enter_context(SQLiteHistoryStore())
         else:
             scratch = spool.capture_dir(data_root())
@@ -860,7 +924,11 @@ def cmd_capture_backfill(args: argparse.Namespace) -> int:
             backfill_dry_run(folder, config, lambda line: print(line.replace(" written", " would be written")))
         else:
             with SQLiteHistoryStore() as store:
-                capture_backfill.backfill(folder, store, config=config, progress=print)
+                report = capture_backfill.backfill(folder, store, config=config, progress=print)
+            if report.updated_scopes and (data_root()/"profile.db").is_file():
+                from . import policy, product
+                for project in {p["id"] for p in policy.projects(data_root())} & report.updated_scopes:
+                    product.notify_capture(data_root(),project)
     except core_db.EncryptionRequired as err:
         raise CliError(str(err)) from err
     return 0
@@ -872,6 +940,10 @@ def cmd_capture_backfill(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="northstar", description="Northstar: a memory and focus layer for the AI you already use.")
     top = parser.add_subparsers(dest="command", required=True)
+    from .runtime_cli import add_parser as add_desk
+    from .connectors.cli import add_parser as add_connectors
+    add_desk(top)
+    add_connectors(top)
 
     top.add_parser("doctor", help="show the data root, the six stores and encryption at rest, the route, the harness programs and logins, key status, cost caps and configured models").set_defaults(func=cmd_doctor)
 
@@ -882,6 +954,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     cap = top.add_parser("capture", help="capture for Claude Code: status, hooks install and removal, backfill, ingest").add_subparsers(dest="capture_command", required=True)
     cap.add_parser("status", help="personal folders, hooks, the spool, the ingester, what history.db holds and the capture log's last error (reads only)").set_defaults(func=cmd_capture_status)
+    enrollment = cap.add_parser("enroll", help="verify protection of this profile and authorize local capture")
+    protection = enrollment.add_mutually_exclusive_group()
+    protection.add_argument("--efs",action="store_true",help="apply Windows EFS only to an empty or freshly initialized private Northstar profile")
+    protection.add_argument("--vault",action="store_true",help="encrypt fresh Northstar databases and snapshots using Windows DPAPI or a Linux NORTHSTAR_VAULT_KEY_FILE")
+    enrollment.add_argument("--create-key",action="store_true",help="on Linux, create a new 0400 recovery key under the user's XDG config directory with --vault")
+    enrollment.set_defaults(func=cmd_capture_enroll)
     ci = cap.add_parser("install", help="put the capture hooks into a settings file or a plugin folder you name (never a default path)")
     where = ci.add_mutually_exclusive_group(required=True)
     where.add_argument("--settings", metavar="PATH", help="merge the hooks into this settings.json (a timestamped backup is kept beside it)")
@@ -908,7 +986,7 @@ def build_parser() -> argparse.ArgumentParser:
     run = ev.add_parser("run", help="answer and judge a dataset with the baselines")
     run.add_argument("--dataset", choices=["lme", "pilot"], required=True)
     run.add_argument("--split", choices=["dev", "test"], default="dev")
-    run.add_argument("--systems", default=",".join(runner.SYSTEMS), help="comma-separated, from none, B0..B4")
+    run.add_argument("--systems", default=",".join(runner.SYSTEMS), help="comma-separated: none, B0..B4, state, northstar")
     run.add_argument("--answerer-family", choices=FAMILY_CHOICES, required=True)
     run.add_argument("--judge-family", choices=FAMILY_CHOICES, required=True)
     run.add_argument("--limit", type=int, help="use only N items, spread over the question types")
@@ -951,8 +1029,20 @@ def build_parser() -> argparse.ArgumentParser:
 def run(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        if args.command == "eval":
+            from .legacy_storage import eval_destination
+            try:
+                eval_destination(eval_root())
+                for name in ("out", "run_id"):
+                    value = getattr(args, name, None)
+                    if value:
+                        eval_destination(Path(value) if name == "out" else runs_dir(value))
+                if getattr(args, "eval_command", "") == "report":
+                    eval_destination(Path(args.run) if Path(args.run).is_dir() else runs_dir(args.run))
+            except (ValueError,OSError,RuntimeError) as exc:
+                raise CliError(str(exc)) from exc
         return args.func(args)
-    except CliError as err:
+    except (CliError,core_db.EncryptionRequired) as err:
         print(f"error: {err}", file=sys.stderr)
         return 1
 
