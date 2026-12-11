@@ -4,7 +4,7 @@ Northstar is a personal memory and focus layer for the AI you already use: Claud
 
 It captures what you and your AIs say. It keeps your knowledge as structured, attributed, evolving memory. It gives new chats the facts they lack. It helps long sessions stay on your goal. It shows you an overview of your ideas. AI does all of the maintenance.
 
-**Status: early build.** The design is settled and three of eight build steps are done. Nothing is installed into your AI tools yet, and the memory itself is not built. See [Status](#status).
+**Status: early build.** The design is settled and three of eight build steps are done. Only capture is installed so far (in the author's Claude Code), and the memory itself is not built. See [Status](#status).
 
 **The goal is defined in [`docs/GOAL.md`](docs/GOAL.md). That file overrides every other document here.**
 
@@ -201,6 +201,7 @@ This repository is public and holds no personal data.
 | [`docs/design/revision-2026-10-23/MEMORY-ARCHITECTURE.md`](docs/design/revision-2026-10-23/MEMORY-ARCHITECTURE.md) | The data structures and algorithms behind it (approved as written) |
 | [`docs/EXPLORATION.md`](docs/EXPLORATION.md) | Where the exploration stands, the Stage 0 record, and aggregated probe findings |
 | [`docs/PROTOTYPE.md`](docs/PROTOTYPE.md) | How to use what is built, in detail |
+| [`docs/STORYLINE.md`](docs/STORYLINE.md) | How the project got here: each phase, the owner's feedback on it, what changed, and the choices for the next step |
 | [`docs/research/`](docs/research/) | Research notes, rounds 1 to 6 |
 | [`docs/design/`](docs/design/README.md) | The earlier proposal of 2026-10-09, kept as a component library |
 | [`docs/archive/`](docs/archive/) | Rejected work, kept for the record only |
