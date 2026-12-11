@@ -68,13 +68,6 @@ jobs:
       - name: Verify packaged installation and journey
         shell: bash
         run: uv run --frozen python -I dist/unpacked/Northstar-*/verify_release.py --install --output desktop-evidence.json
-      - name: Native macOS encrypted storage and LaunchServices map
-        if: "!cancelled() && runner.os == 'macOS' && steps.extract.outcome == 'success'"
-        shell: bash
-        run: |
-          uv run --no-project --python 3.14 --with playwright playwright install chromium
-          bundle=(dist/unpacked/Northstar-*)
-          uv run --no-project --python 3.14 --with playwright python -I "${bundle[0]}/macos_journey.py" --bundle "${bundle[0]}" --output macos-native-evidence.json
       - name: Run the full regression suite independently of the package journeys
         if: "!cancelled()"
         run: uv run --frozen pytest -q --junitxml=regression-results.xml
@@ -85,4 +78,26 @@ jobs:
           path: |
             desktop-evidence.json
             regression-results.xml
-            macos-native-evidence.json
+
+  macos-native:
+    needs: candidate
+    runs-on: macos-latest
+    steps:
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: desktop-candidate
+          path: dist
+      - name: Verify encrypted APFS and LaunchServices against the same package
+        shell: bash
+        run: |
+          uv run --no-project --python 3.14 python -m zipfile -e dist/release.zip dist/unpacked
+          uv run --no-project --python 3.14 --with playwright playwright install chromium
+          bundle=(dist/unpacked/Northstar-*)
+          uv run --no-project --python 3.14 --with playwright python -I "${bundle[0]}/macos_journey.py" --bundle "${bundle[0]}" --output macos-native-evidence.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acceptance-macos-native
+          path: macos-native-evidence.json
+          if-no-files-found: error
