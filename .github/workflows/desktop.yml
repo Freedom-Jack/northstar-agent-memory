@@ -1,0 +1,84 @@
+name: Desktop acceptance
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      expected_wheel_sha256:
+        description: Optional SHA-256 of the wheel to qualify
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --python 3.14
+      - run: uv build --wheel
+      - run: uv export --locked --no-dev --no-emit-project --no-hashes -o requirements-release.txt
+      - name: Package a single candidate for all three operating systems
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_wheel_sha256 }}
+        run: |
+          uv run --frozen python -I experiments/desktop-delivery/package_release.py dist/*.whl requirements-release.txt dist/release.zip
+          if [ -n "$EXPECTED_SHA" ]; then
+            actual=$(sha256sum dist/*.whl | cut -d ' ' -f 1)
+            test "$actual" = "$EXPECTED_SHA"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-candidate
+          path: dist/release.zip
+          if-no-files-found: error
+
+  desktop:
+    needs: candidate
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: desktop-candidate
+          path: dist
+      - run: uv sync --locked --python 3.14
+      - name: Use OS temporary storage for explicitly synthetic macOS regressions
+        if: runner.os == 'macOS'
+        run: echo "TMPDIR=/private/tmp" >> "$GITHUB_ENV"
+      - name: Use the current Windows user's private temp directory for synthetic tests
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $temp = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Temp'
+          New-Item -ItemType Directory -Force -Path $temp | Out-Null
+          "TEMP=$temp", "TMP=$temp" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - run: uv run --frozen pytest -q --junitxml=regression-results.xml
+      - name: Verify packaged installation and journey
+        shell: bash
+        run: |
+          uv run --frozen python -m zipfile -e dist/release.zip dist/unpacked
+          uv run --frozen python -I dist/unpacked/Northstar-*/verify_release.py --install --output desktop-evidence.json
+      - name: Native macOS encrypted storage and LaunchServices map
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          uv run --no-project --python 3.14 --with playwright playwright install chromium
+          bundle=(dist/unpacked/Northstar-*)
+          uv run --no-project --python 3.14 --with playwright python -I "${bundle[0]}/macos_journey.py" --bundle "${bundle[0]}" --output macos-native-evidence.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acceptance-${{ matrix.os }}
+          path: |
+            desktop-evidence.json
+            regression-results.xml
+            macos-native-evidence.json
