@@ -1,0 +1,160 @@
+area,runner,revision,host,arm,metric,numerator,denominator,status,notes
+actions,trace/advance.py --wire,06,codex,original/work,signal_available,0,1,blocked,signal=read_off; actions=0; status=quiet
+actions,trace/advance.py --wire,06,codex,original/practice,signal_available,0,1,blocked,signal=read_off; actions=0; status=quiet
+actions,trace/advance.py --wire,06,claude-code,original/work,signal_available,0,1,blocked,signal=read_off; actions=0; status=quiet
+actions,trace/advance.py --wire,06,claude-code,original/practice,signal_available,0,1,blocked,signal=read_off; actions=0; status=quiet
+actions,continuity/catalog.py --wire,06,codex,partial,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0
+actions,continuity/catalog.py --wire,06,codex,repair,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0; owner_rerun=complete created=4 reused=0
+actions,continuity/catalog.py --wire,06,codex,only,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0
+actions,continuity/catalog.py --wire,06,codex,release,listener_signal_available,0,3,blocked,signals=read_off/read_off/read_off; listener_actions=0
+actions,continuity/catalog.py --wire,06,codex,narrow,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0
+actions,continuity/catalog.py --wire,06,codex,decline,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0
+actions,continuity/catalog.py --wire,06,claude-code,partial,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0
+actions,continuity/catalog.py --wire,06,claude-code,repair,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0; owner_rerun=complete created=4 reused=0
+actions,continuity/catalog.py --wire,06,claude-code,only,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0
+actions,continuity/catalog.py --wire,06,claude-code,release,listener_signal_available,0,3,blocked,signals=read_off/read_off/read_off; listener_actions=0
+actions,continuity/catalog.py --wire,06,claude-code,narrow,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0
+actions,continuity/catalog.py --wire,06,claude-code,decline,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0
+compare,continuity/turns.py,06,both,frozen-12,passed,0,12,blocked,stable=True; project_next read_off on macOS
+compare,continuity/turns.py,06,both,frozen-12,plan,12,12,measured,stable=True
+compare,continuity/turns.py,06,both,frozen-12,signal_ok,0,12,blocked,stable=True; project_next read_off on macOS
+compare,continuity/turns.py,06,both,frozen-12,beyond_scope,0,12,measured,stable=True
+compare,continuity/turns.py,06,both,frozen-12,delivered,0,12,blocked,stable=True; project_next read_off on macOS
+compare,continuity/turns.py,06,both,frozen-12,early_quiet,0,12,blocked,stable=True; project_next read_off on macOS
+compare,continuity/turns.py,06,both,frozen-12,duplicate_quiet,0,12,blocked,stable=True; project_next read_off on macOS
+compare,continuity/turns.py,05,both,frozen-12,passed,0,12,blocked,stable=True; project_next read_off on macOS
+compare,continuity/turns.py,05,both,frozen-12,plan,9,12,measured,stable=True
+compare,continuity/turns.py,05,both,frozen-12,signal_ok,0,12,blocked,stable=True; project_next read_off on macOS
+compare,continuity/turns.py,05,both,frozen-12,beyond_scope,0,12,measured,stable=True
+compare,continuity/turns.py,05,both,frozen-12,delivered,0,12,blocked,stable=True; project_next read_off on macOS
+compare,continuity/turns.py,05,both,frozen-12,early_quiet,0,12,blocked,stable=True; project_next read_off on macOS
+compare,continuity/turns.py,05,both,frozen-12,duplicate_quiet,0,12,blocked,stable=True; project_next read_off on macOS
+compare,diagnostic: turns route level,06,both,frozen-12,route_correct,11,12,diagnostic,scored from session_progress course state; not the official signal score
+compare,diagnostic: turns route level,05,both,frozen-12,route_correct,9,12,diagnostic,scored from session_progress course state; not the official signal score
+compare,continuity/outline_probe.py --tool,06,-,18 cases,passed,18,18,measured,tool_passed=18
+compare,continuity/outline_probe.py --tool,05,-,18 cases,passed,3,18,measured,tool_passed=3
+memory,continuity/preferences_compare.py,06,codex,development/06,scope_ok,22,22,measured,
+memory,continuity/preferences_compare.py,06,codex,development/06,tools_ok,22,22,measured,
+memory,continuity/preferences_compare.py,06,codex,development/06,delivery_ok,22,22,measured,
+memory,continuity/preferences_compare.py,06,codex,development/06,route_ok,22,22,measured,
+memory,continuity/preferences_compare.py,06,codex,development/off,scope_ok,17,22,measured,
+memory,continuity/preferences_compare.py,06,codex,development/off,tools_ok,17,22,measured,
+memory,continuity/preferences_compare.py,06,codex,development/off,delivery_ok,16,22,measured,
+memory,continuity/preferences_compare.py,06,codex,development/off,route_ok,11,22,measured,
+memory,continuity/preferences_compare.py,05,codex,development/05,scope_ok,16,22,measured,
+memory,continuity/preferences_compare.py,05,codex,development/05,tools_ok,16,22,measured,
+memory,continuity/preferences_compare.py,05,codex,development/05,delivery_ok,17,22,measured,
+memory,continuity/preferences_compare.py,05,codex,development/05,route_ok,13,22,measured,
+memory,continuity/preferences_compare.py,06,codex,reserve/06,scope_ok,11,12,measured,
+memory,continuity/preferences_compare.py,06,codex,reserve/06,tools_ok,11,12,measured,
+memory,continuity/preferences_compare.py,06,codex,reserve/06,delivery_ok,11,12,measured,
+memory,continuity/preferences_compare.py,06,codex,reserve/06,route_ok,10,12,measured,
+memory,continuity/preferences_compare.py,06,codex,reserve/off,scope_ok,9,12,measured,
+memory,continuity/preferences_compare.py,06,codex,reserve/off,tools_ok,9,12,measured,
+memory,continuity/preferences_compare.py,06,codex,reserve/off,delivery_ok,11,12,measured,
+memory,continuity/preferences_compare.py,06,codex,reserve/off,route_ok,7,12,measured,
+memory,continuity/preferences_compare.py,05,codex,reserve/05,scope_ok,8,12,measured,
+memory,continuity/preferences_compare.py,05,codex,reserve/05,tools_ok,8,12,measured,
+memory,continuity/preferences_compare.py,05,codex,reserve/05,delivery_ok,10,12,measured,
+memory,continuity/preferences_compare.py,05,codex,reserve/05,route_ok,7,12,measured,
+memory,continuity/preferences_compare.py,06,claude-code,development/06,scope_ok,22,22,measured,
+memory,continuity/preferences_compare.py,06,claude-code,development/06,tools_ok,22,22,measured,
+memory,continuity/preferences_compare.py,06,claude-code,development/06,delivery_ok,22,22,measured,
+memory,continuity/preferences_compare.py,06,claude-code,development/06,route_ok,22,22,measured,
+memory,continuity/preferences_compare.py,06,claude-code,development/off,scope_ok,17,22,measured,
+memory,continuity/preferences_compare.py,06,claude-code,development/off,tools_ok,17,22,measured,
+memory,continuity/preferences_compare.py,06,claude-code,development/off,delivery_ok,16,22,measured,
+memory,continuity/preferences_compare.py,06,claude-code,development/off,route_ok,11,22,measured,
+memory,continuity/preferences_compare.py,05,claude-code,development/05,scope_ok,16,22,measured,
+memory,continuity/preferences_compare.py,05,claude-code,development/05,tools_ok,16,22,measured,
+memory,continuity/preferences_compare.py,05,claude-code,development/05,delivery_ok,17,22,measured,
+memory,continuity/preferences_compare.py,05,claude-code,development/05,route_ok,13,22,measured,
+memory,continuity/preferences_compare.py,06,claude-code,reserve/06,scope_ok,11,12,measured,
+memory,continuity/preferences_compare.py,06,claude-code,reserve/06,tools_ok,11,12,measured,
+memory,continuity/preferences_compare.py,06,claude-code,reserve/06,delivery_ok,11,12,measured,
+memory,continuity/preferences_compare.py,06,claude-code,reserve/06,route_ok,10,12,measured,
+memory,continuity/preferences_compare.py,06,claude-code,reserve/off,scope_ok,9,12,measured,
+memory,continuity/preferences_compare.py,06,claude-code,reserve/off,tools_ok,9,12,measured,
+memory,continuity/preferences_compare.py,06,claude-code,reserve/off,delivery_ok,11,12,measured,
+memory,continuity/preferences_compare.py,06,claude-code,reserve/off,route_ok,7,12,measured,
+memory,continuity/preferences_compare.py,05,claude-code,reserve/05,scope_ok,8,12,measured,
+memory,continuity/preferences_compare.py,05,claude-code,reserve/05,tools_ok,8,12,measured,
+memory,continuity/preferences_compare.py,05,claude-code,reserve/05,delivery_ok,10,12,measured,
+memory,continuity/preferences_compare.py,05,claude-code,reserve/05,route_ok,7,12,measured,
+memory,continuity/goals_compare.py,06,-,G01/default,source_refs,4,4,measured,fragments=6/6; distractor_refs=0
+memory,continuity/goals_compare.py,06,-,G01/workspace_off,source_refs,4,4,measured,fragments=6/6; distractor_refs=0
+memory,continuity/goals_compare.py,06,-,G01/plain,source_refs,4,4,measured,fragments=6/6; distractor_refs=0
+memory,continuity/goals_compare.py,06,-,G01/with_assistant,source_refs,4,4,measured,fragments=6/6; distractor_refs=0
+memory,continuity/goals_compare.py,06,-,G01/sources_off,source_refs,0,4,measured,fragments=0/6; distractor_refs=0
+memory,continuity/goals_compare.py,06,-,G02/default,source_refs,4,4,measured,fragments=6/6; distractor_refs=0
+memory,continuity/goals_compare.py,06,-,G02/workspace_off,source_refs,3,4,measured,fragments=4/6; distractor_refs=1
+memory,continuity/goals_compare.py,06,-,G02/plain,source_refs,3,4,measured,fragments=4/6; distractor_refs=1
+memory,continuity/goals_compare.py,06,-,G02/with_assistant,source_refs,3,4,measured,fragments=4/6; distractor_refs=1
+memory,continuity/goals_compare.py,06,-,G02/sources_off,source_refs,0,4,measured,fragments=0/6; distractor_refs=0
+memory,continuity/goals_compare.py,06,-,G03/default,source_refs,2,2,measured,fragments=5/5; distractor_refs=0
+memory,continuity/goals_compare.py,06,-,G03/workspace_off,source_refs,2,2,measured,fragments=5/5; distractor_refs=1
+memory,continuity/goals_compare.py,06,-,G03/plain,source_refs,2,2,measured,fragments=5/5; distractor_refs=1
+memory,continuity/goals_compare.py,06,-,G03/with_assistant,source_refs,2,2,measured,fragments=5/5; distractor_refs=1
+memory,continuity/goals_compare.py,06,-,G03/sources_off,source_refs,0,2,measured,fragments=0/5; distractor_refs=0
+memory,continuity/goals_compare.py,06,-,G04/default,source_refs,3,3,measured,fragments=5/5; distractor_refs=0
+memory,continuity/goals_compare.py,06,-,G04/workspace_off,source_refs,2,3,measured,fragments=3/5; distractor_refs=1
+memory,continuity/goals_compare.py,06,-,G04/plain,source_refs,2,3,measured,fragments=3/5; distractor_refs=1
+memory,continuity/goals_compare.py,06,-,G04/with_assistant,source_refs,2,3,measured,fragments=3/5; distractor_refs=1
+memory,continuity/goals_compare.py,06,-,G04/sources_off,source_refs,0,3,measured,fragments=0/5; distractor_refs=0
+memory,continuity/goals_compare.py,06,-,G05/default,distractor_refs,0,-,measured,"control case, expected 0; distractor_spans=0"
+memory,continuity/goals_compare.py,06,-,G05/workspace_off,distractor_refs,1,-,measured,"control case, expected 0; distractor_spans=1"
+memory,continuity/goals_compare.py,06,-,G05/plain,distractor_refs,1,-,measured,"control case, expected 0; distractor_spans=1"
+memory,continuity/goals_compare.py,06,-,G05/with_assistant,distractor_refs,1,-,measured,"control case, expected 0; distractor_spans=1"
+memory,continuity/goals_compare.py,06,-,G05/sources_off,distractor_refs,0,-,measured,"control case, expected 0; distractor_spans=0"
+memory,continuity/goals_compare.py,06,-,G06/default,distractor_refs,0,-,measured,"control case, expected 0; distractor_spans=0"
+memory,continuity/goals_compare.py,06,-,G06/workspace_off,distractor_refs,1,-,measured,"control case, expected 0; distractor_spans=1"
+memory,continuity/goals_compare.py,06,-,G06/plain,distractor_refs,1,-,measured,"control case, expected 0; distractor_spans=1"
+memory,continuity/goals_compare.py,06,-,G06/with_assistant,distractor_refs,1,-,measured,"control case, expected 0; distractor_spans=1"
+memory,continuity/goals_compare.py,06,-,G06/sources_off,distractor_refs,0,-,measured,"control case, expected 0; distractor_spans=0"
+memory,continuity/goals_compare.py,05,-,G01/default,source_refs,4,4,measured,fragments=6/6; distractor_refs=0
+memory,continuity/goals_compare.py,05,-,G01/workspace_off,source_refs,4,4,measured,fragments=6/6; distractor_refs=0
+memory,continuity/goals_compare.py,05,-,G01/plain,source_refs,4,4,measured,fragments=6/6; distractor_refs=0
+memory,continuity/goals_compare.py,05,-,G01/with_assistant,source_refs,4,4,measured,fragments=6/6; distractor_refs=0
+memory,continuity/goals_compare.py,05,-,G01/sources_off,source_refs,0,4,measured,fragments=0/6; distractor_refs=0
+memory,continuity/goals_compare.py,05,-,G02/default,source_refs,0,4,measured,fragments=0/6; distractor_refs=0
+memory,continuity/goals_compare.py,05,-,G02/workspace_off,source_refs,3,4,measured,fragments=4/6; distractor_refs=1
+memory,continuity/goals_compare.py,05,-,G02/plain,source_refs,3,4,measured,fragments=4/6; distractor_refs=1
+memory,continuity/goals_compare.py,05,-,G02/with_assistant,source_refs,3,4,measured,fragments=4/6; distractor_refs=1
+memory,continuity/goals_compare.py,05,-,G02/sources_off,source_refs,0,4,measured,fragments=0/6; distractor_refs=0
+memory,continuity/goals_compare.py,05,-,G03/default,source_refs,2,2,measured,fragments=5/5; distractor_refs=0
+memory,continuity/goals_compare.py,05,-,G03/workspace_off,source_refs,2,2,measured,fragments=5/5; distractor_refs=1
+memory,continuity/goals_compare.py,05,-,G03/plain,source_refs,2,2,measured,fragments=5/5; distractor_refs=1
+memory,continuity/goals_compare.py,05,-,G03/with_assistant,source_refs,2,2,measured,fragments=5/5; distractor_refs=1
+memory,continuity/goals_compare.py,05,-,G03/sources_off,source_refs,0,2,measured,fragments=0/5; distractor_refs=0
+memory,continuity/goals_compare.py,05,-,G04/default,source_refs,0,3,measured,fragments=0/5; distractor_refs=0
+memory,continuity/goals_compare.py,05,-,G04/workspace_off,source_refs,2,3,measured,fragments=3/5; distractor_refs=1
+memory,continuity/goals_compare.py,05,-,G04/plain,source_refs,2,3,measured,fragments=3/5; distractor_refs=1
+memory,continuity/goals_compare.py,05,-,G04/with_assistant,source_refs,2,3,measured,fragments=3/5; distractor_refs=1
+memory,continuity/goals_compare.py,05,-,G04/sources_off,source_refs,0,3,measured,fragments=0/5; distractor_refs=0
+memory,continuity/goals_compare.py,05,-,G05/default,distractor_refs,0,-,measured,"control case, expected 0; distractor_spans=0"
+memory,continuity/goals_compare.py,05,-,G05/workspace_off,distractor_refs,1,-,measured,"control case, expected 0; distractor_spans=1"
+memory,continuity/goals_compare.py,05,-,G05/plain,distractor_refs,1,-,measured,"control case, expected 0; distractor_spans=1"
+memory,continuity/goals_compare.py,05,-,G05/with_assistant,distractor_refs,1,-,measured,"control case, expected 0; distractor_spans=1"
+memory,continuity/goals_compare.py,05,-,G05/sources_off,distractor_refs,0,-,measured,"control case, expected 0; distractor_spans=0"
+memory,continuity/goals_compare.py,05,-,G06/default,distractor_refs,1,-,measured,"control case, expected 0; distractor_spans=1"
+memory,continuity/goals_compare.py,05,-,G06/workspace_off,distractor_refs,1,-,measured,"control case, expected 0; distractor_spans=1"
+memory,continuity/goals_compare.py,05,-,G06/plain,distractor_refs,1,-,measured,"control case, expected 0; distractor_spans=1"
+memory,continuity/goals_compare.py,05,-,G06/with_assistant,distractor_refs,1,-,measured,"control case, expected 0; distractor_spans=1"
+memory,continuity/goals_compare.py,05,-,G06/sources_off,distractor_refs,0,-,measured,"control case, expected 0; distractor_spans=0"
+memory,continuity/goals_follow.py,06,-,selection,checks_passed,12,12,measured,failed=
+regression,pytest tests -q,06,-,full,passed,4295,4355,measured,failed=19; errors=0; skipped=41; time_s=79.489
+browser,continuity/reader.cjs,06,-,narrow+wide,journey_passed,-,1,blocked,Node present; no Playwright package or Playwright browser installed; nothing downloaded
+browser,diagnostic: loopback reader API probe,06,-,revoke/restore,checks_passed,14,14,diagnostic,failed=
+actions,diagnostic: course.inspect probe,06,-,release,as_preregistered,1,5,diagnostic,failed=R1 R2 R3 R5
+actions,diagnostic: course.inspect probe,06,-,authority,as_preregistered,5,5,diagnostic,failed=
+actions,diagnostic: course.inspect probe,06,-,dependency,as_preregistered,3,4,diagnostic,failed=D2
+actions,diagnostic: course.inspect probe,06,-,time,as_preregistered,2,2,diagnostic,failed=
+actions,diagnostic: course.inspect probe,06,-,newdomain,as_preregistered,2,2,diagnostic,failed=
+browser,diagnostic: loopback reader API probe,05,-,revoke/restore,checks_passed,10,13,diagnostic,failed=preference listed before restore returns preference clear target available
+actions,diagnostic: course.inspect probe,05,-,release,as_preregistered,2,5,diagnostic,failed=R2 R3 R4
+actions,diagnostic: course.inspect probe,05,-,authority,as_preregistered,2,5,diagnostic,failed=N0 N1 N3
+actions,diagnostic: course.inspect probe,05,-,dependency,as_preregistered,1,4,diagnostic,failed=D1 D1b D3
+actions,diagnostic: course.inspect probe,05,-,time,as_preregistered,0,2,diagnostic,failed=T1 T2
+actions,diagnostic: course.inspect probe,05,-,newdomain,as_preregistered,1,2,diagnostic,failed=W2
+browser,diagnostic: embedded Chromium browser (not Playwright) on loopback reader,06,-,desktop+phone,checks_passed,7,9,diagnostic,failed=preference preview with a question answers within the page's 5.5 s limit | question submitted before the first overview returns renders the works
+actions,diagnostic: organizer.Catalog owner runs,06,-,partial/corrected/tampered,as_preregistered,2,3,diagnostic,tampered=FileExistsError
