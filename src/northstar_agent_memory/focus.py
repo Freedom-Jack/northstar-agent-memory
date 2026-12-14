@@ -41,7 +41,11 @@ def assess(root, project, request, answer, rows):
     evidence = {rid:r for rid,r in latest.items() if r["status"]=="active"
                 and r["kind"] in {"goal","constraint","decision","hypothesis","question"}
                 and r["attribution"] in {"user_stated","user_corrected"}}
+    # Reserve room for the current goal even after a long stretch of decisions.
+    goal = next((r for r in reversed(evidence.values()) if r["kind"]=="goal"), None)
     evidence = dict(list(evidence.items())[-20:])
+    if goal and goal["id"] not in evidence:
+        evidence = {goal["id"]:goal, **dict(list(evidence.items())[-19:])}
     if not evidence:
         return None
     schema = {"type":"object","properties":{

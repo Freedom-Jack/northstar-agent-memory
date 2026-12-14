@@ -50,7 +50,10 @@ def binding(root, project, workspace, host, session, allow_edit=False):
         blob = json.dumps([str(root.resolve()), project, str(workspace.resolve()), host, session]).encode()
         packed = base64.urlsafe_b64encode(blob).decode()
         hook = {"hooks": [{"type": "command", "command": _command(command + ["hook", "--binding", packed])}]}
-        out["hooks"] = {e: [hook] for e in ("UserPromptSubmit", "Stop", "Interrupt", "SessionEnd")}
+        events = ["UserPromptSubmit", "Stop", "Interrupt", "SessionEnd"]
+        if host=="claude-code":
+            events.append("StopFailure")
+        out["hooks"] = {e: [hook] for e in events}
     return out
 
 

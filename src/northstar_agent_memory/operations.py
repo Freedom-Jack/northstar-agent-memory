@@ -1,7 +1,7 @@
 """Single-user lifecycle operations. Backups are immutable verified directories."""
 from __future__ import annotations
 
-from contextlib import closing
+from contextlib import ExitStack, closing
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -55,7 +55,6 @@ def _copy_profile(source,dest):
     before = {p:(p.stat().st_size,p.stat().st_mtime_ns) for p in files}
     # Hold a write reservation on every DB before copying any of them. Opening independent read
     # connections for the backup avoids self-deadlock. A new file or spool write invalidates this copy.
-    from contextlib import ExitStack
     with ExitStack() as locks:
         for path in files:
             if path.is_symlink() or not path.resolve().is_relative_to(source):
@@ -136,7 +135,70 @@ def verify(folder):
     return manifest
 
 
-def restore(folder,dest):
+_AUTHORITY_TABLES = (
+    ("profile.db",("project","selected","muted","reader_mute","grants","reader_filter",
+                   "reader_source","forgotten","preferences","control_epoch","read_conversation","read_receipt")),
+    ("notebook.db",("unit","passage","revision","relation","relation_state","relation_basis","suppressed_turn",
+                    "decision_binding","decision_scan_v1","decision_scan_v2","decision_scope_v1","workspace_membership")),
+    ("history.db",("source","message","work_event","purge_authorization")),
+    ("memory.db",None),
+)
+
+
+def _authority(root):
+    """Logical rows survive SQLCipher re-export. Never trust a path stored in a backup."""
+    digest = hashlib.sha256()
+    for filename,tables in _AUTHORITY_TABLES:
+        if not (root/filename).is_file():
+            continue
+        with closing(vault.connect(root/filename,root=root,read_only=True)) as conn:
+            conn.execute("BEGIN")
+            available = [r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")]
+            for table in (available if tables is None else tables):
+                if table not in available:
+                    continue
+                digest.update(table.encode())
+                # SQLCipher export may change physical row order. Sort only row digests in memory.
+                for h in sorted(hashlib.sha256(repr(tuple(row)).encode()).digest()
+                                for row in conn.execute('SELECT * FROM "' + table.replace('"','""') + '"')):
+                    digest.update(h)
+    return digest.digest()
+
+
+def _reserve_matching_authority(stage, trusted, locks):
+    """Let revocations commit during hashing. Reserve publication only if no writer intervened."""
+    expected = _authority(stage)
+
+    def identities():
+        files = {}
+        for name,_ in sorted(_AUTHORITY_TABLES):
+            if (trusted/name).is_file():
+                info = (trusted/name).stat()
+                files[name] = (info.st_dev,info.st_ino)
+        return files
+
+    files = identities()
+    if "profile.db" not in files:
+        return False
+    watched = []
+    for name in files:
+        conn = locks.enter_context(closing(vault.connect(trusted/name,root=trusted,timeout=0)))
+        watched.append((conn,conn.execute("PRAGMA data_version").fetchone()[0]))
+    if _authority(trusted) != expected:
+        return False
+    # data_version is meaningful only on the same connection. Reserve writers in
+    # backup order without waiting, and retain the reservations through rename.
+    for conn,version in watched:
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+        except conn.OperationalError:
+            return False
+        if conn.execute("PRAGMA data_version").fetchone()[0] != version:
+            return False
+    return files == identities() and not policy.isolated(trusted)
+
+
+def restore(folder,dest,*,current=None):
     folder,dest = Path(folder).resolve(),Path(dest).resolve()
     _safe_location(dest)
     if dest.exists() or dest.is_relative_to(folder):
@@ -146,7 +208,7 @@ def restore(folder,dest):
     protected = manifest["format"]==2
     if not protected:
         db.require_encryption(dest)
-    with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
+    with tempfile.TemporaryDirectory(dir=dest.parent) as temp, ExitStack() as locks:
         stage = Path(temp)/"restored"
         stage.mkdir(mode=0o700)
         for rel,digest in manifest["sha256"].items():
@@ -167,8 +229,19 @@ def restore(folder,dest):
                     raise ValueError("restore verification failed")
         if protected:
             vault.verify(stage)
+        trusted = Path(current).resolve() if current is not None else None
+        ready = bool(trusted and trusted != folder and not policy.isolated(trusted)
+                     and not policy.isolated(stage) and _reserve_matching_authority(stage,trusted,locks))
+        # Discard pending approvals even for an exact restore. Restore never resumes actions.
+        with policy.settings(stage) as conn:
+            conn.execute("DELETE FROM direction_offer")
+            conn.execute("DELETE FROM course_notice")
+            conn.execute("DELETE FROM notice")
+            if not ready:
+                (stage/"restore.quarantine").write_text("No matching current authority. Offline inspection only.\n")
+                conn.execute("UPDATE project SET read_on=0,capture=0,update_on=0")
         stage.rename(dest)
-    return {"restored":str(dest),"files":len(manifest["sha256"])}
+    return {"restored":str(dest),"files":len(manifest["sha256"]),"quarantined":not ready}
 
 
 def legacy_sources(root):
@@ -227,6 +300,8 @@ def rebuild(root):
 def worker(root, interval=15, *, resume=False):
     from .product import after_capture
     root = Path(root)
+    if policy.isolated(root):
+        raise PermissionError("offline recovery copy")
     root.mkdir(parents=True,exist_ok=True)
     fd = spool.try_lock(root/"worker.lock")
     if fd is None:
@@ -267,6 +342,8 @@ def running(root):
 
 def start(root):
     root = Path(root)
+    if policy.isolated(root):
+        raise PermissionError("offline recovery copy")
     if running(root):
         return {"running":True}
     (root/"worker.stop").unlink(missing_ok=True)

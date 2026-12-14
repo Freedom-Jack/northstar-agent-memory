@@ -10,22 +10,76 @@ import threading
 import time
 import webbrowser
 
-from . import product
+from . import product, policy, read_access
 from .loopback import LoopbackHTTPServer
 from .runtime_cli import decide
 
 
+def _direction_evidence(root, project, session, source, ref):
+    """Resolve one current conversation span. Unadopted feedback isn't a map fact."""
+    from . import policy, sessions
+    unavailable = "依据已更改或不可用，请重新检查这段会话。"
+    if (not isinstance(ref,dict) or ref.get("source_id") != source
+            or not isinstance(source,str) or not sessions.enabled()
+            or any(type(ref.get(k)) is not int for k in ("version","start","end"))):
+        raise ValueError(unavailable)
+    before = policy.delivery_token(root,project,session)
+    _, messages, _, _, omitted = sessions._snapshot(root,project,session,source)
+    for row in [*messages,*(r for r in omitted.values() if r)]:
+        if (row["id"] != ref.get("message_id") or row["version"] != ref["version"]
+                or any(row.get(k)!=ref.get(k) for k in ("speaker","turn_id","origin","item_id"))):
+            continue
+        start = ref["start"] - row.get("start",0)
+        end = ref["end"] - row.get("start",0)
+        if (0 <= start < end <= len(row["text"]) and sessions.enabled()
+                and policy.enabled(root,project,"read",session)
+                and before == policy.delivery_token(root,project,session)):
+            result = {"text":row["text"][start:end]}
+            if row["version"] > 1:
+                edition = next((r for r in product._records(root,[project],{},project,session,history=row["id"] in omitted)
+                                if r["id"]==row.get("item_id") and r["version"]==row["version"]), None)
+                if not edition or before != policy.delivery_token(root,project,session):
+                    raise ValueError(unavailable)
+                result["attribution"] = edition["attribution"]
+            return result
+    raise ValueError(unavailable)
+
+
 def make_server(root, project, session, *, bootstrap_ticket=None):
     token = secrets.token_urlsafe(32)
+    # A reader can answer only an offer issued on this live page's server.
+    # Closing the server clears the page grant even if pagehide never runs.
+    permits = {}
+    lock = threading.Lock()
+    class ReaderServer(LoopbackHTTPServer):
+        def server_close(self):
+            from . import sessions
+            super().server_close()
+            with lock:
+                closing = list(permits.items())
+                permits.clear()
+            for source,offer in closing:
+                sessions.cancel_offer(root,project,session,source,offer)
+
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):
             pass
 
         def send(self,code,content,kind):
+            try:
+                self._send(code,content,kind)
+            except (ConnectionError,TimeoutError):
+                # Closing the tab during a review must not retry a response or
+                # perform another write to an already disconnected socket.
+                return
+
+        def _send(self,code,content,kind):
             self.send_response(code)
             self.send_header("Content-Type",kind)
             self.send_header("Content-Length",str(len(content)))
             self.send_header("Cache-Control","no-store")
+            if getattr(self,"read_revision",None):
+                self.send_header("X-Read-Revision",self.read_revision)
             self.send_header("X-Content-Type-Options","nosniff")
             self.send_header("Referrer-Policy","no-referrer")
             self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
@@ -37,6 +91,12 @@ def make_server(root, project, session, *, bootstrap_ticket=None):
 
         def do_GET(self):
             assets = {"/":("reader.html","text/html"),"/reader.css":("reader.css","text/css"),"/reader.js":("reader.js","text/javascript")}
+            assets["/workspace.js"]=("workspace.js","text/javascript")
+            assets["/progress.js"]=("progress.js","text/javascript")
+            assets["/trace.js"]=("trace.js","text/javascript")
+            assets["/read_access.js"]=("read_access.js","text/javascript")
+            if self.path=="/?progress=1":
+                assets[self.path]=assets["/"]
             if not self.local() or self.path not in assets:
                 return self.send(404,b"","text/plain")
             asset,kind = assets[self.path]
@@ -71,19 +131,85 @@ def make_server(root, project, session, *, bootstrap_ticket=None):
                 body = json.loads(self.rfile.read(size))
                 name,args = body["name"],body.get("args",{})
                 self.server.last_activity=time.monotonic()
-                if name=="keepalive":
+                protected = name not in {"keepalive","read_status","read_control","progress_cancel"}
+                if protected:
+                    self.read_revision = read_access.revision(root,project,session)
+                    if not policy.enabled(root,project,"read",session):
+                        return self.send(200,b'{"items":[],"status":"read_off"}',"application/json")
+                if name=="read_status":
+                    result=read_access.status(root,project,session,local=True)
+                elif name=="read_control":
+                    if not isinstance(args,dict) or args.keys()-{"target","action","expected_revision","checkpoint"}:
+                        raise ValueError("无效的读取操作。")
+                    result=read_access.control(root,project,session,**args)
+                elif name in {"preference_list","preference_correct"}:
+                    from . import history_use
+                    if not isinstance(args,dict) or args.get("as_of"):
+                        raise ValueError("请回到当前日期核对历史偏好。")
+                    if name=="preference_list":
+                        if args.keys()-{"text"} or not isinstance(args.get("text",""),str):
+                            raise ValueError("无效的问题。")
+                        result=history_use.preferences(root,project,session,**args)
+                    else:
+                        if set(args)!={"id","action","expected_revision"} or not all(
+                                isinstance(value,str) for value in args.values()):
+                            raise ValueError("无效的偏好更正。")
+                        history_use.correct(root,project,session,**args)
+                        # Invalidate the old page. Send no material after changing revisions.
+                        return self.send(200,b'{"status":"saved"}',"application/json")
+                elif name=="keepalive":
                     result={"status":"ok"}
+                elif name in {"direction","respond","direction_evidence","progress_list","progress_cancel"}:
+                    from . import sessions
+                    if args.get("as_of") or not sessions.enabled():
+                        raise PermissionError("请在启用会话方向的当前视图中操作。")
+                    if name=="progress_list":
+                        result=sessions.sources(root,project,session)
+                    elif name=="progress_cancel":
+                        source=args["source_id"]
+                        with lock:
+                            if source in permits and permits[source]==args["offer_id"]:
+                                sessions.cancel_offer(root,project,session,source,permits.pop(source))
+                        result={"status":"stopped"}
+                    elif name=="direction_evidence":
+                        result=_direction_evidence(root,project,session,args["source_id"],args["ref"])
+                    elif name=="direction":
+                        result=sessions.review(root,project,session,args["source_id"],practice=args.get("practice") is True)
+                        if result.get("suggestion"):
+                            with lock:
+                                permits[args["source_id"]]=result["suggestion"]["id"]
+                    else:
+                        source=args["source_id"]
+                        with lock:
+                            permitted=source in permits and permits[source]==args["offer_id"]
+                            if permitted:
+                                permits.pop(source)
+                        result=(sessions.respond(root,project,session,source,args["offer_id"],args["reply"])
+                                if permitted else {"status":"stopped","exercise":None})
                 elif name=="decide":
                     if args.get("as_of"):
                         raise ValueError("historical views are read-only")
                     result = decide(root,project,session,args["relation_id"],args["confirm"] is True)
+                elif name in {"workspace_note","workspace_link","workspace_member"}:
+                    from . import workspace
+                    result = workspace.edit(root,project,session,name,args)
                 else:
+                    if name in {"workspace","recall"}:
+                        args = {**args, "_review":True}
                     result = product.tool_call(root,project,name,args,session=session)
+                    if name in {"overview","workspace"} and not args.get("as_of") and not result.get("status"):
+                        from . import sessions
+                        if sessions.progress_enabled():
+                            result["progress_enabled"]=True
+                if protected and (not policy.enabled(root,project,"read",session)
+                                  or self.read_revision!=read_access.revision(root,project,session)):
+                    self.read_revision = None
+                    return self.send(200,b'{"items":[],"status":"selection_changed"}',"application/json")
                 self.send(200,json.dumps(result,ensure_ascii=False).encode(),"application/json")
             except (ValueError,KeyError,TypeError,OSError,RuntimeError) as err:
                 self.send(400,json.dumps({"error":str(err)}).encode(),"application/json")
 
-    server = LoopbackHTTPServer(0, Handler)
+    server = ReaderServer(0, Handler)
     server.ticket_lock=threading.Lock()
     server.ticket=bootstrap_ticket.encode("ascii") if bootstrap_ticket else None
     server.last_activity=time.monotonic()

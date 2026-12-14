@@ -49,23 +49,105 @@ SCHEMA = {
 }
 
 
+def speech_in_reason(text: str) -> bool:
+    """'How she speaks' in an explanation does not attribute the choice to her.
+
+    Exempt only the literal description of speech in a reason following
+    an explicit first-person decision. Any separate reporting cue wins.
+    """
+    from .decisions import assertion
+    head = assertion(text)
+    if (head==text or not re.search(r"(?:^|[，,；;])\s*我们?(?:已)?决定",head)
+            or re.search(r"(?:说|写|转述|引用|称|表示|建议|反映)[，,:：]",head)):
+        return False
+    matches = list(_RULES[0][1].finditer(text))
+    return bool(matches) and all(
+        m.start()>=len(head) and m[0] in {"他说","她说"} and text.startswith(("话时","话的","话中"),m.end())
+        for m in matches)
+
+
 def explicit_kind(text: str) -> str | None:
+    from .decisions import assertion, classify, guarded_kind
     from .lifecycle import changes
-    if _RULES[0][1].search(text) or re.search(r"""(?:["“「『][^"”」』]*(?:\bI |\bwe |我|必须)[^"”」』]*["”」』]|\b(?:he|she|they|the paper|the vendor) (?:said|recommended|argued))""", text, re.I):
+    if (_RULES[0][1].search(text) and not speech_in_reason(text)) or re.search(r"""(?:["“「『][^"”」』]*(?:\bI |\bwe |我|必须)[^"”」』]*["”」』]|\b(?:he|she|they|the paper|the vendor) (?:said|recommended|argued))""", text, re.I):
         return "quote"
     if QUESTION.search(text) and not _RULES[2][1].search(text):
         return None
+    if re.match(r"^(?:请|麻烦|帮我|please\b)",text,re.I):
+        return None
+    statement = assertion(text)
+    guard = guarded_kind(statement)
+    if guard:
+        if guard=="hypothesis" and _RULES[2][1].search(text):
+            return "question"
+        return guard
     transitions = changes(text)
     if transitions:
         return "retirement" if all(change[2]=="retired" for change in transitions) else "status_change"
+    # The object of a withdrawal must not become an affirmative decision.
+    event = classify(text)
+    if event and (event.action != "supersede" or not re.search(
+            r"目标|下一题|下一项|练习|顺序|\b(?:goal|objective)\b", text, re.I)):
+        return "decision" if event.action == "supersede" else "decision_change"
     if re.match(r"^(?:(?:my|our) (?:primary |current |new )?(?:goal|objective|aim) is\b|(?:我|我们)(?:的)?(?:首要|当前|新)?目标是)",text,re.I):
         return "goal"
+    if statement!=text and any(k=="decision" and p.search(statement) for k,p in _RULES):
+        text = statement
     for kind, pattern in _RULES[1:]:
         if pattern.search(text):
             if kind=="goal" and re.search(r"\b(?:not|neither) (?:an? |my |our |the ).{0,45}?\b(?:goal|objective|aim)\b|(?:不是|不算|并非)[^，。；]{0,18}目标",text,re.I):
                 return "hypothesis" if re.search(r"\b(?:idea|tentative|explore)\b|想法|探索|设想",text,re.I) else "view"
             return kind
+    from ..outcomes import witnessed
+    if witnessed(text):
+        return "result"
     return None
+
+
+def _reported_ranges(text):
+    """Keep attribution across sentence and line breaks inside direct speech."""
+    closing = dict(zip('“‘「『"＂', '”’」』"＂'))
+    closing.update({"'": "'", "＇": "＇"})
+    stack = []
+    start = 0
+    for index, char in enumerate(text):
+        if char in "'‘’＇" and index and index+1<len(text):
+            # English contractions and possessives inside quotations.
+            if all(c.isascii() and c.isalpha() for c in (text[index-1],text[index+1])):
+                continue
+        if stack and char == stack[-1]:
+            stack.pop()
+            if not stack:
+                yield start, index + 1
+        elif char in closing:
+            if not stack:
+                start = index
+            stack.append(closing[char])
+    if stack:
+        yield start, len(text)
+
+
+def _sentences(line, reported):
+    """Separate quoted first-person claims from the speaker's surrounding clauses."""
+    for part in re.finditer(r".+?(?:\.(?=\s+[A-Z])|[。！？!?]|$)", line[0]):
+        start = line.start() + part.start()
+        end = line.start() + part.end()
+        while reported and reported[0][1] <= start:
+            reported.popleft()
+        for a, b in reported:
+            if a >= end:
+                break
+            # Keep a quoted name or short label in its containing assertion.
+            if (start < a and b <= end and
+                    not re.search(r"我|必须|\b(?:I|we|my|our|must)\b", line.string[a:b], re.I)
+                    and not explicit_kind(line.string[a+1:b-1].strip().rstrip("?？"))):
+                continue
+            if start < a:
+                yield start, a, False
+            yield max(start, a), min(b, end), True
+            start = b
+        if start < end:
+            yield start, end, False
 
 
 def extract(row, *, port=None, family="openai", topics=()):
@@ -86,6 +168,10 @@ def extract(row, *, port=None, family="openai", topics=()):
         return [], None
 
     passages = []
+    # Use original coordinates. A new sentence inside somebody else's
+    # quotation must not change a goal or authorize a personal correction.
+    from collections import deque
+    reported = deque(_reported_ranges(text))
     in_code = False
     for line in re.finditer(r"[^\n]+", text):
         if line[0].lstrip().startswith(("```", "~~~")):
@@ -100,15 +186,18 @@ def extract(row, *, port=None, family="openai", topics=()):
         # A period separates English sentences only at a word boundary. Preserve numbers, paths and identifiers.
         previous = None
         previous_untyped = None
-        for part in re.finditer(r".+?(?:\.(?=\s+[A-Z])|[。！？!?]|$)", line[0]):
-            quote = part[0].strip()
-            kind = explicit_kind(quote)
-            start = line.start() + part.start() + len(part[0]) - len(part[0].lstrip())
+        for start, end, inside in _sentences(line, reported):
+            raw = text[start:end]
+            quote = raw.strip()
+            if not quote or (not inside and not re.search(r"\w",quote)):
+                continue
+            start += len(raw) - len(raw.lstrip())
+            kind = "quote" if inside else explicit_kind(quote)
             if kind:
                 if (kind=="correction" and previous_untyped and len(quote)+len(previous_untyped[1])<=600 and
                     re.match(r"^(?:it|this|that)\b|^(?:这|它)",quote,re.I)):
                     start = previous_untyped[0]
-                    quote = text[start:line.start()+part.end()].rstrip()
+                    quote = text[start:end].rstrip()
                 if kind=="correction" and previous and previous.kind=="correction" and start+len(quote)-previous.start<=600:
                     previous = Passage(previous.start,start+len(quote),kind,topic,previous.attribution)
                     passages[-1] = previous
