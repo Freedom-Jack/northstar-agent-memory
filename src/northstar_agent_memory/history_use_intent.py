@@ -32,7 +32,7 @@ _HABIT=re.compile(
     r"每逢|每当|凡是|通常|习惯|偏好|长期|每回|只要.{1,24}就|"
     r"\b(?:from now on|going forward|in (?:the )?future|always|never|every time|whenever|by default|"
     r"as a rule|each time|for future|all future|my preference)\b")
-_TEMPORARY=re.compile(r"(?:只|仅)(?:限)?这(?:一)?(?:轮|回|次|个问题)|仅本轮|本轮例外|(?:本|这)(?:次|场|个)?(?:会话|对话|聊天)|"
+_TEMPORARY=re.compile(r"(?:就|仅|只)?破例(?:一|这|这一)(?:回|次|轮)|(?:只|仅)(?:限)?这(?:一)?(?:轮|回|次|个问题)|仅本轮|本轮例外|(?:本|这)(?:次|场|个)?(?:会话|对话|聊天)|"
                       r"\b(?:just this|this (?:time|turn) only|only for this|this (?:chat|conversation|session))\b")
 _HISTORY=re.compile(r"历史(?:对话|聊天|记录|内容|资料|笔记)|(?:我的|你的)(?:历史|记忆)|"
                     r"记忆(?=$|[ ,。]|里|中|功能)|聊天记录|过往记录|"
@@ -153,6 +153,11 @@ def _positive(text):
             for target in _HISTORY.finditer(part):
                 if target.start()>=action.end():
                     gap=part[action.end():target.start()].strip()
+                    # Chinese verb reduplication softens a request. It does not
+                    # insert a second operation or license a wider phrase.
+                    verb=action[0][-1]
+                    if verb in "查翻看找读用" and gap.startswith(verb):
+                        gap=gap[1:]
                     if re.fullmatch(r"(?:一下|看|出|找|用|取|回|阅|翻|我的|我|你的|我们的|所有|已保存的|之前的){0,4}|"
                                     r"(?:(?:at|into|back|up|the|my|our|your|saved|chat|conversation|relevant)\s*){0,5}",gap):
                         return True

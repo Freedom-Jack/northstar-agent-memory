@@ -237,3 +237,57 @@ def test_off_switch_does_not_supersede_an_explicit_denial(desk,monkeypatch):
     assert decide(desk,"这轮不要读我的历史记录。"+CHECK)["mode"]=="independent"
     with pytest.raises(PermissionError):
         change(desk,state,"recall")
+
+
+# 07. No exception and an unrecognised utterance are independent controls.
+@pytest.mark.parametrize("host",["codex","claude-code"])
+@pytest.mark.parametrize("intervening",[None,"我还在犹豫是否要例外。","这一次想山谷音乐节的标语，请先查查过去的记录，就破例一回。"])
+def test_07_noun_led_work_binds_tools_not_the_previous_exception(desk,host,intervening):
+    rule="今后为山谷音乐节构思标语时，请别翻我过去的记录。"
+    current="山谷音乐节需要一条新标语，来点灵感。"
+    marker="JASMINE-47"
+    sid=runtime_cli.remember(*desk[:2],"我决定山谷音乐节的标语采用风过松林，编号 "+marker+"。","seed")["source_id"]
+    emit(desk,1,rule,host)
+    emit(desk,1,"知道了。",host,stop=True)
+    if intervening:
+        result=emit(desk,2,intervening,host)
+        if "查查" in intervening:
+            assert call(desk,"read_status")["route"]["basis"]=="exception"
+            assert result.get("hookSpecificOutput",{}).get("additionalContext")
+            assert marker in str(call(desk,"recall",query=intervening,mode="push"))
+        emit(desk,2,"以后可以参考记录。",host,stop=True)
+    assert [item["text"] for item in show(desk,current)["items"]]==[rule]
+    assert not emit(desk,3,current,host).get("hookSpecificOutput")
+    status=call(desk,"read_status")
+    assert status["scope"]=="turn" and status["route"]["basis"]=="standing"
+    for tool,args in (("source",dict(source_id=sid)),("recall",dict(query=marker,mode="pull")),
+                      ("recall",dict(query=marker,mode="push")),("handoff",dict(query="本轮允许查旧资料。"))):
+        packet=call(desk,tool,**args)
+        assert packet["status"]=="read_off" and marker not in str(packet)
+    emit(desk,3,"好。",host,stop=True)
+    assert marker in str(call(desk,"source",source_id=sid))
+    assert decide(desk,current,reader="different")["basis"]=="ordinary"
+    assert decide(desk,current+"这次明确不读旧资料。")["rule"]=="turn"
+    assert decide(desk,"请校对山谷音乐节的标语。")["basis"]=="ordinary"
+
+
+def test_07_attachment_of_output_and_later_idea_clause(desk):
+    save(desk)
+    assert decide(desk,"南门合唱团的新标题，给点灵感。")["basis"]=="standing"
+    assert decide(desk,"南门合唱团想要一个新标题。")["basis"]=="standing"
+    assert decide(desk,"新南门合唱团需要一个新标题，来点灵感。")["basis"]=="ordinary"
+    assert decide(desk,"想核对南门合唱团的标题。")["basis"]!="standing"
+    assert decide(desk,"这一次想南门合唱团的标题，请看看之前的记录。",explicit=False)["rule"]=="turn"
+    assert decide(desk,"这一次想南门合唱团的标题，请看看之前的记录。")["basis"]=="exception"
+    assert decide(desk,"南门合唱团需要一个新标题。请先核对原来定的标题，再独立判断。")["basis"]=="verify"
+
+
+def test_07_subject_is_not_a_substring_or_an_edit(desk):
+    save(desk,"以后给青溪小剧场取名时，不要翻以前的记录。")
+    request="青溪小剧场还缺个好名字，给我一点灵感。"
+    assert decide(desk,request)["basis"]=="standing"
+    assert decide(desk,request.replace("剧场","剧团"))["basis"]=="ordinary"
+    assert decide(desk,"新青溪小剧场还缺个好名字，给我一点灵感。")["basis"]=="ordinary"
+    assert decide(desk,"帮我校对青溪小剧场的名字。")["basis"]=="ordinary"
+    assert decide(desk,request+"今天不许翻历史，例外只是举例。")["rule"]=="turn"
+    assert decide(desk,request,reader="another")["basis"]=="ordinary"

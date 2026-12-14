@@ -95,13 +95,18 @@ class Listener:
             return None
         return next_action(jobs,verified,allowed,route=route)
 
+    def still_live(self):
+        """Can the same consumer recheck a pending input? Never grant new work."""
+        return bool(self.signal and time()<self.signal["expires"] and self.stamp()==self.epoch
+                    and course_notice.unobstructed(*self.key,instance=self.epoch[1],
+                        question_id=self.signal["latest"]["question"]["message_id"])
+                    and self.stamp()==self.epoch and time()<self.signal["expires"])
+
     def before_write(self,i,jobs,verified,allowed):
         """Use immediately before a reversible local write. No deferred lease."""
         if self.choose(jobs,verified,allowed)!=i:
             return False
-        valid=(course_notice.unobstructed(*self.key,instance=self.epoch[1],
-               question_id=self.signal["latest"]["question"]["message_id"])
-               and time()<self.signal["expires"] and self.stamp()==self.epoch)
+        valid=self.still_live()
         if valid:
             self.first=False
         return valid
@@ -111,6 +116,11 @@ def may_continue(requests):
     """Additional veto for an owner-launched local task. No text grants access."""
     rows=[dict(id=str(i),source_id="local",speaker="user",origin="typed",text=text)
           for i,text in enumerate(requests)]
-    return not task_scope.current(rows) and not any(
-        course._SWITCH.search(task_scope._request(r["text"])) or
-        course._OBSOLETE.search(task_scope._request(r["text"])) for r in rows)
+    if task_scope.current(rows):
+        return False
+    for row in rows:
+        speech,_,dependency=task_scope.work_request(row["text"])
+        # A bare CLI invocation has no evidence about an external dependency.
+        if dependency or course._SWITCH.search(speech) or course._OBSOLETE.search(speech):
+            return False
+    return True

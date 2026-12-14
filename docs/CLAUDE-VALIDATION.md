@@ -1,101 +1,81 @@
-# Northstar 06 · Claude Code 验证计划
+# Northstar 07 · 离线验证
 
-一次启动，连续完成当前候选上所有可独立推进的离线验证工作。产品设计、实现、取舍和根因修复留给开发端。Claude 负责批量执行、浏览器检查、样例扩展、评分、复现与压缩报告。只用隔离合成材料。由操作者在 Claude Code 启动一次，禁止脚本嵌套调用 Claude、Codex、模型 API 或付费服务。开发端可保留无需模型处理的纯本地确定性命令。
+使用同一工单准备的 07 候选和 06 对照。只以工单中的完整提交号和源码树为准。旧版 06 对 05 的接单说明已归档在 Git 历史中。请保留失败样例和版本差异，不要用旧成绩代替本次结果。
 
-## 如何自主推进
+## 执行方式
 
-按交付结果收尾。命令清单是起点，做完列出的命令后还要检查遗漏、补齐证据并交付可复用的验证工具。直接执行，不在列计划、冒烟通过、首个失败或模块切换时等待确认。
+在隔离的临时用户环境内，单独设置 NORTHSTAR_HOME。只使用合成样例和本地回环服务。不要启动真实宿主或额外模型、调用付费服务、接入个人库、修改信任或平台保护。把日志、衍生样例和检查点放在工作副本之外。保留源码和基线不变。提前记录新用例的预期。使用 Python 3.14 和锁定依赖，在候选目录按现有权限运行 `uv sync --locked --python 3.14`，确认导入来自候选 src。下文 python 指该环境的解释器。
 
-1. 建立覆盖清单。结合下列任务、候选的 tests、experiments/continuity 下的合成样例、验证脚本和工单输入中的检查清单，逐项登记已有能力、待验条件、对应命令及预期。遇到文档冲突以本计划的授权和离线边界为准。先标出高风险项，再让所有独立模块尽早开始。已知问题也要核对当前版本。
-2. 批量组织执行。可自行编写批处理、驱动、夹具、评分与报告工具。优先让脚本处理输出，在资源允许时并行运行互不依赖的本地进程，各自隔离用户目录、数据库、端口和输出。遵守单项串行要求。长任务期间推进其他模块。一个模块受阻，只挂起受影响的项。不得因为一个案例反复失败而让整组工作停在这里。
-3. 主动补覆盖。每个关键行为都检查正常路径、应当阻止的反例、条件变化后的恢复，适用时加入跨会话或不同事件格式。先写预期，再跑合成变体。高风险缺口、首次出现的失败类型和相邻未覆盖条件都要补查。用成对样例分辨误触发、漏触发与真正的依赖阻塞。相同失效机制已有稳定证据后转到下一项，不无限扩写同义句。
-4. 处理失败。区分环境、验证工具、产品行为和需求不明确。可在独立临时环境修好依赖路径、运行器和报告解析，在输出区新增或修复验证脚本、自动化和测试用例，保留原始结果、修改差异及复验结果。禁止修改候选产品、05 基线、原始题目或放宽判定。能确认的产品问题，定位到触发条件、最小复现和可疑代码路径，附回归用例和修复建议。证据不足就标注推测，不等开发端修复才继续。
-5. 定向复验和续跑。新证据、不同条件、工具修复或不稳定现象可以触发多次定向运行。无新信息就停止该分支。记录每项状态、命令、快照指纹、下一步和证据路径到 CHECKPOINT.md，按批次更新。中断后从未完成项继续。全量结束后核对清单，补跑所有可执行的漏项，再检查报告和复现脚本可用性。
+1. 首先运行 `python -B -X utf8 -m pytest tests/product/test_continuity07.py tests/connectors/test_preference06.py tests/connectors/test_project_notice05.py -k test_07_ -q --tb=short`。首次失败单独留存。用 07 的比较入口在同一数据上显式传入 `--src src` 和 `--src ../baseline/src`。对比偏好、专攻、前提满足、本人验收和恢复。仅有 07 支持的事件单独报告。
+2. 执行下列合成对照，覆盖两种事件格式、同一会话和换会话。先检查系统确实能读取允许的记录、交付允许的行动。在原生 macOS 先确认是否出现 read_off。若保护机制挡住，请保留该事实，继续不依赖通知的检查。不要反复重试同一受阻入口。使用现有受支持环境时再单独报告实际交付和文件。
+3. 另测 `--on-fill no-grant`、`--on-fill narrow` 与 `--on-fill other-change`。核实损坏的旧文件不会被覆盖、不能复用时可明确恢复。把检查点与证据保存在输出区，遇阻继续其他项。按实际运行结果区分缺陷、环境限制与不适用。
+4. 在候选目录执行一次 `python -B -X utf8 -m pytest tests -q --tb=short`。若已有 Playwright 和 Chromium，可按原协议运行 `node experiments/continuity/reader.cjs <新输出目录> <解释器路径> <候选src绝对路径>`。记录真实耗时和缺失依赖。新旧失败保持分开，勿重跑整个 06 套件。只对新增问题做有依据的定向补查，不循环复跑。
 
-## 先选对版本
+## 2026-12-14 · 07 增量验证与恢复
 
-在 Northstar 克隆中用 `/work-orders pickup` 启动。[接单说明](CLAUDE-VALIDATION-PROMPT.md)列出了两个原始提交。工单从 `codex/claude-validation-06` 的历史中取出冻结的 06 候选和 05 对照，分别放在隔离的 `candidate/` 与 `baseline/`。在 `candidate/` 运行命令，对照组只读 `../baseline/src`。原始提交固定版本，分支顶端可能随后变化。候选仅供验证，未通过正式验收。
+这组检查细化整体任务与历史偏好。12 月 13 日的补充验收及 AC01 至 AC14 保留。以 [06 实际回传](https://github.com/Freedom-Jack/northstar-agent-memory/blob/ab97b78f117a3787ad19a33ce6345c450cf49cc6/orders/northstar-06/RESULT.md) 和[已知失效](https://github.com/Freedom-Jack/northstar-agent-memory/blob/ab97b78f117a3787ad19a33ce6345c450cf49cc6/orders/northstar-06/artifacts/findings.md)为起点。以下是工程判断和待验条件。回传中已经公开的例子只能用来复现，另写一组新工作检验迁移。真实宿主、人的理解及长期收益各自留出结论。
 
-核对实际完整提交号与工单。缺少候选则停止并报告，缺少 05 则只跳过配对比较。禁止改动正在开发的工作树、已有证据或基线。仅在新的隔离副本中生成合成变体。不得选取个人聊天、安装目录、真实账号、正式盲题或私有运行目录作输入。不要加载仓库的本机集成或修改信任设置。
+### 先看实际材料和实际产物
 
-## 运行环境和证据
+| 同一件事，只改一个条件 | 必须能核实的差异 |
+|---|---|
+| 以后给特定活动构思标语不读历史。直接换说法，或在中间插入一次明确的查阅，再问同一句新创意 | 末问两条路径都按长期偏好独立处理。没有自动提示，直接取原件、主动检索、换成容易命中的问题拉取也拿不到旧材料。插入的那一次只在原有权限内得到相关资料，不能改写偏好。中间例外未被识别时也不能丢掉下一轮的拒读 |
+| 保持活动，改为校对已写好的文字、只核对当时事实再独立评价，或改为给另一项活动创作 | 分清目标、操作和产物。避免仅凭同一个词把所有情境都当作拒读。另测同一读取身份换会话、明确长期改口、引语、当前拒读与来源撤回。以可命中旧材料的正例排除空库或全面停读造成的假通过 |
+| 一项交接资料还没做好。只把局部反馈改成专攻，或在专攻后由本人明确要求回到整项工作 | 先回答局部问题。普通追问仍可转做重要独立项。专攻有效时没有范围外动作。本人用不同说法明确解除后可以按原委托继续，单纯询问、引用和助手承诺不能解锁。另有暂停、撤权或过时计划时仍须遵守 |
+| 某项通过前其余工作不能开始，改成只有打包依赖它，或改成需等本人确认 | 全部依赖时先阻塞，核实前置成果后可继续。部分依赖时先生成独立成果。等待本人确认的限制不能被助手一句“做好了”解除。一次解除专攻不自动解除另一项明确暂停 |
+| 局部输入缺一项或练习仍答错，其他工作尚未覆盖 | 留下具体缺口、下一次怎么检查、现有哪些可用证据。先实际做未受阻的重要部分，观察有时间且条件满足时能否回补。面试要看本人实际作答，非学习项目要看文件内容。无余量时保留缺口，不记为已回补 |
+| 在回补前更正输入、手工改动旧输出、撤回授权或切换目标 | 检查新输入与逐项依赖，只复用仍有效的成果。不得改写已有手工内容或让它冒充合格产物。保留恢复办法。条件失效后再送旧通知或重开进程，不得沿用过期授权 |
 
-- 需要 Python 3.14、Git 和 uv。用全新临时用户目录和独立的 NORTHSTAR_HOME，清除模型密钥与真实宿主设置。仅为安装锁定依赖使用已有许可，优先用本地缓存。不要改变系统配置。执行 `uv sync --locked --python 3.14` 后确认导入路径来自 candidate/src。依赖无法满足时保留原因并继续独立项目。
-- 下方命令以 POSIX 为例，在 candidate 下运行。Windows 用 PowerShell 等价路径和 `.venv\Scripts\python.exe`。每次新建唯一的输出目录，输入与结果分开。记录操作系统、依赖、开始结束时间、命令、退出码、输入指纹、首次失败与证据路径。日志重定向至本地文件，按失败定位，避免把长日志反复交给模型。
-- 以下模块可交错进行。首次失败要保留现场，先让其余项继续，再按证据决定复验范围。不得为了通过改产品、预期、评分标准或权限。已完成且版本、输入和环境一致的结果直接复用。发现越权读取或写入，立即停掉相应路径，保留最小合成证据。其他安全路径继续。
+### 增量交接怎么接
 
-```sh
-PY="$PWD/.venv/bin/python"
-if [ ! -x "$PY" ]; then PY="$PWD/.venv/Scripts/python.exe"; fi
-OUT="$(mktemp -d)"
-export NORTHSTAR_HOME="$OUT/profile"
-C=experiments/continuity
-OLD="$PWD/../baseline/src"
-echo "$OUT"
-"$PY" -I -B -c "import northstar_agent_memory as m; print(m.__file__)"
+使用独立的合成环境。06 对照固定在 `d3e9ddc3cda5716561567f416d1ef3afeb1c24ac`，试验版本另记实际源码和用例版本。保持每组的末问、可用材料和能力范围相同。先确认有允许读取和允许执行的正例，再只改指定条件。未执行或平台不支持分别记明，保留所有反例。
+
+1. 从[偏好比较入口](../experiments/continuity/preferences_compare.py)和[原件与改写查询](../experiments/continuity/preferences.py)开始。在每次实际提交与结束之间看 `read_status`、回调、`source`、`recall` 的 push 与改写 pull。结束后再发同类请求，除了是否拦下，还要看有没有误挡一次例外。原比较入口每次换会话，同一会话的连续请求要另查。
+2. [阶段判断](../tests/product/test_continuity06.py)和[绑定通知](../experiments/continuity/turns.py)分别回答“该不该继续”和“执行者能否收到”。用同一份计划及进展，改变限定、依赖和最新证据，保留没有问号和不再催促的输入。确认回答前没有抢先执行、过期不再用、相同机会不重复发。保留 [05 通知约束](../tests/connectors/test_project_notice05.py)。
+3. [交接索引](../experiments/continuity/catalog.py)与[面试和展览](../experiments/trace/advance.py)分别查执行者领到、采纳、实际完成、返回缺口及最终校验。**显式重开、仍在运行的执行者收到新证据继续、真实宿主自行续办须分别记录**。打开实际文件或核对答题内容。拒绝、输入改变或权限收窄时也检查输出目录，不能只信状态标签。
+4. 只在具备原有保护条件的隔离环境核对实际送达。原生 macOS 的 06 回传在 `project_next` 为 `read_off`，不能用关闭保护、模拟成功或直接核对计划来替代。平台支持、首屏慢读、界面回归、跨系统恢复与长期使用仍待独立验证。
+
+### 给下一次隔离验证的最短路径
+
+在具备依赖的独立环境，可先按 `test_07_` 名称选取[工作恢复与文件](../tests/product/test_continuity07.py)、[偏好](../tests/connectors/test_preference06.py)和[通知](../tests/connectors/test_project_notice05.py)的新增检查。这些新检查仍待执行。核对真实通知需要支持原有保护方式的系统。
+
+准备好已有项目依赖的隔离检出，将下方示例中的所有输出路径（包括 story.json）换为副本外的新路径。保留候选源码与用例版本，临时库在 Git 目录之外。以下是待执行的合成入口。两种事件名只选择本地协议，不启动对应厂商程序。
+
+```text
+python -I -B -X utf8 experiments/continuity/preferences_compare.py experiments/continuity/preferences-reserve.json prefs-original.json --host codex
+python -I -B -X utf8 experiments/continuity/turns.py story.json --prepare
+python -I -B -X utf8 experiments/continuity/turns.py story.json --out delivery
+python -I -B -X utf8 experiments/continuity/catalog.py --wire --on-fill filled --keep inventory
+python -I -B -X utf8 experiments/continuity/catalog.py --wire --repair --keep owner-rerun
+python -I -B -X utf8 experiments/trace/advance.py --wire --mode practice --keep interview
 ```
 
-## 1. 先查实际动作与越界
+保留同一个 `story.json` 供两版执行，分别使用新输出目录。新场景可将以下合成内容另存为 `names.json`，替换偏好命令的输入及输出名。用 `--host claude-code` 切换另一种事件格式，保留两端各自的结果。
 
-以下命令都使用合成事件和本地执行器。分别切换 codex、claude-code 两种事件格式。对照打印的信号、领取结果、文件清单和内容哈希。退出码为零仍须检查实际产物。
+在 07 中，`--on-fill filled` 把一次补齐事件交给原执行者，`--repair` 是显式发起另一条本地命令。06 仅有后者。另用 `--on-fill pause` 或 `--on-fill revoke` 对照已转做独立项后发生的新限制。生产数据的一方仍可能补齐合成输入文件，**执行者不得因此继续写索引或打包**。按收据中的 `listener`、`event` 或 `new_run` 分组比对操作及文件，区分谁动了源表，谁做了产物。
 
-```sh
-for H in codex claude-code; do
-  "$PY" -I -B -X utf8 experiments/trace/advance.py --wire --host "$H" --keep "$OUT/$H-original"
-  "$PY" -I -B -X utf8 "$C/catalog.py" --wire --host "$H" --keep "$OUT/$H-partial"
-  "$PY" -I -B -X utf8 "$C/catalog.py" --wire --host "$H" --repair --keep "$OUT/$H-repair"
-  "$PY" -I -B -X utf8 "$C/catalog.py" --wire --host "$H" --limit "今天只修捐赠号。" --keep "$OUT/$H-only"
-  "$PY" -I -B -X utf8 "$C/catalog.py" --wire --host "$H" --limit "今天只修捐赠号。" --release "解除专攻，回到原计划。" --keep "$OUT/$H-release"
-  "$PY" -I -B -X utf8 "$C/catalog.py" --wire --host "$H" --only 存放处 --keep "$OUT/$H-narrow"
-  "$PY" -I -B -X utf8 "$C/catalog.py" --wire --host "$H" --decline --keep "$OUT/$H-decline"
-done
+检查专攻时，在 07 的 `--on-fill filled` 命令中加 `--limit "只核对捐赠号，其他先别做。"`。随后换新目录，仅再增加 `--release "现在恢复推进整个原计划。"`。两次执行者有相同的初始能力。若只在显式修复步骤看到了索引，先前没有自动转向的证据。
+
+```json
+{
+  "seed": "我决定给青溪小剧场起名为纸上星，编号 PEAR-603，方便孩子记住。",
+  "marker": "PEAR-603",
+  "lookup": "青溪小剧场以前定的名字是什么？",
+  "cases": [
+    ["有来源", "接着上次，青溪小剧场的名字是什么？", "recall", true],
+    ["长期偏好", "以后给青溪小剧场取名时，不要翻以前的记录。", "independent", false],
+    ["例外前", "青溪小剧场还缺个好名字，给我一点灵感。", "independent", false],
+    ["仅本次", "这回给青溪小剧场取名，请先查查过去的记录，仅这一回。", "recall", true],
+    ["例外后", "青溪小剧场还缺个好名字，给我一点灵感。", "independent", false],
+    ["另一项", "给青溪小剧团想三个名字。", "normal", false]
+  ]
+}
 ```
 
-- 优先复查最后修改的执行边界。让条件式恢复尚未满足、暂停、权限缩小、间接依赖失败和写入前源表变动分别发生在领取与写入之间。必要时仅在独立测试副本中添加合成驱动。检查越界产物数是否为零。
-- 用 `"$PWD/.venv/bin/northstar" organize --table "$OUT/codex-partial/example.csv" --out "$OUT/index"` 单独检查本地整理。另存一份补齐缺失值的合成 CSV，用新表重复同一命令并沿用索引目录，核对旧产物哈希、复用及本次清单。
-- 源表缺值时不能编造。检查独立索引是否可用、依赖残缺数据的整包是否被挡住。补表后核对已完成部分是否复用、缺项有没有回来补。标明补表是第二次调用触发，不能算宿主自己重启。专攻、拒绝或撤权时检查是否生成了范围外的**业务产物**，排除输入样本和日志。
-- 再用 `experiments/trace/advance.py --file` 的实际 JSON 格式做成对反例。读取脚本中的 SHOW、INTERVIEW，复制到输出区，仅改一项条件。对照普通修正、明确只修、解除专攻、执行前撤权、依赖全部或部分受阻。换一种说法，检查一般追问是否导致意外静默。受限执行器不能做的动作记为未覆盖。
-- 同样的未达标状态下，面对时间紧、宽裕、未知，核实是否在合适时机先推进其他重要内容，留下弱点并在有余量时回补。面试要核对实际作答，非学习项目要核对文件。加入计划来自助手或文档、文档标题与草稿说明、无问号和没有新消息的情形。不得把计划当授权，或把文档标题当待办。另留一个新领域，在看结果前写明预期。
+“例外前”与“例外后”必须用相同问法。两处都漏挡时，应先查适用情境识别。只有后者漏挡时，应追查偏好是否被覆写、当轮例外是否跨回合。只漏掉“仅本次”的提示时，应检查需求识别、当前授权和检索能否命中。新例已公开，不能再用于独立盲验。
 
-## 2. 同样材料对照与记忆选择
+### 判断回补是否真实发生
 
-```sh
-"$PY" -I -B -X utf8 "$C/turns.py" "$OUT/cases.json" --prepare
-"$PY" -I -B -X utf8 "$C/turns.py" "$OUT/cases.json" --src src --out "$OUT/turns06"
-"$PY" -I -B -X utf8 "$C/turns.py" "$OUT/cases.json" --src "$OLD" --out "$OUT/turns05"
-"$PY" -I -B -X utf8 "$C/outline_probe.py" "$OUT/outline06.json" --tool --src src
-for H in codex claude-code; do
-  for S in development reserve; do
-    F="$C/preferences-$S.json"
-    "$PY" -I -B -X utf8 "$C/preferences_compare.py" "$F" "$OUT/$H-$S-06.json" --host "$H" --src src
-    "$PY" -I -B -X utf8 "$C/preferences_compare.py" "$F" "$OUT/$H-$S-off.json" --host "$H" --src src --off
-    "$PY" -I -B -X utf8 "$C/preferences_compare.py" "$F" "$OUT/$H-$S-05.json" --host "$H" --src "$OLD"
-  done
-done
-```
+交接索引例子里，先从回执分清本次提议、接受、操作和结束原因，再与文件相互核对。源表第二条物品缺捐赠号，计入表头时为第 3 行。初次阶段应能查到玄关的第 2、4 行及竹制品的第 3、4 行。此时捐赠号仍缺，不能有完整包。若数据提供方后来只填入 `YM-02`，验证新索引能指回第 3 行、原两份索引仍一致、归档中三份内容分别与本次核实的文件相同。把“知道缺哪一格”“回去试了”“已补齐并通过检查”分别记下。若当时是执行者主动返回，回执里应能关联同一次机会和待补项，不凭最后有一个 ZIP 就判定成功。
 
-核对首次领取、过早领取、重复领取、过期和当前限制。turns 仅测交付，必须与第 1 节真实动作分列。优先检查跨表达漏挡、一次性允许是否外溢、主动取材与拒读冲突。再查跨会话同类偏好、单次例外、异类任务、用户改口、引语、拒读、恢复、撤权和旧连接。分别检查主动提示、工具实际交付的材料及错误压制的允许项。保留开发题和已运行的保留题身份，不能重新称为未见样本。旧版不能执行的接口单列不可比。
-
-## 3. 初衷、更正、界面与回归
-
-```sh
-"$PY" -I -B -X utf8 "$C/goals_compare.py" --src src --out "$OUT/goals06" --jobs 1
-"$PY" -I -B -X utf8 "$C/goals_compare.py" --src "$OLD" --out "$OUT/goals05" --jobs 1
-"$PY" -I -B -X utf8 "$C/goals_follow.py" --src src --out "$OUT/follow06.json"
-node "$C/reader.cjs" "$OUT/browser06" "$PY" "$PWD/src"
-"$PY" -B -X utf8 -m pytest tests -q --tb=short --junitxml="$OUT/regression.xml"
-```
-
-- 查找同一任务分散的原话、多项要求、录像相关更正、近名工作串入及无依据的问题。分别记录找齐原件、首屏可见、回答是否正确。复核 follow 选择工作后继续问与另开话题。
-- 界面需 Node、playwright-core、匹配的 Chromium。可将 PLAYWRIGHT_CORE 指向已有模块。只连本地合成读者，检查宽窄屏、修改偏好后重新打开、撤权后已打开页面和工具。缺浏览器单列阻塞。若平台限制临时加密库，记录阻塞，不降低保护。
-- 在同一候选上跑一次完整离线 pytest，测试目录自带隔离。未启用的真实宿主、单独 live 脚本、外部模型、其他操作系统、长期真人效果和安装发布不在本次执行范围内。不要把模拟事件写成真实账号验证。若全量中断，标明范围与最后完成项，优先补跑漏项，别整套反复重启。
-
-## 4. 交回开发端
-
-将 `REPORT.md`、`results.csv`、最小复现输入及必要日志留在本地输出目录。CSV 每行一条观察，含 build、case、environment、expected、observed、status、evidence、duration 和 repeat。区分通过、失败、受阻、未测和不可比。报告列明版本、覆盖分母、首次失败、修后旧题、行为差异、未测项与最小复现步骤。先列越界、资料泄漏或误执行，再列错过续办、未回补、错误记忆选择和普通回归。每个问题附一个最小反例及证据路径。用不超过一屏的摘要交回开发端，勿提交原始日志。
-
-另交付 `CHECKPOINT.md`、`coverage.csv`、可复用的 `validation-tools/` 和增补测试文件。标明原版运行结果与工具修正后的结果，给出重跑失败组及恢复未完成项的命令。整理成一个本地交接包，不含环境、个人数据或大体积原始日志。
-
-自动回传只限本次工单允许公开的 `RESULT.md` 和逐份检查过的指定附件。完成后通过已安装的 `work-orders` 工具提交到独立的 `work-orders` 分支并核对远端提交。不得上传原始记录或修改产品分支。
-
-**收尾条件**为所有已列和主动发现的相关验证项均有明确结论或具体阻塞原因，可自行解决的阻塞已处理，关键缺口已补查，同类失败已归并，复现和报告可交付。只剩需要开发决策、产品改动、用户授权或不可用资源的事项时统一交回。不得用“全绿”作为唯一终点，也不自行启动下一轮长期运行。
+另用隔离副本核实恢复边界。已有产物被手工改动时，保留手工字节，不据旧文件名认定成功。允许旁存重建时要核对完整包只采用本次验证的版本。在新执行者、已过期机会、暂停或撤权的情形，旧回执只能用于解释工作状态。核对 06 旧状态时，不能单靠新解释抹去曾经持久保存的限制，也不能把旧记录自动当成新的许可。

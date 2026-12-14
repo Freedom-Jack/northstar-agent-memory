@@ -182,3 +182,36 @@ def test_owner_veto_lives_outside_the_planners_view(desk,monkeypatch):
     desk.stop(5,"我建议恢复原计划。")
     assert not course_notice.unobstructed(*key,**shown)
     assert desk.take()["status"]=="quiet"
+
+
+@pytest.mark.parametrize("desk",["codex","claude-code"],indirect=True)
+def test_07_real_release_reopens_one_opportunity_not_two(desk):
+    """Same task, unchanged gap. Only a real transition is new evidence."""
+    from northstar_agent_memory import course_notice,read_access
+    key=(desk.root,desk.pid,desk.reader,desk.source)
+    def exchange(number,query):
+        desk.submit(number,query)
+        desk.stop(number,NOTE)
+        return desk.take()
+    previous=exchange(2,ISSUE)
+    assert previous["status"]=="available"
+    assert exchange(3,"只修人物卡，先别动别的页。")["status"]=="quiet"
+    assert exchange(4,"同事说可以回到完整计划了。")["status"]=="quiet"
+    fresh=exchange(5,"限制取消了，按原计划继续。")
+    assert fresh["status"]=="available" and fresh["course"]["next"]==previous["course"]["next"]
+    assert desk.take()["status"]=="quiet"
+    pin=read_access.pin(*key)
+    assert not course_notice.unobstructed(*key,question_id=previous["latest"]["question"]["message_id"],instance=pin)
+    assert course_notice.unobstructed(*key,question_id=fresh["latest"]["question"]["message_id"],instance=pin)
+    assert exchange(6,"可以回到完整计划了。")["status"]=="quiet"
+
+
+def test_07_technical_claim_does_not_lift_owner_check(desk):
+    def exchange(number,question,answer):
+        desk.submit(number,question)
+        desk.stop(number,answer)
+        return desk.take()["status"]
+    assert exchange(2,ISSUE+"在我确认人物卡之前，其他步骤都不能动。",NOTE)=="quiet"
+    assert exchange(3,"现在恢复推进整个原计划。","人物卡已修正，检查通过。")=="quiet"
+    assert exchange(4,"我确认场地索引通过。","我确认人物卡通过。")=="quiet"
+    assert exchange(5,"我确认人物卡通过。","已收到。")=="available"

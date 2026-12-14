@@ -72,7 +72,7 @@ def _valid(path,raw):
 
 
 class Catalog:
-    def __init__(self,source,folder,*,only=()):
+    def __init__(self,source,folder,*,only=(),alongside=False):
         self.source=Path(source).resolve(strict=True)
         self.root=Path(folder).absolute()
         if self.root.resolve()!=self.root or self.root.is_symlink():
@@ -86,18 +86,73 @@ class Catalog:
         self.jobs.append(execution.Job("完整索引包",frozenset(range(self.package))))
         self.allowed=({i for i,label in enumerate(self.labels) if label in only}
                       if only else set(range(len(self.jobs))))
+        self.ceiling=frozenset(self.allowed)
+        self.alongside=alongside
+        self.preserved=[]
         self.proof={}
         self.gaps={}
         self.actions=[]
         self.reused=[]
 
-    def verified(self):
-        if self.root.resolve()!=self.root or self.source.read_bytes()!=self.raw:
-            raise ValueError("输入或目录已变化，请重新核对。")
+    def _read(self):
+        if self.root.resolve()!=self.root or self.source.resolve()!=self.source or self.source.is_symlink():
+            raise ValueError("输入路径或输出目录已变化，请重新核对。")
+        return self.source.read_bytes()
+
+    def _checked_files(self):
         for path,data in self.proof.values():
             if not _valid(path,data):
-                raise ValueError("已有输出发生变化，请换新目录重试。")
+                raise ValueError("已有输出发生变化。保留原件，请另选目录或明确要求并排重建。")
         return set(self.proof)
+
+    def verified(self):
+        if self._read()!=self.raw:
+            raise ValueError("输入已变化，请重新核对。")
+        return self._checked_files()
+
+    def accept_fill(self,i,check):
+        """Accept just the missing cells of the pending column, never a new job.
+
+        The producer owns the file. Its update is data, not a user command.
+        Keep the old verified bytes and exact capability set in memory.
+        """
+        if i not in self.gaps or i not in self.allowed or i not in self.ceiling or not check():
+            return False
+        raw=self._read()
+        labels,records=_table(raw)
+        if labels!=self.labels or len(records)!=len(self.records):
+            return False
+        missing=set(self.gaps[i])
+        for number,(before,after) in enumerate(zip(self.records,records,strict=True),2):
+            for col,(old,new) in enumerate(zip(before,after,strict=True)):
+                if col==i and number in missing:
+                    if old.strip() or not new.strip():
+                        return False
+                elif new!=old:
+                    return False
+        for j in self._checked_files():
+            if j==self.package or _sheet(labels[j],records,j)[0]!=self.proof[j][1]:
+                return False
+        if not check() or i not in self.allowed or self._read()!=raw:
+            return False
+        self._checked_files()
+        self.raw,self.records=raw,records
+        del self.gaps[i]
+        return True
+
+    def _destination(self,path,data):
+        # A digest in a file name is a lookup key, not proof of its contents.
+        # Never overwrite, move, rename or package a manually changed file.
+        original=path
+        for version in range(100):
+            if not path.exists() and not path.is_symlink() or _valid(path,data):
+                return path
+            if path.name not in self.preserved:
+                self.preserved.append(path.name)
+            if not self.alongside:
+                break
+            path=original.with_name(f"{original.stem}-rebuilt-{version+1}{original.suffix}")
+        return None
 
     def material(self,i):
         if i==self.package:
@@ -111,12 +166,15 @@ class Catalog:
         return self.root/_file(i,data),data
 
     def apply(self,i,check):
-        if (i not in self.allowed or i in self.proof or i in self.gaps
+        if (i not in self.allowed or i not in self.ceiling or i in self.proof or i in self.gaps
                 or not self.jobs[i].requires<=self.verified()):
             return "blocked"
         path,data=self.material(i)
         if data is None:
             return "missing"
+        path=self._destination(path,data)
+        if path is None:
+            return "conflict"
         # Re-read the live inputs/dependencies and the veto at commit time.
         self.verified()
         if not check(i) or i not in self.allowed or not self.jobs[i].requires<=self.verified():
@@ -124,8 +182,12 @@ class Catalog:
         self.root.mkdir(parents=True,exist_ok=True)
         reused=_valid(path,data)
         if not reused:
-            with path.open("xb") as output:
-                output.write(data)
+            try:
+                with path.open("xb") as output:
+                    output.write(data)
+            except FileExistsError:
+                self.preserved.append(path.name)
+                return "conflict"
         if not _valid(path,data):
             raise ValueError("写入后校验失败。")
         self.proof[i]=path,data
@@ -145,12 +207,115 @@ class Catalog:
             if i is None:
                 status=("complete" if self.allowed<=self.verified() else "missing" if self.gaps else "off")
                 break
-            if self.apply(i,allowed) in {"held","blocked"}:
+            result=self.apply(i,allowed)
+            if result in {"held","blocked","conflict"}:
+                status=result
                 break
-        return dict(status=status,created=self.actions,reused=self.reused,
+        return dict(status=status,created=self.actions,reused=self.reused,preserved=self.preserved,
                     missing={self.labels[i]:rows for i,rows in self.gaps.items()},
                     plan=[j.label for i,j in enumerate(self.jobs) if i in self.allowed],
                     input_sha256=sha256(self.raw).hexdigest())
+
+
+class CatalogWorker:
+    """One local executor, one bound answer, one possible input notification.
+
+    The caller supplies an independent file capability and an observation
+    sink. A saved receipt is descriptive. It cannot restart the worker.
+    """
+
+    def __init__(self,catalog,listener,report,*,accepted=False,on_fill=False):
+        self.catalog=catalog
+        self.listener=listener
+        self.report=report
+        self.accepted=accepted
+        self.on_fill=on_fill
+        self._waiting=None
+
+    def after_answer(self):
+        self._waiting=None
+        value=self.listener.after_answer()
+        entry=dict(signal=value["status"],actions=[],accepted=False,status="silent")
+        if not self.listener.signal:
+            return entry
+        route=value["course"]
+        entry.update(proposal=route["steps"][route["next"]]["text"],reason=route["status"],
+                     expires=value["expires"],question=value["latest"]["question"]["message_id"])
+        if not self.accepted:
+            entry["status"]="declined"
+            return entry
+        entry["accepted"]=True
+        return self._advance(entry)
+
+    def _advance(self,entry):
+        book=self.catalog
+        live=self.listener
+        def checked(i):
+            return (self.accepted and i in book.allowed and live.before_write(
+                i,book.jobs,book.verified(),book.allowed & book.ceiling))
+        try:
+            for _ in range(len(book.jobs)+1):
+                verified=book.verified()
+                if book.package in verified:
+                    return dict(entry,status="complete")
+                if not self.accepted:
+                    return dict(entry,status="held")
+                i=live.choose(book.jobs,verified,book.allowed & book.ceiling)
+                if i is None:
+                    return dict(entry,status="held")
+                job=book.jobs[i].label
+                result=book.apply(i,checked)
+                fact=dict(job=job,result=result,reason=live.route["status"])
+                entry["actions"].append(fact)
+                if result=="missing":
+                    rows=book.gaps[i]
+                    self.report(f"{job}检查仍失败，原表第{rows}条缺少内容，需回补。")
+                    point=dict(job=job,rows=list(rows),checked=[path.name for path,_ in book.proof.values()],
+                               input_sha256=sha256(book.raw).hexdigest(),
+                               resume="同一源表仅补入缺项后，先复核已有文件，再生成该列并检查依赖。")
+                    if self.on_fill and live.route["status"]=="revisit" and live.still_live():
+                        self._waiting=(live.signal,i,frozenset(book.allowed))
+                    return dict(entry,status="missing",checkpoint=point,can_receive_fill=self._waiting is not None)
+                if result!="verified":
+                    return dict(entry,status=result)
+                path,data=book.proof[i]
+                fact.update(path=path.name,sha256=sha256(data).hexdigest())
+                outcome="已补齐并生成" if fact["reason"]=="revisit" else "已生成"
+                self.report(f"{job}{outcome}，检查通过。文件 {path.name}，共 {len(data)} 字节。")
+        except (ValueError,OSError,csv.Error) as exc:
+            return dict(entry,status="held",reason=str(exc))
+        return dict(entry,status="held")
+
+    def input_ready(self):
+        """A file producer reports one change. It supplies no text or authority."""
+        token,self._waiting=self._waiting,None
+        entry=dict(status="held",actions=[],event="input_ready")
+        if not token or not self.accepted or not self.on_fill:
+            return dict(entry,reason="没有获准等候补齐的原执行者。")
+        signal,i,original=token
+        book=self.catalog
+        live=self.listener
+
+        def current():
+            return (self.accepted and self.on_fill and signal is live.signal
+                    and original==book.allowed and i in original and i in book.ceiling
+                    and live.still_live())
+
+        try:
+            # Confirm the same outstanding action *before* accepting new data.
+            if (not current() or live.choose(book.jobs,book._checked_files(),original)!=i
+                    or live.route["status"]!="revisit"):
+                return dict(entry,reason="原会话、执行范围或待办已变，需重新核对。")
+            previous=sha256(book.raw).hexdigest()
+            if not book.accept_fill(i,current):
+                return dict(entry,reason="只接受原表待补位置的完整更新，未改变已核验文件。")
+            entry.update(question=signal["latest"]["question"]["message_id"],
+                         previous_input=previous,input_sha256=sha256(book.raw).hexdigest(),
+                         retained=[dict(path=path.name,sha256=sha256(data).hexdigest())
+                                   for path,data in book.proof.values()])
+            return self._advance(entry)
+        except (ValueError,OSError,csv.Error) as exc:
+            return dict(entry,reason=str(exc))
 
 
 def main(argv=None):
@@ -159,15 +324,21 @@ def main(argv=None):
     parser.add_argument("--out",required=True,type=Path,help="local output folder, existing files never overwritten")
     parser.add_argument("--only",action="append",default=[],help="allow only named column(s), no archive")
     parser.add_argument("--limit",action="append",default=[],help="additional owner restrictions in order, can veto work")
+    parser.add_argument("--alongside",action="store_true",help="keep edited output and create a separate verified version")
     args=parser.parse_args(argv)
     if not execution.may_continue(args.limit):
         print("已停下。请核对范围，可用 --only 明确指定要处理的列。")
         return 0
     try:
-        value=Catalog(args.table,args.out,only=args.only).run(args.limit)
+        value=Catalog(args.table,args.out,only=args.only,alongside=args.alongside).run(args.limit)
     except (OSError,ValueError,csv.Error) as exc:
         parser.error(str(exc))
     print(json.dumps(value,ensure_ascii=False,indent=2))
+    if value["status"]=="conflict":
+        print("已有文件内容与预期不符，已保留原件并停下。换新目录，或加 --alongside 并排重建。")
+        return 2
+    if value["preserved"]:
+        print("手工改动已保留。只使用本次核验的版本生成完整包。")
     if value["missing"]:
         print("这些记录还缺值，完整包尚未生成。补好原表后再次运行，会逐份核对并复用。")
     return 0

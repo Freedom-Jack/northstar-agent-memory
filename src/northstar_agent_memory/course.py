@@ -33,8 +33,7 @@ _WAIT=pattern(r"(?:尚未|未能|未经|还没|没有|未|还需|仍需|等待|�
 _FAILED=pattern(r"未通过|没通过|不通过|还(?:会|是|有).{0,14}(?:错|问题|无法|坏|影响|缺|失败)|(?:仍|依然|还是|照样|依旧|又).{0,12}(?:切|偏|挤|超|漏|少|遮|报错|失败|坏|无法|不对|对不|没|不符|不一致|不能|有问题)|"
                 r"(?:验证|核对|运行|检查|测试|回归).{0,10}(?:失败|不符|有误|不一致)|阻塞|卡住|被阻|缺少权限|等待授权|无法继续|尚未修|"
                 r"\b(?:blocked|blocker|not fixed|still (?:broken|wrong|fails?|failing)|tests? (?:still )?fail(?:ed|ing)?|cannot proceed|awaiting approval)\b")
-_RELEASE=task_scope._RELEASE
-_SWITCH=pattern(r"取消(?!专攻|专注|暂停|限制)|不再(?:做|需要|继续)|改做|换(?:个任务|一个任务|件事|个问题)|另(?:一个任务|一件事|外问)|现在改做|先不做|目标.{0,8}(?:换|改)|"
+_SWITCH=pattern(r"(?<!限制)(?<!暂停)(?<!专攻)(?<!专注)取消(?!专攻|专注|暂停|限制)|不再(?:做|需要|继续)|改做|换(?:个任务|一个任务|件事|个问题)|另(?:一个任务|一件事|外问)|现在改做|先不做|目标.{0,8}(?:换|改)|"
                 r"\b(?:cancel|switch|new (?:task|goal)|changed? the goal|instead of|unrelated|forget the project)\b")
 _OBSOLETE=pattern(r"(?:计划|安排|方案|任务书|步骤|路线|前提).{0,10}(?:作废|已过时|失效|不适用|取消|不成立|不用了|变了|不再|调整为)|"
                   r"\b(?:obsolete|outdated|abandon|change of plan|no longer applies|superseded)\b")
@@ -159,40 +158,43 @@ def _constraints(rows,parts):
                 budget=15
             if _TIGHT.search(t):
                 urgent=True
-        # Keep linked halves of a condition together. "Until X is ready,
-        # nothing else may start" would otherwise look like two free clauses.
         for sentence in re.split(r"[。；;!?！？\n]|(?<=\.)\s+",t):
-            if not _ALL.search(sentence) or _FREE.search(sentence):
+            if not sentence.strip():
                 continue
-            if not (_DEP.search(sentence) or re.search(
-                    r"\b(?:on hold|blocked|wait\w*|can(?:not|'t) (?:start|move|proceed)|must pass|no progress)\b"
-                    r"|都(?:停|卡|不能|不许|不准)|过关前|等.{1,20}通过",sentence,re.I)):
-                continue
-            prerequisite=_matches(parts,sentence)
-            if len(prerequisite)==1:
-                for i in range(len(parts)):
-                    if i!=prerequisite[0]:
-                        edges[i].add(prerequisite[0])
-            else:
-                sealed.update(range(len(parts)))
-        for clause in _CLAUSE.split(t):
-            hits=_matches(parts,clause)
-            if row["speaker"]=="user" and _PICK.search(clause) and len(hits)==1:
+            hits=_matches(parts,sentence)
+            if row["speaker"]=="user" and _PICK.search(sentence) and len(hits)==1:
                 priority[hits[0]]=2
-            dep=_DEP.search(clause)
-            if not dep or _FREE.search(clause):
+            bound=task_scope.prerequisite(sentence)
+            if bound or (_ALL.search(sentence) and not _FREE.search(sentence) and
+                    (_DEP.search(sentence) or re.search(
+                        r"\b(?:on hold|blocked|wait\w*|can(?:not|'t) (?:start|move|proceed)|must pass|no progress)\b"
+                        r"|都(?:停|卡|不能|不许|不准)|过关前|等.{1,20}通过",sentence,re.I))):
+                # Consume a blanket rule once. Splitting it again at the comma
+                # would make the prerequisite its own permanent blocker.
+                parents=_matches(parts,bound) if bound else hits
+                if len(parents)==1:
+                    for i in range(len(parts)):
+                        if i!=parents[0]:
+                            edges[i].add(parents[0])
+                else:
+                    sealed.update(range(len(parts)))
                 continue
-            lhs=_matches(parts,clause[:dep.start()])
-            rhs=_matches(parts,clause[dep.end():])
-            if _ALL.search(clause):
-                continue
-            if pattern(r"之前不能|通过后才|才能|才可以|before|prerequisite for").search(dep[0]):
-                lhs,rhs=rhs,lhs
-            if lhs and rhs and set(lhs).isdisjoint(rhs):
-                for i in lhs:
-                    edges[i].update(rhs)
-            elif len(hits)==1:
-                sealed.add(hits[0])
+            for clause in _CLAUSE.split(sentence):
+                hits=_matches(parts,clause)
+                if row["speaker"]=="user" and _PICK.search(clause) and len(hits)==1:
+                    priority[hits[0]]=2
+                dep=_DEP.search(clause)
+                if not dep or _FREE.search(clause):
+                    continue
+                lhs=_matches(parts,clause[:dep.start()])
+                rhs=_matches(parts,clause[dep.end():])
+                if pattern(r"之前不能|通过后才|才能|才可以|before|prerequisite for").search(dep[0]):
+                    lhs,rhs=rhs,lhs
+                if lhs and rhs and set(lhs).isdisjoint(rhs):
+                    for i in lhs:
+                        edges[i].update(rhs)
+                elif len(hits)==1:
+                    sealed.add(hits[0])
     return budget,urgent,elapsed,priority,edges,sealed
 
 
@@ -262,7 +264,8 @@ def inspect(rows,work,latest,document=None):
     topic=set()
     # A plan can be followed by an actual start or completion in the same message.
     if owner=="assistant":
-        for c in _CLAUSE.split(plan["text"]):
+        facts="。".join(s for s in re.split(r"(?<=[。.!！?？\n;；])",plan["text"]) if not task_scope.prerequisite(s))
+        for c in _CLAUSE.split(facts):
             hit=_matches(parts,c)
             if len(hit)==1 and _BEGIN.search(c):
                 local=hit[0]
@@ -277,10 +280,13 @@ def inspect(rows,work,latest,document=None):
             continue
         user=row["speaker"]=="user"
         ref=_ref_text(row)
-        if user:
-            t=task_scope._request(t)
         if index<=j:
             continue
+        released=dependency=False
+        if user:
+            t,released,dependency=task_scope.work_request(t)
+        elif _DEP.search(t):
+            t="。".join(c for c in re.split(r"(?<=[。.!！?？\n;；])",t) if not task_scope.prerequisite(c))
         if _OBSOLETE.search(t) or user and _SWITCH.search(t):
             changed=ref
         hits=_matches(parts,t)
@@ -312,10 +318,10 @@ def inspect(rows,work,latest,document=None):
                     fix=weak=proof=waiting=None
                 unrelated=False
                 topic.update(_terms(t))
-            elif local is not None and not hits and not (_LOCAL.search(t) or _MORE.search(t) or _RELEASE.search(t)
+            elif local is not None and not hits and not (_LOCAL.search(t) or _MORE.search(t) or released or dependency
                                                           or _ATTEMPT.search(t) or _BUDGET.search(t) or _DEP.search(t)):
                 unrelated=True
-            if _RELEASE.search(t):
+            if released:
                 unrelated=False
             moving=None
         if not user and anchor is not None:
@@ -329,6 +335,8 @@ def inspect(rows,work,latest,document=None):
                     steps[targets[0]].update(status="moving",label="已有推进记录",evidence=ref)
             if anchor in hits and len(hits)>1 and moving:
                 hits=[anchor]
+        if not t.strip(" \n\t。,.，!?"):
+            continue
         if _FINISHED.search(t) and not _FAILED.search(t):
             finished=True
         step=hits[0] if len(hits)==1 else local if not hits and not unrelated else None
@@ -400,7 +408,12 @@ def inspect(rows,work,latest,document=None):
     if need:
         ref=weak or waiting or issue
         action="本人重新作答并核对薄弱点" if practice else "按原问题复现并重做必要检查"
-        course["return_to"]=dict(text=f"{parts[anchor]}仍未验证，{action}。",evidence=ref,index=anchor)
+        parents=[parts[i] for i in sorted(edges[anchor]-usable)]
+        condition=("先核实"+"、".join(parents) if parents else
+                   "先明确前置条件" if anchor in sealed else
+                   "有足够时间时" if practice else "缺少的输入或条件具备时")
+        course["return_to"]=dict(text=f"{parts[anchor]}仍未验证。{condition}，{action}。",
+                                 evidence=ref,index=anchor,condition=condition,check=action)
 
     def result(status,headline,message):
         if status in ACTION:
@@ -412,7 +425,11 @@ def inspect(rows,work,latest,document=None):
     if limit:
         course["limit"]=limit
         course["veto"]=restriction["kind"]
-        return result("hold","保留当前限制","按本人最新限定停留或暂停，原计划不能扩大范围。")
+        message={"approval":"等待本人明确验收指定对象。解除专攻或助手报告检查通过都不能代替。",
+                 "pause":"本人已暂停。明确解除暂停后仍需复核专攻范围与授权。",
+                 "focus":"本人限定了当前工作。可明确解除专攻，单独的暂停或撤权仍有效。",
+                 "withdrawn":"原授权已收回或缩小。续办需重新核实权限，恢复计划不能恢复授权。"}
+        return result("hold","保留当前限制",message[restriction["kind"]])
     if changed:
         return result("changed","重新核对目标或计划","原有路线可能已失效，不沿用旧步骤。")
     if unrelated or not task_scope._request(latest["question"]["text"]).strip(" 。,.!?"):

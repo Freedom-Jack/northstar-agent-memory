@@ -169,7 +169,7 @@ def inspect(rows,work,last,*,practice=False,document=None):
                     coverage[key]=prior
         state.update(coverage=coverage,plan=[s["text"] for s in route["steps"]],coverage_basis=route["owner"],
                      current_topic=None,current_stage="以各项原始依据为准")
-        if route["status"] in {"hold","pending","changed","moving"} or route["status"] in course.ACTION:
+        if route["status"] in {"hold","pending","changed","moving","blocked","permission"} or route["status"] in course.ACTION:
             report["suggestion"]=None
             state["timing"]="suppressed"
         if route["status"]!="changed" and not state.get("goal"):
