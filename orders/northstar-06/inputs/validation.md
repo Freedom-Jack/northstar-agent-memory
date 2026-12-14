@@ -1,6 +1,6 @@
 # Northstar 06 validation checklist
 
-This checklist carries forward the [offline validation plan](https://github.com/Freedom-Jack/northstar-agent-memory/blob/aaaf7944c66ae656c8a57bf23ff44078d8fc2757/docs/CLAUDE-VALIDATION.md). Use the Git pins and automatic return in the adjacent order. They replace the old setup and transfer instructions. The plan's examples describe the intended checks. Inspect available tools before invoking them.
+This checklist carries forward the [offline validation plan](https://github.com/Freedom-Jack/northstar-agent-memory/blob/d5e0f5250ca5e399397d3f88ebac72fa64cd84e2/docs/CLAUDE-VALIDATION.md). Use the Git pins and automatic return in the adjacent order. They replace the old setup and transfer instructions. The plan's examples describe the intended checks. Inspect available tools before invoking them.
 
 ## Prepare and track coverage
 
