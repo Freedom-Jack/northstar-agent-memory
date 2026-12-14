@@ -1,0 +1,116 @@
+"""Local, bounded continuation. A route never expands the caller's capability."""
+from dataclasses import dataclass
+from time import time
+
+from . import course, task_scope, policy, read_access, course_notice
+
+
+@dataclass(frozen=True)
+class Job:
+    label: str
+    requires: frozenset = frozenset()
+    weight: int = 1
+
+
+def next_action(jobs,verified,allowed,*,pending=None,failed=(),route=None):
+    """One admissible step. Only directly checked outputs count.
+
+    The optional route constrains the step further. Never substitute a different
+    operation when the proposal is ambiguous or depends on a reported result.
+    """
+    if not course.enabled():
+        return None
+    ready=set()
+    while additions:={i for i,job in enumerate(jobs)
+                      if i in verified and i not in ready and job.requires<=ready}:
+        ready.update(additions)
+    candidates={i for i,j in enumerate(jobs) if i in allowed and i not in verified and
+                i not in failed and j.requires<=ready}
+    if route is not None:
+        if route.get("status") not in course.ACTION or route.get("veto"):
+            return None
+        step=route["steps"][route["next"]]
+        def resolve(proposal):
+            found=[i for i,j in enumerate(jobs) if j.label in proposal]
+            return found[0] if len(found)==1 else None
+        i=resolve(step["text"])
+        if i not in candidates:
+            return None
+        # Check the proposal's entire dependency chain as well as the
+        # executor's graph. A reported pass is not an observed output.
+        todo=list(step.get("requires",()))
+        seen=set()
+        while todo:
+            dep=todo.pop()
+            if dep in seen:
+                continue
+            seen.add(dep)
+            if not isinstance(dep,int) or dep<0 or dep>=len(route["steps"]):
+                return None
+            parent=route["steps"][dep]
+            if resolve(parent["text"]) not in ready:
+                return None
+            todo.extend(parent.get("requires",()))
+        return i
+    return course.next_ready(candidates,[j.weight for j in jobs],set(),pending)
+
+
+class Listener:
+    """Adapter for an already running executor with a trusted local binding.
+
+    Register after a paired answer. Nothing here restarts a host or dispatches
+    work. The owner controls the separate grant, jobs and commit operation.
+    """
+    def __init__(self,root,project,reader,source,call):
+        self.key=(root,project,reader,source)
+        self.call=call
+        self.signal=None
+
+    def stamp(self):
+        return policy.reader_versions(*self.key[:3]), read_access.pin(*self.key)
+
+    def after_answer(self):
+        self.epoch=self.stamp()
+        value=self.call("project_next")
+        self.signal=value if value.get("status")=="available" else None
+        self.first=True
+        return value
+
+    def choose(self,jobs,verified,allowed):
+        if not self.signal or self.stamp()!=self.epoch:
+            return None
+        state=self.call("session_progress").get("state",{})
+        route=state.get("course") or {}
+        original=self.signal["course"]
+        latest=state.get("latest",{})
+        self.route=route
+        def matches(a,b):
+            # The public progress view omits internal binding/recording fields.
+            return bool(a and b and a.get("message_id") and all(a.get(k)==b.get(k)
+                        for k in ("message_id","version","speaker","start","end","text","sha256")))
+        if (time()>=self.signal["expires"] or not latest.get("answer")
+                or not matches(latest.get("question"),self.signal["latest"]["question"])
+                or not matches(route.get("goal"),original["goal"]) or not matches(route.get("plan"),original["plan"])
+                or self.first and route.get("next")!=original["next"]):
+            return None
+        return next_action(jobs,verified,allowed,route=route)
+
+    def before_write(self,i,jobs,verified,allowed):
+        """Use immediately before a reversible local write. No deferred lease."""
+        if self.choose(jobs,verified,allowed)!=i:
+            return False
+        valid=(course_notice.unobstructed(*self.key,instance=self.epoch[1],
+               question_id=self.signal["latest"]["question"]["message_id"])
+               and time()<self.signal["expires"] and self.stamp()==self.epoch)
+        if valid:
+            self.first=False
+        return valid
+
+
+def may_continue(requests):
+    """Additional veto for an owner-launched local task. No text grants access."""
+    rows=[dict(id=str(i),source_id="local",speaker="user",origin="typed",text=text)
+          for i,text in enumerate(requests)]
+    return not task_scope.current(rows) and not any(
+        course._SWITCH.search(task_scope._request(r["text"])) or
+        course._OBSOLETE.search(task_scope._request(r["text"])) for r in rows)

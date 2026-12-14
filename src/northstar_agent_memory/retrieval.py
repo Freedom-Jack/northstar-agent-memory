@@ -5,23 +5,23 @@ from math import log
 import re
 import unicodedata
 
+from .memory_intent import skip_memory as no_memory
+
 _CN = re.compile(r"[\u3400-\u9fff]+")
 _WORD = re.compile(r"[a-z0-9]+(?:[-_.][a-z0-9]+)*")
 _STOP = set("the a an and for of i we our to in how what when is my can you me please did do that should project about with remind decided decision previous this why from was have which last find get".split())
 _RESUME = re.compile(r"续接|继续上次|接着上次|恢复进度|接着做|上次.*到哪|where (?:were we|did we leave)|pick up where|resume (?:our|my|the|work)",re.I)
 _PERSONAL = re.compile(r"(?:我|我们)(?:的(?:目标|决定|项目|理由|约束)|之前|上次|当时|决定|选过)|上次|之前.+(?:决定|选)|\b(?:did|had|have|should) (?:we|i)\b|\b(?:our|my) (?:decision|constraint|plan|goal|previous|project|notes|reason|choice|design)|\b(?:previously|agreed|decided|earlier decision)\b",re.I)
 _TASK = re.compile(r"^(?:(?:please|can you|请|帮我)\s*)?(?:implement|add|update|revise|integrate|continue|实现|修改|添加|接入|继续开发)\s*",re.I)
-_INDEPENDENT = re.compile(r"不(?:要)?(?:使用|用|参考|读取|调用|结合)(?:任何|我的|个人|之前的|历史|过去的)*记忆|独立回答|不参考(?:历史|之前)|(?:(?:do not|don['’]t|without|no|ignore|skip|disable) (?:use |using |read |refer to )?(?:any |my |personal |prior |past |saved |our )*(?:memory|memories|history|previous chats))",re.I)
-
-
-def no_memory(query):
-    return bool(_INDEPENDENT.search(query))
+_REVISIT = re.compile(r"我(?:们)?(?:当时|后来)?(?:为什么|怎么)(?:又)?(?:换|改|撤)|"
+                      r"(?:现在|目前).{0,20}(?:怎么|如何).{0,16}(?:为什么|何时|怎么)(?:变|换|改)了|"
+                      r"\bwhy (?:did|have) (?:we|i) (?:switch|change|withdraw)",re.I)
 
 
 def intent(query):
     if _RESUME.search(query):
         return "resume"
-    if _PERSONAL.search(query):
+    if _PERSONAL.search(query) or _REVISIT.search(query):
         return "personal"
     return "work" if _TASK.search(query) else "ordinary"
 
@@ -42,7 +42,7 @@ def rank(query, rows, *, today=None):
         target = today-timedelta(days=1)
     elif re.search(r"\btoday\b|今天",query,re.I):
         target = today
-    docs = [tokens(" ".join(str(r.get(k) or "") for k in ("text","topic","reason","occurred_at"))) for r in rows]
+    docs = [tokens(" ".join(str(r.get(k) or "") for k in ("text","topic","reason","occurred_at","work_label"))) for r in rows]
     df = Counter(w for doc in docs for w in doc)
     scored = []
     for row,doc in zip(rows,docs):

@@ -9,6 +9,9 @@ __version__ = "0.2.3"
 
 def main() -> None:
     import sys
+    if sys.argv[1:2] == ["organize"]:
+        from .organizer import main as organize
+        raise SystemExit(organize(sys.argv[2:]))
     if sys.argv[1:2] == ["desk"]:
         from .runtime_cli import desk_main
         raise SystemExit(desk_main(sys.argv[1:]))

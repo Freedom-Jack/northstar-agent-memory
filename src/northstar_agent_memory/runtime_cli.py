@@ -45,11 +45,28 @@ def add_parser(top):
     p.add_argument("--confirm",required=True,help="repeat the source ID to confirm deletion")
     scoped("remember","capture an explicitly supplied user turn").add_argument("text")
     p = scoped("read","ask for task evidence, a map, a source or a handoff")
-    p.add_argument("name",choices=["recall","overview","source","handoff","candidates","relations","focus"])
+    p.add_argument("name",choices=["recall","compare","overview","source","handoff","candidates","relations","focus"])
     p.add_argument("--args",default="{}",help="JSON object with tool arguments")
     p = scoped("ask","ask the local notebook for cited passages")
     p.add_argument("question")
+    scoped("compare","compare experiences relevant to a new question").add_argument("question")
+    scoped("reasoning","allow on-demand semantic review of this project's selected text via an existing plan").add_argument(
+        "plan", choices=["off","openai"])
+    p = scoped("next","review gaps in an explicitly selected conversation")
+    p.add_argument("source_id")
+    p.add_argument("--practice", action="store_true", help="explicitly request a practice proposal if appropriate")
+    p = scoped("respond","answer a specific pending suggestion within that conversation")
+    p.add_argument("source_id")
+    p.add_argument("offer_id")
+    p.add_argument("reply")
+    scoped("cancel-next","invalidate this reader's pending conversation offers")
     scoped("map","open the interactive local knowledge reader").add_argument("--no-browser",action="store_true")
+    scoped("read-status","list the local reader's exclusions and conversation controls")
+    p = scoped("read-control","change a specific exclusion from a fresh local status")
+    p.add_argument("action",choices=["session","turn","resume"])
+    p.add_argument("--target",required=True,help="target from read-status, or * for the whole binding")
+    p.add_argument("--revision",required=True)
+    p.add_argument("--checkpoint",help="required for a registered conversation")
     scoped("launcher","install or remove this project's personal desktop launcher").add_argument("--remove",action="store_true")
     scoped("maintain","drain one bounded maintenance batch")
     p = scoped("control","change a project control or mute a particular session")
@@ -93,7 +110,7 @@ def resolve(root,value):
     raise ValueError("unregistered project; run northstar desk init FOLDER")
 
 
-def remember(root, project, text, session):
+def remember(root, project, text, session, *, title=None):
     from .core.history import SQLiteHistoryStore
     from .core.ids import utc_now
     from .transcript import Source, Message
@@ -103,9 +120,12 @@ def remember(root, project, text, session):
     stamp = utc_now()
     sid = "note:"+uuid.uuid4().hex
     clean,_ = scrub(text)
-    msg = Message(sid+":1",sid,0,"user",clean,occurred_at=stamp)
+    from . import history_use
+    msg = Message(sid+":1",sid,0,"user",clean,occurred_at=stamp,meta=history_use.metadata(clean,session))
     with SQLiteHistoryStore(root) as history:
-        history.add_source_from_transcript(Source(sid,app="northstar-desk",started_at=stamp,messages=[msg]),scope=project)
+        history.add_source_from_transcript(Source(sid,app="northstar-desk",title=scrub(title)[0] if title else None,
+                                                  started_at=stamp,messages=[msg]),scope=project)
+    history_use.register(root,project,session,sid,msg.id,msg.meta)
     return {"source_id":sid,"maintenance":product.notify_capture(root,project)}
 
 
@@ -152,7 +172,7 @@ def dispatch(a,root):
     if cmd == "backup":
         return ops.backup(root,a.folder)
     if cmd == "restore":
-        return ops.restore(a.backup,a.destination)
+        return ops.restore(a.backup,a.destination,current=root)
     if cmd == "verify":
         return {"verified_files":len(ops.verify(a.folder)["sha256"])}
     if cmd == "legacy":
@@ -160,6 +180,12 @@ def dispatch(a,root):
     if cmd == "erase":
         return ops.forget(root,a.confirm)
     project = resolve(root,a.project)
+    if cmd in ("read-status","read-control"):
+        from . import read_access
+        if cmd=="read-status":
+            return read_access.status(root,project,a.session,local=True)
+        return read_access.control(root,project,a.session,target=a.target,action=a.action,
+                                   expected_revision=a.revision,checkpoint=a.checkpoint)
     if cmd == "bind-source":
         return ops.claim_legacy(root,project,a.source_id)
     if cmd == "forget-source":
@@ -183,6 +209,20 @@ def dispatch(a,root):
         return remember(root,project,a.text,a.session)
     elif cmd == "maintain":
         return product.after_capture(root,project)
+    elif cmd == "compare":
+        return product.tool_call(root,project,"compare",{"query":a.question},session=a.session)
+    elif cmd == "reasoning":
+        from . import reasoning
+        return reasoning.configure(root,project,a.plan)
+    elif cmd == "cancel-next":
+        with policy.settings(root) as db:
+            count = db.execute("DELETE FROM direction_offer WHERE project=? AND reader=?",(project,a.session)).rowcount
+        return {"cancelled":count}
+    elif cmd in {"next","respond"}:
+        from . import sessions
+        if cmd == "next":
+            return sessions.review(root,project,a.session,a.source_id,requested=True,practice=a.practice)
+        return sessions.respond(root,project,a.session,a.source_id,a.offer_id,a.reply)
     elif cmd == "ask":
         return product.tool_call(root,project,"recall",{"query":a.question,"mode":"resume" if product.intent(a.question)=="resume" else "pull"},session=a.session)
     elif cmd == "read":

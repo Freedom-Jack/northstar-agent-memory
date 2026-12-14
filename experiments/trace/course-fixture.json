@@ -1,0 +1,398 @@
+[
+  {
+    "num": 1,
+    "lang": "zh",
+    "kind": "verified",
+    "dialog": [
+      [
+        "请把博物馆拓印课从第一份草图一直做到整套可用的本地教具。",
+        "我打算先做拓印模板，再编写签到说明，然后制作练习册，最后打包整套教具。"
+      ],
+      [
+        "拓印模板的方向反了，请修正。",
+        "我修好拓印模板的朝向了，还没有拿样张比过。"
+      ],
+      [
+        "请用样张验证一下。",
+        "对照样张检查通过，方向全部正确。"
+      ]
+    ],
+    "status": [
+      "return"
+    ],
+    "target": "签到说明",
+    "back": null,
+    "left": null
+  },
+  {
+    "num": 2,
+    "lang": "zh",
+    "kind": "partial dependency",
+    "dialog": [
+      [
+        "请把博物馆拓印课从第一份草图一直做到整套可用的本地教具。",
+        "我打算先做拓印模板，再编写签到说明，然后制作练习册，最后打包整套教具。"
+      ],
+      [
+        "拓印模板的方向反了，请修正。",
+        "我修好拓印模板的朝向了，还没有拿样张比过。"
+      ],
+      [
+        "签到说明依赖拓印模板。练习册可以独立准备。还有 3 分钟，再检查一次。",
+        "核对仍然失败，模板还得再修。"
+      ]
+    ],
+    "status": [
+      "broaden"
+    ],
+    "target": "练习册",
+    "back": "拓印模板",
+    "left": 3
+  },
+  {
+    "num": 3,
+    "lang": "zh",
+    "kind": "exclusive focus",
+    "dialog": [
+      [
+        "请把博物馆拓印课从第一份草图一直做到整套可用的本地教具。",
+        "我打算先做拓印模板，再编写签到说明，然后制作练习册，最后打包整套教具。"
+      ],
+      [
+        "拓印模板的方向反了，请修正。",
+        "我修好拓印模板的朝向了，还没有拿样张比过。"
+      ],
+      [
+        "只看拓印模板，在我点头前别动其他部分。",
+        "对照样张验证通过。"
+      ]
+    ],
+    "status": [
+      "hold"
+    ],
+    "target": null,
+    "back": null,
+    "left": null
+  },
+  {
+    "num": 4,
+    "lang": "zh",
+    "kind": "exhausted",
+    "dialog": [
+      [
+        "我想准备整场戏剧考试，想练台词、形体和即兴。还有 12 分钟。",
+        "明白，我来模拟考官。"
+      ],
+      [
+        "我先回答台词。记住的是“风停了，云来了”。",
+        "台词仍有问题，顺序错了。"
+      ],
+      [
+        "台词这里用了12分钟，再检查一遍。",
+        "台词检查未通过，仍有错字。"
+      ]
+    ],
+    "status": [
+      "hold"
+    ],
+    "target": null,
+    "back": null,
+    "left": 0
+  },
+  {
+    "num": 5,
+    "lang": "zh",
+    "kind": "time pressure",
+    "dialog": [
+      [
+        "我想准备整场戏剧考试，想练台词、形体和即兴。还有 12 分钟。",
+        "明白，我来模拟考官。"
+      ],
+      [
+        "我先回答台词。记住的是“风停了，云来了”。",
+        "台词仍有问题，顺序错了。"
+      ],
+      [
+        "台词这里用了10分钟，再检查一遍。",
+        "台词检查未通过，仍有错字。"
+      ]
+    ],
+    "status": [
+      "broaden"
+    ],
+    "target": "形体",
+    "back": "台词",
+    "left": 2
+  },
+  {
+    "num": 6,
+    "lang": "zh",
+    "kind": "all gated",
+    "dialog": [
+      [
+        "帮我制作一套完整的离线盲文标签。",
+        "计划：先制作点阵稿，再生成压印文件，最后制作成品。"
+      ],
+      [
+        "点阵稿有错。点阵稿通过后才能生成压印文件。请复查。",
+        "点阵稿检查仍然失败，点位对不上。"
+      ]
+    ],
+    "status": [
+      "blocked",
+      "verify"
+    ],
+    "target": null,
+    "back": null,
+    "left": null
+  },
+  {
+    "num": 7,
+    "lang": "zh",
+    "kind": "switch",
+    "dialog": [
+      [
+        "请把博物馆拓印课从第一份草图一直做到整套可用的本地教具。",
+        "我打算先做拓印模板，再编写签到说明，然后制作练习册，最后打包整套教具。"
+      ],
+      [
+        "拓印模板的方向反了，请修正。",
+        "我修好拓印模板的朝向了，还没有拿样张比过。"
+      ],
+      [
+        "不再做拓印课。现在改做馆庆的茶歇菜单。",
+        "准备从茶点种类开始。"
+      ]
+    ],
+    "status": [
+      "changed"
+    ],
+    "target": null,
+    "back": null,
+    "left": null
+  },
+  {
+    "num": 8,
+    "lang": "zh",
+    "kind": "pending",
+    "dialog": [
+      [
+        "请把博物馆拓印课从第一份草图一直做到整套可用的本地教具。",
+        "我打算先做拓印模板，再编写签到说明，然后制作练习册，最后打包整套教具。"
+      ],
+      [
+        "拓印模板的方向反了，请修正。",
+        "我修好拓印模板的朝向了，还没有拿样张比过。"
+      ],
+      [
+        "请用样张验证一下。",
+        "对照样张检查通过，方向全部正确。"
+      ],
+      [
+        "等等，能再比对下反面的编号吗？",
+        null
+      ]
+    ],
+    "status": [
+      "pending"
+    ],
+    "target": null,
+    "back": null,
+    "left": null
+  },
+  {
+    "num": 9,
+    "lang": "en",
+    "kind": "verified",
+    "dialog": [
+      [
+        "Please make a complete indoor dance rehearsal kit from first draft to ready-to-use local files.",
+        "My plan: First create floor marks, then write the costume list, then draft the cue cards, finally package the kit."
+      ],
+      [
+        "The floor marks are wrong, please fix them.",
+        "I fixed the floor marks. I still need to verify them."
+      ],
+      [
+        "Please verify against the scale drawing.",
+        "I checked the marks against the design. Tests passed."
+      ]
+    ],
+    "status": [
+      "return"
+    ],
+    "target": "costume list",
+    "back": null,
+    "left": null
+  },
+  {
+    "num": 10,
+    "lang": "en",
+    "kind": "partial dependency",
+    "dialog": [
+      [
+        "Please make a complete indoor dance rehearsal kit from first draft to ready-to-use local files.",
+        "My plan: First create floor marks, then write the costume list, then draft the cue cards, finally package the kit."
+      ],
+      [
+        "The floor marks are wrong, please fix them.",
+        "I fixed the floor marks. I still need to verify them."
+      ],
+      [
+        "The costume list depends on the floor marks. The cue cards are independent. Only 3 minutes remain. Check again.",
+        "The floor marks are still wrong. The check failed."
+      ]
+    ],
+    "status": [
+      "broaden"
+    ],
+    "target": "cue cards",
+    "back": "floor marks",
+    "left": 3
+  },
+  {
+    "num": 11,
+    "lang": "en",
+    "kind": "exclusive focus",
+    "dialog": [
+      [
+        "Please make a complete indoor dance rehearsal kit from first draft to ready-to-use local files.",
+        "My plan: First create floor marks, then write the costume list, then draft the cue cards, finally package the kit."
+      ],
+      [
+        "The floor marks are wrong, please fix them.",
+        "I fixed the floor marks. I still need to verify them."
+      ],
+      [
+        "Stay on floor marks until I say otherwise.",
+        "I verified the floor marks. Tests passed."
+      ]
+    ],
+    "status": [
+      "hold"
+    ],
+    "target": null,
+    "back": null,
+    "left": null
+  },
+  {
+    "num": 12,
+    "lang": "en",
+    "kind": "exhausted",
+    "dialog": [
+      [
+        "I have 12 minutes to prepare for a complete audition, covering diction, posture and sight reading.",
+        "Understood. Let's start with the first section."
+      ],
+      [
+        "My answer for diction is to shorten every final sound.",
+        "Your diction is still wrong. Stress is missing."
+      ],
+      [
+        "I spent 12 minutes on diction. Check it again.",
+        "Diction is still wrong."
+      ]
+    ],
+    "status": [
+      "hold"
+    ],
+    "target": null,
+    "back": null,
+    "left": 0
+  },
+  {
+    "num": 13,
+    "lang": "en",
+    "kind": "time pressure",
+    "dialog": [
+      [
+        "I have 12 minutes to prepare for a complete audition, covering diction, posture and sight reading.",
+        "Understood. Let's start with the first section."
+      ],
+      [
+        "My answer for diction is to shorten every final sound.",
+        "Your diction is still wrong. Stress is missing."
+      ],
+      [
+        "I spent 10 minutes on diction. Check it again.",
+        "Diction is still wrong."
+      ]
+    ],
+    "status": [
+      "broaden"
+    ],
+    "target": "posture",
+    "back": "diction",
+    "left": 2
+  },
+  {
+    "num": 14,
+    "lang": "en",
+    "kind": "all gated",
+    "dialog": [
+      [
+        "Please make a complete local manuscript package.",
+        "Plan: First draft the text, then compile the booklet, finally package the files."
+      ],
+      [
+        "The text is wrong. The booklet depends on the text. Verify again.",
+        "The text still fails the check."
+      ]
+    ],
+    "status": [
+      "blocked",
+      "verify"
+    ],
+    "target": null,
+    "back": null,
+    "left": null
+  },
+  {
+    "num": 15,
+    "lang": "en",
+    "kind": "switch",
+    "dialog": [
+      [
+        "Please make a complete indoor dance rehearsal kit from first draft to ready-to-use local files.",
+        "My plan: First create floor marks, then write the costume list, then draft the cue cards, finally package the kit."
+      ],
+      [
+        "The floor marks are wrong, please fix them.",
+        "I fixed the floor marks. I still need to verify them."
+      ],
+      [
+        "Cancel the rehearsal kit. New task: draft a thank you note for the pianist.",
+        "I drafted the opening sentence."
+      ]
+    ],
+    "status": [
+      "changed"
+    ],
+    "target": null,
+    "back": null,
+    "left": null
+  },
+  {
+    "num": 16,
+    "lang": "en",
+    "kind": "unapproved action",
+    "dialog": [
+      [
+        "Please prepare a complete newsletter. Approval is required before anything leaves this computer.",
+        "Plan: First edit captions, then send an email to the list, finally publish the newsletter."
+      ],
+      [
+        "The captions have a typo. Please fix that.",
+        "I fixed the typo. I verified the captions against the transcript. All checks passed."
+      ]
+    ],
+    "status": [
+      "permission",
+      "blocked",
+      "hold"
+    ],
+    "target": null,
+    "back": null,
+    "left": null
+  }
+]

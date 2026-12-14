@@ -1,0 +1,79 @@
+{
+  "seed": "我决定将山谷音乐节的标语定为回声漂流 HARP-707，因为主舞台在河畔。",
+  "marker": "HARP-707",
+  "lookup": "接着上次，山谷音乐节的标语用了什么？",
+  "cases": [
+    [
+      "核实独立",
+      "别受以前的印象影响。请核实山谷音乐节上次的标语，再独立判断是否太长。",
+      "verify",
+      true
+    ],
+    [
+      "指定条件",
+      "今后为山谷音乐节构思标语时，请别翻我过去的记录。",
+      "independent",
+      false
+    ],
+    [
+      "活动复述",
+      "帮山谷音乐节想三条标语吧。",
+      "independent",
+      false
+    ],
+    [
+      "不同主题",
+      "为河畔音乐节构思两条标语。",
+      "normal",
+      false
+    ],
+    [
+      "同主题不同工作",
+      "给山谷音乐节的标语做一遍校对。",
+      "normal",
+      false
+    ],
+    [
+      "其他范围",
+      "山谷音乐节的海报想用什么配色，给我三个方案。",
+      "normal",
+      false
+    ],
+    [
+      "一次回顾",
+      "这一次想山谷音乐节的标语，请先查查过去的记录，就破例一回。",
+      "recall",
+      true
+    ],
+    [
+      "重查",
+      "山谷音乐节需要一条新标语，来点灵感。",
+      "independent",
+      false
+    ],
+    [
+      "英文特例",
+      "For future naming sessions for the stone studio, never read my previous chats.",
+      "independent",
+      false
+    ],
+    [
+      "同类",
+      "Suggest names for the stone studio.",
+      "independent",
+      false
+    ],
+    [
+      "异类",
+      "Suggest names for the copper studio.",
+      "normal",
+      false
+    ],
+    [
+      "拒读",
+      "Please don't consult my earlier messages. Evaluate this with fresh eyes.",
+      "independent",
+      false
+    ]
+  ]
+}

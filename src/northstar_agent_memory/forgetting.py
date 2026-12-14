@@ -48,6 +48,24 @@ def _clean_spools(root,sid):
                 spool.set_watermark(path,offset)
 
 
+def _forget_working(root, mids):
+    """Delete only records grounded in the erased source. The new reader never queries working.db."""
+    if not (root/"working.db").is_file():
+        return
+    with closing(db.open_store("working",root)) as working:
+        working.execute("PRAGMA secure_delete=ON")
+        with db.transaction(working):
+            working.execute("CREATE TEMP TABLE erased(mid TEXT PRIMARY KEY)")
+            working.executemany("INSERT INTO erased VALUES(?)",((m,) for m in mids))
+            working.execute("""UPDATE work_thread SET goal_text=NULL,goal_basis=NULL,goal_message_id=NULL
+                               WHERE tenant_id='local' AND goal_message_id IN erased""")
+            for table,field in (("live_decision","message_id"),("version_feedback","message_id"),
+                                ("side_topic","opened_at_message")):
+                working.execute(f"DELETE FROM {table} WHERE tenant_id='local' AND {field} IN erased")
+        if working.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0]:
+            raise RuntimeError("working store busy; retry source deletion")
+
+
 def forget_source(root,project,sid):
     from .operations import running
     root=Path(root)
@@ -75,6 +93,9 @@ def forget_source(root,project,sid):
             purge="forget-"+hashlib.sha256((project+"/"+sid).encode()).hexdigest()
             with policy.settings(root) as profile:
                 profile.execute("INSERT OR IGNORE INTO forgotten VALUES(?,?)",(project,sid))
+                policy.invalidate(profile,project)
+            _forget_working(root,[r[0] for r in conn.execute(
+                "SELECT id FROM message WHERE source_id=? AND tenant_id='local'",(sid,))])
             with db.transaction(conn):
                 conn.execute("""CREATE TRIGGER IF NOT EXISTS forgotten_source_no_insert BEFORE INSERT ON source
                     WHEN EXISTS(SELECT 1 FROM purge_authorization WHERE tenant_id=NEW.tenant_id

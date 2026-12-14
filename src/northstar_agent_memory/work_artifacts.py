@@ -15,6 +15,38 @@ CHUNK = 48 * 1024
 MAX_VAULT_SNAPSHOT = 64 * 1024 * 1024
 
 
+def annotate(root, rows):
+    """Resolve labels only for authorized, already time-checked events. Never open files here."""
+    from .core.history import SQLiteHistoryStore
+    events = {r["message_id"]:r["source_id"] for r in rows if r["speaker"]=="work" and r["kind"]=="work"}
+    if not events:
+        return
+    labels = {}
+    ids = list(events)
+    with SQLiteHistoryStore(root) as history:
+        for start in range(0,len(ids),300):
+            batch = ids[start:start+300]
+            marks = ",".join("?" for _ in batch)
+            for record in history.conn.execute(f"""SELECT id,source_id,kind,evidence,ref,meta FROM work_event
+                    WHERE tenant_id='local' AND id IN ({marks})""",batch):
+                if events[record["id"]]!=record["source_id"]:
+                    continue
+                metadata = json.loads(record["meta"])
+                label = metadata.get("label") if isinstance(metadata,dict) else None
+                label = " ".join(label.split())[:180] if isinstance(label,str) else ""
+                ref = record["ref"]
+                if record["kind"]=="commit":
+                    text = label or "一次代码提交"
+                else:
+                    stem = Path(ref.replace("\\","/")).stem
+                    text = label or ("工作文件 · "+stem[:120] if stem else "保存的工作记录")
+                labels[record["id"]] = dict(work_label=label,display=text,work_kind=record["kind"],
+                    evidence_strength=record["evidence"],use="evidence_only")
+    for row in rows:
+        if row["speaker"]=="work" and row["message_id"] in labels and row.get("attribution")=="work_event":
+            row.update(labels[row["message_id"]])
+
+
 @lru_cache(maxsize=64)
 def _verified(path, signature, expected):
     # Cache only integrity metadata. Replacing or modifying the file invalidates this key.

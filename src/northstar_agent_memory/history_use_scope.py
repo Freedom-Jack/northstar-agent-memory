@@ -1,0 +1,165 @@
+"""Describe an operation, its output, and any explicitly restricted subject.
+
+Only a declaration is parsed into a selector. Later prompts are *tested*
+against it. An ordinary mention of the same output is not a creative task.
+The only subject index kept on a message is a digest, never a second note.
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+import unicodedata
+
+
+_LABELS = {
+    "ideas":"构思", "translation":"翻译", "editing":"校对或改写", "review":"复盘",
+    "interview":"面试练习", "research":"调研", "planning":"制订计划", "debug":"排查问题",
+    "writing":"起草", "all":"各类工作",
+}
+_OUTPUTS = {
+    "title": ("拟标题", r"标题|题目|篇名|题名|\b(?:titles?|headlines?)\b"),
+    "name": ("起名", r"名字|名称|命名|取名|起名|书名|\b(?:names?|naming)\b"),
+    "slogan": ("拟标语", r"口号|标语|宣传语|\b(?:slogans?|taglines?)\b"),
+}
+_OUTPUT = {k:re.compile(val[1]) for k,val in _OUTPUTS.items()}
+_CREATE = re.compile(
+    r"(?:构思|脑暴|头脑风暴|想(?:出|想)?|提供|列(?:出)?|生成|提议|推荐|起|取|设计|换|写|拟(?:定)?|出|定|准备|给|来|挑|选)"
+    r"(?:(?:[几一二两三四五六七八九十\d]+|若干|一些)(?:个|项|条|种|份|版|组)?|备选|候选|不同|新的?|合适的?|别的|一下|个|条|些|个性化的?|更.{1,5}的|能用的|有.{1,5}的|短|长){0,6}$|"
+    r"\b(?:brainstorm\w*|suggest|generate|pitch|propose|write|draft|list|create|come up with|choose|give me|think of)\b.{0,45}$")
+_STANDALONE = re.compile(r"命名|起名|取名|\bnaming\b")
+_ACTIVITY_END = re.compile(
+    r"(?:(?:这|那)(?:个|件|种|份)?|(?:我们|我|你)?(?:再|都|能|能否|请|想|可以|需要|能不能|帮我|给我|麻烦|打算|要|想要)|"
+    r"关于|做|进行|有个|时|的|[ ,])+$")
+_LEADING = re.compile(
+    r"^(?:(?:我(?:希望|要求|决定|想|要|的|们)?|请|请你|以后|今后|往后|将来|从现在起|接下来|每次|每回|每当|通常|一般|一律|凡是|"
+    r"默认|始终|每逢|我的|有关|改为|针对|关于|用于|有关|只在|只限|限定在|限制在|适用于|说到|在|给|为|替|帮|做|讨论|进行|"
+    r"类似的?|同类的?|取消|撤回|作废|收回|废止|覆盖|解除|之前的?|上次的?|过去的?|原来的?|今天|这次|现在|再|请帮忙|麻烦|"
+    r"麻烦你|帮忙|本项目(?:里|中|内)?|这个项目(?:里|中|内)?|[ ,])+)")
+_GENERIC = re.compile(
+    r"^(?:(?:本|这|目前|当前|类似|同类)?(?:项目|工作|任务|会话|活动|内容|东西|领域)?(?:里|内|中)?|"
+    r"每个|任何|所有|下次|有空|时候|需要|同样|[我你]们?|类似|同类|相关|这个|这些|长期|习惯|偏好|"
+    r"(?:this|our|the|any|every) (?:project|task|session|activity|idea))$")
+_SUFFIX = re.compile(r"(?:这个|这项|这场|这件)?(?:活动|工作|项目|任务)(?:的)?$")
+
+
+def digest(text):
+    return hashlib.sha256(text.encode("utf8")).hexdigest()
+
+
+def label(operation,output=""):
+    return _OUTPUTS[output][0] if output in _OUTPUTS else _LABELS.get(operation,"指定活动")
+
+
+def _normalize(subject):
+    value=unicodedata.normalize("NFKC",subject).casefold()
+    value=re.sub(r"\b(?:a|an|the|our|my)\b","",value)
+    value=re.sub(r"(?:[ 　\t的、·]+|(?:这|那)(?:个|场|项|次))","",value)
+    return value.strip(",，:：。;!?")
+
+
+def _trim(value):
+    value=_LEADING.sub("",value.strip(" ,"))
+    value=_ACTIVITY_END.sub("",value)
+    if not value or value in {"对","对我","对我的"} or _GENERIC.fullmatch(value):
+        return ""
+    return value[:80]
+
+
+def _outputs(text,*,declaration=False):
+    """Yield the output and its work verb's position. Ignore editing and fact requests."""
+    for kind,pattern in _OUTPUT.items():
+        for obj in pattern.finditer(text):
+            prefix=text[:obj.start()]
+            verb=_CREATE.search(prefix)
+            if verb:
+                yield kind,verb.start(),obj.end()
+            elif (_STANDALONE.fullmatch(obj[0])
+                  or declaration and re.search(r"(?:时|偏好|规则|要求|习惯|约定|限制|默认)",text[obj.end():])
+                  or re.match(r"(?:怎么(?:起|写|拟|取)|如何(?:起|写|拟|取)|有什么(?:灵感|想法)|给点灵感)",text[obj.end():])):
+                yield kind,obj.start(),obj.end()
+
+
+def output_task(text):
+    return any(_outputs(text))
+
+
+def _subject(main,start,end):
+    """Bind an object by grammatical position, independent of project name or genre."""
+    before=main[:start]
+    after=main[end:]
+    if re.search(r"[a-z]",main) and not re.search(r"[\u3400-\u9fff]",main):
+        match=re.match(r"(?: sessions?)?\s+(?:for|about|on|in)\s+([^,.;!?]{2,64})",after)
+        if match:
+            value=re.split(r"\s+(?:please|do not|always|never|without)\b",match[1])[0].strip()
+            return "" if _GENERIC.fullmatch(value) else value
+        return ""
+    # A topic in a separate leading clause is binding only with an explicit label.
+    parts=before.split(",")
+    part=parts[-1]
+    if len(parts)>1 and not _trim(part):
+        previous=parts[-2].strip()
+        if re.search(r"(?:关于|针对|限定在|只在|只限|在|为|给|用于|帮|替)",previous):
+            part=previous
+    value=_trim(part)
+    # Do not turn unrelated temporal or permission text into an object.
+    if re.search(r"(?:偏好|记录|历史|习惯|规则|每次|资料|一律|以后|先查|先看|允许|不要|不再)",value):
+        return ""
+    return value
+
+
+def selector(main,operation,op_pattern):
+    """A named task remains exact. A qualified task may use alternate work verbs."""
+    output=next(_outputs(main,declaration=True),None) if operation=="ideas" else None
+    if output:
+        kind,start,end=output
+    elif op_pattern and (match:=op_pattern.search(main)):
+        kind,start,end="",match.start(),match.end()
+    else:
+        return "", ""
+    subject=_subject(main,start,end)
+    return kind,subject
+
+
+def build(operation,output,subject):
+    """Generic settings retain the version-1 key for supersession."""
+    target=digest(_normalize(subject)) if subject else ""
+    if not target and not output:
+        return digest(operation),{}
+    key=digest("when:"+operation+":"+output+":"+target)
+    return key,{"operation":operation,"output":output,"target":target}
+
+
+def _candidates(text,start,end):
+    subject=_subject(text,start,end)
+    if subject:
+        yield subject
+    before=text[:start].rstrip(" ,")
+    # Cover an explicit topic followed by a short question, without pairing
+    # it to another subject introduced more recently in the same request.
+    head=before.split(",")[-1]
+    if not _trim(head) and "," in before:
+        head=before.rsplit(",",1)[0].split(",")[-1]
+    yield _trim(head)
+    for marker in re.finditer(r"(?:给|替|针对|为|帮|说到|关于|用于|只限|还是|想让|在)",head):
+        yield _trim(head[marker.end():])
+
+
+def matches(rule,text,activities,patterns):
+    operation=rule["operation"]
+    if operation not in activities:
+        return False
+    for sentence in re.split(r"[。.!?;\n]",text):
+        if rule["output"]:
+            anchors=[(start,end) for kind,start,end in _outputs(sentence) if kind==rule["output"]]
+        else:
+            anchors=[m.span() for m in patterns[operation].finditer(sentence)]
+        if anchors and not rule["target"]:
+            return True
+        for start,end in anchors:
+            for subject in _candidates(sentence,start,end):
+                if not subject:
+                    continue
+                for option in (subject,_SUFFIX.sub("",subject)):
+                    if digest(_normalize(option))==rule["target"]:
+                        return True
+    return False
