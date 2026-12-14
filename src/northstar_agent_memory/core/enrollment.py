@@ -23,7 +23,8 @@ def _plain_object(path, root_device):
 
 
 def _check_registration(file):
-    known = {"project","muted","reader_mute","grants","selected","reader_filter","reader_source","preferences","notice","signal","forgotten"}
+    known = {"project","muted","reader_mute","grants","selected","reader_filter","reader_source","preferences",
+             "notice","signal","forgotten","control_epoch","direction_offer","course_notice","read_conversation","read_receipt"}
     with closing(sqlite3.connect(file.as_uri()+"?mode=ro",uri=True)) as conn:
         tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         columns = {r[1] for r in conn.execute("PRAGMA table_info(project)")}

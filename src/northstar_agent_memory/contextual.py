@@ -79,7 +79,8 @@ def _excerpt(group,facet,original):
     # Return only the selected excerpt and its identifying metadata. A whole source, topic, previous
     # wording or model-generated rationale may contain a second unrelated private subject.
     item = {k:row[k] for k in ("id","scope","source_id","message_id","speaker","attribution","kind","status",
-                               "occurred_at","recorded_at","version","action") if k in row}
+                               "occurred_at","recorded_at","version","action","validity","use",
+                               "predecessor_evidence") if k in row}
     item.update(text=text,excerpt=True,facet=facet)
     if row["attribution"]=="user_corrected":
         item.update(span_basis="user_revision",revision_start=start,revision_end=end)
@@ -97,7 +98,8 @@ def packet(root,query,rows,archive,limit):
     # suppressed raw turn does not appear here, and user-corrected text cannot be widened back to it.
     messages = {}
     for row in [*rows,*archive]:
-        if row.get("attribution") not in _USER:
+        if (row.get("attribution") not in _USER or
+                row["kind"] in {"needs_confirmation","decision_change","hypothesis"}):
             continue
         ref = (row["scope"],row["message_id"])
         group = messages.setdefault(ref,{"row":row,"kinds":set(),"support":[]})

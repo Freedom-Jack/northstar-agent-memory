@@ -34,12 +34,20 @@ def _subcommands(parser):
             p.add_argument("--conversation", required=True)
         if name == "run":
             p.add_argument("--workspace", type=Path, required=True)
+            p.add_argument("--next",action="store_true",help="check coverage after the answer")
+            p.add_argument("--interactive",action="store_true",
+                           help="read one prompt and answer a direction offer without copying its ID")
         if name in ("install", "config", "uninstall"):
             p.add_argument("--workspace", type=Path, required=True)
             p.add_argument("--host", required=True, choices=(*CODE_HOSTS, *HOSTS))
             p.add_argument("--desktop-settings", type=Path)
         if name in ("install", "config", "uninstall", "serve", "serve-http"):
             p.add_argument("--allow-edit", action="store_true", help="let this reader request versioned corrections")
+        if name in ("serve", "serve-http"):
+            p.add_argument("--conversation",help="dedicated process only: exact live hook source from desk read-status")
+        if name in ("serve", "serve-http", "run"):
+            p.add_argument("--without-memory", action="store_true",
+                           help="deny memory access for this server process, including calls without a query")
         if name == "serve-http":
             p.add_argument("--port", type=int, default=8773)
 
@@ -60,7 +68,8 @@ def run(args):
         else:
             root = args.data or data_root()
             if op.startswith("serve"):
-                server = Server(root, args.project, args.session, args.allow_edit)
+                server = Server(root, args.project, args.session, args.allow_edit, without_memory=args.without_memory,
+                                conversation=args.conversation)
                 if op == "serve":
                     serve(server)
                 else:
@@ -69,16 +78,25 @@ def run(args):
                 return 0
             if op == "run":
                 from .codex_run import run_turn
-                raw = sys.stdin.buffer.read(LIMIT + 1)
+                raw = input("提问 › ").encode() if args.interactive else sys.stdin.buffer.read(LIMIT + 1)
                 if len(raw) > LIMIT:
                     raise ValueError("prompt too large")
                 def display(text):
                     sys.stdout.buffer.write(text.encode() + b"\n")
                     sys.stdout.buffer.flush()
-                outcome = run_turn(root, args.project, args.workspace, args.session, raw.decode("utf-8-sig"), on_answer=display)
+                outcome = run_turn(root, args.project, args.workspace, args.session, raw.decode("utf-8-sig"),
+                                   on_answer=display, next_step=args.next, without_memory=args.without_memory)
                 if outcome["suggestion"]:
                     suggestion = outcome["suggestion"]
                     display(suggestion["reason"] + " — " + suggestion["action"] + " (Northstar notice " + suggestion["id"] + ")")
+                    if "expires" in suggestion:
+                        if args.interactive:
+                            from ..sessions import respond
+                            response = respond(root,args.project,args.session,outcome["source_id"],suggestion["id"],
+                                               input("回复（回车跳过） › "))
+                            display(response["exercise"] or response.get("handoff",{}).get("text") or "已停止。")
+                        else:
+                            display("对话来源 " + outcome["source_id"] + " · 用 desk respond 回复这一项建议")
                 return 0
             if op == "list":
                 result = list_chats(args.host, args.file)
@@ -93,7 +111,7 @@ def run(args):
                                                             desktop_settings=args.desktop_settings, remove=op == "uninstall")
         sys.stdout.buffer.write(json.dumps(result, ensure_ascii=False, default=str).encode() + b"\n")
         return 0
-    except (ValueError, OSError, KeyError, RuntimeError, sqlite3.Error) as err:
+    except (ValueError, OSError, KeyError, EOFError, RuntimeError, sqlite3.Error) as err:
         print(f"Northstar: {err}", file=sys.stderr)
         return 1
 

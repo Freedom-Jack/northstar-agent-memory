@@ -230,6 +230,9 @@ class CodexExec:
 
     def _run(self, argv: list[str], prompt: str) -> Process:
         timeout = harness.call_timeout(self.config)
+        guard = getattr(self, "before_request", None)
+        if guard is not None:
+            guard()
         try:
             with harness.working_folder(self.config.get("harness", {}).get("profile_root")) as cwd:
                 return harness.run_process(

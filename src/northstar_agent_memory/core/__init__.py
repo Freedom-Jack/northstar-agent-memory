@@ -6,43 +6,70 @@ What is exported here is what the parts above the core use: the ports and their 
 gate with its projector, the invariants and the replay check. The submodules hold the rest.
 """
 
-from northstar_agent_memory.core.db import STORES, EncryptionRequired, open_store, transaction
-from northstar_agent_memory.core.events import EventEnvelope, make_event, validate
-from northstar_agent_memory.core.gate import GateResult, UserAuthority, WriteGate
-from northstar_agent_memory.core.history import HistoryConflict, SQLiteHistoryStore
-from northstar_agent_memory.core.ids import new_id, utc_now
-from northstar_agent_memory.core.index_store import SQLiteIndexStore
-from northstar_agent_memory.core.invariants import INVARIANTS, Violation, sweep
-from northstar_agent_memory.core.overview_store import SQLiteOverviewStore
-from northstar_agent_memory.core.ports import (
-    ApplyResult,
-    EvidenceQuote,
-    HistoryStore,
-    IndexPort,
-    MemoryReader,
-    MemoryWriter,
-    ModelCall,
-    OverviewStore,
-    Projector as ProjectorPort,
-    Proposal,
-    Rejection,
-    RunStore,
-    SearchHit,
-    SearchQuery,
-    Verdict,
-    WorkingStore,
-)
-from northstar_agent_memory.core.projector import ProjectionError, Projector
-from northstar_agent_memory.core.reader import SQLiteMemoryReader
-from northstar_agent_memory.core.replay import canonical_hash, rebuild, verify_replay
-from northstar_agent_memory.core.runs import SQLiteRunStore
-from northstar_agent_memory.core.working import SQLiteWorkingStore
+# The capture watchdog runs before the vault and scope checks. Keep importing
+# core.vault independent of the projector, write gate and other SQLite adapters.
+from importlib import import_module as _import_module
 
-__all__ = [
-    "INVARIANTS", "STORES", "ApplyResult", "EncryptionRequired", "EventEnvelope", "EvidenceQuote", "GateResult", "HistoryConflict",
-    "HistoryStore", "IndexPort", "MemoryReader", "MemoryWriter", "ModelCall", "OverviewStore", "ProjectionError",
-    "Projector", "ProjectorPort", "Proposal", "Rejection", "RunStore", "SQLiteHistoryStore", "SQLiteIndexStore",
-    "SQLiteMemoryReader", "SQLiteOverviewStore", "SQLiteRunStore", "SQLiteWorkingStore", "SearchHit", "SearchQuery",
-    "UserAuthority", "Verdict", "Violation", "WorkingStore", "WriteGate", "canonical_hash", "make_event", "new_id", "open_store",
-    "rebuild", "sweep", "transaction", "utc_now", "validate", "verify_replay",
-]  # fmt: skip
+_EXPORTS = {
+    "INVARIANTS": "invariants",
+    "STORES": "db",
+    "ApplyResult": "ports",
+    "EncryptionRequired": "db",
+    "EventEnvelope": "events",
+    "EvidenceQuote": "ports",
+    "GateResult": "gate",
+    "HistoryConflict": "history",
+    "HistoryStore": "ports",
+    "IndexPort": "ports",
+    "MemoryReader": "ports",
+    "MemoryWriter": "ports",
+    "ModelCall": "ports",
+    "OverviewStore": "ports",
+    "ProjectionError": "projector",
+    "Projector": "projector",
+    "ProjectorPort": "ports",
+    "Proposal": "ports",
+    "Rejection": "ports",
+    "RunStore": "ports",
+    "SQLiteHistoryStore": "history",
+    "SQLiteIndexStore": "index_store",
+    "SQLiteMemoryReader": "reader",
+    "SQLiteOverviewStore": "overview_store",
+    "SQLiteRunStore": "runs",
+    "SQLiteWorkingStore": "working",
+    "SearchHit": "ports",
+    "SearchQuery": "ports",
+    "UserAuthority": "gate",
+    "Verdict": "ports",
+    "Violation": "invariants",
+    "WorkingStore": "ports",
+    "WriteGate": "gate",
+    "canonical_hash": "replay",
+    "make_event": "events",
+    "new_id": "ids",
+    "open_store": "db",
+    "rebuild": "replay",
+    "sweep": "invariants",
+    "transaction": "db",
+    "utc_now": "ids",
+    "validate": "events",
+    "verify_replay": "replay",
+}
+_SUBMODULES = frozenset(_EXPORTS.values()) | {"vault"}
+__all__ = list(_EXPORTS)
+
+
+def __getattr__(name: str):
+    if name in _SUBMODULES:
+        return _import_module(f".{name}", __name__)
+    module = _EXPORTS.get(name)
+    if module is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    attribute = "Projector" if name == "ProjectorPort" else name
+    value = getattr(_import_module(f".{module}", __name__), attribute)
+    globals()[name] = value
+    return value
+
+
+def __dir__():
+    return sorted(set(globals()) | _SUBMODULES | set(__all__))
