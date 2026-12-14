@@ -30,6 +30,7 @@ def test_excluded_current_turn_does_not_enter_hidden_focus(tmp_path,monkeypatch,
         return original(*args,**kwargs)
     monkeypatch.setattr(product,"tool_call",dispatch)
     monkeypatch.setattr(codex_run.shutil,"which",lambda _: "fixture-codex.exe")
+    monkeypatch.setattr("northstar_agent_memory.models.harness_codex.require_codex_subscription",lambda *_: [])
     reply='{"type":"item.completed","item":{"type":"agent_message","text":"Synthetic response"}}'
     monkeypatch.setattr(codex_run.subprocess,"run",lambda *a,**kw: subprocess.CompletedProcess([],0,reply,""))
     result=codex_run.run_turn(root,project,workspace,"reader","A synthetic new request")

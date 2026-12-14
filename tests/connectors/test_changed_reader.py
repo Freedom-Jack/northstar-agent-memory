@@ -1,0 +1,129 @@
+"""Check the reader's loopback endpoints, including a fresh server over the same store."""
+from contextlib import contextmanager
+from http.client import HTTPConnection
+import json
+from threading import Thread
+from urllib.parse import urlsplit
+
+import pytest
+
+from northstar_agent_memory import policy, product
+from northstar_agent_memory.core.history import SQLiteHistoryStore
+from northstar_agent_memory.reader_ui import make_server
+from northstar_agent_memory.transcript import Message, Source
+
+
+@contextmanager
+def reader(root, project, session="reader"):
+    server, url = make_server(root, project, session)
+    parsed = urlsplit(url)
+    thread = Thread(target=server.serve_forever, kwargs={"poll_interval": .01}, daemon=True)
+    thread.start()
+
+    def call(name, *, code=200, **args):
+        client = HTTPConnection(parsed.hostname, parsed.port, timeout=15)
+        try:
+            headers = {"Authorization": "Bearer " + parsed.fragment,
+                       "Content-Type": "application/json", "Origin": "http://" + parsed.netloc}
+            client.request("POST", "/api", json.dumps({"name": name, "args": args}), headers)
+            response = client.getresponse()
+            data = json.loads(response.read())
+            assert response.status == code, data
+            assert response.getheader("Cache-Control") == "no-store"
+            return data
+        finally:
+            client.close()
+
+    try:
+        yield call
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+
+
+def record(root, project, sid, topic, words, day):
+    stamp = f"2025-01-{day:02}T11:00:00Z"
+    messages = [Message(f"{sid}-{i}", sid, i, "user", line, occurred_at=stamp)
+                for i, line in enumerate(words)]
+    with SQLiteHistoryStore(root) as history:
+        history.add_source_from_transcript(
+            Source(sid, title=topic, started_at=stamp, messages=messages), scope=project)
+    assert product.notify_capture(root, project)["pending"] == 0
+
+
+def rows(view):
+    for topic in view["topics"]:
+        for section in ("ideas", "contextual", "questions", "changes", "passages"):
+            yield from topic[section]
+
+
+def original(call, ref):
+    data = call("source", source_id=ref["source_id"], message_id=ref["message_id"])
+    message, = data["messages"]
+    assert message["speaker"] == "user" and message["id"] == ref["message_id"]
+    return message["text"]
+
+
+OLD = "我决定给修伞摊的伞挂手写纸签，因为便宜，丢了也好补。"
+NEW = "昨天雨一大，三把伞上的号码都洇掉了。修伞摊以后改挂刻号铝牌，手写纸签就不用了。"
+
+
+@pytest.fixture
+def desk(isolated_home, tmp_path):
+    root = isolated_home / "data"
+    project = policy.register(root, tmp_path)
+    with reader(root, project) as call:
+        assert not call("overview")["topics"]
+        record(root, project, "first", "收件", [OLD], 1)
+        first, = rows(call("overview"))
+        assert first["status"] == "active" and first["text"] == OLD
+        record(root, project, "second", "雨天试用", [NEW], 2)
+    return root, project
+
+
+def test_changed_reader_two_topics_correct_reopen_and_undo(desk):
+    with reader(*desk) as call:
+        view = call("overview")
+        current, = [r for r in rows(view) if r["status"] == "active" and r["kind"] == "decision"]
+        assert "铝牌" in current["text"]
+        before, = current["predecessor_evidence"]
+        prior, = [r for r in rows(view) if r["id"] == before["id"] and r["version"] == before["version"]]
+        assert prior["topic"] != current["topic"]
+        assert original(call, before) == OLD
+        assert original(call, current) == original(call, prior["change_evidence"]) == NEW
+        correction = "修伞摊从现在起挂刻号铜牌。"
+        change = dict(action="replace", item_id=current["id"], expected_version=current["version"],
+                      text=correction)
+        updated = call("correct", **change)["item"]
+        assert updated["version"] > current["version"]
+        assert "error" in call("correct", code=400, **change)
+        assert "error" in call("correct", code=400, as_of="2025-01-01",
+                               item_id=updated["id"], expected_version=updated["version"], action="undo")
+
+    with reader(*desk) as call:
+        view = call("overview")
+        edited, = [r for r in rows(view) if r["id"] == updated["id"] and r["version"] == updated["version"]]
+        assert edited["text"] == correction and edited["attribution"] == "user_corrected"
+        assert original(call, edited) == NEW
+        assert original(call, edited["predecessor_evidence"][0]) == OLD
+        call("correct", item_id=edited["id"], expected_version=edited["version"], action="undo")
+        restored, = call("handoff")["state"]["decision"]
+        assert "铝牌" in restored["text"] and restored["version"] > edited["version"]
+        assert "洇掉" in restored["context_evidence"]["text"]
+
+
+def test_permissions_apply_on_following_a_reference_and_no_memory(desk):
+    root, project = desk
+    with reader(root, project) as call:
+        active = [r for r in rows(call("overview")) if r["status"] == "active" and r["kind"] == "decision"]
+        current, = active
+        before, = current["predecessor_evidence"]
+        assert call("recall", mode="pull", query="这次从零重新想，别沿用旧安排。")["status"] == "read_off"
+        assert original(call, current) == NEW
+        policy.select_sources(root, project, ["second"], reader="reader")
+        assert "error" in call("source", code=400, source_id=before["source_id"], message_id=before["message_id"])
+        visible = json.dumps(call("overview"), ensure_ascii=False)
+        assert "丢了也好补" not in visible and before["message_id"] not in visible
+        policy.select_sources(root, project, [], reader="reader")
+        assert not call("overview")["topics"]

@@ -162,6 +162,7 @@ def test_managed_host_withholds_answer_when_reader_revoked_during_run(profile,mo
     root,p,_=profile
     add(root,p,"s","We decided to keep a fictional specimen.")
     monkeypatch.setattr(codex_run.shutil,"which",lambda _: "fixture-codex.exe")
+    monkeypatch.setattr("northstar_agent_memory.models.harness_codex.require_codex_subscription",lambda *_: [])
     def host(*args,**kwargs):
         policy.select_sources(root,p,[],reader="work")
         return subprocess.CompletedProcess([],0,'{"type":"item.completed","item":{"type":"agent_message","text":"Old exposed facts"}}',"")

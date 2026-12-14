@@ -199,6 +199,12 @@ def test_real_cli_refusal_first_run_and_portable_restore_without_original(tmp_pa
     assert not key.exists()
     monkeypatch.setenv(linux_storage.KEY_ENV, str(new_key))
     monkeypatch.setenv("NORTHSTAR_HOME", str(tmp_path/"restored"))
-    operations.restore(backup, paths.data_root())
+    assert operations.restore(backup, paths.data_root())["quarantined"]
+    # Offline decryption still works after key remount. With the authoritative
+    # profile erased, this snapshot has no current grant or erasure checkpoint.
+    with closing(vault.connect(paths.data_root()/"history.db",root=paths.data_root(),read_only=True)) as db:
+        row = db.execute("SELECT text FROM message WHERE source_id=?",(saved["source_id"],)).fetchone()
+        assert row[0] == note
     recalled = run("desk", "ask", "--project", project, "Which synthetic survey lot did we retain?")
-    assert saved["source_id"] in recalled and note in recalled
+    assert json.loads(recalled)["status"] == "read_off"
+    assert saved["source_id"] not in recalled and note not in recalled

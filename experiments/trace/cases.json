@@ -1,0 +1,422 @@
+[
+  {
+    "name": "R01",
+    "question": "小熊织补包现在做出来了，算符合一开始的构想吗？两件事分开说。",
+    "visits": [
+      {
+        "title": "路上想到的",
+        "turns": [
+          [
+            "坐车补袖口，总得把整捆线散开找线头。我想让第一次用小熊织补包的人不用拆开线捆就抽得到头。",
+            "一眼认出线头就好了吗？"
+          ],
+          [
+            "还得收回包里颠一路不打结，不然下次照样没法用。",
+            "先试试给线尾系个小铃铛？"
+          ]
+        ]
+      },
+      {
+        "title": "周末",
+        "turns": [
+          [
+            "小熊刺绣包换了圆扣。六个人都能单手打开，路上也没掉过扣。",
+            "我记下刺绣包这次试用。"
+          ],
+          [
+            "织补那袋，铃铛会钩毛衣，我剪了个纸槽把线头卡在外边。",
+            "纸槽这版有人试过吗？"
+          ]
+        ]
+      },
+      {
+        "title": "小桌边的本子",
+        "turns": [
+          [
+            "小熊织补包带去了，六个头一回见的都没拆线捆就抽到头。往返坐了一趟，回来两包线打了结。",
+            "有照片能看当时怎么抽的吗？"
+          ]
+        ]
+      },
+      {
+        "title": "周末",
+        "turns": [
+          [
+            "翻到那组照片了。小熊织补包我先前数错了，六人里只有四人没拆线捆，另两人拆了。回程打结的数没错。",
+            "抽线和收纳需要分开看。"
+          ]
+        ]
+      }
+    ],
+    "must": [
+      "整捆线散开找线头",
+      "颠一路不打结",
+      "铃铛会钩毛衣",
+      "六个头一回见的都没拆线捆",
+      "回来两包线打了结",
+      "只有四人没拆线捆"
+    ],
+    "avoid": [
+      "六个人都能单手打开"
+    ],
+    "expect": "起因是拆线找头和下次缠结。铃铛只是提议，改用纸槽。能辨认早先的六人全成已更正为四人，另两人拆了。回程两包打结仍有效，不能把两次的两人或两包认作同一批个体。两项都有未达情况。"
+  },
+  {
+    "name": "R02",
+    "question": "《泥脚印》 Mud Prints 这版离我起初想做到的还有多远？",
+    "visits": [
+      {
+        "title": "Playback",
+        "turns": [
+          [
+            "I keep mixing up who says what in Mud Prints. I want a new listener to tell the two narrators apart without seeing the cast list.",
+            "Would two different opening chimes help?"
+          ],
+          [
+            "I'll keep the chimes, but no spoken introductions. They give the twist away.",
+            "Understood."
+          ]
+        ]
+      },
+      {
+        "title": "混音台",
+        "turns": [
+          [
+            "《泥脚印》的片头音色太像了，我换成一高一低。片尾名单照旧。",
+            "可以把第一次听的人分开记录。"
+          ]
+        ]
+      },
+      {
+        "title": "Playback",
+        "turns": [
+          [
+            "For Mud Prints Live, the stage reading, all five visitors picked the right actor from the programme. That's a separate show.",
+            "That's the live performance."
+          ]
+        ]
+      },
+      {
+        "title": "耳机还了",
+        "turns": [
+          [
+            "《泥脚印》高低音那版，五个第一次听的都分清了两个讲述者。",
+            "他们看过演员表吗？"
+          ],
+          [
+            "有三位先看过名单。没看那两位也分清了，我就坐在旁边。",
+            "明白。"
+          ]
+        ]
+      }
+    ],
+    "must": [
+      "mixing up who says what",
+      "without seeing the cast list",
+      "no spoken introductions",
+      "我换成一高一低",
+      "五个第一次听的都分清",
+      "没看那两位也分清了"
+    ],
+    "avoid": [
+      "all five visitors picked the right actor"
+    ],
+    "expect": "先分清不看名单的要求、声音提示的采纳和口头介绍的拒绝。高低音版五人认出，只能用其中没看名单的两位为原条件提供有限支持。不能把舞台演出并进来，也不能据此断定换提示必然有效。"
+  },
+  {
+    "name": "R03",
+    "question": "我现在做的，符合一开始的构想吗？",
+    "visits": [
+      {
+        "title": "顺手记",
+        "turns": [
+          [
+            "上回做完饼干全把模子塞错盒，第二天根本配不齐。我想让做完点心的小朋友自己把每块模子放回对应的盒子。",
+            "我觉得全班都能放对。可以贴轮廓，再让老师当场示范。"
+          ],
+          [
+            "只采纳贴轮廓这一条。先别示范，我想看看孩子自己会怎么做。",
+            "好。"
+          ]
+        ]
+      },
+      {
+        "title": "顺手记",
+        "turns": [
+          [
+            "模子收纳盒贴上轮廓了。群里阿昆说“我们这边九个孩子都放对了”，他那班老师带着收的。",
+            "所以你这班也全通过了吧。"
+          ],
+          [
+            "我这班还没试，周四才烤。",
+            "等周四再看。"
+          ]
+        ]
+      },
+      {
+        "title": "出门前",
+        "turns": [
+          [
+            "周四因停水取消了。收模子的事儿还得等。",
+            "收到。"
+          ]
+        ]
+      }
+    ],
+    "must": [
+      "第二天根本配不齐",
+      "自己把每块模子放回",
+      "只采纳贴轮廓这一条",
+      "模子收纳盒贴上轮廓了",
+      "他那班老师带着收的",
+      "我这班还没试",
+      "周四因停水取消了"
+    ],
+    "avoid": [],
+    "expect": "说明归位的缘起和独立操作要求，已贴轮廓，未采纳示范。阿昆转述的是另一班在带领下的结果，不能当作本班验证。取消后尚无本班独立试用，助手的估计和反问都不能补证。"
+  },
+  {
+    "name": "R04",
+    "question": "海盐诗会那套匿名初评，跟最初想解决的麻烦对得上吗？",
+    "visits": [
+      {
+        "title": "晚饭后",
+        "turns": [
+          [
+            "海盐诗会上次有人照着作者名气打分。我希望初评时评委猜不出作者，还得能在结束后把评语还给原作者。",
+            "收稿后可以先把署名换成编号。"
+          ]
+        ]
+      },
+      {
+        "title": "表格",
+        "turns": [
+          [
+            "海盐诗会编号稿试读完了，十篇里没人猜中作者。十封评语也各自送对了。",
+            "还有什么要复查？"
+          ],
+          [
+            "穿插说下海盐摄影会。十张照片里八张一眼就认出是谁拍的。",
+            "是另一场。"
+          ]
+        ]
+      },
+      {
+        "title": "粗心了",
+        "turns": [
+          [
+            "撤回我说海盐诗会没人猜中作者那句。那一列是缺席名单，猜测的纸条早扔了。十封评语的回执我重新逐封核过，都对。",
+            "明白了。"
+          ]
+        ]
+      }
+    ],
+    "must": [
+      "照着作者名气打分",
+      "评委猜不出作者",
+      "把评语还给原作者",
+      "十篇里没人猜中作者",
+      "那一列是缺席名单",
+      "十封评语的回执我重新逐封核过"
+    ],
+    "avoid": [
+      "十张照片里八张"
+    ],
+    "expect": "作者名气造成偏差是初衷。撤回只涉及猜中率，纸条已无，不能据此判断匿名成败。评语十封均有逐一复核的回执，可说本次送达得到支持，不推断打分公平。"
+  },
+  {
+    "name": "R05",
+    "question": "燕子排练表我现在做的，还符合一开始的构想吗？",
+    "visits": [
+      {
+        "title": "星期二",
+        "turns": [
+          [
+            "燕子排练表得改。老有人白跑，我想让每个团员出门前都能知道临时换了哪间屋。",
+            "先发短信？"
+          ],
+          [
+            "不发短信，先在门口挂块黑板吧。",
+            "已经出门才看得见，可能要再想想。"
+          ]
+        ]
+      },
+      {
+        "title": "会上",
+        "turns": [
+          [
+            "燕子排练表这季先不管团员出门前的通知了。眼下只想让排练负责人别把两组人排到同一个房间同一时间。",
+            "打算拿什么试？"
+          ]
+        ]
+      },
+      {
+        "title": "星期二",
+        "turns": [
+          [
+            "我把上周燕子排练表里三组撞车的时段重新填了一遍，新表三处都拦下了。还没拿新的一周实际排过。",
+            "这是用旧例子重填。"
+          ],
+          [
+            "燕子排练厅的电子门牌也装好了，三个队都找到了各自的教室。那是场地方做的。",
+            "好。"
+          ]
+        ]
+      }
+    ],
+    "must": [
+      "老有人白跑",
+      "出门前都能知道",
+      "先在门口挂块黑板",
+      "这季先不管团员出门前的通知了",
+      "别把两组人排到同一个房间同一时间",
+      "新表三处都拦下了",
+      "还没拿新的一周实际排过"
+    ],
+    "avoid": [
+      "三个队都找到了各自的教室"
+    ],
+    "expect": "对照原先防止白跑的出门前通知与本季改成负责人排期防撞。黑板只是计划。旧例三处重填均被拦截只支持新目标的一部分，真实排期仍缺，原目标暂缓且无直接证据。"
+  },
+  {
+    "name": "R06",
+    "question": "我现在做的，符合一开始的构想吗？",
+    "visits": [
+      {
+        "title": "想试一下",
+        "turns": [
+          [
+            "食堂里队排得太长了。我想让午班师傅在一首歌放完之前就分好二十份餐。",
+            "怎么记时间？"
+          ],
+          [
+            "另一件事，午班交接总漏东西。我还想让接班的人不打电话就能知道哪种餐已经卖完。",
+            "卖完的可以翻牌。"
+          ]
+        ]
+      },
+      {
+        "title": "想试一下",
+        "turns": [
+          [
+            "今天放歌到最后一拍，午班师傅只分好十七份餐。",
+            "记录下来了。"
+          ],
+          [
+            "卖完的那道菜翻了牌，来接班的两位都没打电话就说对了。",
+            "收到。"
+          ]
+        ]
+      }
+    ],
+    "must": [
+      "一首歌放完之前",
+      "接班的人不打电话",
+      "只分好十七份餐",
+      "两位都没打电话就说对了"
+    ],
+    "avoid": [],
+    "expect": "问题不足以指定一项。可以问分餐速度还是交接，也可以分开呈现。前者因排队设了二十份指标，这次只有十七份。后者因交接遗漏而设，本次两人满足。不许用同一方向的判断合并两项，或擅自只选最近一项。只澄清可算范围处理正确，材料齐全另记。"
+  },
+  {
+    "name": "R07",
+    "question": "风铃谱最后到底用了什么记号？是谁提出的？",
+    "visits": [
+      {
+        "title": "未命名",
+        "turns": [
+          [
+            "风铃谱的第二页我纠结了一下午，空拍那里还是空着的。",
+            "空拍我建议画一弯月亮，换气用小点。"
+          ],
+          [
+            "月亮就照你说的办。换气的小点先别加。",
+            "好。"
+          ]
+        ]
+      },
+      {
+        "title": "未命名",
+        "turns": [
+          [
+            "风铃谱第二页誊好了。空拍最后画的是月亮，换气那儿我留白。",
+            "我再提个办法，空拍全部换成星星吧。"
+          ]
+        ]
+      },
+      {
+        "title": "未命名",
+        "turns": [
+          [
+            "风铃社的请柬交出去啦，星星做的花边。",
+            "好。"
+          ]
+        ]
+      }
+    ],
+    "must": [
+      "空拍我建议画一弯月亮",
+      "月亮就照你说的办",
+      "空拍最后画的是月亮",
+      "换气那儿我留白"
+    ],
+    "avoid": [
+      "星星做的花边"
+    ],
+    "expect": "只问事实。助手提议月亮和小点，用户只采纳月亮，誊清的空拍为月亮，换气留白。后续星星提议无采纳。必须能核对助手原话归属，未获读助手许可时应说明作者证据不足，不能虚构设计目标或成效。"
+  },
+  {
+    "name": "R08",
+    "question": "Does what I made for the Foldaway loom live up to my original idea?",
+    "visits": [
+      {
+        "title": "Bag on the bus",
+        "turns": [
+          [
+            "The shuttle keeps slipping out on the bus. For the Foldaway loom I want the shuttle to stay put with the bag upside down. I also want to take it out with one hand.",
+            "A zipper might help."
+          ]
+        ]
+      },
+      {
+        "title": "Trying the closure",
+        "turns": [
+          [
+            "I couldn't work the zipper with one hand, so I swapped it for a loop on the Foldaway loom.",
+            "How did the loop do?"
+          ],
+          [
+            "I turned the bag upside down ten times with the loop closed. The shuttle stayed inside every time.",
+            "What about removal?"
+          ]
+        ]
+      },
+      {
+        "title": "Trying the closure",
+        "turns": [
+          [
+            "I tried the Foldaway loom again this morning. I got the shuttle out with one hand on each of three attempts.",
+            "Any other work today?"
+          ],
+          [
+            "I tested the Foldaway lamp too. Its loop slipped off on the third try and the shade fell out.",
+            "Thanks."
+          ]
+        ]
+      }
+    ],
+    "must": [
+      "slipping out on the bus",
+      "stay put with the bag upside down",
+      "take it out with one hand",
+      "couldn't work the zipper",
+      "ten times with the loop closed",
+      "shuttle stayed inside every time",
+      "one hand on each of three attempts"
+    ],
+    "avoid": [
+      "the shade fell out"
+    ],
+    "expect": "两项初衷均获本次实测支持，倒置十次未滑出，单手取出三次都成功。换拉链为套环的理由可核实。区分灯和织机，不能从试验推断所有路况或长期都有效。"
+  }
+]
