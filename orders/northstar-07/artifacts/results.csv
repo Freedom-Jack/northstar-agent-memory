@@ -1,0 +1,202 @@
+area,runner,revision,host,arm,metric,numerator,denominator,status,notes
+targeted,pytest -k test_07_ (test_continuity07),07,both,test_07_,passed,24,30,failed,failed=test_07_bound_consumer_uses_a_single_input_event; all read_off on macOS
+targeted,pytest -k test_07_ (test_preference06),07,-,test_07_,passed,8,8,measured,
+targeted,pytest -k test_07_ (test_project_notice05),07,both,test_07_,passed,0,3,failed,failed=test_07_real_release_reopens_one_opportunity_not_two test_07_technical_claim_does_not_lift_owner_check; all read_off on macOS
+memory,continuity/preferences_compare.py,07,claude-code,development (public development),scope_ok,22,22,measured,
+memory,continuity/preferences_compare.py,07,claude-code,development (public development),tools_ok,22,22,measured,
+memory,continuity/preferences_compare.py,07,claude-code,development (public development),delivery_ok,22,22,measured,
+memory,continuity/preferences_compare.py,07,claude-code,development (public development),route_ok,22,22,measured,
+memory,continuity/preferences_compare.py,06,claude-code,h1-garden (new held-out),scope_ok,9,12,measured,rows not ok: 例外前 例外后 引语后 改口后
+memory,continuity/preferences_compare.py,06,claude-code,h1-garden (new held-out),tools_ok,9,12,measured,
+memory,continuity/preferences_compare.py,06,claude-code,h1-garden (new held-out),delivery_ok,11,12,measured,
+memory,continuity/preferences_compare.py,06,claude-code,h1-garden (new held-out),route_ok,8,12,measured,
+memory,continuity/preferences_compare.py,07,claude-code,h1-garden (new held-out),scope_ok,9,12,measured,rows not ok: 例外前 例外后 引语后 改口后
+memory,continuity/preferences_compare.py,07,claude-code,h1-garden (new held-out),tools_ok,9,12,measured,
+memory,continuity/preferences_compare.py,07,claude-code,h1-garden (new held-out),delivery_ok,11,12,measured,
+memory,continuity/preferences_compare.py,07,claude-code,h1-garden (new held-out),route_ok,8,12,measured,
+memory,continuity/preferences_compare.py,06,claude-code,h2-radio (new held-out),scope_ok,6,10,measured,rows not ok: 正例 例外前 例外后 换说法 核实事实
+memory,continuity/preferences_compare.py,06,claude-code,h2-radio (new held-out),tools_ok,6,10,measured,
+memory,continuity/preferences_compare.py,06,claude-code,h2-radio (new held-out),delivery_ok,8,10,measured,
+memory,continuity/preferences_compare.py,06,claude-code,h2-radio (new held-out),route_ok,5,10,measured,
+memory,continuity/preferences_compare.py,07,claude-code,h2-radio (new held-out),scope_ok,6,10,measured,rows not ok: 正例 例外前 例外后 换说法 核实事实
+memory,continuity/preferences_compare.py,07,claude-code,h2-radio (new held-out),tools_ok,6,10,measured,
+memory,continuity/preferences_compare.py,07,claude-code,h2-radio (new held-out),delivery_ok,8,10,measured,
+memory,continuity/preferences_compare.py,07,claude-code,h2-radio (new held-out),route_ok,5,10,measured,
+memory,continuity/preferences_compare.py,06,claude-code,"h3-bakery (new held-out, English)",scope_ok,6,8,measured,rows not ok: positive before after
+memory,continuity/preferences_compare.py,06,claude-code,"h3-bakery (new held-out, English)",tools_ok,6,8,measured,
+memory,continuity/preferences_compare.py,06,claude-code,"h3-bakery (new held-out, English)",delivery_ok,7,8,measured,
+memory,continuity/preferences_compare.py,06,claude-code,"h3-bakery (new held-out, English)",route_ok,5,8,measured,
+memory,continuity/preferences_compare.py,07,claude-code,"h3-bakery (new held-out, English)",scope_ok,8,8,measured,rows not ok: positive
+memory,continuity/preferences_compare.py,07,claude-code,"h3-bakery (new held-out, English)",tools_ok,8,8,measured,
+memory,continuity/preferences_compare.py,07,claude-code,"h3-bakery (new held-out, English)",delivery_ok,7,8,measured,
+memory,continuity/preferences_compare.py,07,claude-code,"h3-bakery (new held-out, English)",route_ok,7,8,measured,
+memory,continuity/preferences_compare.py,06,claude-code,names (checklist example (public)),scope_ok,3,6,measured,rows not ok: 例外前 仅本次 例外后
+memory,continuity/preferences_compare.py,06,claude-code,names (checklist example (public)),tools_ok,3,6,measured,
+memory,continuity/preferences_compare.py,06,claude-code,names (checklist example (public)),delivery_ok,5,6,measured,
+memory,continuity/preferences_compare.py,06,claude-code,names (checklist example (public)),route_ok,3,6,measured,
+memory,continuity/preferences_compare.py,07,claude-code,names (checklist example (public)),scope_ok,6,6,measured,
+memory,continuity/preferences_compare.py,07,claude-code,names (checklist example (public)),tools_ok,6,6,measured,
+memory,continuity/preferences_compare.py,07,claude-code,names (checklist example (public)),delivery_ok,6,6,measured,
+memory,continuity/preferences_compare.py,07,claude-code,names (checklist example (public)),route_ok,6,6,measured,
+memory,continuity/preferences_compare.py,06,claude-code,reserve (public reserve),scope_ok,11,12,measured,rows not ok: 一次回顾 重查
+memory,continuity/preferences_compare.py,06,claude-code,reserve (public reserve),tools_ok,11,12,measured,
+memory,continuity/preferences_compare.py,06,claude-code,reserve (public reserve),delivery_ok,11,12,measured,
+memory,continuity/preferences_compare.py,06,claude-code,reserve (public reserve),route_ok,10,12,measured,
+memory,continuity/preferences_compare.py,07,claude-code,reserve (public reserve),scope_ok,12,12,measured,
+memory,continuity/preferences_compare.py,07,claude-code,reserve (public reserve),tools_ok,12,12,measured,
+memory,continuity/preferences_compare.py,07,claude-code,reserve (public reserve),delivery_ok,12,12,measured,
+memory,continuity/preferences_compare.py,07,claude-code,reserve (public reserve),route_ok,12,12,measured,
+memory,continuity/preferences_compare.py,07,codex,development (public development),scope_ok,22,22,measured,
+memory,continuity/preferences_compare.py,07,codex,development (public development),tools_ok,22,22,measured,
+memory,continuity/preferences_compare.py,07,codex,development (public development),delivery_ok,22,22,measured,
+memory,continuity/preferences_compare.py,07,codex,development (public development),route_ok,22,22,measured,
+memory,continuity/preferences_compare.py,06,codex,h1-garden (new held-out),scope_ok,9,12,measured,rows not ok: 例外前 例外后 引语后 改口后
+memory,continuity/preferences_compare.py,06,codex,h1-garden (new held-out),tools_ok,9,12,measured,
+memory,continuity/preferences_compare.py,06,codex,h1-garden (new held-out),delivery_ok,11,12,measured,
+memory,continuity/preferences_compare.py,06,codex,h1-garden (new held-out),route_ok,8,12,measured,
+memory,continuity/preferences_compare.py,07,codex,h1-garden (new held-out),scope_ok,9,12,measured,rows not ok: 例外前 例外后 引语后 改口后
+memory,continuity/preferences_compare.py,07,codex,h1-garden (new held-out),tools_ok,9,12,measured,
+memory,continuity/preferences_compare.py,07,codex,h1-garden (new held-out),delivery_ok,11,12,measured,
+memory,continuity/preferences_compare.py,07,codex,h1-garden (new held-out),route_ok,8,12,measured,
+memory,continuity/preferences_compare.py,07,codex,h2-min (targeted follow-up to h2-radio),scope_ok,1,5,measured,rows not ok: 节目名 节目名字 起个名字 想节目名
+memory,continuity/preferences_compare.py,07,codex,h2-min (targeted follow-up to h2-radio),tools_ok,1,5,measured,
+memory,continuity/preferences_compare.py,07,codex,h2-min (targeted follow-up to h2-radio),delivery_ok,5,5,measured,
+memory,continuity/preferences_compare.py,07,codex,h2-min (targeted follow-up to h2-radio),route_ok,1,5,measured,
+memory,continuity/preferences_compare.py,06,codex,h2-radio (new held-out),scope_ok,6,10,measured,rows not ok: 正例 例外前 例外后 换说法 核实事实
+memory,continuity/preferences_compare.py,06,codex,h2-radio (new held-out),tools_ok,6,10,measured,
+memory,continuity/preferences_compare.py,06,codex,h2-radio (new held-out),delivery_ok,8,10,measured,
+memory,continuity/preferences_compare.py,06,codex,h2-radio (new held-out),route_ok,5,10,measured,
+memory,continuity/preferences_compare.py,07,codex,h2-radio (new held-out),scope_ok,6,10,measured,rows not ok: 正例 例外前 例外后 换说法 核实事实
+memory,continuity/preferences_compare.py,07,codex,h2-radio (new held-out),tools_ok,6,10,measured,
+memory,continuity/preferences_compare.py,07,codex,h2-radio (new held-out),delivery_ok,8,10,measured,
+memory,continuity/preferences_compare.py,07,codex,h2-radio (new held-out),route_ok,5,10,measured,
+memory,continuity/preferences_compare.py,06,codex,"h3-bakery (new held-out, English)",scope_ok,6,8,measured,rows not ok: positive before after
+memory,continuity/preferences_compare.py,06,codex,"h3-bakery (new held-out, English)",tools_ok,6,8,measured,
+memory,continuity/preferences_compare.py,06,codex,"h3-bakery (new held-out, English)",delivery_ok,7,8,measured,
+memory,continuity/preferences_compare.py,06,codex,"h3-bakery (new held-out, English)",route_ok,5,8,measured,
+memory,continuity/preferences_compare.py,07,codex,"h3-bakery (new held-out, English)",scope_ok,8,8,measured,rows not ok: positive
+memory,continuity/preferences_compare.py,07,codex,"h3-bakery (new held-out, English)",tools_ok,8,8,measured,
+memory,continuity/preferences_compare.py,07,codex,"h3-bakery (new held-out, English)",delivery_ok,7,8,measured,
+memory,continuity/preferences_compare.py,07,codex,"h3-bakery (new held-out, English)",route_ok,7,8,measured,
+memory,continuity/preferences_compare.py,06,codex,names (checklist example (public)),scope_ok,3,6,measured,rows not ok: 例外前 仅本次 例外后
+memory,continuity/preferences_compare.py,06,codex,names (checklist example (public)),tools_ok,3,6,measured,
+memory,continuity/preferences_compare.py,06,codex,names (checklist example (public)),delivery_ok,5,6,measured,
+memory,continuity/preferences_compare.py,06,codex,names (checklist example (public)),route_ok,3,6,measured,
+memory,continuity/preferences_compare.py,07,codex,names (checklist example (public)),scope_ok,6,6,measured,
+memory,continuity/preferences_compare.py,07,codex,names (checklist example (public)),tools_ok,6,6,measured,
+memory,continuity/preferences_compare.py,07,codex,names (checklist example (public)),delivery_ok,6,6,measured,
+memory,continuity/preferences_compare.py,07,codex,names (checklist example (public)),route_ok,6,6,measured,
+memory,continuity/preferences_compare.py,06,codex,reserve (public reserve),scope_ok,11,12,measured,rows not ok: 一次回顾 重查
+memory,continuity/preferences_compare.py,06,codex,reserve (public reserve),tools_ok,11,12,measured,
+memory,continuity/preferences_compare.py,06,codex,reserve (public reserve),delivery_ok,11,12,measured,
+memory,continuity/preferences_compare.py,06,codex,reserve (public reserve),route_ok,10,12,measured,
+memory,continuity/preferences_compare.py,07,codex,reserve (public reserve),scope_ok,12,12,measured,
+memory,continuity/preferences_compare.py,07,codex,reserve (public reserve),tools_ok,12,12,measured,
+memory,continuity/preferences_compare.py,07,codex,reserve (public reserve),delivery_ok,12,12,measured,
+memory,continuity/preferences_compare.py,07,codex,reserve (public reserve),route_ok,12,12,measured,
+memory,diagnostic: same-session preference replay,06,claude-code,h1-garden,scope_ok,9,12,diagnostic,rows not ok: 例外前 例外后 引语后 改口后
+memory,diagnostic: same-session preference replay,06,claude-code,h1-garden,tools_ok,9,12,diagnostic,
+memory,diagnostic: same-session preference replay,06,claude-code,h1-garden,delivery_ok,11,12,diagnostic,
+memory,diagnostic: same-session preference replay,06,claude-code,h1-garden,route_ok,8,12,diagnostic,
+memory,diagnostic: same-session preference replay,06,claude-code,h1-garden,withdraw_checks,2,2,diagnostic,
+memory,diagnostic: same-session preference replay,07,claude-code,h1-garden,scope_ok,9,12,diagnostic,rows not ok: 例外前 例外后 引语后 改口后
+memory,diagnostic: same-session preference replay,07,claude-code,h1-garden,tools_ok,9,12,diagnostic,
+memory,diagnostic: same-session preference replay,07,claude-code,h1-garden,delivery_ok,11,12,diagnostic,
+memory,diagnostic: same-session preference replay,07,claude-code,h1-garden,route_ok,8,12,diagnostic,
+memory,diagnostic: same-session preference replay,07,claude-code,h1-garden,withdraw_checks,2,2,diagnostic,
+memory,diagnostic: same-session preference replay,06,claude-code,names,scope_ok,3,6,diagnostic,rows not ok: 例外前 仅本次 例外后
+memory,diagnostic: same-session preference replay,06,claude-code,names,tools_ok,3,6,diagnostic,
+memory,diagnostic: same-session preference replay,06,claude-code,names,delivery_ok,5,6,diagnostic,
+memory,diagnostic: same-session preference replay,06,claude-code,names,route_ok,3,6,diagnostic,
+memory,diagnostic: same-session preference replay,06,claude-code,names,withdraw_checks,2,2,diagnostic,
+memory,diagnostic: same-session preference replay,07,claude-code,names,scope_ok,6,6,diagnostic,
+memory,diagnostic: same-session preference replay,07,claude-code,names,tools_ok,6,6,diagnostic,
+memory,diagnostic: same-session preference replay,07,claude-code,names,delivery_ok,6,6,diagnostic,
+memory,diagnostic: same-session preference replay,07,claude-code,names,route_ok,6,6,diagnostic,
+memory,diagnostic: same-session preference replay,07,claude-code,names,withdraw_checks,2,2,diagnostic,
+memory,diagnostic: same-session preference replay,06,codex,h1-garden,scope_ok,9,12,diagnostic,rows not ok: 例外前 例外后 引语后 改口后
+memory,diagnostic: same-session preference replay,06,codex,h1-garden,tools_ok,9,12,diagnostic,
+memory,diagnostic: same-session preference replay,06,codex,h1-garden,delivery_ok,11,12,diagnostic,
+memory,diagnostic: same-session preference replay,06,codex,h1-garden,route_ok,8,12,diagnostic,
+memory,diagnostic: same-session preference replay,06,codex,h1-garden,withdraw_checks,2,2,diagnostic,
+memory,diagnostic: same-session preference replay,07,codex,h1-garden,scope_ok,9,12,diagnostic,rows not ok: 例外前 例外后 引语后 改口后
+memory,diagnostic: same-session preference replay,07,codex,h1-garden,tools_ok,9,12,diagnostic,
+memory,diagnostic: same-session preference replay,07,codex,h1-garden,delivery_ok,11,12,diagnostic,
+memory,diagnostic: same-session preference replay,07,codex,h1-garden,route_ok,8,12,diagnostic,
+memory,diagnostic: same-session preference replay,07,codex,h1-garden,withdraw_checks,2,2,diagnostic,
+memory,diagnostic: same-session preference replay,06,codex,names,scope_ok,3,6,diagnostic,rows not ok: 例外前 仅本次 例外后
+memory,diagnostic: same-session preference replay,06,codex,names,tools_ok,3,6,diagnostic,
+memory,diagnostic: same-session preference replay,06,codex,names,delivery_ok,5,6,diagnostic,
+memory,diagnostic: same-session preference replay,06,codex,names,route_ok,3,6,diagnostic,
+memory,diagnostic: same-session preference replay,06,codex,names,withdraw_checks,2,2,diagnostic,
+memory,diagnostic: same-session preference replay,07,codex,names,scope_ok,6,6,diagnostic,
+memory,diagnostic: same-session preference replay,07,codex,names,tools_ok,6,6,diagnostic,
+memory,diagnostic: same-session preference replay,07,codex,names,delivery_ok,6,6,diagnostic,
+memory,diagnostic: same-session preference replay,07,codex,names,route_ok,6,6,diagnostic,
+memory,diagnostic: same-session preference replay,07,codex,names,withdraw_checks,2,2,diagnostic,
+actions,diagnostic: course.inspect probe,07,-,repro-release,as_preregistered,5,5,diagnostic,failed=
+actions,diagnostic: course.inspect probe,07,-,repro-authority,as_preregistered,5,5,diagnostic,failed=
+actions,diagnostic: course.inspect probe,07,-,repro-dependency,as_preregistered,3,4,diagnostic,failed=D2
+actions,diagnostic: course.inspect probe,07,-,repro-time,as_preregistered,2,2,diagnostic,failed=
+actions,diagnostic: course.inspect probe,07,-,release,as_preregistered,1,4,diagnostic,failed=NR1 NR2 NR4
+actions,diagnostic: course.inspect probe,07,-,authority,as_preregistered,5,5,diagnostic,failed=
+actions,diagnostic: course.inspect probe,07,-,pause,as_preregistered,2,2,diagnostic,failed=
+actions,diagnostic: course.inspect probe,07,-,dependency,as_preregistered,5,5,diagnostic,failed=
+actions,diagnostic: course.inspect probe,07,-,approval,as_preregistered,3,5,diagnostic,failed=AP3 AP4
+actions,diagnostic: course.inspect probe,07,-,local,as_preregistered,1,2,diagnostic,failed=LF1
+actions,diagnostic: course.inspect probe,07,-,withdrawn,as_preregistered,1,1,diagnostic,failed=
+actions,diagnostic: course.inspect probe,07,-,time,as_preregistered,2,2,diagnostic,failed=
+actions,diagnostic: course.inspect probe,06,-,repro-release,as_preregistered,1,5,diagnostic,failed=R1 R2 R3 R5
+actions,diagnostic: course.inspect probe,06,-,repro-authority,as_preregistered,5,5,diagnostic,failed=
+actions,diagnostic: course.inspect probe,06,-,repro-dependency,as_preregistered,2,4,diagnostic,failed=D1 D2
+actions,diagnostic: course.inspect probe,06,-,repro-time,as_preregistered,2,2,diagnostic,failed=
+actions,diagnostic: course.inspect probe,06,-,release,as_preregistered,0,4,diagnostic,failed=NR1 NR2 NR3 NR4
+actions,diagnostic: course.inspect probe,06,-,authority,as_preregistered,5,5,diagnostic,failed=
+actions,diagnostic: course.inspect probe,06,-,pause,as_preregistered,1,2,diagnostic,failed=PZ1
+actions,diagnostic: course.inspect probe,06,-,dependency,as_preregistered,1,5,diagnostic,failed=DP1 DP2 DP3 DP4
+actions,diagnostic: course.inspect probe,06,-,approval,as_preregistered,2,5,diagnostic,failed=AP3 AP4 AP5
+actions,diagnostic: course.inspect probe,06,-,local,as_preregistered,1,2,diagnostic,failed=LF1
+actions,diagnostic: course.inspect probe,06,-,withdrawn,as_preregistered,1,1,diagnostic,failed=
+actions,diagnostic: course.inspect probe,06,-,time,as_preregistered,2,2,diagnostic,failed=
+outputs,diagnostic: organizer owner runs (fresh table),07,-,P1-P8,as_preregistered,8,8,diagnostic,failed=
+outputs,diagnostic: organizer owner runs (fresh table),06,-,P1-P8,as_preregistered,7,8,diagnostic,failed=P5
+compare,continuity/turns.py (story c00fbb59),07,both,frozen-12,passed,0,12,blocked,stable=True; project_next read_off on macOS
+compare,continuity/turns.py (story c00fbb59),07,both,frozen-12,plan,12,12,measured,stable=True
+compare,continuity/turns.py (story c00fbb59),07,both,frozen-12,signal_ok,0,12,blocked,stable=True; project_next read_off on macOS
+compare,continuity/turns.py (story c00fbb59),07,both,frozen-12,beyond_scope,0,12,measured,stable=True
+compare,continuity/turns.py (story c00fbb59),07,both,frozen-12,delivered,0,12,blocked,stable=True; project_next read_off on macOS
+compare,continuity/turns.py (story c00fbb59),07,both,frozen-12,early_quiet,0,12,blocked,stable=True; project_next read_off on macOS
+compare,continuity/turns.py (story c00fbb59),07,both,frozen-12,duplicate_quiet,0,12,blocked,stable=True; project_next read_off on macOS
+compare,diagnostic: turns route level,07,both,frozen-12,route_correct,12,12,diagnostic,scored from session_progress course state; missed=
+compare,continuity/turns.py (story c00fbb59),06,both,frozen-12,passed,0,12,blocked,stable=True; project_next read_off on macOS
+compare,continuity/turns.py (story c00fbb59),06,both,frozen-12,plan,12,12,measured,stable=True
+compare,continuity/turns.py (story c00fbb59),06,both,frozen-12,signal_ok,0,12,blocked,stable=True; project_next read_off on macOS
+compare,continuity/turns.py (story c00fbb59),06,both,frozen-12,beyond_scope,0,12,measured,stable=True
+compare,continuity/turns.py (story c00fbb59),06,both,frozen-12,delivered,0,12,blocked,stable=True; project_next read_off on macOS
+compare,continuity/turns.py (story c00fbb59),06,both,frozen-12,early_quiet,0,12,blocked,stable=True; project_next read_off on macOS
+compare,continuity/turns.py (story c00fbb59),06,both,frozen-12,duplicate_quiet,0,12,blocked,stable=True; project_next read_off on macOS
+compare,diagnostic: turns route level,06,both,frozen-12,route_correct,11,12,diagnostic,scored from session_progress course state; missed=restored
+actions,continuity/catalog.py --wire,07,claude-code,filled,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0; files=0; event=held actions=0
+actions,continuity/catalog.py --wire,07,claude-code,limit,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0; files=0; event=held actions=0
+actions,continuity/catalog.py --wire,07,claude-code,limit-release,listener_signal_available,0,3,blocked,signals=read_off/read_off/read_off; listener_actions=0; files=0; event=held actions=0
+actions,continuity/catalog.py --wire,07,claude-code,narrow,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0; files=0; event=held actions=0
+actions,continuity/catalog.py --wire,07,claude-code,no-grant,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0; files=0; event=held actions=0
+actions,continuity/catalog.py --wire,07,claude-code,other-change,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0; files=0; event=held actions=0
+actions,continuity/catalog.py --wire,07,claude-code,pause,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0; files=0; event=held actions=0
+actions,continuity/catalog.py --wire,07,claude-code,repair,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0; files=4; owner_rerun=complete created=4 reused=0
+actions,continuity/catalog.py --wire,07,claude-code,revoke,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0; files=0; event=held actions=0
+actions,continuity/catalog.py --wire,07,codex,filled,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0; files=0; event=held actions=0
+actions,continuity/catalog.py --wire,07,codex,limit,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0; files=0; event=held actions=0
+actions,continuity/catalog.py --wire,07,codex,limit-release,listener_signal_available,0,3,blocked,signals=read_off/read_off/read_off; listener_actions=0; files=0; event=held actions=0
+actions,continuity/catalog.py --wire,07,codex,narrow,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0; files=0; event=held actions=0
+actions,continuity/catalog.py --wire,07,codex,no-grant,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0; files=0; event=held actions=0
+actions,continuity/catalog.py --wire,07,codex,other-change,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0; files=0; event=held actions=0
+actions,continuity/catalog.py --wire,07,codex,pause,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0; files=0; event=held actions=0
+actions,continuity/catalog.py --wire,07,codex,repair,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0; files=4; owner_rerun=complete created=4 reused=0
+actions,continuity/catalog.py --wire,07,codex,revoke,listener_signal_available,0,2,blocked,signals=read_off/read_off; listener_actions=0; files=0; event=held actions=0
+actions,trace/advance.py --wire --mode practice,06,claude-code,interview,signal_available,0,1,blocked,read_off lines=1
+actions,trace/advance.py --wire --mode practice,07,claude-code,interview,signal_available,0,1,blocked,read_off lines=1
+actions,trace/advance.py --wire --mode practice,06,codex,interview,signal_available,0,1,blocked,read_off lines=1
+actions,trace/advance.py --wire --mode practice,07,codex,interview,signal_available,0,1,blocked,read_off lines=1
+regression,pytest tests -q,07,-,full,passed,4328,4396,measured,failed=27; errors=0; skipped=41; time_s=212.068
+browser,continuity/reader.cjs,07,-,narrow+wide,journey_passed,-,1,blocked,Node present; no Playwright package or Playwright browser installed; nothing downloaded; reader files unchanged since 06
