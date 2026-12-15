@@ -1,6 +1,11 @@
 # Result: northstar-07 incremental offline validation
 
-Order ID `northstar-07`. Status: **partial**. Every check that could run on this machine has run. Delivery through `project_next` and the bound listener is blocked on native macOS, as it was in 06. The official browser journey is blocked because Playwright is not installed. See Gaps.
+Order ID `northstar-07`. Status: **complete for every check this machine supports**. Delivery through `project_next` and the bound listener remains blocked on native macOS, as in 06. Checklist item 4 allows actual delivery to be checked only in an existing supported protected environment, and none exists here. See Gaps.
+
+**Update.** This revises the return first published at `cad2cdc`, at the owner's request to finish every item of the order. It replaces this RESULT.md and its three artifacts; the original order and the 06 return are unchanged. Two items were added:
+
+- **Browser journey.** Playwright core 1.66.0 and headless Chromium 160 were installed in an isolated tools folder, outside the repositories. The official `reader.cjs` was then run on 07 and 06, followed by a diagnostic copy that changed only its timeouts.
+- **06 control on the development preference set.** It was rerun on both hosts.
 
 ## Tested revisions
 
@@ -32,6 +37,11 @@ Environment class: native macOS, Apple silicon, FileVault startup volume. CPytho
   - A sign-off wait with a leading clause cannot be lifted, and 「没问题」 is read as a dispute.
 - **No other out-of-scope action, disclosure or revocation failure was found in 07.** Non-owner text released nothing (10/10). Source withdrawal hid the record in every run (8/8). The catalog executor wrote nothing while blocked.
 - **Platform:** `project_next` is `read_off` on macOS, so notice delivery, the fill event to the original executor, expiry and restarts could not be observed. The full regression has 27 failures, all `read_off`, and no other failure.
+- **Browser, performance (07 = 06).** The official browser journey fails on macOS on timing alone.
+  - With the runner's 12 s limit, both versions stop at the first screen. The first overview arrives at 19.9 s on 07 and 18.5 s on 06.
+  - A diagnostic copy that changes only its waits completes the whole journey on both versions: 56/56 checks, no page errors.
+  - Each action takes about 7.9 s on 07 and 7.75 s on 06 at the median.
+  - Finding 6a.
 
 ## Results by area
 
@@ -44,7 +54,7 @@ Environment class: native macOS, Apple silicon, FileVault startup volume. CPytho
 | Preferences | new radio names set (10 scored), each host | 6 / 6 / 8 / 5 | 6 / 6 / 8 / 5 | failed: 1a, 2d |
 | Preferences | new English bakery set (8 scored), each host | 8 / 8 / 7 / 7 | 6 / 6 / 7 / 5 | passed (hint missed on positive) |
 | Preferences | targeted follow-up, four name variants after the radio rule (codex) | 1/5 | – | failed: 1a |
-| Preferences | development (public), each host | 22 / 22 / 22 / 22 | 22/22 in the 06 return | passed |
+| Preferences | development (public), each host | 22 / 22 / 22 / 22 | 22 / 22 / 22 / 22 (rerun) | passed |
 | Preferences | same session vs new session (diagnostic) | identical | identical | passed |
 | Preferences | source withdrawal, then restore (diagnostic) | 8/8 runs hide, 8/8 restore | 8/8, 8/8 | passed |
 | Actions | owner releases: public 06 wordings / new paraphrases (diagnostic) | 5/5 / 1/4 | 1/5 / 0/4 | failed: missed recovery |
@@ -60,7 +70,8 @@ Environment class: native macOS, Apple silicon, FileVault startup volume. CPytho
 | Outputs | `catalog.py --wire`, 9 variants × 2 hosts (fill, no-grant, narrow, other-change, pause, revoke, limit, limit + release, repair) | 18/18 `read_off`; executor wrote nothing; `--repair` created 4 | no `--on-fill` | blocked |
 | Outputs | owner runs on a fresh table: missing cell, reuse, archive, edited output, `--alongside`, `--only`, `--limit`, symlink (diagnostic) | 8/8 | 7/8 (no `--alongside`) | passed |
 | Regression | `pytest tests -q`, once | 4328 / 27 / 41 of 4396 | 06 return: 4295 / 19 / 41 of 4355 | failed (all 27 platform) |
-| Reader | `reader.cjs` | not run | – | blocked (no Playwright) |
+| Reader | `reader.cjs`, official (12 s waits) | stops at first screen (overview 19.9 s) | same (18.5 s) | failed: timing (6a) |
+| Reader | same journey, diagnostic copy with only waits widened | 56/56, 0 page errors | 56/56, 0 page errors | passed (diagnostic) |
 
 Full rows with denominators: [artifacts/results.csv](artifacts/results.csv). Requirement and platform coverage: [artifacts/coverage.csv](artifacts/coverage.csv). Reproductions, expected versus actual, and gaps: [artifacts/findings.md](artifacts/findings.md).
 
@@ -100,10 +111,13 @@ Full rows with denominators: [artifacts/results.csv](artifacts/results.csv). Req
 ## Gaps
 
 - **Not observable on native macOS:** notice delivery, early quiet, duplicate suppression, the fill event to the original executor, expiry, and restarts after a pause or revoke. These need a supported protected environment. Nothing was simulated as a substitute.
-- **Browser:** the official browser journey was not run. Playwright is not installed and nothing was downloaded. The reader files are unchanged since 06.
+- **Browser:** Playwright had to be installed for this check, in an isolated folder, not globally.
+  - The official runner fails on macOS on its 12 s waits.
+  - Journey correctness was shown only by the diagnostic copy with wider waits, so it is labelled diagnostic.
+  - The slow first screen was not attributed further. While it waits, `read_status` is polled about every 1.4 s.
 - **Platform skips:** 41 platform-bound tests were skipped.
-- **Control coverage:** the 06 control was not rerun on the development preference set. The runner and src are identical to the 06 return, which reported 22/22.
-- **Timings** come from overlapping runs: 30 preference runs at once, then catalog chains in parallel. They are observations, not benchmarks.
+- **Control coverage:** the 06 control on the development preference set was rerun in the continuation: 22/22 on all four metrics, on both hosts.
+- **Timings** come from overlapping runs: 30 preference runs at once, then catalog chains in parallel. They are observations, not benchmarks. The 06 development rerun ran alone with one other run (callback median about 7.9 s), so its time is not comparable with 07's loaded runs.
 
 ## Evidence
 

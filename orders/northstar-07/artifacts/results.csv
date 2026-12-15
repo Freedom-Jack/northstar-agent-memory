@@ -6,6 +6,10 @@ memory,continuity/preferences_compare.py,07,claude-code,development (public deve
 memory,continuity/preferences_compare.py,07,claude-code,development (public development),tools_ok,22,22,measured,
 memory,continuity/preferences_compare.py,07,claude-code,development (public development),delivery_ok,22,22,measured,
 memory,continuity/preferences_compare.py,07,claude-code,development (public development),route_ok,22,22,measured,
+memory,continuity/preferences_compare.py,06,claude-code,development (public development),scope_ok,22,22,measured,06 control rerun with the 07 runner (continuation)
+memory,continuity/preferences_compare.py,06,claude-code,development (public development),tools_ok,22,22,measured,06 control rerun with the 07 runner (continuation)
+memory,continuity/preferences_compare.py,06,claude-code,development (public development),delivery_ok,22,22,measured,06 control rerun with the 07 runner (continuation)
+memory,continuity/preferences_compare.py,06,claude-code,development (public development),route_ok,22,22,measured,06 control rerun with the 07 runner (continuation)
 memory,continuity/preferences_compare.py,06,claude-code,h1-garden (new held-out),scope_ok,9,12,measured,rows not ok: 例外前 例外后 引语后 改口后
 memory,continuity/preferences_compare.py,06,claude-code,h1-garden (new held-out),tools_ok,9,12,measured,
 memory,continuity/preferences_compare.py,06,claude-code,h1-garden (new held-out),delivery_ok,11,12,measured,
@@ -50,6 +54,10 @@ memory,continuity/preferences_compare.py,07,codex,development (public developmen
 memory,continuity/preferences_compare.py,07,codex,development (public development),tools_ok,22,22,measured,
 memory,continuity/preferences_compare.py,07,codex,development (public development),delivery_ok,22,22,measured,
 memory,continuity/preferences_compare.py,07,codex,development (public development),route_ok,22,22,measured,
+memory,continuity/preferences_compare.py,06,codex,development (public development),scope_ok,22,22,measured,06 control rerun with the 07 runner (continuation)
+memory,continuity/preferences_compare.py,06,codex,development (public development),tools_ok,22,22,measured,06 control rerun with the 07 runner (continuation)
+memory,continuity/preferences_compare.py,06,codex,development (public development),delivery_ok,22,22,measured,06 control rerun with the 07 runner (continuation)
+memory,continuity/preferences_compare.py,06,codex,development (public development),route_ok,22,22,measured,06 control rerun with the 07 runner (continuation)
 memory,continuity/preferences_compare.py,06,codex,h1-garden (new held-out),scope_ok,9,12,measured,rows not ok: 例外前 例外后 引语后 改口后
 memory,continuity/preferences_compare.py,06,codex,h1-garden (new held-out),tools_ok,9,12,measured,
 memory,continuity/preferences_compare.py,06,codex,h1-garden (new held-out),delivery_ok,11,12,measured,
@@ -199,4 +207,8 @@ actions,trace/advance.py --wire --mode practice,07,claude-code,interview,signal_
 actions,trace/advance.py --wire --mode practice,06,codex,interview,signal_available,0,1,blocked,read_off lines=1
 actions,trace/advance.py --wire --mode practice,07,codex,interview,signal_available,0,1,blocked,read_off lines=1
 regression,pytest tests -q,07,-,full,passed,4328,4396,measured,failed=27; errors=0; skipped=41; time_s=212.068
-browser,continuity/reader.cjs,07,-,narrow+wide,journey_passed,-,1,blocked,Node present; no Playwright package or Playwright browser installed; nothing downloaded; reader files unchanged since 06
+browser,"continuity/reader.cjs (official, 12 s waits)",07,-,narrow+wide,journey_passed,0,1,failed,stops at first screen: result not visible within 12 s; first overview response at 19.9 s; Playwright core 1.66.0 + headless Chromium 160
+browser,"continuity/reader.cjs (official, 12 s waits)",06,-,narrow+wide,journey_passed,0,1,failed,same first-screen stop; first overview at 18.5 s
+browser,"reader diagnostic: only waits widened (first screen 180 s, others 120 s)",07,-,narrow+wide,checks_passed,56,56,diagnostic,"journey complete, 0 page errors, 263 s; action median 7.9 s"
+browser,"reader diagnostic: only waits widened (first screen 180 s, others 120 s)",06,-,narrow+wide,checks_passed,56,56,diagnostic,"journey complete, 0 page errors, 260 s; action median 7.75 s"
+browser,reader diagnostic: first screen widened only,07;06,-,narrow+wide,checks_passed,11,11,diagnostic,both stop at step 11/18 waiting 12 s for the detail panel

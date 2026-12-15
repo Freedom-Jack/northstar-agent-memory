@@ -164,6 +164,23 @@ These figures come from runs that overlapped each other. They are observations, 
 - Targeted tests: 119 s.
 - Full regression: 212 s, compared with 79.5 s in 06 under lighter load.
 
+### 6a. Browser journey: the first screen exceeds the official runner's 12 s limit on macOS (07 = 06)
+
+Added in the continuation. Setup: Playwright core 1.66.0 and headless Chromium 160 in an isolated tools folder. Each run had an empty environment and its own `NORTHSTAR_HOME`. The order's command was `node experiments/continuity/reader.cjs <new output> <interpreter> <src>`.
+
+1. Official runner, unchanged:
+   - 07 and 06 both stop at the first screen. The result area is not visible within the runner's 12 s wait.
+   - The page shows 「正在核对可见的记录…」 while `read_status` is polled about every 1.4 s.
+   - The first overview response arrives at 19.9 s on 07 and 18.5 s on 06.
+   - Expected: the first screen within the runner's limit. Actual: timeout. 1/1 recorded check (the failure layout fits).
+2. Diagnostic copy, changing only its waits (first screen 180 s, others 120 s):
+   - 07: the whole journey completes, 56/56 checks, no page errors, 263 s.
+   - 06: the same, 56/56, no page errors, 260 s.
+   - Median action time: 7.9 s on 07, 7.75 s on 06.
+   - With only the first-screen wait widened, both versions stop at step 11/18 while waiting 12 s for the detail panel.
+
+Reading: the journey's behaviour is correct on both versions. Its speed on native macOS does not fit the runner's limits, and 07 did not change that. The cause of the slow first screen was not attributed beyond the 06 note that the volume protection check runs on every database open.
+
 ## 7. Diagnostics and harness notes
 
 The diagnostics used only public product functions on synthetic rows:
@@ -177,4 +194,5 @@ Harness notes:
 
 - The sequential catalog chain was stopped after its first run and its remaining variants were rerun in parallel. No variant ran twice.
 - Shell glob warnings while waiting for outputs did not affect any run.
-- The reader files are unchanged since 06, and the 06 browser diagnostic was not repeated.
+- The reader files are unchanged since 06. The browser journey was run in the continuation (6a); its diagnostic copy differs from the official runner only in its wait times.
+- The 06 control on the development preference set was rerun in the continuation: 22/22 on all four metrics, on both hosts.
