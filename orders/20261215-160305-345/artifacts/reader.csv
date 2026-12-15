@@ -1,0 +1,111 @@
+run,version,kind,metric,value,unit,notes
+"official (unchanged, 12 s waits)",08,status,exit_code,0,code,
+"official (unchanged, 12 s waits)",08,status,journey_complete,1,bool,
+"official (unchanged, 12 s waits)",08,fidelity,checks_passed,56/56,checks,
+"official (unchanged, 12 s waits)",08,fidelity,page_errors,0,count,
+"official (unchanged, 12 s waits)",08,timing,first_overview_response,15512,ms since start,
+"official (unchanged, 12 s waits)",08,timing,interaction_median,2355,ms,n=10 timed questions
+"official (unchanged, 12 s waits)",08,timing,detail_source_responses,3,count,the official script does not time the detail view; see extra
+"official (unchanged, 12 s waits)",08,timing,last_api_response,123429,ms since start,
+"official (unchanged, 12 s waits)",08,fidelity,phone_views_fit,13/13,views,360 px viewport
+"official (unchanged, 12 s waits)",07,status,exit_code,0,code,
+"official (unchanged, 12 s waits)",07,status,journey_complete,0,bool,locator.waitFor: Timeout 12000ms exceeded.
+"official (unchanged, 12 s waits)",07,fidelity,checks_passed,1/1,checks,
+"official (unchanged, 12 s waits)",07,fidelity,page_errors,0,count,
+"official (unchanged, 12 s waits)",07,timing,first_overview_response,19661,ms since start,
+"official (unchanged, 12 s waits)",07,timing,interaction_median,-,ms,n=0 timed questions
+"official (unchanged, 12 s waits)",07,timing,detail_source_responses,0,count,the official script does not time the detail view; see extra
+"official (unchanged, 12 s waits)",07,timing,last_api_response,24805,ms since start,
+"official (unchanged, 12 s waits)",07,fidelity,phone_views_fit,-,views,360 px viewport
+"diagnostic copy (waits only: 120 s, first screen 180 s)",08,status,exit_code,0,code,
+"diagnostic copy (waits only: 120 s, first screen 180 s)",08,status,journey_complete,1,bool,
+"diagnostic copy (waits only: 120 s, first screen 180 s)",08,fidelity,checks_passed,56/56,checks,
+"diagnostic copy (waits only: 120 s, first screen 180 s)",08,fidelity,page_errors,0,count,
+"diagnostic copy (waits only: 120 s, first screen 180 s)",08,timing,first_overview_response,15256,ms since start,
+"diagnostic copy (waits only: 120 s, first screen 180 s)",08,timing,interaction_median,2386,ms,n=10 timed questions
+"diagnostic copy (waits only: 120 s, first screen 180 s)",08,timing,detail_source_responses,3,count,the official script does not time the detail view; see extra
+"diagnostic copy (waits only: 120 s, first screen 180 s)",08,timing,last_api_response,122041,ms since start,
+"diagnostic copy (waits only: 120 s, first screen 180 s)",08,fidelity,phone_views_fit,13/13,views,360 px viewport
+"diagnostic copy (waits only: 120 s, first screen 180 s)",07,status,exit_code,0,code,
+"diagnostic copy (waits only: 120 s, first screen 180 s)",07,status,journey_complete,1,bool,
+"diagnostic copy (waits only: 120 s, first screen 180 s)",07,fidelity,checks_passed,56/56,checks,
+"diagnostic copy (waits only: 120 s, first screen 180 s)",07,fidelity,page_errors,0,count,
+"diagnostic copy (waits only: 120 s, first screen 180 s)",07,timing,first_overview_response,19615,ms since start,
+"diagnostic copy (waits only: 120 s, first screen 180 s)",07,timing,interaction_median,7974,ms,n=10 timed questions
+"diagnostic copy (waits only: 120 s, first screen 180 s)",07,timing,detail_source_responses,3,count,the official script does not time the detail view; see extra
+"diagnostic copy (waits only: 120 s, first screen 180 s)",07,timing,last_api_response,265382,ms since start,
+"diagnostic copy (waits only: 120 s, first screen 180 s)",07,fidelity,phone_views_fit,13/13,views,360 px viewport
+diagnostic extra samples,08,status,complete,1,bool,
+diagnostic extra samples,08,fidelity,checks_passed,10/10,checks,
+diagnostic extra samples,08,fidelity,topic A answers stay on topic A,1,bool,
+diagnostic extra samples,08,fidelity,original-quote dialog by keyboard; focus returns,1,bool,
+diagnostic extra samples,08,fidelity,every UI cue mark starts with explicit cue wording,1,bool,1
+diagnostic extra samples,08,fidelity,360 px width without horizontal overflow (long and non-BMP text),1,bool,
+diagnostic extra samples,08,fidelity,concurrent tab A only topic A,1,bool,
+diagnostic extra samples,08,fidelity,concurrent tab B only topic B,1,bool,
+diagnostic extra samples,08,fidelity,in-flight read after revoke shows no protected text,1,bool,items
+diagnostic extra samples,08,fidelity,stale tab after revoke returns no protected text,1,bool,items
+diagnostic extra samples,08,fidelity,fresh query after restore,1,bool,items
+diagnostic extra samples,08,fidelity,no page error,1,bool,
+diagnostic extra samples,08,fidelity,owner_decision_shown,1,bool,
+diagnostic extra samples,08,fidelity,reason_shown,1,bool,
+diagnostic extra samples,08,fidelity,condition_shown,1,bool,
+diagnostic extra samples,08,fidelity,adopted_assistant_shown,0,bool,
+diagnostic extra samples,08,fidelity,not_adopted_shown,1,bool,
+diagnostic extra samples,08,fidelity,adjacent_observation_shown,1,bool,
+diagnostic extra samples,08,fidelity,correction_shown,1,bool,
+diagnostic extra samples,08,fidelity,older_version_shown,1,bool,
+diagnostic extra samples,08,fidelity,other_topic_leak,0,bool,
+diagnostic extra samples,08,fidelity,detail_has_topic,1,bool,
+diagnostic extra samples,08,fidelity,detail_rare_chars,0,count,
+diagnostic extra samples,08,fidelity,long_text_rare_chars,3,count,
+diagnostic extra samples,08,fidelity,long_detail_rare_chars,0,count,
+diagnostic extra samples,08,fidelity,ui_marks,1,count,
+diagnostic extra samples,08,status,inflight_status,items,-,
+diagnostic extra samples,08,status,stale_items,2,count,
+diagnostic extra samples,08,fidelity,reading_cues_valid,18/18,rows,"explicit cue wording, code-point offsets, eligible kind/attribution/status, no hedged text"
+diagnostic extra samples,08,timing,first_screen,4364,ms,
+diagnostic extra samples,08,timing,detail_open,6817,ms,
+diagnostic extra samples,08,timing,question_median,2410,ms,n=9
+diagnostic extra samples,08,open_counts,library_opens_per_overview,7,SQLite connections per request (median),n=10 min=7 max=7
+diagnostic extra samples,08,open_counts,library_opens_per_read_status,1,SQLite connections per request (median),n=49 min=1 max=1
+diagnostic extra samples,08,open_counts,library_opens_per_recall,11,SQLite connections per request (median),n=10 min=9 max=11
+diagnostic extra samples,08,open_counts,library_opens_per_source,6,SQLite connections per request (median),n=1 min=6 max=6
+diagnostic extra samples,08,open_counts,library_opens_per_workspace,11,SQLite connections per request (median),n=7 min=10 max=11
+diagnostic extra samples,07,status,complete,1,bool,
+diagnostic extra samples,07,fidelity,checks_passed,10/10,checks,
+diagnostic extra samples,07,fidelity,topic A answers stay on topic A,1,bool,
+diagnostic extra samples,07,fidelity,original-quote dialog by keyboard; focus returns,1,bool,
+diagnostic extra samples,07,fidelity,every UI cue mark starts with explicit cue wording,1,bool,0
+diagnostic extra samples,07,fidelity,360 px width without horizontal overflow (long and non-BMP text),1,bool,
+diagnostic extra samples,07,fidelity,concurrent tab A only topic A,1,bool,
+diagnostic extra samples,07,fidelity,concurrent tab B only topic B,1,bool,
+diagnostic extra samples,07,fidelity,in-flight read after revoke shows no protected text,1,bool,items
+diagnostic extra samples,07,fidelity,stale tab after revoke returns no protected text,1,bool,items
+diagnostic extra samples,07,fidelity,fresh query after restore,1,bool,items
+diagnostic extra samples,07,fidelity,no page error,1,bool,
+diagnostic extra samples,07,fidelity,owner_decision_shown,1,bool,
+diagnostic extra samples,07,fidelity,reason_shown,1,bool,
+diagnostic extra samples,07,fidelity,condition_shown,1,bool,
+diagnostic extra samples,07,fidelity,adopted_assistant_shown,0,bool,
+diagnostic extra samples,07,fidelity,not_adopted_shown,1,bool,
+diagnostic extra samples,07,fidelity,adjacent_observation_shown,1,bool,
+diagnostic extra samples,07,fidelity,correction_shown,1,bool,
+diagnostic extra samples,07,fidelity,older_version_shown,1,bool,
+diagnostic extra samples,07,fidelity,other_topic_leak,0,bool,
+diagnostic extra samples,07,fidelity,detail_has_topic,1,bool,
+diagnostic extra samples,07,fidelity,detail_rare_chars,0,count,
+diagnostic extra samples,07,fidelity,long_text_rare_chars,3,count,
+diagnostic extra samples,07,fidelity,long_detail_rare_chars,0,count,
+diagnostic extra samples,07,fidelity,ui_marks,0,count,
+diagnostic extra samples,07,status,inflight_status,items,-,
+diagnostic extra samples,07,status,stale_items,2,count,
+diagnostic extra samples,07,fidelity,reading_cues_valid,0/0,rows,"explicit cue wording, code-point offsets, eligible kind/attribution/status, no hedged text"
+diagnostic extra samples,07,timing,first_screen,12918,ms,
+diagnostic extra samples,07,timing,detail_open,20852,ms,
+diagnostic extra samples,07,timing,question_median,8466,ms,n=9
+diagnostic extra samples,07,open_counts,library_opens_per_overview,22,SQLite connections per request (median),n=10 min=15 max=22
+diagnostic extra samples,07,open_counts,library_opens_per_read_status,1,SQLite connections per request (median),n=151 min=1 max=1
+diagnostic extra samples,07,open_counts,library_opens_per_recall,36,SQLite connections per request (median),n=10 min=25 max=43
+diagnostic extra samples,07,open_counts,library_opens_per_source,16,SQLite connections per request (median),n=1 min=16 max=16
+diagnostic extra samples,07,open_counts,library_opens_per_workspace,33,SQLite connections per request (median),n=7 min=24 max=33

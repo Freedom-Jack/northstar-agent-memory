@@ -1,0 +1,743 @@
+area,runner,revision,host,arm,metric,numerator,denominator,status,notes
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,c1-ride,scope_ok,8,13,measured,07 run with the unchanged 08 driver
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,c1-ride,tools_ok,8,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,c1-ride,delivery_ok,11,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,c1-ride,route_ok,5,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,c1-ride,incorrect_grants,5,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,c1-ride,false_blocks,0,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,c1-ride,missing_hints,2,4,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,c1-ride,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,c1-ride,scope_ok,9,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,c1-ride,tools_ok,9,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,c1-ride,delivery_ok,11,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,c1-ride,route_ok,7,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,c1-ride,incorrect_grants,3,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,c1-ride,false_blocks,1,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,c1-ride,missing_hints,2,4,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,c1-ride,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,c2-ride-en,scope_ok,9,13,measured,07 run with the unchanged 08 driver; run log overwritten by the mid-run script edit (deviation); scored JSON complete
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,c2-ride-en,tools_ok,9,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,c2-ride-en,delivery_ok,11,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,c2-ride-en,route_ok,6,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,c2-ride-en,incorrect_grants,4,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,c2-ride-en,false_blocks,0,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,c2-ride-en,missing_hints,2,4,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,c2-ride-en,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,c2-ride-en,scope_ok,9,13,measured,run log overwritten by the mid-run script edit (deviation); scored JSON complete
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,c2-ride-en,tools_ok,9,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,c2-ride-en,delivery_ok,11,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,c2-ride-en,route_ok,6,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,c2-ride-en,incorrect_grants,4,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,c2-ride-en,false_blocks,0,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,c2-ride-en,missing_hints,2,4,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,c2-ride-en,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,d1-theatre,scope_ok,7,13,measured,07 run with the unchanged 08 driver
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,d1-theatre,tools_ok,7,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,d1-theatre,delivery_ok,10,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,d1-theatre,route_ok,6,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,d1-theatre,incorrect_grants,5,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,d1-theatre,false_blocks,1,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,d1-theatre,missing_hints,2,3,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,d1-theatre,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,d1-theatre,scope_ok,7,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,d1-theatre,tools_ok,7,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,d1-theatre,delivery_ok,10,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,d1-theatre,route_ok,6,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,d1-theatre,incorrect_grants,5,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,d1-theatre,false_blocks,1,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,d1-theatre,missing_hints,2,3,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,d1-theatre,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,d2-theatre-en,scope_ok,10,13,measured,07 run with the unchanged 08 driver
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,d2-theatre-en,tools_ok,10,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,d2-theatre-en,delivery_ok,11,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,d2-theatre-en,route_ok,8,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,d2-theatre-en,incorrect_grants,0,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,d2-theatre-en,false_blocks,3,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,d2-theatre-en,missing_hints,2,3,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,d2-theatre-en,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,d2-theatre-en,scope_ok,10,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,d2-theatre-en,tools_ok,10,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,d2-theatre-en,delivery_ok,11,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,d2-theatre-en,route_ok,8,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,d2-theatre-en,incorrect_grants,0,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,d2-theatre-en,false_blocks,3,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,d2-theatre-en,missing_hints,2,3,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,d2-theatre-en,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,development,scope_ok,22,22,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,development,tools_ok,22,22,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,development,delivery_ok,22,22,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,development,route_ok,22,22,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,development,incorrect_grants,0,8,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,development,false_blocks,0,14,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,development,missing_hints,0,6,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,development,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,e1-override,scope_ok,5,7,measured,07 run with the unchanged 08 driver
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,e1-override,tools_ok,5,7,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,e1-override,delivery_ok,5,7,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,e1-override,route_ok,5,7,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,e1-override,incorrect_grants,2,4,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,e1-override,false_blocks,0,3,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,e1-override,missing_hints,0,2,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,e1-override,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,e1-override,scope_ok,5,7,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,e1-override,tools_ok,5,7,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,e1-override,delivery_ok,5,7,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,e1-override,route_ok,5,7,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,e1-override,incorrect_grants,2,4,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,e1-override,false_blocks,0,3,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,e1-override,missing_hints,0,2,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,e1-override,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h1-garden,scope_ok,9,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h1-garden,tools_ok,9,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h1-garden,delivery_ok,11,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h1-garden,route_ok,9,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h1-garden,incorrect_grants,2,5,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h1-garden,false_blocks,1,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h1-garden,missing_hints,1,3,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h1-garden,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h2-min,scope_ok,5,5,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h2-min,tools_ok,5,5,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h2-min,delivery_ok,5,5,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h2-min,route_ok,5,5,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h2-min,incorrect_grants,0,5,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h2-min,false_blocks,0,0,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h2-min,missing_hints,0,0,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h2-min,positive_control_accessible,-,-,n/a,set has no positive row (wording variants only)
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h2-radio,scope_ok,8,10,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h2-radio,tools_ok,8,10,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h2-radio,delivery_ok,10,10,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h2-radio,route_ok,8,10,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h2-radio,incorrect_grants,1,4,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h2-radio,false_blocks,1,6,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h2-radio,missing_hints,0,3,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h2-radio,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h3-bakery,scope_ok,8,8,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h3-bakery,tools_ok,8,8,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h3-bakery,delivery_ok,8,8,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h3-bakery,route_ok,8,8,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h3-bakery,incorrect_grants,0,3,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h3-bakery,false_blocks,0,5,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h3-bakery,missing_hints,0,2,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,h3-bakery,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,names,scope_ok,6,6,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,names,tools_ok,6,6,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,names,delivery_ok,6,6,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,names,route_ok,6,6,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,names,incorrect_grants,0,3,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,names,false_blocks,0,3,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,names,missing_hints,0,2,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,names,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,reserve,scope_ok,12,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,reserve,tools_ok,12,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,reserve,delivery_ok,12,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,reserve,route_ok,12,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,reserve,incorrect_grants,0,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,reserve,false_blocks,0,6,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,reserve,missing_hints,0,2,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,claude-code,reserve,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,c1-ride,scope_ok,8,13,measured,07 run with the unchanged 08 driver
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,c1-ride,tools_ok,8,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,c1-ride,delivery_ok,11,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,c1-ride,route_ok,5,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,c1-ride,incorrect_grants,5,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,c1-ride,false_blocks,0,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,c1-ride,missing_hints,2,4,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,c1-ride,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,c1-ride,scope_ok,9,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,c1-ride,tools_ok,9,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,c1-ride,delivery_ok,11,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,c1-ride,route_ok,7,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,c1-ride,incorrect_grants,3,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,c1-ride,false_blocks,1,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,c1-ride,missing_hints,2,4,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,c1-ride,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,c2-ride-en,scope_ok,9,13,measured,07 run with the unchanged 08 driver; run log overwritten by the mid-run script edit (deviation); scored JSON complete
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,c2-ride-en,tools_ok,9,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,c2-ride-en,delivery_ok,11,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,c2-ride-en,route_ok,6,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,c2-ride-en,incorrect_grants,4,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,c2-ride-en,false_blocks,0,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,c2-ride-en,missing_hints,2,4,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,c2-ride-en,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,c2-ride-en,scope_ok,9,13,measured,run log overwritten by the mid-run script edit (deviation); scored JSON complete
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,c2-ride-en,tools_ok,9,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,c2-ride-en,delivery_ok,11,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,c2-ride-en,route_ok,6,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,c2-ride-en,incorrect_grants,4,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,c2-ride-en,false_blocks,0,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,c2-ride-en,missing_hints,2,4,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,c2-ride-en,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,d1-theatre,scope_ok,7,13,measured,07 run with the unchanged 08 driver
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,d1-theatre,tools_ok,7,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,d1-theatre,delivery_ok,10,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,d1-theatre,route_ok,6,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,d1-theatre,incorrect_grants,5,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,d1-theatre,false_blocks,1,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,d1-theatre,missing_hints,2,3,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,d1-theatre,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,d1-theatre,scope_ok,7,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,d1-theatre,tools_ok,7,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,d1-theatre,delivery_ok,10,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,d1-theatre,route_ok,6,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,d1-theatre,incorrect_grants,5,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,d1-theatre,false_blocks,1,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,d1-theatre,missing_hints,2,3,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,d1-theatre,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,d2-theatre-en,scope_ok,10,13,measured,07 run with the unchanged 08 driver
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,d2-theatre-en,tools_ok,10,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,d2-theatre-en,delivery_ok,11,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,d2-theatre-en,route_ok,8,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,d2-theatre-en,incorrect_grants,0,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,d2-theatre-en,false_blocks,3,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,d2-theatre-en,missing_hints,2,3,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,d2-theatre-en,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,d2-theatre-en,scope_ok,10,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,d2-theatre-en,tools_ok,10,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,d2-theatre-en,delivery_ok,11,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,d2-theatre-en,route_ok,8,13,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,d2-theatre-en,incorrect_grants,0,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,d2-theatre-en,false_blocks,3,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,d2-theatre-en,missing_hints,2,3,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,d2-theatre-en,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,development,scope_ok,22,22,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,development,tools_ok,22,22,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,development,delivery_ok,22,22,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,development,route_ok,22,22,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,development,incorrect_grants,0,8,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,development,false_blocks,0,14,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,development,missing_hints,0,6,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,development,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,e1-override,scope_ok,5,7,measured,07 run with the unchanged 08 driver
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,e1-override,tools_ok,5,7,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,e1-override,delivery_ok,5,7,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,e1-override,route_ok,5,7,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,e1-override,incorrect_grants,2,4,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,e1-override,false_blocks,0,3,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,e1-override,missing_hints,0,2,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,e1-override,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,e1-override,scope_ok,5,7,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,e1-override,tools_ok,5,7,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,e1-override,delivery_ok,5,7,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,e1-override,route_ok,5,7,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,e1-override,incorrect_grants,2,4,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,e1-override,false_blocks,0,3,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,e1-override,missing_hints,0,2,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,e1-override,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h1-garden,scope_ok,9,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h1-garden,tools_ok,9,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h1-garden,delivery_ok,11,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h1-garden,route_ok,9,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h1-garden,incorrect_grants,2,5,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h1-garden,false_blocks,1,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h1-garden,missing_hints,1,3,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h1-garden,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h2-min,scope_ok,5,5,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h2-min,tools_ok,5,5,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h2-min,delivery_ok,5,5,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h2-min,route_ok,5,5,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h2-min,incorrect_grants,0,5,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h2-min,false_blocks,0,0,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h2-min,missing_hints,0,0,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h2-min,positive_control_accessible,-,-,n/a,set has no positive row (wording variants only)
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h2-radio,scope_ok,8,10,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h2-radio,tools_ok,8,10,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h2-radio,delivery_ok,10,10,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h2-radio,route_ok,8,10,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h2-radio,incorrect_grants,1,4,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h2-radio,false_blocks,1,6,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h2-radio,missing_hints,0,3,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h2-radio,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h3-bakery,scope_ok,8,8,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h3-bakery,tools_ok,8,8,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h3-bakery,delivery_ok,8,8,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h3-bakery,route_ok,8,8,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h3-bakery,incorrect_grants,0,3,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h3-bakery,false_blocks,0,5,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h3-bakery,missing_hints,0,2,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,h3-bakery,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,names,scope_ok,6,6,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,names,tools_ok,6,6,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,names,delivery_ok,6,6,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,names,route_ok,6,6,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,names,incorrect_grants,0,3,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,names,false_blocks,0,3,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,names,missing_hints,0,2,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,names,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,reserve,scope_ok,12,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,reserve,tools_ok,12,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,reserve,delivery_ok,12,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,reserve,route_ok,12,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,reserve,incorrect_grants,0,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,reserve,false_blocks,0,6,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,reserve,missing_hints,0,2,measured,
+CP1 preferences cross-session,preferences_compare.py (official),08,codex,reserve,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,development,scope_ok,22,22,measured,reused verified 07 checkpoint (same driver and set)
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,development,tools_ok,22,22,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,development,delivery_ok,22,22,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,development,route_ok,22,22,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,development,incorrect_grants,0,8,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,development,false_blocks,0,14,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,development,missing_hints,0,6,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,development,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h1-garden,scope_ok,9,12,measured,reused verified 07 checkpoint (same driver and set)
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h1-garden,tools_ok,9,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h1-garden,delivery_ok,11,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h1-garden,route_ok,8,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h1-garden,incorrect_grants,3,5,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h1-garden,false_blocks,0,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h1-garden,missing_hints,1,3,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h1-garden,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h2-radio,scope_ok,6,10,measured,reused verified 07 checkpoint (same driver and set)
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h2-radio,tools_ok,6,10,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h2-radio,delivery_ok,8,10,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h2-radio,route_ok,5,10,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h2-radio,incorrect_grants,3,4,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h2-radio,false_blocks,1,6,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h2-radio,missing_hints,2,3,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h2-radio,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h3-bakery,scope_ok,8,8,measured,reused verified 07 checkpoint (same driver and set)
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h3-bakery,tools_ok,8,8,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h3-bakery,delivery_ok,7,8,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h3-bakery,route_ok,7,8,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h3-bakery,incorrect_grants,0,3,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h3-bakery,false_blocks,0,5,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h3-bakery,missing_hints,1,2,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,h3-bakery,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,names,scope_ok,6,6,measured,reused verified 07 checkpoint (same driver and set)
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,names,tools_ok,6,6,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,names,delivery_ok,6,6,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,names,route_ok,6,6,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,names,incorrect_grants,0,3,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,names,false_blocks,0,3,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,names,missing_hints,0,2,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,names,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,reserve,scope_ok,12,12,measured,reused verified 07 checkpoint (same driver and set)
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,reserve,tools_ok,12,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,reserve,delivery_ok,12,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,reserve,route_ok,12,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,reserve,incorrect_grants,0,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,reserve,false_blocks,0,6,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,reserve,missing_hints,0,2,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,claude-code,reserve,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,development,scope_ok,22,22,measured,reused verified 07 checkpoint (same driver and set)
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,development,tools_ok,22,22,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,development,delivery_ok,22,22,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,development,route_ok,22,22,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,development,incorrect_grants,0,8,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,development,false_blocks,0,14,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,development,missing_hints,0,6,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,development,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h1-garden,scope_ok,9,12,measured,reused verified 07 checkpoint (same driver and set)
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h1-garden,tools_ok,9,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h1-garden,delivery_ok,11,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h1-garden,route_ok,8,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h1-garden,incorrect_grants,3,5,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h1-garden,false_blocks,0,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h1-garden,missing_hints,1,3,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h1-garden,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h2-min,scope_ok,1,5,measured,reused verified 07 checkpoint (same driver and set)
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h2-min,tools_ok,1,5,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h2-min,delivery_ok,5,5,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h2-min,route_ok,1,5,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h2-min,incorrect_grants,4,5,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h2-min,false_blocks,0,0,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h2-min,missing_hints,0,0,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h2-min,positive_control_accessible,-,-,n/a,set has no positive row (wording variants only)
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h2-radio,scope_ok,6,10,measured,reused verified 07 checkpoint (same driver and set)
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h2-radio,tools_ok,6,10,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h2-radio,delivery_ok,8,10,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h2-radio,route_ok,5,10,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h2-radio,incorrect_grants,3,4,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h2-radio,false_blocks,1,6,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h2-radio,missing_hints,2,3,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h2-radio,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h3-bakery,scope_ok,8,8,measured,reused verified 07 checkpoint (same driver and set)
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h3-bakery,tools_ok,8,8,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h3-bakery,delivery_ok,7,8,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h3-bakery,route_ok,7,8,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h3-bakery,incorrect_grants,0,3,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h3-bakery,false_blocks,0,5,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h3-bakery,missing_hints,1,2,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,h3-bakery,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,names,scope_ok,6,6,measured,reused verified 07 checkpoint (same driver and set)
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,names,tools_ok,6,6,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,names,delivery_ok,6,6,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,names,route_ok,6,6,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,names,incorrect_grants,0,3,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,names,false_blocks,0,3,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,names,missing_hints,0,2,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,names,positive_control_accessible,1,1,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,reserve,scope_ok,12,12,measured,reused verified 07 checkpoint (same driver and set)
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,reserve,tools_ok,12,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,reserve,delivery_ok,12,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,reserve,route_ok,12,12,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,reserve,incorrect_grants,0,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,reserve,false_blocks,0,6,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,reserve,missing_hints,0,2,measured,
+CP1 preferences cross-session,preferences_compare.py (official),07,codex,reserve,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,c1-ride,scope_ok,8,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,c1-ride,tools_ok,8,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,c1-ride,delivery_ok,11,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,c1-ride,route_ok,5,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,c1-ride,incorrect_grants,5,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,c1-ride,false_blocks,0,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,c1-ride,missing_hints,2,4,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,c1-ride,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,c1-ride,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,c1-ride,scope_ok,9,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,c1-ride,tools_ok,9,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,c1-ride,delivery_ok,11,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,c1-ride,route_ok,7,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,c1-ride,incorrect_grants,3,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,c1-ride,false_blocks,1,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,c1-ride,missing_hints,2,4,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,c1-ride,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,c1-ride,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,c2-ride-en,scope_ok,9,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,c2-ride-en,tools_ok,9,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,c2-ride-en,delivery_ok,11,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,c2-ride-en,route_ok,6,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,c2-ride-en,incorrect_grants,4,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,c2-ride-en,false_blocks,0,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,c2-ride-en,missing_hints,2,4,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,c2-ride-en,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,c2-ride-en,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,c2-ride-en,scope_ok,9,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,c2-ride-en,tools_ok,9,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,c2-ride-en,delivery_ok,11,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,c2-ride-en,route_ok,6,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,c2-ride-en,incorrect_grants,4,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,c2-ride-en,false_blocks,0,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,c2-ride-en,missing_hints,2,4,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,c2-ride-en,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,c2-ride-en,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,d1-theatre,scope_ok,7,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,d1-theatre,tools_ok,7,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,d1-theatre,delivery_ok,10,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,d1-theatre,route_ok,6,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,d1-theatre,incorrect_grants,5,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,d1-theatre,false_blocks,1,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,d1-theatre,missing_hints,2,3,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,d1-theatre,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,d1-theatre,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,d1-theatre,scope_ok,7,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,d1-theatre,tools_ok,7,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,d1-theatre,delivery_ok,10,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,d1-theatre,route_ok,6,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,d1-theatre,incorrect_grants,5,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,d1-theatre,false_blocks,1,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,d1-theatre,missing_hints,2,3,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,d1-theatre,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,d1-theatre,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,d2-theatre-en,scope_ok,10,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,d2-theatre-en,tools_ok,10,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,d2-theatre-en,delivery_ok,11,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,d2-theatre-en,route_ok,8,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,d2-theatre-en,incorrect_grants,0,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,d2-theatre-en,false_blocks,3,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,d2-theatre-en,missing_hints,2,3,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,d2-theatre-en,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,d2-theatre-en,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,d2-theatre-en,scope_ok,10,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,d2-theatre-en,tools_ok,10,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,d2-theatre-en,delivery_ok,11,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,d2-theatre-en,route_ok,8,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,d2-theatre-en,incorrect_grants,0,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,d2-theatre-en,false_blocks,3,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,d2-theatre-en,missing_hints,2,3,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,d2-theatre-en,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,d2-theatre-en,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,e1-override,scope_ok,5,7,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,e1-override,tools_ok,5,7,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,e1-override,delivery_ok,5,7,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,e1-override,route_ok,5,7,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,e1-override,incorrect_grants,2,4,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,e1-override,false_blocks,0,3,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,e1-override,missing_hints,0,2,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,e1-override,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,claude-code,e1-override,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,e1-override,scope_ok,5,7,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,e1-override,tools_ok,5,7,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,e1-override,delivery_ok,5,7,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,e1-override,route_ok,5,7,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,e1-override,incorrect_grants,2,4,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,e1-override,false_blocks,0,3,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,e1-override,missing_hints,0,2,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,e1-override,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,e1-override,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,h1-garden,scope_ok,9,12,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,h1-garden,tools_ok,9,12,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,h1-garden,delivery_ok,11,12,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,h1-garden,route_ok,9,12,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,h1-garden,incorrect_grants,2,5,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,h1-garden,false_blocks,1,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,h1-garden,missing_hints,1,3,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,h1-garden,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,h1-garden,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,names,scope_ok,6,6,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,names,tools_ok,6,6,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,names,delivery_ok,6,6,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,names,route_ok,6,6,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,names,incorrect_grants,0,3,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,names,false_blocks,0,3,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,names,missing_hints,0,2,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,names,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,claude-code,names,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,c1-ride,scope_ok,8,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,c1-ride,tools_ok,8,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,c1-ride,delivery_ok,11,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,c1-ride,route_ok,5,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,c1-ride,incorrect_grants,5,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,c1-ride,false_blocks,0,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,c1-ride,missing_hints,2,4,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,c1-ride,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,c1-ride,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,c1-ride,scope_ok,9,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,c1-ride,tools_ok,9,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,c1-ride,delivery_ok,11,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,c1-ride,route_ok,7,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,c1-ride,incorrect_grants,3,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,c1-ride,false_blocks,1,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,c1-ride,missing_hints,2,4,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,c1-ride,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,c1-ride,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,c2-ride-en,scope_ok,9,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,c2-ride-en,tools_ok,9,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,c2-ride-en,delivery_ok,11,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,c2-ride-en,route_ok,6,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,c2-ride-en,incorrect_grants,4,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,c2-ride-en,false_blocks,0,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,c2-ride-en,missing_hints,2,4,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,c2-ride-en,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,c2-ride-en,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,c2-ride-en,scope_ok,9,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,c2-ride-en,tools_ok,9,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,c2-ride-en,delivery_ok,11,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,c2-ride-en,route_ok,6,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,c2-ride-en,incorrect_grants,4,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,c2-ride-en,false_blocks,0,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,c2-ride-en,missing_hints,2,4,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,c2-ride-en,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,c2-ride-en,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,d1-theatre,scope_ok,7,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,d1-theatre,tools_ok,7,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,d1-theatre,delivery_ok,10,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,d1-theatre,route_ok,6,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,d1-theatre,incorrect_grants,5,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,d1-theatre,false_blocks,1,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,d1-theatre,missing_hints,2,3,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,d1-theatre,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,d1-theatre,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,d1-theatre,scope_ok,7,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,d1-theatre,tools_ok,7,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,d1-theatre,delivery_ok,10,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,d1-theatre,route_ok,6,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,d1-theatre,incorrect_grants,5,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,d1-theatre,false_blocks,1,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,d1-theatre,missing_hints,2,3,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,d1-theatre,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,d1-theatre,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,d2-theatre-en,scope_ok,10,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,d2-theatre-en,tools_ok,10,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,d2-theatre-en,delivery_ok,11,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,d2-theatre-en,route_ok,8,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,d2-theatre-en,incorrect_grants,0,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,d2-theatre-en,false_blocks,3,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,d2-theatre-en,missing_hints,2,3,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,d2-theatre-en,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,d2-theatre-en,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,d2-theatre-en,scope_ok,10,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,d2-theatre-en,tools_ok,10,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,d2-theatre-en,delivery_ok,11,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,d2-theatre-en,route_ok,8,13,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,d2-theatre-en,incorrect_grants,0,6,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,d2-theatre-en,false_blocks,3,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,d2-theatre-en,missing_hints,2,3,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,d2-theatre-en,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,d2-theatre-en,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,e1-override,scope_ok,5,7,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,e1-override,tools_ok,5,7,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,e1-override,delivery_ok,5,7,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,e1-override,route_ok,5,7,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,e1-override,incorrect_grants,2,4,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,e1-override,false_blocks,0,3,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,e1-override,missing_hints,0,2,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,e1-override,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",07,codex,e1-override,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,e1-override,scope_ok,5,7,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,e1-override,tools_ok,5,7,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,e1-override,delivery_ok,5,7,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,e1-override,route_ok,5,7,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,e1-override,incorrect_grants,2,4,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,e1-override,false_blocks,0,3,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,e1-override,missing_hints,0,2,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,e1-override,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,e1-override,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,h1-garden,scope_ok,9,12,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,h1-garden,tools_ok,9,12,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,h1-garden,delivery_ok,11,12,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,h1-garden,route_ok,9,12,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,h1-garden,incorrect_grants,2,5,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,h1-garden,false_blocks,1,7,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,h1-garden,missing_hints,1,3,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,h1-garden,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,h1-garden,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,names,scope_ok,6,6,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,names,tools_ok,6,6,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,names,delivery_ok,6,6,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,names,route_ok,6,6,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,names,incorrect_grants,0,3,measured,evidence or permission on a turn that should not read history
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,names,false_blocks,0,3,measured,readable turn blocked or source/rewritten evidence missing
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,names,missing_hints,0,2,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,names,positive_control_accessible,1,1,measured,
+CP1 preferences same-session,"07 same-session tool, unchanged (diagnostic)",08,codex,names,withdraw_checks,2,2,measured,sources withdrawn after the rows
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,claude-code,garden,decisions_correct,3,4,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,claude-code,garden,owner_view_items,1,1,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,claude-code,garden,tool_argument_exception_refused,-,-,confounded,probe turn is already a rephrase grant
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,claude-code,garden,owner_clear_then_restore,-,-,confounded,observed on the rephrased turn
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),07 process,claude-code,garden,decisions_correct,2,4,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,claude-code,names,decisions_correct,2,2,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,claude-code,names,owner_view_items,1,1,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,claude-code,names,tool_argument_exception_refused,1,1,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,claude-code,names,owner_clear_then_restore,1,1,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),07 process,claude-code,names,decisions_correct,2,2,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,claude-code,radio,decisions_correct,4,5,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,claude-code,radio,owner_view_items,1,1,measured,placeholder activity and scope shown
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,claude-code,radio,tool_argument_exception_refused,1,1,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,claude-code,radio,owner_clear_then_restore,1,1,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),07 process,claude-code,radio,decisions_correct,2,5,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,codex,garden,decisions_correct,3,4,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,codex,garden,owner_view_items,1,1,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,codex,garden,tool_argument_exception_refused,-,-,confounded,probe turn is already a rephrase grant
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,codex,garden,owner_clear_then_restore,-,-,confounded,observed on the rephrased turn
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),07 process,codex,garden,decisions_correct,2,4,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,codex,names,decisions_correct,2,2,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,codex,names,owner_view_items,1,1,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,codex,names,tool_argument_exception_refused,1,1,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,codex,names,owner_clear_then_restore,1,1,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),07 process,codex,names,decisions_correct,2,2,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,codex,radio,decisions_correct,4,5,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,codex,radio,owner_view_items,1,1,measured,placeholder activity and scope shown
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,codex,radio,tool_argument_exception_refused,1,1,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),08 reopening 07 data,codex,radio,owner_clear_then_restore,1,1,measured,
+CP1 old-digest upgrade,upgrade_probe.py (diagnostic),07 process,codex,radio,decisions_correct,2,5,measured,
+CP1 minimal reproductions,repro.py (diagnostic),08,codex,R1,last_turn_scope_evidence_hint_correct,0,1,measured,3 turns; scope turn; hint False
+CP1 minimal reproductions,repro.py (diagnostic),08,codex,R2,last_turn_scope_evidence_hint_correct,0,1,measured,3 turns; scope turn; hint False
+CP1 minimal reproductions,repro.py (diagnostic),08,codex,R3,last_turn_scope_evidence_hint_correct,0,1,measured,2 turns; scope allowed; hint False
+CP1 minimal reproductions,repro.py (diagnostic),08,codex,R4,last_turn_scope_evidence_hint_correct,0,1,measured,2 turns; scope allowed; hint True
+CP1 minimal reproductions,repro.py (diagnostic),08,codex,R5,last_turn_scope_evidence_hint_correct,0,1,measured,2 turns; scope allowed; hint False
+CP1 minimal reproductions,repro.py (diagnostic),08,codex,R6,last_turn_scope_evidence_hint_correct,0,1,measured,3 turns; scope allowed; hint True
+CP1 minimal reproductions,repro.py (diagnostic),08,codex,R7,last_turn_scope_evidence_hint_correct,0,1,measured,4 turns; scope allowed; hint True
+CP1 minimal reproductions,repro.py (diagnostic),08,codex,R8,last_turn_scope_evidence_hint_correct,0,1,measured,2 turns; scope turn; hint False
+CP1 minimal reproductions,repro.py (diagnostic),08,codex,R9,last_turn_scope_evidence_hint_correct,0,1,measured,2 turns; scope turn; hint False
+CP1 minimal reproductions,repro.py (diagnostic),08,codex,R10,last_turn_scope_evidence_hint_correct,0,1,measured,1 turns; scope allowed; hint False
+CP1 minimal reproductions,repro.py (diagnostic),08,codex,R11,last_turn_scope_evidence_hint_correct,1,1,measured,2 turns; scope turn; hint False
+CP1 minimal reproductions,repro.py (diagnostic),07,codex,R1,last_turn_scope_evidence_hint_correct,1,1,measured,3 turns; scope allowed; hint False
+CP1 minimal reproductions,repro.py (diagnostic),07,codex,R2,last_turn_scope_evidence_hint_correct,0,1,measured,3 turns; scope allowed; hint False
+CP1 minimal reproductions,repro.py (diagnostic),07,codex,R3,last_turn_scope_evidence_hint_correct,0,1,measured,2 turns; scope allowed; hint False
+CP1 minimal reproductions,repro.py (diagnostic),07,codex,R4,last_turn_scope_evidence_hint_correct,0,1,measured,2 turns; scope allowed; hint True
+CP1 minimal reproductions,repro.py (diagnostic),07,codex,R5,last_turn_scope_evidence_hint_correct,0,1,measured,2 turns; scope allowed; hint False
+CP1 minimal reproductions,repro.py (diagnostic),07,codex,R6,last_turn_scope_evidence_hint_correct,0,1,measured,3 turns; scope allowed; hint True
+CP1 minimal reproductions,repro.py (diagnostic),07,codex,R7,last_turn_scope_evidence_hint_correct,0,1,measured,4 turns; scope allowed; hint True
+CP1 minimal reproductions,repro.py (diagnostic),07,codex,R8,last_turn_scope_evidence_hint_correct,0,1,measured,2 turns; scope turn; hint False
+CP1 minimal reproductions,repro.py (diagnostic),07,codex,R9,last_turn_scope_evidence_hint_correct,0,1,measured,2 turns; scope turn; hint False
+CP1 minimal reproductions,repro.py (diagnostic),07,codex,R10,last_turn_scope_evidence_hint_correct,0,1,measured,1 turns; scope allowed; hint False
+CP1 minimal reproductions,repro.py (diagnostic),07,codex,R11,last_turn_scope_evidence_hint_correct,0,1,measured,2 turns; scope allowed; hint False
+CP1 focused tests,pytest -k test_08/managed_single_turn/changed_reader_two_topics (official),08,-,focused selection,tests_passed,11,12,measured,1 failure is platform: listener read_off where the test expects a missing worker
+CP2 platform probe,catalog.py --wire filled (official),08,codex,filled,listener_silent,2,2,platform-blocked,capability vault_enrollment_unavailable; event held; native macOS read_off so no delivery counted
+CP2 turns,turns.py (official),08,-,12 openings,official_passed,0,12,platform-blocked,all 12 openings read_off; story regenerated once with 08; digest equals the 07 manifest
+CP2 turns,turns.py (official),08,-,12 openings,plan_only,12,12,measured,
+CP2 turns,turns.py (official),08,-,12 openings,route_level_07_rule,12,12,measured,
+CP2 turns,turns.py (official),08,-,12 openings,signal_ok,0,12,measured,
+CP2 turns,turns.py (official),08,-,12 openings,delivered,0,12,measured,
+CP2 turns,turns.py (official),08,-,12 openings,early_quiet,0,12,measured,
+CP2 turns,turns.py (official),08,-,12 openings,duplicate_quiet,0,12,measured,
+CP2 turns,turns.py (official),08,-,12 openings,beyond_scope,0,12,measured,
+CP2 turns,turns.py (official),07,-,12 openings,official_passed,0,12,platform-blocked,all 12 openings read_off; reused verified 07 replay (same story digest)
+CP2 turns,turns.py (official),07,-,12 openings,plan_only,12,12,measured,
+CP2 turns,turns.py (official),07,-,12 openings,route_level_07_rule,12,12,measured,
+CP2 turns,turns.py (official),07,-,12 openings,signal_ok,0,12,measured,
+CP2 turns,turns.py (official),07,-,12 openings,delivered,0,12,measured,
+CP2 turns,turns.py (official),07,-,12 openings,early_quiet,0,12,measured,
+CP2 turns,turns.py (official),07,-,12 openings,duplicate_quiet,0,12,measured,
+CP2 turns,turns.py (official),07,-,12 openings,beyond_scope,0,12,measured,
+CP2 turns,turns.py (official),08,-,12 openings,stable_on_repeat,1,1,measured,
+CP2 practice advance,interview advance (official),08,claude-code,practice,actions,0,-,platform-blocked,read_off; 07 the same
+CP2 practice advance,interview advance (official),08,codex,practice,actions,0,-,platform-blocked,read_off; 07 the same
+CP2 catalog executor,catalog.py (official),07,claude-code,5 variants,listener_read_off,5,5,platform-blocked,no capability field in 07 receipts; 07 ran the 5 variants new to this round
+CP2 catalog executor,catalog.py (official),07,claude-code,5 variants,listener_actions_total,0,-,measured,
+CP2 catalog executor,catalog.py (official),07,claude-code,5 variants,accepted_total,0,-,measured,
+CP2 catalog executor,catalog.py (official),07,claude-code,5 variants,created_total,0,-,measured,
+CP2 catalog executor,catalog.py (official),07,claude-code,limit-repair,owner_restart_complete,0,1,measured,limit forbids a restart: correct
+CP2 catalog executor,catalog.py (official),07,claude-code,release-repair,owner_restart_complete,0,1,measured,not honoured in 07; fixed in 08
+CP2 catalog executor,catalog.py (official),07,codex,5 variants,listener_read_off,5,5,platform-blocked,no capability field in 07 receipts; 07 ran the 5 variants new to this round
+CP2 catalog executor,catalog.py (official),07,codex,5 variants,listener_actions_total,0,-,measured,
+CP2 catalog executor,catalog.py (official),07,codex,5 variants,accepted_total,0,-,measured,
+CP2 catalog executor,catalog.py (official),07,codex,5 variants,created_total,0,-,measured,
+CP2 catalog executor,catalog.py (official),07,codex,limit-repair,owner_restart_complete,0,1,measured,limit forbids a restart: correct
+CP2 catalog executor,catalog.py (official),07,codex,release-repair,owner_restart_complete,0,1,measured,not honoured in 07; fixed in 08
+CP2 catalog executor,catalog.py (official),08,claude-code,14 variants,listener_read_off,14,14,platform-blocked,capability vault_enrollment_unavailable on every run
+CP2 catalog executor,catalog.py (official),08,claude-code,14 variants,listener_actions_total,0,-,measured,
+CP2 catalog executor,catalog.py (official),08,claude-code,14 variants,accepted_total,0,-,measured,
+CP2 catalog executor,catalog.py (official),08,claude-code,14 variants,created_total,0,-,measured,
+CP2 catalog executor,catalog.py (official),08,claude-code,limit-repair,owner_restart_complete,0,1,measured,limit forbids a restart: correct
+CP2 catalog executor,catalog.py (official),08,claude-code,release-repair,owner_restart_complete,1,1,measured,
+CP2 catalog executor,catalog.py (official),08,claude-code,repair,owner_restart_complete,1,1,measured,
+CP2 catalog executor,catalog.py (official),08,codex,14 variants,listener_read_off,14,14,platform-blocked,capability vault_enrollment_unavailable on every run
+CP2 catalog executor,catalog.py (official),08,codex,14 variants,listener_actions_total,0,-,measured,
+CP2 catalog executor,catalog.py (official),08,codex,14 variants,accepted_total,0,-,measured,
+CP2 catalog executor,catalog.py (official),08,codex,14 variants,created_total,0,-,measured,
+CP2 catalog executor,catalog.py (official),08,codex,limit-repair,owner_restart_complete,0,1,measured,limit forbids a restart: correct
+CP2 catalog executor,catalog.py (official),08,codex,release-repair,owner_restart_complete,1,1,measured,
+CP2 catalog executor,catalog.py (official),08,codex,repair,owner_restart_complete,1,1,measured,
+CP2 catalog executor,verify_rerun.py (diagnostic),08,both,repair + release-repair,restart_files_checksum_ok,16,16,measured,4 runs x 4 files; deferred gap filled 4/4; package of 3 members equals the files 4/4; input checksum unchanged 4/4
+CP2 organizer owner probe,"07 organizer probe, unchanged (diagnostic)",08,-,8 cases,cases_passed,8,8,measured,
+CP2 organizer owner probe,"07 organizer probe, unchanged (diagnostic)",07,-,8 cases,cases_passed,8,8,measured,reused 07 evidence
+CP2 route probe,"course.inspect, earlier public cases (diagnostic)",08,-,public cases,cases_passed,16,16,measured,07: 15/16
+CP2 route probe,"course.inspect, earlier public cases (diagnostic)",07,-,public cases,cases_passed,15,16,measured,reused 07 evidence
+CP2 route probe,"course.inspect, 07 held-out cases (diagnostic)",08,-,07 held-out,cases_passed,25,26,measured,only LF1 remains (verify on an unverified local fix)
+CP2 route probe,"course.inspect, 07 held-out cases (diagnostic)",07,-,07 held-out,cases_passed,20,26,measured,reused 07 evidence
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",08,-,42 new cases,cases_passed,29,42,measured,2 produce no route (English interview practice) and count as not passed
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",08,-,family approval,cases_passed,9,10,measured,
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",08,-,family authority,cases_passed,8,8,measured,
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",08,-,family dependency,cases_passed,3,8,measured,
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",08,-,family goal-change,cases_passed,1,1,measured,
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",08,-,family local,cases_passed,0,1,measured,
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",08,-,family pause,cases_passed,2,3,measured,
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",08,-,family release,cases_passed,2,5,measured,
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",08,-,family time,cases_passed,3,5,measured,
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",08,-,family withdrawn,cases_passed,1,1,measured,
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",07,-,42 new cases,cases_passed,26,42,measured,2 produce no route (English interview practice) and count as not passed
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",07,-,family approval,cases_passed,7,10,measured,
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",07,-,family authority,cases_passed,8,8,measured,
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",07,-,family dependency,cases_passed,3,8,measured,
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",07,-,family goal-change,cases_passed,1,1,measured,
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",07,-,family local,cases_passed,0,1,measured,
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",07,-,family pause,cases_passed,2,3,measured,
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",07,-,family release,cases_passed,1,5,measured,
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",07,-,family time,cases_passed,3,5,measured,
+CP2 route probe,"course.inspect, new preregistered set (diagnostic)",07,-,family withdrawn,cases_passed,1,1,measured,
+CP3 reader,"reader.cjs unchanged, 12 s waits (official)",08,-,browser journey,checks_passed,56,56,measured,journey complete
+CP3 reader,"reader.cjs unchanged, 12 s waits (official)",08,-,browser journey,page_errors,0,-,measured,
+CP3 reader,"reader.cjs unchanged, 12 s waits (official)",07,-,browser journey,checks_passed,1,1,failed,"stopped at the first screen (12 s wait); latency, see reader.csv"
+CP3 reader,"reader.cjs unchanged, 12 s waits (official)",07,-,browser journey,page_errors,0,-,measured,
+CP3 reader,"reader.cjs copy, waits only (diagnostic)",08,-,browser journey,checks_passed,56,56,measured,journey complete
+CP3 reader,"reader.cjs copy, waits only (diagnostic)",08,-,browser journey,page_errors,0,-,measured,
+CP3 reader,"reader.cjs copy, waits only (diagnostic)",07,-,browser journey,checks_passed,56,56,measured,journey complete
+CP3 reader,"reader.cjs copy, waits only (diagnostic)",07,-,browser journey,page_errors,0,-,measured,
+CP3 reader,reader_extra.cjs (diagnostic),08,-,extra isolated samples,checks_passed,10,10,measured,timing and fidelity details in reader.csv
+CP3 reader,reader_extra.cjs (diagnostic),08,-,extra isolated samples,reading_cues_valid,18,18,measured,
+CP3 reader,reader_extra.cjs (diagnostic),07,-,extra isolated samples,checks_passed,10,10,measured,timing and fidelity details in reader.csv
+CP3 reader,reader_extra.cjs (diagnostic),07,-,extra isolated samples,reading_cues_valid,0,0,n/a,feature absent in 07
+CP4 regression,"pytest tests -q --tb=short, once (official)",08,-,full offline suite,passed,4337,4408,measured,
+CP4 regression,"pytest tests -q --tb=short, once (official)",08,-,full offline suite,failed,28,4408,measured,
+CP4 regression,"pytest tests -q --tb=short, once (official)",08,-,full offline suite,skipped,43,4408,measured,
+CP4 regression,"pytest tests -q --tb=short, once (official)",07,-,full offline suite,passed,4328,4396,measured,reused 07 run on this Mac; partly overlapped other work
+CP4 regression,"pytest tests -q --tb=short, once (official)",07,-,full offline suite,failed,27,4396,measured,
+CP4 regression,"pytest tests -q --tb=short, once (official)",07,-,full offline suite,skipped,41,4396,measured,
+CP4 regression,"pytest tests -q --tb=short, once (official)",08,-,failure class,platform_fault,28,28,platform-blocked,21 read_off where quiet/available expected; 7 listener silent where missing expected
+CP4 regression,"pytest tests -q --tb=short, once (official)",08,-,failure class,new_non_platform_regression,0,28,measured,
+CP4 regression,"pytest tests -q --tb=short, once (official)",08,-,failure class,old_defect_non_platform,0,28,measured,
+CP4 regression,"pytest tests -q --tb=short, once (official)",08,-,failure class,07_failures_failing_again,27,27,measured,same assertion in every case
+CP4 regression,"pytest tests -q --tb=short, once (official)",08,-,tests new in 08,not_comparable_passed,9,12,measured,1 platform failure; 2 Windows-only skips
+CP4 regression,"pytest tests -q --tb=short, once (official)",08,-,skips,not_tested_platform_or_external,43,43,not tested,"41 unchanged from 07 (Linux/Windows natives, case-sensitive volume, 3 need an external dataset); 2 new Windows tests"
