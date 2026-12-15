@@ -8,7 +8,7 @@ import sqlite3
 from contextlib import contextmanager, closing
 from pathlib import Path
 
-from northstar_agent_memory.core import db, vault
+from northstar_agent_memory.core import db, reader_handles, vault
 from northstar_agent_memory.core.ids import utc_now
 from northstar_agent_memory.core.reader import normalize_time
 from .legacy import gated_records
@@ -84,6 +84,7 @@ def key(*parts: str) -> str:
     return hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()[:32]
 
 
+@reader_handles.reuse("notebook.db", "history.db")
 @contextmanager
 def database(root: Path):
     root = Path(root)

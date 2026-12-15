@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 import secrets
+import sys
 import time
 
 from . import direction, policy, product, reasoning
@@ -182,7 +183,10 @@ def _report(root, project, reader, source, *, verify=False, practice=False):
             if verify:
                 raise PermissionError("encrypted profile required")
             report.update(suggestion=None,practice_available=False)
-            report["state"]["clarification"] = "当前只可核对进度。请在独立加密示例中体验练习。"
+            if not report["state"].get("clarification"):
+                report["state"]["clarification"] = (
+                    "可以核对进度。当前 macOS 版本不支持练习与自动续办所需的加密库注册。"
+                    if sys.platform=="darwin" else "当前只可核对进度。请在独立加密示例中体验练习。")
     elif semantic:
         from . import progress
         report = None

@@ -6,9 +6,10 @@ from pathlib import Path
 import sqlite3
 
 from .capture.scope import project_id
-from .core import vault
+from .core import reader_handles, vault
 
 
+@reader_handles.reuse("profile.db", commit=True)
 @contextmanager
 def settings(root):
     root = Path(root)

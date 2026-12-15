@@ -3,6 +3,7 @@
 Keep only a short-lived watermark and the last delivered signal. Reconstruct
 evidence under live controls. The native handler does not send a Stop prompt.
 """
+import sys
 import time
 
 from . import course, policy, read_access, session_check, sessions, task_scope
@@ -95,6 +96,11 @@ def take(root,p,r,source):
     empty={"status":"quiet"}
     key=p,r,source
     if not _on(root,p,r):
+        # Platform capability only. Do not disclose which policy, reader
+        # or conversation is present, and never offer an unsealed fallback.
+        if sys.platform=="darwin":
+            return dict(status="read_off",capability="vault_enrollment_unavailable",
+                        reason="当前 macOS 版本不支持续办所需的加密库注册。未交付续办任务。")
         return {"status":"read_off"}
     def live(db):
         row=db.execute(f"SELECT * FROM course_notice WHERE {_KEY} AND used=0",key).fetchone()

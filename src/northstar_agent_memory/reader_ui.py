@@ -10,7 +10,8 @@ import threading
 import time
 import webbrowser
 
-from . import product, policy, read_access
+from . import product, read_access
+from .core import reader_handles
 from .loopback import LoopbackHTTPServer
 from .runtime_cli import decide
 
@@ -133,8 +134,8 @@ def make_server(root, project, session, *, bootstrap_ticket=None):
                 self.server.last_activity=time.monotonic()
                 protected = name not in {"keepalive","read_status","read_control","progress_cancel"}
                 if protected:
-                    self.read_revision = read_access.revision(root,project,session)
-                    if not policy.enabled(root,project,"read",session):
+                    self.read_revision = read_access.permitted_revision(root,project,session)
+                    if not self.read_revision:
                         return self.send(200,b'{"items":[],"status":"read_off"}',"application/json")
                 if name=="read_status":
                     result=read_access.status(root,project,session,local=True)
@@ -196,13 +197,16 @@ def make_server(root, project, session, *, bootstrap_ticket=None):
                 else:
                     if name in {"workspace","recall"}:
                         args = {**args, "_review":True}
-                    result = product.tool_call(root,project,name,args,session=session)
+                    if name in {"overview","workspace","recall","source","relations","compare"}:
+                        with reader_handles.operation(root):
+                            result = product.tool_call(root,project,name,args,session=session)
+                    else:
+                        result = product.tool_call(root,project,name,args,session=session)
                     if name in {"overview","workspace"} and not args.get("as_of") and not result.get("status"):
                         from . import sessions
                         if sessions.progress_enabled():
                             result["progress_enabled"]=True
-                if protected and (not policy.enabled(root,project,"read",session)
-                                  or self.read_revision!=read_access.revision(root,project,session)):
+                if protected and self.read_revision!=read_access.permitted_revision(root,project,session):
                     self.read_revision = None
                     return self.send(200,b'{"items":[],"status":"selection_changed"}',"application/json")
                 self.send(200,json.dumps(result,ensure_ascii=False).encode(),"application/json")

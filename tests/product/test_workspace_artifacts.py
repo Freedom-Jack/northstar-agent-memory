@@ -38,8 +38,8 @@ def capture(tmp_path, monkeypatch):
         if key.startswith("GIT_"):
             monkeypatch.delenv(key)
     for key,value in dict(GIT_CONFIG_NOSYSTEM="1",GIT_CONFIG_GLOBAL=os.devnull,GIT_TERMINAL_PROMPT="0",
-                          GIT_AUTHOR_NAME="Synthetic Archivist",GIT_AUTHOR_EMAIL="archive.invalid",
-                          GIT_COMMITTER_NAME="Synthetic Archivist",GIT_COMMITTER_EMAIL="archive.invalid",
+                          GIT_AUTHOR_NAME="Synthetic Archivist",GIT_AUTHOR_EMAIL="archive@example.invalid",
+                          GIT_COMMITTER_NAME="Synthetic Archivist",GIT_COMMITTER_EMAIL="archive@example.invalid",
                           NORTHSTAR_WORKSPACE="1").items():
         monkeypatch.setenv(key,value)
     git(repo,"init","--quiet","--template=")

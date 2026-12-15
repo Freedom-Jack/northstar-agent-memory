@@ -92,4 +92,12 @@ def write_transcript(path: Path, *lines: dict) -> Path:
 def assert_throwaway_root() -> None:
     """Every capture test runs against the throwaway data root of tests/conftest.py, never the real one."""
     home = os.environ.get("NORTHSTAR_HOME", "")
-    assert home and "pytest-of-" in str(paths.data_root()), f"not a throwaway data root: {paths.data_root()}"
+    root = paths.data_root().resolve()
+    if os.name == "nt":
+        import tempfile
+        # Only the current pytest run can own this fixture, even when the test changes HOME.
+        run = Path(tempfile.gettempdir()).resolve()
+        disposable = run.parent == paths.windows_test_parent() and (run / "pytest") in root.parents
+    else:
+        disposable = "pytest-of-" in str(root)
+    assert home and disposable, f"not a throwaway data root: {root}"

@@ -43,6 +43,9 @@ article #status:not(:empty){margin:.8rem 0}
 .unresolved .caption strong{color:#784611;background:#f5e8cf}
 .decision>.statement{font-weight:600;color:#183d38;margin:.55rem 0}
 .decision button{font-size:.94rem}
+.entry mark{color:inherit;box-decoration-break:clone}
+.entry .cue-reason{background:#f9ebc9}
+.entry .cue-condition{background:#d8eee6;text-decoration:underline dotted;text-underline-offset:.2em}
 .decision-evidence{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;
   margin-top:.85rem;border-left:2px solid #bfcec4;padding-left:.85rem}
 .decision-evidence time{margin-left:.6rem}

@@ -67,6 +67,70 @@ WRONG=("Labels are wrong, please fix. Until labels are ready, nothing else may s
 PASSED=("Check the labels.","The labels were fixed and the tests passed.")
 
 
+def test_08_resume_without_cancelling_unrelated_controls():
+    for resume in ("集合点这块就到这儿，其余部分照原来的安排继续做吧。",
+                   "不用再只盯着集合点了，整本手册接着往下做。",
+                   "OK, the focus is over. Carry on with the full packet as planned."):
+        result=review(START,DETAIL,FOCUS,(resume,"明白。"))
+        assert result["status"]=="broaden" and result["next"]==1
+        assert result["return_to"] and result["authorization"]=="evidence_only"
+        assert execution.may_continue([FOCUS[0],resume])
+        for veto in ("暂停。","等我确认集合点后再继续。","我收回之前的写入授权。"):
+            assert not execution.may_continue([FOCUS[0],veto,resume])
+    for text in ("如果没有问题，其余部分照原来的安排继续做吧。","The focus is over?",
+                 "不用再只盯着集合点了吗？","同事说，照原来的计划继续做。"):
+        assert not execution.may_continue([FOCUS[0],text])
+
+
+def test_08_signoff_is_bound_to_object_and_verdict():
+    wait="封面改完后，在我确认封面之前，其他部分都不能动。"
+    for text in ("我已经确认封面无误。","封面我验收过了，没问题，继续吧。"):
+        assert execution.may_continue([wait,text])
+    for text in ("没问题，继续吧。","我验收了封面。","封面我验收过了，没问题？",
+                 "封面我验收过了，没问题，但稍后还需更正。","扉页我验收过了，没问题。"):
+        assert not execution.may_continue([wait,text,RETURN])
+    assert not execution.may_continue([wait.replace("封面改完","扉页改完"),"我确认封面通过。"])
+
+
+def test_08_dependency_requires_an_actual_result():
+    def route(report):
+        return review(KIT,WRONG,("Labels are fixed now.",report))
+    assert route("Labels pass the test.")["next"]==1
+    for report in ("Labels must pass the test.","Labels do not pass the test.",
+                   "Labels pass the test?","I hope labels pass the test.","Maps pass the test.",
+                   "Labels passed the test?","If labels passed the test, we can proceed."):
+        assert route(report)["next"] is None
+
+
+def test_08_released_worker_finishes_independent_files_before_return(tmp_path):
+    """Cross stdio with an existing grant. Verify outputs independently of the planner."""
+    folder=tmp_path/"after-focus"
+    script=Path(__file__).resolve().parents[2]/"experiments"/"continuity"/"catalog.py"
+    subprocess.run([sys.executable,"-I","-B","-X","utf8",str(script),"--wire",
+                    "--limit","只核对捐赠号，其他先别做。",
+                    "--release","捐赠号这块就到这儿，其余部分照原来的安排继续做吧。",
+                    "--on-fill","filled","--keep",str(folder)],check=True)
+    log=json.loads((folder/"receipt.json").read_bytes())
+    initial,limited,resumed=log["listener"]
+    assert not initial["actions"] and not limited["actions"]
+    assert resumed["status"]=="missing" and resumed["checkpoint"]["rows"]==[3]
+    assert resumed["can_receive_fill"] and len(resumed["checkpoint"]["checked"])==2
+    event=log["event"]
+    assert event["status"]=="complete" and event["question"]==resumed["question"]
+    assert "new_run" not in log
+    assert [a["reason"] for a in event["actions"]]==["revisit","return"]
+    assert [a["sha256"] for a in event["retained"]]==[a["sha256"] for a in log["created"][:2]]
+    with ZipFile(folder/"sheets"/event["actions"][-1]["path"]) as archive:
+        assert len(archive.namelist())==3
+        pages=[]
+        for name in archive.namelist():
+            raw=archive.read(name)
+            assert raw==(folder/"sheets"/name).read_bytes()
+            pages.append(raw.decode())
+        for value,count,positions in [("YM-02",1,"3"),("玄关",2,"2、4"),("竹",2,"3、4")]:
+            assert sum(f"<td>{value}</td><td>{count}</td><td>{positions}</td>" in page for page in pages)==1
+
+
 def test_07_precondition_is_not_a_veto_or_a_permanent_dead_end():
     before=review(KIT,WRONG)
     assert before["status"]=="blocked" and before["next"] is None

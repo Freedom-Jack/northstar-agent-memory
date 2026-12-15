@@ -377,11 +377,27 @@ async function edit(row,action,text=""){
   el("detail").close();await refresh();
   el("status").textContent=({replace:"已更正，原话保留在依据中。",retract:"已撤回。",undo:"已撤销上次变更。",retopic:"已调整主题。"})[action];
 }
+function markCues(paragraph,row){
+  if(!row.reading_cues?.length || paragraph.textContent!==row.text)return;
+  const chars=Array.from(row.text),fragment=document.createDocumentFragment();
+  let cursor=0;
+  for(const {kind,start,end} of row.reading_cues){
+    if(!Number.isInteger(start)||!Number.isInteger(end)||start<cursor||end<=start||end>chars.length||
+        !["reason","condition"].includes(kind))return;
+    fragment.append(chars.slice(cursor,start).join(""));
+    const mark=add(fragment,"mark",chars.slice(start,end).join(""),"cue-"+kind);
+    mark.title=kind==="reason"?"原文中的理由或目的措辞":"原文中的条件措辞";
+    cursor=end;
+  }
+  fragment.append(chars.slice(cursor).join(""));
+  paragraph.replaceChildren(fragment);
+}
 function evidenceLine(parent,ref,label,text,buttonText){
   const line=add(parent,"div","","decision-evidence");
   const caption=add(line,"small",label);
   if(ref.occurred_at)add(caption,"time",ref.occurred_at.slice(0,10));
   const span=add(line,"p",text);
+  markCues(span,ref);
   if(text.length>160){
     const fold=add(line,"details");
     add(fold,"summary","展开整段");
@@ -397,7 +413,7 @@ function changeHistory(div,row){
   }
   const observation=row.context_evidence;
   if(observation?.text && !row.text.includes(observation.text)){
-    const label=observation.speaker==="user"?"当时的记录":"当时的对话";
+    const label=(observation.speaker==="user"?"当时的记录":"当时的对话")+" · 相邻内容，因果待核对";
     evidenceLine(div,observation,label,observation.text,"查看当时的原话");
   }
   const prior=(row.predecessor_evidence||[]).map(ref=>exactEdition(map,ref)).filter(Boolean);
@@ -431,7 +447,8 @@ function entry(parent,row,{summary=false}={}){
   else if(statuses[row.status])add(div,"small"," · "+statuses[row.status]);
   if(row.practice==="self_report")add(div,"small"," · 实践自述，未核实表现");
   const readable=row.kind==="work"?workReader.workText(row):row.display||row.text;
-  add(div,"p",readable+(row.truncated?"…":""),"statement");
+  const statement=add(div,"p",readable+(row.truncated?"…":""),"statement");
+  markCues(statement,row);
   if(marked && row.kind==="needs_confirmation")add(div,"p","还不能确定这次变更指向哪项决定。","meta");
   button(div,"查看依据",()=>detail(row));
   if(map.compare_enabled && row.anchors){

@@ -66,6 +66,51 @@ def original(call, ref):
 
 
 OLD = "我决定给修伞摊的伞挂手写纸签，因为便宜，丢了也好补。"
+
+
+def test_08_reading_cues_belong_to_the_exact_visible_edition():
+    from northstar_agent_memory.decision_read import reading_cues
+    row=dict(kind="decision",status="active",attribution="user_corrected",
+             text="🪴 只在周末开门，因为人手有限。周一休息。")
+    cues=reading_cues(row)
+    assert [(x["kind"],row["text"][x["start"]:x["end"]]) for x in cues]==[
+        ("condition","只在周末开门"),("reason","因为人手有限")]
+    assert not reading_cues(dict(row,text="我们不是因为缺人而关门。"))
+    assert not reading_cues(dict(row,attribution="not_adopted"))
+    assert not reading_cues(dict(row,status="retracted"))
+    assert not reading_cues(dict(row,truncated=True))
+
+
+def test_08_overview_open_cost_and_revocation(isolated_home,tmp_path,monkeypatch):
+    from collections import Counter
+    from pathlib import Path
+    from northstar_agent_memory.core import vault
+    root=isolated_home/"reader"
+    project=policy.register(root,tmp_path)
+    record(root,project,"first","收件",[OLD],1)
+    opens=Counter()
+    connect=vault.connect
+    def counted(path,**kwargs):
+        opens[Path(path).name]+=1
+        return connect(path,**kwargs)
+    monkeypatch.setattr(vault,"connect",counted)
+    with reader(root,project) as call:
+        assert OLD in str(call("overview"))
+        # On 07 this one-item request opened profile/notebook/history 14/5/3 times.
+        assert opens["profile.db"]==3
+        assert 1<=opens["notebook.db"]<=3
+        assert opens["history.db"]==1
+        original=product._overview
+        def interrupted(*args,**kwargs):
+            result=original(*args,**kwargs)
+            # A separate writer must be visible before delivery.
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                pool.submit(policy.set_control,root,project,"read",False).result(timeout=5)
+            return result
+        monkeypatch.setattr(product,"_overview",interrupted)
+        response=call("overview")
+        assert response["status"] in {"selection_changed","read_off"} and OLD not in str(response)
 NEW = "昨天雨一大，三把伞上的号码都洇掉了。修伞摊以后改挂刻号铝牌，手写纸签就不用了。"
 
 
@@ -89,6 +134,9 @@ def test_changed_reader_two_topics_correct_reopen_and_undo(desk):
         assert "铝牌" in current["text"]
         before, = current["predecessor_evidence"]
         prior, = [r for r in rows(view) if r["id"] == before["id"] and r["version"] == before["version"]]
+        cue,=prior["reading_cues"]
+        assert cue["kind"]=="reason" and prior["text"][cue["start"]:cue["end"]]=="因为便宜，丢了也好补"
+        assert "reading_cues" not in current
         assert prior["topic"] != current["topic"]
         assert original(call, before) == OLD
         assert original(call, current) == original(call, prior["change_evidence"]) == NEW
@@ -105,6 +153,7 @@ def test_changed_reader_two_topics_correct_reopen_and_undo(desk):
         view = call("overview")
         edited, = [r for r in rows(view) if r["id"] == updated["id"] and r["version"] == updated["version"]]
         assert edited["text"] == correction and edited["attribution"] == "user_corrected"
+        assert "reading_cues" not in edited
         assert original(call, edited) == NEW
         assert original(call, edited["predecessor_evidence"][0]) == OLD
         call("correct", item_id=edited["id"], expected_version=edited["version"], action="undo")

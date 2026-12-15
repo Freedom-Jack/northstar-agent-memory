@@ -111,14 +111,13 @@ def _darwin_temp(path: Path) -> bool:
 
 
 def _windows_temp(path: Path) -> bool:
-    """Only accept a child of the current user's Windows local Temp directory."""
-    import ctypes
+    """Only the user's dedicated synthetic storage can receive the test exception."""
     if os.name != "nt":
         return False
-    local = ctypes.create_unicode_buffer(32768)
-    if ctypes.windll.shell32.SHGetFolderPathW(None, 28, None, 0, local):  # CSIDL_LOCAL_APPDATA
+    try:
+        return paths.windows_test_parent() in path.resolve().parents
+    except (OSError, ValueError):
         return False
-    return (Path(local.value) / "Temp") in path.resolve().parents
 
 
 def _is_test_run(root: Path) -> bool:

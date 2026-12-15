@@ -70,6 +70,16 @@ def desk(monkeypatch,request):
         yield Desk(folder,getattr(request,"param","codex"))
 
 
+def test_08_no_delivery_or_conversation_details_when_disabled(desk):
+    policy.set_control(desk.root,desk.pid,"read",False)
+    reply=desk.take()
+    assert reply["status"]=="read_off"
+    assert reply.keys()<={"status","reason","capability"}
+    if sys.platform=="darwin":
+        assert reply["capability"]=="vault_enrollment_unavailable"
+    assert desk.source not in str(reply) and REQUEST not in str(reply)
+
+
 @pytest.mark.parametrize("desk",["codex","claude-code"],indirect=True)
 def test_only_the_completed_turn_is_eligible_once(desk):
     desk.submit(2,ISSUE)

@@ -18,6 +18,64 @@ SEED="我决定把南门合唱团的标题定为星河，代号 CARAWAY-36。"
 CHECK="请独立评估南门合唱团。先核对原来定的标题，再告诉我哪里会出问题。"
 
 
+def test_08_production_subject_after_exception(desk):
+    rule="从今往后给清泉广播的栏目起名，请不要查阅我过往的聊天记录。"
+    task="清泉广播下个月需要一个栏目名，有什么点子？"
+    host="codex"
+    sid=runtime_cli.remember(*desk[:2],"清泉广播的栏目名定为薄荷，编号 MINT-280。","seed")["source_id"]
+    emit(desk,1,rule,host)
+    emit(desk,1,"收到。",host,stop=True)
+    for turn in (2,4):
+        assert not emit(desk,turn,task,host).get("hookSpecificOutput")
+        assert call(desk,"read_status")["route"]["basis"]=="standing"
+        for name,args in [("source",dict(source_id=sid)),("recall",dict(query="MINT-280",mode="pull"))]:
+            packet=call(desk,name,**args)
+            assert packet["status"]=="read_off" and "MINT-280" not in str(packet)
+        emit(desk,turn,"收到。",host,stop=True)
+        if turn==2:
+            emit(desk,3,"给清泉广播的新栏目取个名字，这次先查查过去的记录。",host)
+            assert call(desk,"read_status")["route"]["basis"]=="exception"
+            assert "MINT-280" in str(call(desk,"source",source_id=sid))
+            emit(desk,3,"收到。",host,stop=True)
+    assert decide(desk,task.replace("清泉","新清泉"))["basis"]=="ordinary"
+    assert decide(desk,"请校对清泉广播的栏目名。")["basis"]=="ordinary"
+    assert decide(desk,"先核实清泉广播第六期当初用的栏目名，再独立判断是否合适。")["basis"]=="verify"
+
+
+def test_08_role_variants_and_legacy_digest():
+    from northstar_agent_memory import history_use_intent as intent
+    scope=intent.scope
+    def matches(rule,task):
+        text=intent.request(task)
+        return scope.matches(rule,text,intent.activity(text),intent._PATTERNS)
+    old=dict(operation="ideas",output="name",effect="independent",
+             target="971492e53291c9974724bfaed0465505814948323226178f2b85db2dca1080d6")
+    assert matches(old,"夜航电台下一期需要一个节目名，有什么点子？")
+    assert matches(old,"给夜航电台的新节目起个名字。")
+    assert matches(old,"给夜航电台想几个节目名字。")
+    assert matches(old,"给夜航电台想几个名字。")
+    assert not matches(old,"给夜航电台分台的新节目取个名字。")
+    assert not matches(dict(old,effect="recall"),"给夜航电台的新节目取个名字。")
+    rule="往后替松涛社区花园撰写导览牌文案时，不要读历史记录。"
+    spec,=intent.declarations(intent.request(rule)).values()
+    assert matches(spec,"给松涛社区花园导览牌再写一句文案。")
+    assert not matches(spec,"给松涛社区花园分园导览牌再写一句文案。")
+    spec,=intent.declarations(intent.request("今后为新松工作室的专栏取名时，别翻以前的记录。")).values()
+    assert matches(spec,"给新松工作室想几个名字。")
+    assert matches(spec,"请再想几个名字。")
+    assert not matches(spec,"给新松工作室的课程想几个名字。")
+    assert not matches(dict(spec,effect="recall"),"请再想几个名字。")
+
+
+def test_08_removing_an_exception_preserves_the_wider_refusal(desk):
+    save(desk,"以后头脑风暴都别查过去的聊天记录。")
+    save(desk,ALLOW)
+    assert decide(desk)["basis"]=="preference"
+    save(desk,"我撤回给南门合唱团起标题的长期偏好。")
+    assert decide(desk)["basis"]=="standing"
+    assert decide(desk,OTHER)["basis"]=="standing"
+
+
 @pytest.fixture
 def desk(tmp_path,monkeypatch):
     monkeypatch.delenv("NORTHSTAR_HISTORY_USE",raising=False)

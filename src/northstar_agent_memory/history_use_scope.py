@@ -2,7 +2,7 @@
 
 Only a declaration is parsed into a selector. Later prompts are *tested*
 against it. An ordinary mention of the same output is not a creative task.
-The only subject index kept on a message is a digest, never a second note.
+Subject keys on a message are digests, never a second note.
 """
 from __future__ import annotations
 
@@ -16,9 +16,10 @@ _LABELS = {
     "interview":"面试练习", "research":"调研", "planning":"制订计划", "debug":"排查问题",
     "writing":"起草", "all":"各类工作",
 }
+_MEDIA = r"节目|栏目|专栏|播客|系列|活动|课程|作品|展览|刊物|专辑|短片|影片|视频"
 _OUTPUTS = {
     "title": ("拟标题", r"标题|题目|篇名|题名|\b(?:titles?|headlines?)\b"),
-    "name": ("起名", r"名字|名称|命名|取名|起名|书名|\b(?:names?|naming)\b"),
+    "name": ("起名", rf"(?:{_MEDIA})名(?:字|称)?|名字|名称|命名|取名|起名|书名|\b(?:names?|naming)\b"),
     "slogan": ("拟标语", r"口号|标语|宣传语|\b(?:slogans?|taglines?)\b"),
 }
 _OUTPUT = {k:re.compile(val[1]) for k,val in _OUTPUTS.items()}
@@ -31,7 +32,7 @@ _ACTIVITY_END = re.compile(
     r"(?:(?:这|那)(?:个|件|种|份)?|(?:我们|我|你)?(?:再|都|能|能否|请|想|可以|需要|能不能|帮我|给我|麻烦|打算|要|想要)|"
     r"关于|做|进行|有个|时|的|[ ,])+$")
 _LEADING = re.compile(
-    r"^(?:(?:我(?:希望|要求|决定|想|要|的|们)?|请|请你|以后|今后|往后|将来|从现在起|接下来|每次|每回|每当|通常|一般|一律|凡是|"
+    r"^(?:(?:我(?:希望|要求|决定|想|要|的|们)?|请|请你|以后|今后|往后|将来|从现在起|从今往后|从今起|接下来|每次|每回|每当|通常|一般|一律|凡是|"
     r"默认|始终|每逢|我的|有关|改为|针对|关于|用于|有关|只在|只限|限定在|限制在|适用于|说到|在|给|为|替|帮|做|讨论|进行|"
     r"类似的?|同类的?|取消|撤回|作废|收回|废止|覆盖|解除|之前的?|上次的?|过去的?|原来的?|今天|这次|现在|再|请帮忙|麻烦|"
     r"麻烦你|帮忙|本项目(?:里|中|内)?|这个项目(?:里|中|内)?|[ ,])+)")
@@ -164,6 +165,8 @@ def selector(main,operation,op_pattern):
     else:
         return "", ""
     subject=_subject(main,start,end)
+    if kind=="name" and (attached:=_ATTACHED.search(main[start:end])) and subject:
+        subject+=attached[1]
     return kind,subject
 
 
@@ -173,7 +176,14 @@ def build(operation,output,subject):
     if not target and not output:
         return digest(operation),{}
     key=digest("when:"+operation+":"+output+":"+target)
-    return key,{"operation":operation,"output":output,"target":target}
+    spec={"operation":operation,"output":output,"target":target,"scope_version":2}
+    if subject and operation in {"ideas","writing"}:
+        entity,medium=_roles(subject,"")
+        if medium and len(entity)>=2:
+            # Keep the complete target for supersession. A separate digest
+            # can protect an elliptical follow-up without a subject index.
+            spec["entity"]=digest(_normalize(entity))
+    return key,spec
 
 
 def _candidates(text,start,end):
@@ -192,22 +202,83 @@ def _candidates(text,start,end):
             yield _trim(head[marker.end():])
 
 
-def matches(rule,text,activities,patterns):
+_ATTACHED = re.compile(rf"({_MEDIA})名(?:字|称)?$")
+_EDITION = re.compile(r"(?:第[一二三四五六七八九十百\d]+|[这本下上新]一?|下个|下一个)(?:期|季|集|届|版|月|周|回)$")
+_FORMAT = re.compile(rf"(?:的(?:新|下一个|下一期|本期)?)?(?P<kind>{_MEDIA}|导览牌|指示牌|告示牌|宣传册|海报|展板|招牌)$")
+
+
+def _roles(subject,phrase):
+    attached=_ATTACHED.search(phrase)
+    suffix=_FORMAT.search(subject)
+    kind=attached[1] if attached else suffix["kind"] if suffix else ""
+    root=subject[:suffix.start()] if suffix and not attached else subject
+    return _EDITION.sub("",root).rstrip("的"),kind
+
+
+def _restricted_targets(subject,phrase,rule):
+    """Compare whole grammatical roles, never arbitrary prefixes of names.
+
+    Older receipts have only an opaque digest. Construct bounded alternative
+    spellings from the current request without opening the old conversation.
+    These less certain matches can only restrict, never invite, a read.
+    """
+    if rule["operation"] not in {"ideas","writing"}:
+        return
+    root,kind=_roles(subject,phrase)
+    if len(root)<2:
+        return
+    # Keep the named entity intact in every alternative.
+    forms={root}
+    if kind:
+        forms.add(root+kind)
+    legacy=rule.get("scope_version",1)==1
+    if legacy:
+        forms.add(subject)
+        if not kind and rule["output"]=="name":
+            forms.update(root+medium for medium in _MEDIA.split("|"))
+    for form in forms:
+        yield form
+        if not legacy:
+            continue
+        for prefix in ("从今往后","从今起"):
+            for marker in ("","给","为","替"):
+                yield prefix+marker+form
+
+
+def match_basis(rule,text,activities,patterns):
     operation=rule["operation"]
     if operation not in activities:
-        return False
+        return None
+    fallback=None
     for sentence in re.split(r"[。.!?;\n]",text):
         if rule["output"]:
             anchors=[(start,end) for kind,start,end in _outputs(sentence) if kind==rule["output"]]
         else:
             anchors=[m.span() for m in patterns[operation].finditer(sentence)]
         if anchors and not rule["target"]:
-            return True
+            return "exact"
         for start,end in anchors:
-            for subject in _candidates(sentence,start,end):
-                if not subject:
-                    continue
+            subjects=set(_candidates(sentence,start,end))-{""}
+            restrictive=rule.get("effect") in {"independent","conflict"}
+            if restrictive and rule["output"] and not subjects:
+                # We know the requested deliverable but cannot disambiguate
+                # its owner. Do not turn missing context into permission.
+                fallback="ambiguous"
+            for subject in subjects:
                 for option in (subject,_SUFFIX.sub("",subject)):
                     if digest(_normalize(option))==rule["target"]:
-                        return True
-    return False
+                        return "exact"
+                if restrictive:
+                    if rule.get("entity"):
+                        root,medium=_roles(subject,sentence[start:end])
+                        if not medium and digest(_normalize(root))==rule["entity"]:
+                            fallback="ambiguous"
+                    for option in _restricted_targets(subject,sentence[start:end],rule):
+                        if digest(_normalize(option))==rule["target"]:
+                            fallback="related"
+                            break
+    return fallback
+
+
+def matches(rule,text,activities,patterns):
+    return bool(match_basis(rule,text,activities,patterns))

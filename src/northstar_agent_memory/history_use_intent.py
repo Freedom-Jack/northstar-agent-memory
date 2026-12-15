@@ -95,9 +95,10 @@ _NOVEL = re.compile(
     r"\b(?:outside the box|unexpected|surprise me|wildly different|offbeat|unconventional|unorthodox)\b")
 _FACT = re.compile(
     r"(?:先|请|需要|可以|务必|要|请你|得)?(?:核对|核实|查证|核查|查清|查出|查一下|确认|找出|调出|对照|找回|翻出|查阅|回看)"
-    r"[^,。!\n]{0,20}(?:"+speech._PAST_ZH+r"|原话|原件|原文|初版)|"
+    r"[^,。!\n]{0,20}(?:"+speech._PAST_ZH+r"|当初|原话|原件|原文|初版)|"
     r"(?:之前|上次|过去|当时|原来|起初|那次|先前|最早|以前|上回).{0,15}"
-    r"(?:定|选|写|做|叫|说|改|决定|用|确认|采用|提|讨论)(?:了|的|过|是|为|到){0,3}(?:什么|哪[个些条种]|多少|谁|怎样)|"
+    r"(?:定|选|写|做|叫|说|改|决定|用|确认|采用|提|讨论)(?:了|的|过|是|为|到|成){0,3}(?:什么|哪[个些条种]|多少|谁|怎样)|"
+    r"^\s*(?:please )?remind me (?:what|where|when|why|how) (?:we|i) (?:named|called|chose|decided|agreed|used)\b|"
     r"\b(?:verify|look up|review|confirm|check|find|retrieve)\b.{0,30}"
     r"\b(?:previously|original|originally|agreed|earlier|prior|old|last time|previous|recorded|our decision|we chose)\b")
 
@@ -180,7 +181,8 @@ def fact_check(text):
     """A request for a particular past fact can accompany independent judgment."""
     for sentence in speech._SENTENCE.split(text):
         if (not _REFERRED.search(sentence) and not _UNCERTAIN.search(sentence)
-                and not re.search(r"如果|除非|要是|\b(?:if|unless)\b",sentence)
+                and not re.search(r"如果|除非|要是|(?:不要|别|不用|无需|不必).{0,6}(?:告诉|提起|提到|提醒|说|核对|核实)|"
+                                  r"\b(?:if|unless|never|don't|do not)\b",sentence)
                 and not _NEGATIVE.search(sentence) and speech._direct(sentence,_FACT)):
             return True
     return False

@@ -191,18 +191,20 @@ def _visible(root,project,reader,source,text,activities,*,owner=False):
                 # not itself a setting the owner can switch back on.
                 if owner and spec["effect"]=="clear":
                     continue
-                matched=(intent.scope.matches(spec,text,activities,intent._PATTERNS)
-                         if "operation" in spec else code in names)
-                if not owner and not matched:
-                    continue
-                priority=2*bool(spec.get("target"))+bool(spec.get("output"))
                 prior=edits.get(code)
                 edited=bool(prior and prior[0]==seq)
                 effect=prior[1] if edited else spec["effect"]
+                basis=(intent.scope.match_basis(dict(spec,effect=effect),text,activities,intent._PATTERNS)
+                       if "operation" in spec else "exact" if code in names else None)
+                matched=bool(basis)
+                if not owner and not matched:
+                    continue
+                priority=2*bool(spec.get("target"))+bool(spec.get("output"))
                 item=dict(effect=effect,matched=matched,priority=priority)
                 if owner:
                     labels=intent.declarations(intent.request(row[2]),describe=True).get(code,{})
                     item.update(id=code,seq=seq,source_id=sid,message_id=mid,text=row[2],occurred_at=row[3],
+                                match_basis=basis,
                                 activity=labels.get("activity","指定活动"),scope=labels.get("scope","请核对原话"),
                                 editable=True,override=edited,original_effect=spec["effect"],
                                 changed_at=prior[2] if edited else None)
@@ -214,9 +216,11 @@ def _visible(root,project,reader,source,text,activities,*,owner=False):
         return "conflict",[],None
     # A narrower statement applies to its exact object only. Incompatible
     # statements at equal specificity remain a conflict for the person to resolve.
-    highest=max((r["priority"] for r in rows if r["matched"]),default=0)
+    # A cleared narrow preference has no vote. In particular it cannot
+    # mask a wider refusal still in force for the same operation.
+    highest=max((r["priority"] for r in rows if r["matched"] and r["effect"]!="clear"),default=0)
     for item in rows:
-        item["matched"]=item["priority"]==highest and item["matched"]
+        item["matched"]=item["effect"]!="clear" and item["priority"]==highest and item["matched"]
     return "ok",rows,token
 
 

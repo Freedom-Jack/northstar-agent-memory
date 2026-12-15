@@ -237,6 +237,8 @@ class CatalogWorker:
         value=self.listener.after_answer()
         entry=dict(signal=value["status"],actions=[],accepted=False,status="silent")
         if not self.listener.signal:
+            if value.get("capability")=="vault_enrollment_unavailable":
+                entry["capability"]=value["capability"]
             return entry
         route=value["course"]
         entry.update(proposal=route["steps"][route["next"]]["text"],reason=route["status"],

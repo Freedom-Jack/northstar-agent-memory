@@ -146,7 +146,8 @@ def _run(root, project, workspace, session, prompt, native, on_answer, accepted_
         if claim is not None:
             handoff = _handoff_evidence(root,project,session,claim)
         selected = product.tool_call(root, project, "recall", {"query": typed, "mode": "push"},
-                                     session=session,thread_source=thread_source)
+                                     session=session,thread_source=thread_source,
+                                     owner_prompt=None if pasted else typed)
         context = _excerpts((r["kind"], r) for r in selected.get("items", []) if r["source_id"] != source_id)
     host_input = prompt
     if context or handoff:

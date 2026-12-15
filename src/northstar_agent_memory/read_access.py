@@ -217,6 +217,17 @@ def revision(root,project,reader):
     return _digest(policy.reader_versions(root,project,reader))
 
 
+def permitted_revision(root,project,reader):
+    """The browser has no thread binding. Check visibility and version together."""
+    from .maintenance import gated_scope_held
+    if policy.isolated(root) or gated_scope_held(root,project):
+        return None
+    with policy.settings(root) as db:
+        db.execute("BEGIN")
+        state=_status(db,(project,reader),False,True)
+        return state["revision"] if state["readable"] else None
+
+
 def _targets(db,pair):
     """Local controls only. Never expose a conversation list to the assistant."""
     data = {}

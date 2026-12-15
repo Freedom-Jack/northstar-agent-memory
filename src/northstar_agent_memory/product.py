@@ -107,6 +107,8 @@ def _records(root, projects, args, bound, session, *, history=False, only_source
 
 def _public_row(row, as_of):
     row = decision_read.evidence(row,as_of)
+    if cues:=decision_read.reading_cues(row):
+        row={**row,"reading_cues":cues}
     if row.get("version",1)>1 and row.get("source_quote") != row["text"]:
         # Original wording belongs to explicit source/history inspection only.
         row = {**row, "source_quote": None, "wording": "revision"}
@@ -252,7 +254,7 @@ def _thread_goals(root, scopes, args, bound, session, rows, archive=None):
     return rows
 
 
-def _recall(root, project, args, session, thread_source=None):
+def _recall(root, project, args, session, thread_source=None, *, owner_prompt=None):
     from . import bilingual, draft_review
     query = str(args.get("query","")).strip()
     mode = args.get("mode","pull")
@@ -267,8 +269,11 @@ def _recall(root, project, args, session, thread_source=None):
     if mode=="push":
         from . import history_use, read_access
         route=read_access.status(root,project,session).get("route")
-        if not route or route["basis"]=="preference":
-            route=history_use.decide(root,project,session,query,source=thread_source)
+        # The single-turn launcher has no callback receipt. Only its original
+        # typed prompt can request a fresh exception, never a tool argument.
+        live=bool(owner_prompt and query==owner_prompt.strip())
+        if not route or route["basis"]=="preference" or live:
+            route=history_use.decide(root,project,session,query,source=thread_source,explicit=live)
         if route["mode"]=="independent" or (intent(query)=="ordinary" and route["mode"]!="recall"):
             return {"items":[]}
     inspect_work = (mode=="pull" and scopes==[project] and not args.get("plain") and workspace.enabled()
@@ -592,7 +597,8 @@ def _focus(root,project,args,session,rows,prior,thread_source=None):
     return report
 
 
-def tool_call(root:Path, project:str, name:str, args:dict, *, session="default", thread_source=None):
+def tool_call(root:Path, project:str, name:str, args:dict, *, session="default", thread_source=None,
+              owner_prompt=None):
     if (no_memory(str(args.get("request",args.get("query",args.get("topic","")))))
             or not enabled(root,project,"read",session)):
         return {"items":[],"status":"read_off"}
@@ -605,7 +611,7 @@ def tool_call(root:Path, project:str, name:str, args:dict, *, session="default",
         if decision_read.pending(root,scopes,project,session,args.get("as_of")):
             return {"status":"maintenance_pending","items":[],"state":{},"topics":[],"relations":[],
                     "comparison":None,"suggestion":None}
-    result = _read_tool(root,project,name,args,session,prior,thread_source)
+    result = _read_tool(root,project,name,args,session,prior,thread_source,owner_prompt=owner_prompt)
     if args.get("as_of") and name in {"handoff","recall","overview","compare","workspace"}:
         from .core.reader import normalize_time
         result = {**result,"as_of":normalize_time(args["as_of"]),"validity":"historical","use":"evidence_only"}
@@ -617,7 +623,7 @@ def tool_call(root:Path, project:str, name:str, args:dict, *, session="default",
     return result
 
 
-def _read_tool(root,project,name,args,session,prior,thread_source=None):
+def _read_tool(root,project,name,args,session,prior,thread_source=None,*,owner_prompt=None):
     from . import maintenance
     if name == "session_progress":
         from . import sessions
@@ -639,7 +645,7 @@ def _read_tool(root,project,name,args,session,prior,thread_source=None):
     if name in {"correct","focus"} and args.get("as_of"):
         raise ValueError("historical views are read-only")
     if name == "recall":
-        return _recall(root,project,args,session,thread_source)
+        return _recall(root,project,args,session,thread_source,owner_prompt=owner_prompt)
     if name=="workspace":
         return workspace.read(root,project,args,session)
     if name=="handoff" and (args.get("work_id") or workspace.requested(args.get("query","")) or

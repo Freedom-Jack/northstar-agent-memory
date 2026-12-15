@@ -58,7 +58,17 @@ def data_root() -> Path:
     if home:
         return Path(home) / "data"
     if sys.platform == "win32":
-        return Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData/Local")) / "Northstar" / "data"
+        legacy = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData/Local")) / "Northstar" / "data"
+        base = os.environ.get("DEV_DATA_ROOT")
+        if not base:
+            return legacy
+        root = Path(base).expanduser()
+        if not root.is_absolute() or not root.is_dir():
+            raise ValueError("DEV_DATA_ROOT must be an available absolute directory")
+        destination = root / "projects" / "northstar-agent-memory" / "data"
+        if legacy != destination and (legacy / "profile.db").exists():
+            raise ValueError("Existing Northstar profile detected. Migrate it or set NORTHSTAR_HOME explicitly.")
+        return destination
     if sys.platform.startswith("linux"):
         return _linux_root()
     return Path.home() / "Library" / "Application Support" / "Northstar"
@@ -109,3 +119,29 @@ def harness_cwd() -> Path:
 def ensure(path: Path) -> Path:
     path.mkdir(parents=True, exist_ok=True)
     return path
+
+def windows_test_parent() -> Path:
+    """Use a dedicated scratch tree from the signed-in user's persistent Windows settings.
+
+    Process TEMP, TMPDIR and NORTHSTAR_HOME must not grant a test exception to a real profile.
+    """
+    import ctypes
+    import winreg
+
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as key:
+            value, _ = winreg.QueryValueEx(key, "DEV_DATA_ROOT")
+    except FileNotFoundError:
+        value = ""
+    if value:
+        root = Path(value)
+        if not root.is_absolute() or not root.is_dir():
+            raise ValueError("Windows development storage is unavailable")
+        parent = root / "cache" / "northstar-agent-memory" / "tests"
+        if parent.resolve() != parent:
+            raise ValueError("Linked test directories are not permitted")
+        return parent
+    local = ctypes.create_unicode_buffer(32768)
+    if ctypes.windll.shell32.SHGetFolderPathW(None, 28, None, 0, local):
+        raise ValueError("Windows local temporary directory unavailable")
+    return Path(local.value) / "Temp"

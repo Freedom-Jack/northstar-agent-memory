@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 import sys
+import tempfile
+from pathlib import Path
 
 import pytest
 
@@ -40,3 +43,21 @@ def no_vendor_programs(tmp_path, monkeypatch):
     monkeypatch.setenv("CODEX_HOME", str(tmp_path / "no-codex-home"))
     real_which = shutil.which
     monkeypatch.setattr(shutil, "which", lambda cmd, *a, **k: None if cmd in ("claude", "claude.exe", "codex", "codex.exe") else real_which(cmd, *a, **k))
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_configure(config):
+    if sys.platform != "win32":
+        return
+    from northstar_agent_memory import paths
+
+    parent = paths.windows_test_parent()
+    parent.mkdir(parents=True, exist_ok=True)
+    run = tempfile.TemporaryDirectory(dir=parent, prefix="run-")
+    config.add_cleanup(run.cleanup)
+    patch = pytest.MonkeyPatch()
+    config.add_cleanup(patch.undo)
+    for key in ("TEMP", "TMP", "TMPDIR"):
+        patch.setenv(key, run.name)
+    patch.setattr(tempfile, "tempdir", run.name)
+    # Never pass a caller's arbitrary directory to pytest for recursive clearing.
+    config.option.basetemp = str(Path(run.name) / "pytest")

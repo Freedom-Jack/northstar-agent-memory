@@ -28,6 +28,9 @@ _FIXED=pattern(r"(?:已|都|重新|全部).{0,12}(?:改|修|更正|替换|恢复
 _PASS=pattern(r"通过|均?无误|全部正确|都正确|一致了|没有(?:再|出现|复现|问题|错误)|(?:验证|核对|复查|复核|实测|检查|测试|试跑).{0,23}(?:一致|正确|正常|成功|相符|没问题|全绿|符合|能用|都对)|"
               r"\b(?:passed|passes|verified|checks? (?:out|succeeded|green)|all green|no errors|matches? the original|tests? (?:are )?green)\b")
 _CHECK=pattern(r"验证|核对|复查|复核|实测|检查|测试|试跑|校验|回归|试用|对照|\b(?:check|test|validation|verif|review|compare)\w*")
+_HYPOTHETICAL_PASS=pattern(
+    r"[？?]|如果|假如|是否|要是|据说|打算|有望|或许|可能|并非|不确定|尚未|还没|"
+    r"\b(?:if|unless|whether|might|perhaps|possibly|hope|expect|not|never|didn't|hasn't|haven't)\b")
 _WAIT=pattern(r"(?:尚未|未能|未经|还没|没有|未|还需|仍需|等待|待|下一步|准备|计划|需要|将).{0,18}(?:检验|验证|复核|校验|核对|测试|检查|回归|确认|通过)|"
               r"\b(?:not (?:yet )?(?:checked|verified|tested|run|passed)|untested|still (?:need|have)|pending|need to (?:check|verify|test)|haven't (?:checked|tested|verified))")
 _FAILED=pattern(r"未通过|没通过|不通过|还(?:会|是|有).{0,14}(?:错|问题|无法|坏|影响|缺|失败)|(?:仍|依然|还是|照样|依旧|又).{0,12}(?:切|偏|挤|超|漏|少|遮|报错|失败|坏|无法|不对|对不|没|不符|不一致|不能|有问题)|"
@@ -343,7 +346,14 @@ def inspect(rows,work,latest,document=None):
         if step is None:
             continue
         s=steps[step]
-        failed=bool(_FAILED.search(t) or _WEAK.search(t) and not _PASS.search(t))
+        # Plural subjects take "pass". A bare verb also occurs in requests,
+        # future commitments and conditions, none of which verify an object.
+        subject=_PREFIX.sub("",parts[step]).strip()
+        passed=not _HYPOTHETICAL_PASS.search(t) and bool(_PASS.search(t) or (
+            not user and len(hits)==1 and subject and re.fullmatch(
+                r"(?:the )?"+re.escape(subject)+r" pass (?:the |all )?(?:tests?|checks?|validation)[.!]?",
+                t.strip(),re.I)))
+        failed=bool(_FAILED.search(t) or _WEAK.search(t) and not passed)
         attempted=bool(practice and user and _ATTEMPT.search(t))
         completed=bool(_COMPLETE.search(t) and not _WAIT.search(t) and not failed and not
                        re.search(r"未|还没|准备|计划|将要|待|not yet|will ",t,re.I))
@@ -367,7 +377,7 @@ def inspect(rows,work,latest,document=None):
                 seen.add((t.strip(),step))
         if step!=anchor:
             continue
-        if failed or user and _ISSUE.search(t) and not _PASS.search(t):
+        if failed or user and _ISSUE.search(t) and not passed:
             weak=ref
             proof=None
             done.discard(step)
@@ -377,10 +387,10 @@ def inspect(rows,work,latest,document=None):
             if fix and fix["text"]!=t:
                 improving=True
             fix=ref
-        if _WAIT.search(t) or user and _CHECK.search(t) and not _PASS.search(t):
+        if _WAIT.search(t) or user and _CHECK.search(t) and not passed:
             proof=None
             waiting=ref
-        elif (fix or attempted or practice and step in covered) and _PASS.search(t) and not failed:
+        elif (fix or attempted or practice and step in covered) and passed and not failed:
             proof=ref
             waiting=weak=None
             done.add(step)

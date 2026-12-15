@@ -118,6 +118,10 @@ function readerAccess(){
         const block=add(prefRows,"section");
         add(block,"strong",(item.matched?"相关 · ":"")+(labels[item.effect]||"待核对"));
         add(block,"p",item.activity+" · "+item.scope);
+        if(item.matched && item.match_basis==="ambiguous")
+          add(block,"small","这次没说清具体对象，先保留同类任务的读取限制。");
+        if(item.matched && item.match_basis==="related")
+          add(block,"small","对象的说法有变化，按相关任务保留读取限制。");
         add(block,"blockquote",item.text);
         add(block,"small","本人 · "+item.occurred_at.slice(0,10)+(item.override?" · 已在此更正":""));
         if(!item.editable)continue;

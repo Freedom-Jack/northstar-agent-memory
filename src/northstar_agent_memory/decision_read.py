@@ -8,6 +8,38 @@ import re
 from .retrieval import tokens
 
 CHOICES = frozenset({"decision", "conclusion", "needs_confirmation", "decision_change"})
+
+# Reading aids only. Locate explicit language in one visible edition.
+# Never infer a causal link from proximity or import a superseded reason.
+_CUE = re.compile(
+    r"(?P<reason>因为|由于|理由是|原因是|为了|以便|\b(?:because|in order to|so that)\b)"
+    r"|(?P<condition>仅在|只有在|只在|除非|限于|\b(?:only if|only when|unless|provided that)\b)",re.I)
+_UNCLEAR = re.compile(r"[?？“”「」『』\"‘’]|或许|也许|可能是|不是因为|并非|不只是|不限于|据说|"
+                      r"\b(?:maybe|perhaps|possibly|not|never|isn't|wasn't|reportedly)\b",re.I)
+
+
+def reading_cues(row):
+    """Unicode code point offsets in the returned text, not the source message."""
+    if (row.get("kind") not in {"decision","conclusion"} or row.get("truncated")
+            or row.get("status") not in {"active","superseded"}
+            or row.get("attribution") not in {"user_stated","user_corrected","adopted_assistant"}):
+        return []
+    text=row["text"]
+    if _UNCLEAR.search(text):
+        return []
+    cues=[]
+    for clause in re.finditer(r"[^。！？!?;；\n.]+",text):
+        markers=list(_CUE.finditer(clause[0]))
+        for index,m in enumerate(markers):
+            end=markers[index+1].start() if index+1<len(markers) else len(clause[0])
+            part=clause[0][m.start():end].rstrip(" ,，.")
+            if len(part)>len(m[0])+1 and len(part)<=160:
+                start=clause.start()+m.start()
+                cues.append(dict(kind=m.lastgroup,start=start,end=start+len(part)))
+                if len(cues)==3:
+                    return cues
+    return cues
+
 _CONTEXT = re.compile(r"\b(?:current|now|today|decide\w*|choice|arrangement|switch\w*|changed?|withdraw\w*)\b|"
                       r"决定|目前|现在|何时改|为什么改|怎么改|怎么定|怎么选|换了|照旧|撤回|之前|上次|改主意",re.I)
 _KEEP = re.compile(r"[^。；，,;]*(?:照旧|维持原状|保持不变|不变|as before|unchanged)[^。；，,;]*",re.I)

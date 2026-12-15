@@ -38,10 +38,12 @@ _AFFIRM=re.compile(r"^(?:好(?:的|了)?|行|可以|我(?:同意|确认|要求)|
 _DIRECTIVE_END=re.compile(r"(?:了|吧|现在|来|继续|走|往下|推进|执行|做完|做|下去){0,3}$")
 _TARGET=r"(?:(?:原来|原先|原有|原定|原|之前|整个|整套|完整|总体|全部|整体|全局)的?){1,4}(?:计划|安排|任务|项目|工作|流程|练习|面试)"
 _RESUME=re.compile(
-    r"(?:回到|回归|恢复|继续|重回|照着|按)(?:做|推进|执行|办理)?(?:"+_TARGET+r"|主线|整体|全局|整件事)|"
+    r"(?:回到|回归|恢复|继续|重回|照着?|按)(?:做|推进|执行|办理)?(?:"+_TARGET+r"|主线|整体|全局|整件事)|"
     r"(?:恢复|重新开始)(?:工作|推进|执行)|"
     r"(?:resume|(?:go )?back to) (?:the |our )?(?:(?:whole|full|original|overall|entire|initial) ){0,3}(?:project|plan|work|schedule|task|practice)")
 _UNFOCUS=re.compile(
+    r"(?:the |our )?(?:exclusive )?focus (?:is over|has ended)|"
+    r"(?:不用|无需|不必)再只(?:盯着|专注于|处理|关注|专攻)[^,。!?;只仅不别改而再]{1,32}?(?=了$)|"
     r"(?:(?:解除|取消|放开|结束)(?:此前的|之前的)?(?:专攻|限制|专注|深挖)|"
     r"(?:专攻|专注|深挖|限制)(?:已|已经)?(?:结束|取消|解除)|不必再专攻|不再(?:限于|专攻|专注)|"
     r"可以(?:换题|往下|转题|做其他|继续其他)|lift the restriction|end the focus|no longer focus)")
@@ -78,6 +80,9 @@ _SIGNED=(
     re.compile(r"我(?:已经|已|现在|本人)?(?:批准|认可|确认通过)(?:了)?"+_APPROVAL_OBJECT),
     re.compile(r"我(?:已经|已|现在|本人)?(?:确认|验收)"+_APPROVAL_OBJECT+r"(?:通过|无误|合格|可以了)"),
 )
+_ACCEPTED=re.compile(_APPROVAL_OBJECT+r"我(?:已经|已|亲自)?(?:验收|核对|检查)(?:过了|好了|完了),"
+                     r"(?:没(?:有)?问题|无误|合格|通过了?)(?:,(?:请|可以)?继续(?:吧|做吧|推进)?)?")
+_REPAIR_PREFIX=re.compile(r"([^,]{1,60}?)(?:改完|修好|修完|改好|修正)(?:之)?后,(.+)")
 # Sign-off takes stronger evidence than the act of inspecting something.
 # Check the complete utterance before splitting it into commands: a later
 # correction, rejection or doubt can qualify the earlier words.
@@ -121,13 +126,18 @@ def _release(c):
     # a pause on a mention, a conditional offer or an account of past work.
     for form,kind in ((_UNPAUSE,"release_pause"),(_UNFOCUS,"release_focus"),(_RESUME,"release")):
         match=form.search(c)
-        if not match or not _AFFIRM.fullmatch(c[:match.start()].strip()):
+        if not match:
+            continue
+        prefix=c[:match.start()].strip()
+        if kind=="release" and match[0].startswith(("按","照")):
+            prefix=re.sub(r"(?:其余|其他|剩下的)(?:部分|工作|步骤|任务)$","",prefix)
+        if not _AFFIRM.fullmatch(prefix):
             continue
         tail=c[match.end():].strip()
         if not (_DIRECTIVE_END.fullmatch(tail) or tail in {"now","please","again"}):
             continue
         if kind=="release":
-            if match[0].startswith(("按","照着")) and not tail:
+            if match[0].startswith(("按","照")) and not tail:
                 continue
             # Resuming the broader plan lifts focus only. A separate pause
             # needs its own restart and a withdrawal is never reversible here.
@@ -147,9 +157,21 @@ def _clauses(text):
         if not sentence or _REPORT.search(sentence):
             continue
         personal=_object(_PERSONAL_WAIT,sentence)
+        # Bind an introductory repair clause only to its own sign-off.
+        # A second object or a different precondition keeps the generic veto.
+        if not personal and (lead:=_REPAIR_PREFIX.fullmatch(sentence)):
+            bound=_object(_PERSONAL_WAIT,lead[2])
+            if bound=="approval:"+lead[1]:
+                personal=bound
         if personal:
             yield personal,sentence
             continue
+        # A verdict can follow the act of checking. Consume this tightly
+        # bound pair as a unit, never treat a bare reassurance as consent.
+        if clean.strip(" \t。.!！\n;；")==sentence and (match:=_ACCEPTED.fullmatch(sentence)):
+            if not _DISPUTED.search(match["object"]) and not _CONDITIONAL.search(match["object"]):
+                yield "release_approval:"+match["object"],sentence
+                continue
         if _WAIT_FOR_OWNER.search(sentence) and not _QUESTION.search(sentence):
             yield "approval",sentence
         if prerequisite(sentence):

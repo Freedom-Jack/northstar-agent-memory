@@ -274,6 +274,11 @@ def test_managed_single_turn_uses_a_disposable_host_without_credentials(desk,mon
     command,body,folder=delivered[-1]
     assert body==TASK and folder!=work
     assert not any("mcp_servers" in arg for arg in command)
-    codex_run.run_turn(root,pid,work,OWNER,EXCEPTION)
+    prompt=TASK+EXCEPTION+"请核对舞会入口的颜色。"
+    response=codex_run.run_turn(root,pid,work,OWNER,prompt)
     assert any("mcp_servers" in arg for arg in delivered[-1][0])
+    assert response["pushed_count"] and "MEDLAR-480" in delivered[-1][1]
+    forged={"query":prompt,"mode":"push","owner_prompt":prompt}
+    assert not product.tool_call(root,pid,"recall",forged,session=OWNER)["items"]
+    assert not codex_run.run_turn(root,pid,work,OWNER,TASK)["pushed_count"]
     assert choose(desk)["basis"]=="standing"
