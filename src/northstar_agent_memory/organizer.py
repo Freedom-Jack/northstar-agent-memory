@@ -81,7 +81,7 @@ class Catalog:
         self.labels,self.records=_table(self.raw)
         if set(only)-set(self.labels):
             raise ValueError("未找到指定的列。")
-        self.jobs=[execution.Job(label) for label in self.labels]
+        self.jobs=[execution.Job(label,aliases=(label+"索引",)) for label in self.labels]
         self.package=len(self.jobs)
         self.jobs.append(execution.Job("完整索引包",frozenset(range(self.package))))
         self.allowed=({i for i,label in enumerate(self.labels) if label in only}
@@ -237,7 +237,7 @@ class CatalogWorker:
         value=self.listener.after_answer()
         entry=dict(signal=value["status"],actions=[],accepted=False,status="silent")
         if not self.listener.signal:
-            if value.get("capability")=="vault_enrollment_unavailable":
+            if value.get("capability") in {"vault_enrollment_unavailable","macos_vault_required"}:
                 entry["capability"]=value["capability"]
             return entry
         route=value["course"]

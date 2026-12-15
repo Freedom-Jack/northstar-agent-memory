@@ -3,6 +3,8 @@ from concurrent.futures import ThreadPoolExecutor
 from argparse import Namespace
 import json
 from pathlib import Path
+import os
+import secrets
 import sys
 from tempfile import TemporaryDirectory
 
@@ -27,7 +29,7 @@ class Desk:
     def __init__(self,folder,host):
         self.root=paths.data_root()
         assert self.root==folder/"home"/"data"
-        if sys.platform=="win32" or sys.platform.startswith("linux"):
+        if sys.platform in ("win32","darwin") or sys.platform.startswith("linux"):
             vault.enroll(self.root,create_key=sys.platform.startswith("linux"))
         self.work=folder/"work"
         self.work.mkdir()
@@ -67,6 +69,11 @@ def desk(monkeypatch,request):
     with TemporaryDirectory(prefix="ns-project-next-") as tmp:
         folder=Path(tmp).resolve()
         monkeypatch.setenv("NORTHSTAR_HOME",str(folder/"home"))
+        if sys.platform=="darwin":
+            key=folder/"synthetic.key"
+            with os.fdopen(os.open(key,os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o400),"wb") as handle:
+                handle.write(secrets.token_bytes(32))
+            monkeypatch.setenv("NORTHSTAR_VAULT_KEY_FILE",str(key))
         yield Desk(folder,getattr(request,"param","codex"))
 
 
@@ -76,7 +83,7 @@ def test_08_no_delivery_or_conversation_details_when_disabled(desk):
     assert reply["status"]=="read_off"
     assert reply.keys()<={"status","reason","capability"}
     if sys.platform=="darwin":
-        assert reply["capability"]=="vault_enrollment_unavailable"
+        assert reply["capability"]=="macos_vault_required"
     assert desk.source not in str(reply) and REQUEST not in str(reply)
 
 

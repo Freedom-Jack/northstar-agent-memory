@@ -154,6 +154,55 @@ def test_quoted_adoption_requires_entire_verified_answer(desk):
     assert len(call(desk,"handoff")["state"]["conclusion"])==1
 
 
+def test_09_adopted_part_has_two_live_sources_and_does_not_promote_the_rest(desk):
+    first="我建议星湾影展的海报标题用宋体。"
+    second="我建议星湾影展的海报底色用橘红色。"
+    reply="好，就按你说的，星湾影展海报标题用宋体。"
+    put(desk,"poster",("assistant",second+first),reply)
+    item,=call(desk,"handoff")["state"]["conclusion"]
+    assert item["attribution"]=="adopted_assistant" and item["speaker"]=="assistant"
+    assert item["text"]==item["source_quote"]==first
+    assert (item["start"],item["end"])==(len(second),len(second+first))
+    assert item["change_evidence"]==dict(source_id="poster",message_id="poster-1")
+    assert call(desk,"source",**item["change_evidence"])["messages"][0]["text"]==reply
+    query="星湾影展海报我采纳了哪条助手建议？"
+    found,=call(desk,"recall",query=query,limit=1)["items"]
+    assert found["id"]==item["id"] and "橘红色" not in str(found)
+    for question in ("我当时采纳了哪条助手建议？","Which suggestion did I accept?"):
+        picked,=call(desk,"recall",query=question,limit=1)["items"]
+        assert picked["id"]==item["id"] and picked["change_evidence"]==item["change_evidence"]
+    parent=next(r for r in call(desk,"recall",query="请给我看看星湾影展的 AI 建议。")["items"]
+                if r["text"]==second+first)
+    assert parent["adoption_status"]=="partial" and parent["attribution"]!="adopted_assistant"
+    overview=call(desk,"overview")
+    assert any(i["id"]==item["id"] for t in overview["topics"] for i in t["ideas"])
+    policy.select_sources(*desk,[],reader="r")
+    assert not call(desk,"recall",query=query)["items"]
+    policy.select_sources(*desk,None,reader="r")
+    call(desk,"correct",item_id=item["id"],action="withdraw",expected_version=item["version"])
+    assert not call(desk,"handoff")["state"].get("conclusion")
+    assert all(r["attribution"]!="adopted_assistant" for r in call(desk,"recall",query=query)["items"])
+
+
+def test_09_partial_adoption_requires_one_unambiguous_adjacent_suggestion(desk):
+    proposal="建议图册标题用黑体。"
+    response="就按你说的，图册标题用黑体。"
+    put(desk,"rejected",("assistant",proposal),"就按你说的，图册标题不用黑体。")
+    put(desk,"quoted",("assistant",proposal),"同事说：「"+response+"」")
+    put(desk,"conditional",("assistant",proposal),"如果大家同意，"+response)
+    put(desk,"different",("assistant",proposal),response.replace("图册","周报"))
+    put(desk,"ambiguous",("assistant",proposal+proposal),response)
+    put(desk,"gap",("assistant",proposal),"先等等。",response)
+    put(desk,"condition",("assistant","如果有版权许可，"+proposal),response)
+    put(desk,"report",("assistant","他们说。"+proposal),response)
+    put(desk,"counter",("assistant",proposal),"就按你说的，图册标题用黑体。只是举例。")
+    assert not call(desk,"handoff")["state"].get("conclusion")
+    put(desk,"single",("assistant","I suggest using linen for the cover."),
+        "Let's go with your suggestion, use linen for the cover.")
+    item,=call(desk,"handoff")["state"]["conclusion"]
+    assert item["source_id"]=="single" and item["attribution"]=="adopted_assistant"
+
+
 def test_session_progress_is_read_only_bound_and_off_by_default(desk,monkeypatch):
     root,p = desk
     put(desk,"demo","我的目标是练习制作节目，依次练习采访、剪辑和混音。","暂停练习。")

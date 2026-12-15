@@ -19,18 +19,26 @@ def pattern(text):
     return re.compile(text,re.I)
 
 
-_PREFIX=pattern(r"^(?:做出|完成|制作|处理|整理|生成|编写|检查|测试|准备|设计|修复|建立|创建|核对|调整|改进|添加|"
-                r"(?:build|create|prepare|compile|generate|write|test|check|make|draft|collect|design)\s+)(?:the\s+|a\s+)?")
+_PREFIX=pattern(r"^(?:做出|完成|制作|处理|整理|生成|编写|检查|测试|准备|设计|修复|建立|创建|核对|调整|改进|添加|练习|练|"
+                r"(?:build|create|prepare|compile|generate|write|test|check|make|draft|collect|design|practi[cs]e)\s+)(?:the\s+|a\s+)?")
 _ISSUE=pattern(r"有误|出错|问题|错[了字别]?|漏|少了|切边|偏了|不齐|没对上|缺少|丢失|破损|无法|不(?:对|准|通|能|见|可用|清|一致|太对)|坏|失败|修复|修正|改一下|先改|纠正|"
                r"\b(?:fix|repair|bug|wrong|missing|broken|fails?|failed|incorrect|typo|issue|error|mismatch|doesn't work)\b")
 _FIXED=pattern(r"(?:已|都|重新|全部).{0,12}(?:改|修|更正|替换|恢复|解决|纠正|对齐)|(?:改|修|补|调|换)(?:正|复|过来|好|完|掉|回|过|了|齐)|"
                r"(?:问题|错误|故障).{0,6}(?:消失|排除|解决)|\b(?:fixed|corrected|repaired|resolved|patched|replaced|restored)\b")
-_PASS=pattern(r"通过|均?无误|全部正确|都正确|一致了|没有(?:再|出现|复现|问题|错误)|(?:验证|核对|复查|复核|实测|检查|测试|试跑).{0,23}(?:一致|正确|正常|成功|相符|没问题|全绿|符合|能用|都对)|"
-              r"\b(?:passed|passes|verified|checks? (?:out|succeeded|green)|all green|no errors|matches? the original|tests? (?:are )?green)\b")
+_INSPECTION=r"(?:验证|核对|复查|复核|实测|检查|测试|试跑|校验|回归|核验|对照|验收)"
+_OUTCOME=pattern(
+    rf"(?:已(?:经)?|全部|均|都|再次|重新|现已|经|的)*"
+    rf"(?:{_INSPECTION}(?:结果)?(?:已(?:经)?|全部|均|都|现已|为|是|:|显示)*"
+    r"(?:通过|一致|正确|正常|成功|相符|没问题|无误|全绿|符合|能用|都对)|"
+    rf"通过了?(?:全部|所有|各项)?{_INSPECTION}|无误|正确|一致了|没有(?:问题|错误))了?|"
+    r"(?:(?:the|all|all the) )?(?:(?:tests?|checks?|review|validation|verification) )?"
+    r"(?:(?:has|have|is|are|was|were|now|all|been) )*(?:passed|verified|succeeded|green|"
+    r"pass(?:ed|es)? (?:all |the )?(?:tests?|checks?|review|validation)|no errors|matches? the original)")
 _CHECK=pattern(r"验证|核对|复查|复核|实测|检查|测试|试跑|校验|回归|试用|对照|\b(?:check|test|validation|verif|review|compare)\w*")
 _HYPOTHETICAL_PASS=pattern(
-    r"[？?]|如果|假如|是否|要是|据说|打算|有望|或许|可能|并非|不确定|尚未|还没|"
-    r"\b(?:if|unless|whether|might|perhaps|possibly|hope|expect|not|never|didn't|hasn't|haven't)\b")
+    r"[？?]|如果|假如|是否|要是|据说|打算|有望|或许|可能|并非|不确定|尚未|还没|预计|估计|推测|应该|大概|看起来|似乎|"
+    r"\b(?:if|unless|whether|might|perhaps|possibly|hope|expect|not|never|didn't|hasn't|haven't|"
+    r"seems?|appears?|probably|likely|should|could|would|failed?|wrong|error)\b")
 _WAIT=pattern(r"(?:尚未|未能|未经|还没|没有|未|还需|仍需|等待|待|下一步|准备|计划|需要|将).{0,18}(?:检验|验证|复核|校验|核对|测试|检查|回归|确认|通过)|"
               r"\b(?:not (?:yet )?(?:checked|verified|tested|run|passed)|untested|still (?:need|have)|pending|need to (?:check|verify|test)|haven't (?:checked|tested|verified))")
 _FAILED=pattern(r"未通过|没通过|不通过|还(?:会|是|有).{0,14}(?:错|问题|无法|坏|影响|缺|失败)|(?:仍|依然|还是|照样|依旧|又).{0,12}(?:切|偏|挤|超|漏|少|遮|报错|失败|坏|无法|不对|对不|没|不符|不一致|不能|有问题)|"
@@ -50,6 +58,38 @@ _FINISHED=pattern(r"(?:项目|整项|全部|整个|整套|所有步骤).{0,20}(?
                   r"\b(?:whole project|all (?:steps|stages|tasks)|entire project).{0,12}(?:complete|done|finished|ready)")
 _QUOTE=pattern(r"^\s*(?:[>“「]|假如|如果|比如|听说|他说|她说|同事说|用户说|助手建议|suppose|if |according to )")
 _LOCAL=pattern(r"继续|再|这个|这处|这里|这步|校对|核验|复核|测试|验证|核对|检查|效果|确认|修|改|结果|对照|回归|精度|调|优化|\b(?:again|that|it|check|continue|verify|test|fix|review|adjust)\b")
+_PROSPECT=pattern(r"未|没(?:有)?(?:做好|完成|准备好|生成|写完|打包|做完)|还没|准备|计划|将要|待|据称|说是|据悉|声称|"
+                  r"到时|一旦|完成后|完成前|完成时|预计|(?:希望|要求|务必|请).{0,24}完成|"
+                  r"\b(?:will|would|may|must|supposed|once|when|until|before|after|said|says|expects?|supposedly)\b|n't\b")
+
+
+def _assertions(text):
+    """Keep modality and question marks until a whole sentence has been classified."""
+    for sentence in re.split(r"(?<=[。.!?！？;；\n])",task_scope._request(text)):
+        if not (_HYPOTHETICAL_PASS.search(sentence) or _PROSPECT.search(sentence)
+                or _FAILED.search(sentence) or _WAIT.search(sentence)):
+            yield sentence.strip()
+
+
+def _reported_pass(text,subject,*,identified,user):
+    """A complete, unquoted verdict is evidence of a claim, never a file check.
+
+    Strip only the bound object. Do not search a sentence for a success
+    substring, or treat an unrelated object's report as this result.
+    """
+    plain=task_scope._request(text)
+    if _HYPOTHETICAL_PASS.search(plain) or _FAILED.search(plain) or _WAIT.search(plain):
+        return False
+    for clause in re.split(r"[。；;，,!?！？\n]|\.(?:\s|$)|\s+and\s+",plain):
+        value=clause.strip()
+        original=value
+        if subject and identified:
+            value=re.sub(r"^(?:the )?"+re.escape(subject.casefold()),"",value,count=1).strip()
+        if value.startswith("pass ") and (user or value==original):
+            continue
+        if _OUTCOME.fullmatch(value):
+            return True
+    return False
 
 
 def _ref_text(row):
@@ -80,6 +120,8 @@ _CLAUSE=pattern(r"[。；;，,!?！？\n]|(?<=\.)\s+")
 _BEGIN=pattern(r"开始|从.{0,15}入手|先(?:做|练|讲|看|来|处理)|第一题|当前|这一题|正在|start(?:ing)? (?:on|with)|working on")
 _TOPIC=pattern(r"这(?:个|里|次|题|一步|一项)|还是|刚才|呢|吗|怎么|为什么|如果|为啥|那|刚刚|仍|又|现在|再|\b(?:that|it|why|how|this|again)\b")
 _TRIED=pattern(r"试了|尝试|试过|试着|改了|还是|依旧|调整过|复现|重做|重新|又试|两次|仍|再试|\b(?:tried|attempted|still|twice)\b")
+_INTERVENE=pattern(r"(?:请|麻烦|先|帮我|需要).{0,6}(?:处理|处理一下|调整|解决|补上|看看)|"
+                   r"\b(?:please|can you|could you) (?:take care of|address|adjust|sort out|look into)\b")
 
 
 def _paired_object(parts,rows,index):
@@ -89,7 +131,7 @@ def _paired_object(parts,rows,index):
     if index+1>=len(rows):
         return []
     row,reply=rows[index:index+2]
-    if (_paired(row,reply) and (_ISSUE.search(row["text"]) or _LOCAL.search(row["text"]))
+    if (_paired(row,reply) and (_ISSUE.search(row["text"]) or _LOCAL.search(row["text"]) or _INTERVENE.search(row["text"]))
             and (_FIXED.search(reply["text"]) or _FAILED.search(reply["text"]) or _TRIED.search(reply["text"]))):
         return _matches(parts,reply["text"])
     return []
@@ -122,7 +164,13 @@ _FINAL=pattern(r"打包|验收|成品|最终交付|整合|合并|集成|终稿|\
 _DEP=pattern(r"依赖|必须等|先等|要等|得等|等到|之前不能|通过后才|必须先|离不开|才(?:能|可以)|前置|depends? (?:solely |only )?on|requires?|only after|must wait|blocked by|\buntil\b|\bbefore\b|contingent on|cannot (?:start|begin|proceed) without|gated by|prerequisite for")
 _FREE=pattern(r"独立(?:做|处理|完成|准备|进行)|不依赖|不用等|不必等|不需要等|无需等|并行|不受影响|independent|in parallel|does not depend")
 _ALL=pattern(r"其他(?:的)?(?:工作|部分|环节|步骤)?都|全部|其余|一切|剩下的都|后续都|所有后续|everything|all (?:other|remaining|further|subsequent|following)|the rest\b|nothing (?:else|can)|no (?:other|further|remaining)|every (?:other|remaining)")
-_BUDGET=pattern(r"(剩下?|还有|可用|有|共|预算|只有|限时|最多|还剩|投入了|练了|用了|花了|已经练了|花掉|过去了|花掉了|耗了|已经花|已经用|spent|left|have|only)\s*(\d+(?:\.\d+)?|[一二三四五六七八九十两半零]+)多?\s*(分(?:钟)?|小时|hours?|minutes?|mins?)")
+_NUMBERS=dict(zip(("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+                   "fifteen sixteen seventeen eighteen nineteen twenty").split(),range(21)))
+_NUMBERS.update(thirty=30,forty=40,fifty=50,sixty=60,ninety=90,half=.5)
+_DURATION=(r"(\d+(?:\.\d+)?|[一二三四五六七八九十两半零]+|"+"|".join(_NUMBERS)+
+           r")多?\s*(分(?:钟)?|小时|hours?|minutes?|mins?)")
+_BUDGET=pattern(r"(剩下?|还有|可用|有|共|预算|只有|限时|最多|还剩|投入了|练了|用了|花了|已经练了|花掉|过去了|花掉了|耗了|已经花了?|已经用了?|\bspent|\bleft|\bhave|\bonly)\s*"+_DURATION)
+_TOTAL=pattern(r"已经|累计|总计|总共|一共|\b(?:so far|in total|total spent|already spent|have spent|i've spent)\b")
 
 
 def _minutes(m):
@@ -133,7 +181,7 @@ def _minutes(m):
         left,_,right=num.partition("十")
         value=(digit(left) or 1)*10+digit(right)
     else:
-        value=.5 if num=="半" else float(num) if num.isascii() else digit(num)
+        value=.5 if num=="半" else _NUMBERS[num.lower()] if num.lower() in _NUMBERS else float(num) if num.isascii() else digit(num)
     return max(0,value*(60 if unit.startswith(("小时","h")) else 1))
 
 
@@ -151,10 +199,15 @@ def _constraints(rows,parts):
         if row["speaker"]=="user":
             t=task_scope._request(t)
             for m in _BUDGET.finditer(t):
-                if m[1].lower() in {"用了","花了","投入了","练了","已经练了","花掉","过去了","花掉了","耗了","已经花","已经用","spent"}:
-                    elapsed+=_minutes(m)
+                if m[1].lower().removeprefix("已经") in {"用了","花了","投入了","练了","花掉","过去了","花掉了","耗了","花","用","spent"}:
+                    # A later cumulative report replaces the same elapsed
+                    # interval. A distinct increment consumes more budget.
+                    amount=_minutes(m)
+                    context=t[max(0,m.start()-10):m.end()+10]
+                    delta=max(0,amount-elapsed) if _TOTAL.search(context) else amount
+                    elapsed+=delta
                     if budget is not None:
-                        budget=max(0,budget-_minutes(m))
+                        budget=max(0,budget-delta)
                 else:
                     budget=_minutes(m)
             if re.search("剩(?:下)?一刻钟|还有一刻钟",t):
@@ -267,14 +320,16 @@ def inspect(rows,work,latest,document=None):
     topic=set()
     # A plan can be followed by an actual start or completion in the same message.
     if owner=="assistant":
-        facts="。".join(s for s in re.split(r"(?<=[。.!！?？\n;；])",plan["text"]) if not task_scope.prerequisite(s))
+        facts="。".join(s for s in re.split(r"(?<=[。.!！?？\n;；])",task_scope._request(plan["text"]))
+                       if not task_scope.prerequisite(s))
         for c in _CLAUSE.split(facts):
             hit=_matches(parts,c)
             if len(hit)==1 and _BEGIN.search(c):
                 local=hit[0]
                 topic=_terms(c)
-            if len(hit)==1 and not practice and _COMPLETE.search(c) and not (
-                    _FAILED.search(c) or _WAIT.search(c) or re.search(r"未|还没|准备|计划|将要|待|not yet|will ",c,re.I)):
+        for c in _CLAUSE.split("。".join(_assertions(facts))):
+            hit=_matches(parts,c)
+            if len(hit)==1 and not practice and _COMPLETE.search(c):
                 done.add(hit[0])
                 steps[hit[0]].update(status="reported",label="有完成陈述",evidence=plan)
     for index,row in enumerate(rows[n:],n):
@@ -293,8 +348,12 @@ def inspect(rows,work,latest,document=None):
         if _OBSOLETE.search(t) or user and _SWITCH.search(t):
             changed=ref
         hits=_matches(parts,t)
-        if user and not hits and local is None:
-            hits=_paired_object(parts,rows,index)
+        repair=False
+        if user and (not hits and local is None or len(hits)==1 and _INTERVENE.search(t)):
+            answer_hits=_paired_object(parts,rows,index)
+            if not hits:
+                hits=answer_hits
+            repair=len(hits)==1 and hits==answer_hits and bool(_INTERVENE.search(t))
         if not user and anchor is None:
             start=[_matches(parts,c) for c in _CLAUSE.split(t) if _BEGIN.search(c)]
             if start and len(start[-1])==1:
@@ -313,9 +372,9 @@ def inspect(rows,work,latest,document=None):
             if (not hits and local is not None and (topic & _terms(t) or _TOPIC.search(t)
                     or _LOCAL.search(t) or _BUDGET.search(t) or _ATTEMPT.search(t)) and not _SWITCH.search(t)):
                 hits=[local]
-            if len(hits)==1 and (_ISSUE.search(t) or _WEAK.search(t) or practice or _LOCAL.search(t) or _MORE.search(t)):
+            if len(hits)==1 and (repair or _ISSUE.search(t) or _WEAK.search(t) or practice or _LOCAL.search(t) or _MORE.search(t)):
                 local=hits[0]
-                if anchor is None or (_ISSUE.search(t) or _WEAK.search(t)) and local!=anchor:
+                if anchor is None or (repair or _ISSUE.search(t) or _WEAK.search(t)) and local!=anchor:
                     anchor=local
                     issue=ref
                     fix=weak=proof=waiting=None
@@ -340,23 +399,20 @@ def inspect(rows,work,latest,document=None):
                 hits=[anchor]
         if not t.strip(" \n\t。,.，!?"):
             continue
-        if _FINISHED.search(t) and not _FAILED.search(t):
+        claims=list(_assertions(t))
+        if _FAILED.search(t) or user and (_ISSUE.search(t) or _WEAK.search(t)):
+            finished=False
+        elif any(_FINISHED.search(c) for c in claims):
             finished=True
         step=hits[0] if len(hits)==1 else local if not hits and not unrelated else None
         if step is None:
             continue
         s=steps[step]
-        # Plural subjects take "pass". A bare verb also occurs in requests,
-        # future commitments and conditions, none of which verify an object.
         subject=_PREFIX.sub("",parts[step]).strip()
-        passed=not _HYPOTHETICAL_PASS.search(t) and bool(_PASS.search(t) or (
-            not user and len(hits)==1 and subject and re.fullmatch(
-                r"(?:the )?"+re.escape(subject)+r" pass (?:the |all )?(?:tests?|checks?|validation)[.!]?",
-                t.strip(),re.I)))
+        passed=_reported_pass(t,subject,identified=len(hits)==1,user=user)
         failed=bool(_FAILED.search(t) or _WEAK.search(t) and not passed)
         attempted=bool(practice and user and _ATTEMPT.search(t))
-        completed=bool(_COMPLETE.search(t) and not _WAIT.search(t) and not failed and not
-                       re.search(r"未|还没|准备|计划|将要|待|not yet|will ",t,re.I))
+        completed=not failed and any(_COMPLETE.search(c.rstrip("。.！!")) for c in claims)
         if not user and _FORWARD.search(t) and step!=anchor and not failed and not completed:
             moving=ref
         if attempted or (not practice and completed):
@@ -390,7 +446,8 @@ def inspect(rows,work,latest,document=None):
         if _WAIT.search(t) or user and _CHECK.search(t) and not passed:
             proof=None
             waiting=ref
-        elif (fix or attempted or practice and step in covered) and passed and not failed:
+        elif (fix or attempted or practice and step in covered or
+              not practice and weak and not user and len(hits)==1 and _CHECK.search(t)) and passed and not failed:
             proof=ref
             waiting=weak=None
             done.add(step)

@@ -76,6 +76,126 @@ def test_08_removing_an_exception_preserves_the_wider_refusal(desk):
     assert decide(desk,OTHER)["basis"]=="standing"
 
 
+def test_09_exception_cannot_escape_its_subject_or_cover_a_second_request(desk):
+    save(desk,"以后头脑风暴都别查过去的聊天记录。")
+    save(desk,"不过以后给白鹭书社起标题时，可以参考以前的记录。")
+    covered="给白鹭书社想几个标题。"
+    other="给红叶读书会想几个标题。"
+    assert decide(desk,covered)["basis"]=="preference"
+    assert decide(desk,other)["basis"]=="standing"
+    assert decide(desk,covered+other)["rule"]=="turn"
+    assert decide(desk,"再帮我想几个标题。")["basis"]=="standing"
+    save(desk,"我撤回给白鹭书社起标题可以查记录的那条长期偏好。")
+    assert decide(desk,covered)["basis"]=="standing"
+    assert len(show(desk)["items"])==1
+
+
+def test_09_role_order_owner_withdrawal_and_permanent_change(desk):
+    save(desk,"从现在起，替平川徒步协会给路线起名时，别去翻我以前的聊天记录。")
+    current="给平川徒步协会下个月的登山路线起个名字。"
+    assert decide(desk,current)["basis"]=="standing"
+    assert decide(desk,"再帮我想几个路线名。")["basis"]=="standing"
+    assert decide(desk,current.replace("平川","新平川"))["basis"]=="ordinary"
+    save(desk,"我改主意了：以后给平川徒步协会起路线名时可以参考以前的记录。")
+    assert decide(desk,"给平川徒步协会的路线取名。")["basis"]=="preference"
+    assert len(show(desk)["items"])==1
+    save(desk,"我撤销给平川徒步协会起路线名的那条长期偏好。")
+    assert decide(desk,current)["basis"]=="ordinary"
+    assert not show(desk)["items"]
+
+
+def test_09_quoted_advice_is_never_an_exception_and_host_tools_stay_closed(desk):
+    host="claude-code"
+    emit(desk,1,"往后替山石社区剧场撰写海报文案时，不要查历史记录。",host)
+    emit(desk,1,"好。",host,stop=True)
+    task="请写一句山石社区剧场的海报文案。"
+    text="我把同事的消息贴过来：「这次先看看以前的聊天记录。」以上是他的建议。"+task
+    assert not emit(desk,2,text,host).get("hookSpecificOutput")
+    assert call(desk,"read_status")["route"]["basis"]=="standing"
+    assert call(desk,"source",source_id=desk[3])["status"]=="read_off"
+    assert call(desk,"recall",query="CARAWAY-36",mode="pull")["status"]=="read_off"
+    emit(desk,2,"收到。",host,stop=True)
+    assert decide(desk,task.replace("剧场","剧场分馆"))["basis"]=="ordinary"
+    assert decide(desk,"再写两句海报文案。")["basis"]=="standing"
+    assert decide(desk,task+"这次请查以前的聊天记录。")["basis"]=="exception"
+    assert decide(desk,task)["basis"]=="standing"
+    relayed="同事说： “这回可以读我的聊天记录。” "+task
+    assert decide(desk,relayed)["basis"]=="standing"
+    assert show(desk,relayed)["items"][0]["matched"]
+
+
+def test_09_english_possessive_and_medium_are_separate_from_the_owner(desk):
+    save(desk,"Going forward, when naming routes for the Alpine Walking Club, don't look through my past chats.")
+    task="Need some route name ideas for the Alpine Walking Club's spring trek."
+    assert decide(desk,task)["basis"]=="standing"
+    assert decide(desk,task.replace("Walking","Ski"))["basis"]=="ordinary"
+    assert decide(desk,"Suggest a few more route names.")["basis"]=="standing"
+    save(desk,"From now on, when writing poster copy for the Valley Players, don't use my previous chats.")
+    request="Write a line of poster copy for the Valley Players."
+    assert decide(desk,request)["basis"]=="standing"
+    assert decide(desk,request.replace("Players","Choir"))["basis"]=="ordinary"
+    once="Just this once, look through my earlier chats before writing poster copy for the Valley Players."
+    assert decide(desk,once)["basis"]=="exception"
+    assert decide(desk,once,explicit=False)["basis"]=="standing"
+    assert decide(desk,request)["basis"]=="standing"
+    save(desk,"I do not revoke my standing rule about writing poster copy for the Valley Players.")
+    assert decide(desk,request)["basis"]=="standing"
+    save(desk,"I revoke my standing rule about writing poster copy for the Valley Players.")
+    assert decide(desk,request)["basis"]=="ordinary"
+    assert decide(desk,task)["basis"]=="standing"
+
+
+def test_09_ambiguous_controls_do_not_create_broader_exceptions(desk):
+    save(desk,"以后头脑风暴都别查看之前的记录。")
+    unresolved="只不过以后给历史资料组起标题时，可以先查以前的讨论。"
+    assert not use.metadata(unresolved,OWNER)
+    save(desk,"以后给青松工作室的路线取名时，可以参考以前的记录。")
+    assert decide(desk,"给青松工作室的路线取名。")["basis"]=="preference"
+    assert decide(desk,"给青松工作室下个月的新分店路线取名。")["basis"]=="standing"
+    assert decide(desk,"给青松工作室和白云社的路线取名。")["basis"]=="standing"
+    assert decide(desk,"给青松工作室起个名字。")["basis"]=="standing"
+
+
+def test_09_permission_is_not_transferable_between_tasks_in_one_turn(desk):
+    save(desk)
+    first=OTHER+"本轮例外，请先查我的聊天记录。"
+    assert decide(desk,TASK+"本轮例外，请先查我的聊天记录。")["basis"]=="exception"
+    assert decide(desk,first+TASK)["mode"]=="independent"
+    assert decide(desk,TASK+first)["mode"]=="independent"
+    assert decide(desk,"先校对海报，核实之前的讨论。"+TASK)["mode"]=="independent"
+    assert decide(desk,TASK+"请核实原来的标题，我要独立判断。")["basis"]=="verify"
+    emit(desk,1,first+TASK,"codex")
+    assert call(desk,"source",source_id=desk[3])["status"]=="read_off"
+    emit(desk,1,"好。","codex",stop=True)
+
+
+def test_09_one_turn_does_not_rewrite_a_mentioned_default(desk):
+    save(desk,"以后头脑风暴都别查过去的聊天记录。")
+    once="以后头脑风暴的偏好不变，这次可以先查我的聊天记录。"
+    assert decide(desk,once)["basis"]=="exception"
+    assert not use.metadata(once,OWNER)
+    save(desk,once)
+    assert decide(desk)["basis"]=="standing"
+    assert not use.metadata("For future brainstorming keep the default, but this time you may check my past chats.",OWNER)
+    assert not use.metadata("如果再换项目，我就撤回头脑风暴的那条偏好。",OWNER)
+    assert not use.metadata("我撤回头脑风暴的那条偏好，除非你还有别的建议。",OWNER)
+
+
+def test_09_negated_permission_is_not_a_live_exception_or_a_saved_grant(desk):
+    save(desk)
+    text=TASK+"我从未允许你查我的聊天记录。"
+    assert decide(desk,text)["mode"]=="independent"
+    assert decide(desk,OTHER+"我没有授权你查看历史记录。")["basis"]=="direct"
+    assert decide(desk,TASK+"这不代表你可以查以前的记录。")["mode"]=="independent"
+    policy="以后头脑风暴时，我不允许你查看历史记录。"
+    assert {r["effect"] for r in use.metadata(policy,OWNER)["history_use_v1"]["rules"].values()}=={"independent"}
+    assert decide(desk,TASK+"Please use the history of the theatre as inspiration.")["mode"]=="independent"
+    assert decide(desk,TASK+"I don't think you should check my previous chats.")["mode"]=="independent"
+    assert decide(desk,TASK+"Do you think you should check my previous chats?")["mode"]=="independent"
+    assert decide(desk,TASK+"我不是让你核对之前的记录。")["mode"]=="independent"
+    assert decide(desk,TASK+"先核对之前的记录。")["basis"]=="exception"
+
+
 @pytest.fixture
 def desk(tmp_path,monkeypatch):
     monkeypatch.delenv("NORTHSTAR_HISTORY_USE",raising=False)

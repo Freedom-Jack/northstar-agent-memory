@@ -63,13 +63,13 @@ const workReader=(()=>{
     if(view.others)args.include_others=true;
     return args;
   }
-  async function load(move=true){
+  async function load(move=true,landing=null){
     progressReader.leave();
     dateRevision++;
     suspend();
     el("result").replaceChildren();
     el("status").textContent="正在核对可见的记录…";
-    const response=await api("workspace",request());
+    const response=landing??await api("workspace",request());
     render(response,move);
   }
   function go(page,query=""){
@@ -718,5 +718,5 @@ const workReader=(()=>{
   }
 
   return {get active(){return Boolean(view);},reset,leave,suspend,configure,workText,
-          resume(){view ||= fresh();return load(false);},answer,park,invite,followup};
+          resume(landing){const initial=!view;view ||= fresh();return load(false,initial?landing:null);},answer,park,invite,followup};
 })();

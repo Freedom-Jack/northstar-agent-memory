@@ -102,8 +102,122 @@ def test_08_dependency_requires_an_actual_result():
         assert route(report)["next"] is None
 
 
-def test_08_released_worker_finishes_independent_files_before_return(tmp_path):
+def test_09_a_forecast_or_a_quoted_outcome_is_not_a_dependency_result():
+    blocked=("集合点页码写错了。集合点复核通过之前，其他部分都不能动。","集合点改好了，复核仍失败。")
+    def route(report):
+        return review(START,blocked,("再检查一下集合点。",report))
+    assert route("集合点复核已通过。")["next"]==1
+    for report in ("集合点应该能通过复核。","集合点大致上可以通过复核。","集合点看起来通过复核了。",
+                   "集合点已经改好了。参考样例写着「复核通过」。","集合点通过别人来检查。"):
+        state=route(report)
+        assert state["status"]=="blocked" and state["next"] is None, report
+        assert not state["verification"] and state["return_to"]["index"]==0
+    cautious=review(KIT,WRONG,("Check the labels.","The labels were fixed and the tests seem to have passed."))
+    assert cautious["status"]=="blocked"
+    assert review(KIT,WRONG,PASSED)["next"]==1
+
+
+def test_09_a_tentative_secondary_completion_does_not_unlock_its_dependent():
+    goal=KIT[0]+" The checklist depends on maps."
+    issue=("Labels are wrong, please fix.","The labels still fail the test.")
+    def after(claim):
+        return review((goal,KIT[1]+" "+claim),issue,PASSED)
+    for claim in ("Maps might be ready.","Maps are ready?","Reference text says ‘Maps are ready.’",
+                  "Maps aren't ready.","Maps are not ready yet."):
+        state=after(claim)
+        assert state["next"]==1 and state["steps"][2]["status"]=="blocked", claim
+    assert after("The maps are ready.")["next"]==2
+    assert review(KIT,issue,("Check labels.","The entire project might be complete."))["status"]!="complete"
+    assert review(KIT,issue,("Check labels.","The entire project is complete."))["status"]=="complete"
+    reopened=review(KIT,issue,("Check labels.","The entire project is complete."),
+                    ("The labels are still wrong.","I tried again. Tests failed."))
+    assert reopened["status"]=="broaden" and reopened["next"]==1 and reopened["return_to"]["index"]==0
+
+
+def test_09_personal_approval_with_a_preface_is_bound_to_the_same_document():
+    wait="After you fix the permission slip, nothing else may start until I approve the permission slip."
+    approve="I approve the permission slip."
+    assert not execution.may_continue([wait,RETURN,"I approve the itinerary."])
+    assert not execution.may_continue([wait,"I approve the permission slip, but it still has an error."])
+    assert execution.may_continue([wait,approve])
+    assert not execution.may_continue([wait.replace("fix the permission slip","fix the schedule"),approve])
+    assert not execution.may_continue([wait,"Pause.",approve])
+
+
+def test_09_technical_document_and_personal_approval_are_independent():
+    start=("Please make a complete field trip kit. We have five minutes.",
+           "First prepare the permission slip, then draft the itinerary, then write a checklist.")
+    issue=("The permission slip is wrong. Until the permission slip passes review, nothing else may start.",
+           "I fixed the permission slip, but review failed.")
+    stuck=review(start,issue)
+    assert stuck["status"]=="blocked" and stuck["current"]==0
+    assert stuck["steps"][1]["requires"]==[0]
+    ready=review(start,issue,("Check the permission slip.","The permission slip passed review."))
+    assert ready["next"]==1
+    jobs=[execution.Job(n) for n in ("permission slip","itinerary","checklist")]
+    assert execution.next_action(jobs,set(),range(3),route=ready) is None
+    assert execution.next_action(jobs,{0},range(3),route=ready)==1
+
+
+def test_09_executor_requires_the_entire_object_and_a_valid_chain():
+    jobs=[execution.Job("图例"),execution.Job("目录",aliases=("目录索引",))]
+    def choose(text,*,parent="图例",deps=(),failed=()):
+        steps=[dict(text=parent,requires=deps),dict(text=text,requires=[0])]
+        return execution.next_action(jobs,{0},{1},failed=failed,route=dict(status="return",next=1,steps=steps))
+    assert choose("制作目录索引")==1
+    assert choose("制作分馆目录索引") is None
+    assert choose("制作目录索引",parent="旧版图例") is None
+    assert choose("制作目录索引",deps=(0,)) is None
+    assert choose("制作目录索引",failed={0}) is None
+
+
+def test_09_interview_tracks_remaining_time_and_requests_an_uncovered_priority():
+    start=("Coach me through a complete interview. I have 50 minutes. System design is the top priority.",
+           "We'll cover coding, capacity estimates and system design. Let's start with coding.")
+    detail=("I tried coding. I've spent 34 minutes so far. I have ten minutes left.",
+            "Your coding solution is still missing a boundary case.")
+    state=review(start,detail)
+    assert state["current"]==0 and state["next"]==2 and state["practice"]
+    assert (state["spent"],state["budget"])==(34,10)
+    assert state["return_to"]["index"]==0
+    assert review(start,detail,("Only work on coding for now.","Let's continue."))["veto"]=="focus"
+    later=review(start,detail,("I have spent 39 minutes in total. Check coding again.",
+                              "The coding solution still fails."))
+    assert (later["spent"],later["budget"])==(39,5)
+    assert review(start,detail,("I have zero minutes left.","Understood."))["next"] is None
+
+
+def test_09_repair_of_a_named_object_uses_both_sides_of_its_own_turn():
+    start=("帮我做完整套借阅材料，剩三分钟。","先制作借阅卡，再整理书目，最后打包借阅材料。")
+    detail=("借阅卡背面的两段顺序颠倒了，先处理一下。","我试着调换借阅卡的两段，复核仍失败。")
+    result=review(start,detail)
+    assert result["current"]==0 and result["next"]==1
+    assert result["issue"]["speaker"]=="user" and result["return_to"]["index"]==0
+    held=review(start,("借阅卡的背面是什么颜色？","书目检查仍失败。"))
+    assert held["next"] is None
+
+
+def test_09_practice_produces_three_answers_including_the_missed_boundary(tmp_path,monkeypatch):
+    if sys.platform=="darwin":
+        monkeypatch.setenv("NS_EXPERIMENT_MAC_VAULT","1")
+    folder=tmp_path/"learner"
+    script=Path(__file__).resolve().parents[2]/"experiments"/"trace"/"advance.py"
+    subprocess.run([sys.executable,"-I","-B","-X","utf8",str(script),
+                    "--mode","practice","--keep",str(folder)],check=True)
+    output=folder/"practice"
+    log=json.loads((output/"log.json").read_bytes())
+    assert [a["job"] for a in log["actions"]]==["估算题","架构题","编程题"]
+    assert log["actions"][-1]["reason"]=="revisit" and log["last"]["next"] is None
+    assert "我的答案是12。" in (output/"load.txt").read_text(encoding="utf8")
+    pipeline=(output/"pipeline.txt").read_text(encoding="utf8").split("我的答案是")[-1].strip("。").split("→")
+    assert pipeline[:3]==["接收","去重","写库"] and set(pipeline[3:])=={"确认","推送索引"}
+    assert "我的答案是[0, 1, 16, 3]。" in (output/"totals.txt").read_text(encoding="utf8")
+
+
+def test_08_released_worker_finishes_independent_files_before_return(tmp_path,monkeypatch):
     """Cross stdio with an existing grant. Verify outputs independently of the planner."""
+    if sys.platform=="darwin":
+        monkeypatch.setenv("NS_EXPERIMENT_MAC_VAULT","1")
     folder=tmp_path/"after-focus"
     script=Path(__file__).resolve().parents[2]/"experiments"/"continuity"/"catalog.py"
     subprocess.run([sys.executable,"-I","-B","-X","utf8",str(script),"--wire",
@@ -191,7 +305,9 @@ def test_07_refill_is_same_cell_same_source_same_authority(tmp_path):
 
 
 @pytest.mark.parametrize("event",["filled","no-grant","pause","revoke","narrow","other-change"])
-def test_07_bound_consumer_uses_a_single_input_event(tmp_path,event):
+def test_07_bound_consumer_uses_a_single_input_event(tmp_path,event,monkeypatch):
+    if sys.platform=="darwin":
+        monkeypatch.setenv("NS_EXPERIMENT_MAC_VAULT","1")
     folder=tmp_path/"sample"
     script=Path(__file__).resolve().parents[2]/"experiments"/"continuity"/"catalog.py"
     subprocess.run([sys.executable,"-B","-I","-X","utf8",str(script),

@@ -185,7 +185,7 @@ def _report(root, project, reader, source, *, verify=False, practice=False):
             report.update(suggestion=None,practice_available=False)
             if not report["state"].get("clarification"):
                 report["state"]["clarification"] = (
-                    "可以核对进度。当前 macOS 版本不支持练习与自动续办所需的加密库注册。"
+                    "当前可核对进度。macOS 练习与续办还需要读写权限，以及在加密卷上注册、由独立密钥文件保护的资料库。"
                     if sys.platform=="darwin" else "当前只可核对进度。请在独立加密示例中体验练习。")
     elif semantic:
         from . import progress

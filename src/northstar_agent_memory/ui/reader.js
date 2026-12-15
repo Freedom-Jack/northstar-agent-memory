@@ -111,6 +111,7 @@ async function saveSnapshot(sourceId,work){
   }catch(e){if(stream)await stream.abort();throw e;}
 }
 function attribution(row){
+  if(row.adoption_status==="partial")return "助手完整回答 · 本人仅确认了其中一部分";
   if(row.stance==="unconfirmed"){
     const who=row.attribution==="user_corrected"?"本人更正":"用户发言原文";
     return who+(row.evidence_type==="proposal"?" · 提议，未确认采纳":" · 立场未确认");
@@ -267,6 +268,7 @@ function sourceRef(ref){
 }
 async function detail(row,{readOnly=false,label=""}={}){
   const excerpt=row.evidence_type?row:null;
+  let data;
   if(row.basis && row.kind!=="source_passage"){
     // Resolve the item again. An open dialog must not offer an edit based on
     // an earlier selection or on the excerpt used by the assistant.
@@ -275,15 +277,17 @@ async function detail(row,{readOnly=false,label=""}={}){
     if(!fresh.compare_enabled || !current)throw Error("记录或选区已变更，请重新查找。");
     row=current;
   }else if(row.id && decision(row)){
-    const fresh=indexMap(await api("overview"));
-    const current=exactEdition(fresh,row);
+    const latest=map.latest?.get(row.id)?.version;
+    if(!latest)throw Error("请从当前版本重新打开原话。");
+    data=await api("edition_source",{...sourceRef(row),id:row.id,version:row.version,latest});
+    const current=data.edition;
     if(!current || current.status!==row.status || current.kind!==row.kind ||
-       fresh.latest.get(row.id).version!==map.latest?.get(row.id)?.version){
+       current.id!==row.id || current.version!==row.version || current.text!==row.text){
       throw Error("记录或可见范围已变更，请刷新后再查。");
     }
     row=current;
   }
-  const data=await api("source",sourceRef(row));
+  if(!data)data=await api("source",sourceRef(row));
   const body=el("body");body.replaceChildren();
   add(body,"h2",label||"来源与变更");
   const title=data.title || (row.topic==="Conversation"?"对话":row.topic);
@@ -301,6 +305,15 @@ async function detail(row,{readOnly=false,label=""}={}){
   if(row.attribution==="user_corrected"){
     add(body,"h3","本人更正 · 版本 "+row.version);add(body,"p",row.text);
     add(body,"small","下方保留最初的原文，内容可能与更正不同。");
+  }
+  const adopted=row.attribution==="adopted_assistant" && row.action==="adopt";
+  if(adopted && Number.isInteger(row.start) && Number.isInteger(row.end)){
+    const original=data.messages.find(m=>m.id===row.message_id && m.speaker==="assistant");
+    if(!original || Array.from(original.text).slice(row.start,row.end).join("")!==row.text)
+      throw Error("采纳范围已变更，请重新查找。");
+    add(body,"h3","本人采纳的部分");
+    add(body,"p",row.text,"excerpt");
+    add(body,"small","下方是助手的完整原话。其余内容的采纳情况需要分别核对。");
   }
   for(const m of data.messages){
     add(body,"h3",speakerOf(m));
@@ -332,12 +345,13 @@ async function detail(row,{readOnly=false,label=""}={}){
     });
   }
   if(row.change_evidence){
-    const follow=button(body,"查看导致变更的原文",async()=>{
+    const follow=button(body,adopted?"查看本人采纳时的原话":"查看导致变更的原文",async()=>{
       follow.disabled=true;
       const basis=await api("source",sourceRef(row.change_evidence));
       if(!follow.isConnected || !el("detail").open)return;
       for(const msg of basis.messages){
-        add(body,"h3","变更依据 · "+speakerOf(msg));
+        if(msg.id!==row.change_evidence.message_id || (adopted && msg.speaker!=="user"))continue;
+        add(body,"h3",(adopted?"采纳依据 · ":"变更依据 · ")+speakerOf(msg));
         add(body,"small",readableTime(msg.occurred_at));
         add(body,"p",msg.text);
       }
@@ -615,8 +629,12 @@ async function refresh(){
   el("body").replaceChildren();
   el("candidates").hidden=Boolean(el("asof").value);
   el("result").replaceChildren();el("topics").replaceChildren();
-  el("status").textContent="";el("decisions").hidden=true;
-  map=indexMap(await api("overview"));
+  el("status").textContent="正在核对可见的记录…";el("decisions").hidden=true;
+  const initial=active===undefined && !workReader.active && !progressReader.active &&
+    !el("asof").value && !location.search;
+  const {landing,...overview}=await api("overview",initial?{landing:true}:{});
+  el("status").textContent="";
+  map=indexMap(overview);
   const openProgress=progressReader.configure(map);
   const openWork=workReader.configure(map) && !openProgress &&
     (workReader.active || (active===undefined && map.workspace_home!==false));
@@ -644,7 +662,7 @@ async function refresh(){
     active=undefined;
     el("decisions").removeAttribute("aria-current");
     branches(el("topics"),map.tree);
-    return openProgress?progressReader.resume():workReader.resume();
+    return openProgress?progressReader.resume():workReader.resume(landing);
   }
   if(!map.topics.some(t=>t.topic===active)){
     active=choices.length && (changed || active===null)?null:map.topics[0]?.topic||"";

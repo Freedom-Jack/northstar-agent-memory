@@ -99,8 +99,8 @@ def take(root,p,r,source):
         # Platform capability only. Do not disclose which policy, reader
         # or conversation is present, and never offer an unsealed fallback.
         if sys.platform=="darwin":
-            return dict(status="read_off",capability="vault_enrollment_unavailable",
-                        reason="当前 macOS 版本不支持续办所需的加密库注册。未交付续办任务。")
+            return dict(status="read_off",capability="macos_vault_required",
+                        reason="未交付续办任务。请核对读写权限。macOS 续办还需要在加密卷上注册独立密钥文件保护的资料库。")
         return {"status":"read_off"}
     def live(db):
         row=db.execute(f"SELECT * FROM course_notice WHERE {_KEY} AND used=0",key).fetchone()

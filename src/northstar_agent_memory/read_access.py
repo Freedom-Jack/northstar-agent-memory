@@ -224,8 +224,13 @@ def permitted_revision(root,project,reader):
         return None
     with policy.settings(root) as db:
         db.execute("BEGIN")
-        state=_status(db,(project,reader),False,True)
-        return state["revision"] if state["readable"] else None
+        pair=project,reader
+        # A delivery needs exactly the same whole-reader veto as _status,
+        # without building labels or enumerating every active conversation.
+        if (not db.execute("SELECT 1 FROM project WHERE id=? AND read_on=1",(project,)).fetchone()
+                or _muted(db,pair) or _restrictions(db,pair,None)):
+            return None
+        return _digest(policy.versions_in(db,*pair))
 
 
 def _targets(db,pair):

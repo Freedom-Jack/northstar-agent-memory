@@ -20,6 +20,9 @@ def isolated_home(tmp_path, monkeypatch):
     # Tests never make live model calls: no keys reach them.
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("NORTHSTAR_VAULT_KEY_FILE", raising=False)
+    monkeypatch.delenv("CREDENTIALS_DIRECTORY", raising=False)
+    monkeypatch.delenv("NS_EXPERIMENT_MAC_VAULT", raising=False)
     monkeypatch.setenv("NORTHSTAR_NO_KEYCHAIN", "1")
     from northstar_agent_memory import config
 

@@ -24,6 +24,19 @@ def setup(area, package):
         raise RuntimeError("expected a fresh local profile")
     if sys.platform == "win32" or sys.platform.startswith("linux"):
         vault.enroll(root, create_key=sys.platform.startswith("linux"))
+    elif sys.platform=="darwin" and os.environ.get("NS_EXPERIMENT_MAC_VAULT")=="1":
+        # Only the disposable synthetic harness opts in. Never inherit a
+        # credential path. The product still checks the actual OS volume.
+        import secrets
+        from northstar_agent_memory.core import db
+        if not db._darwin_temp(area) or not area.is_dir() or area.resolve()!=area:
+            raise RuntimeError("macOS vault probe requires a resolved disposable test directory")
+        key=area/"disposable.key"
+        with os.fdopen(os.open(key,os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o400),"wb") as handle:
+            handle.write(secrets.token_bytes(32))
+        os.environ["NORTHSTAR_VAULT_KEY_FILE"]=str(key)
+        if not vault.enroll(root) or not vault.enrolled(root):
+            raise RuntimeError("no encrypted profile for the synthetic run")
     return root
 
 

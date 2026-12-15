@@ -10,6 +10,17 @@ class Job:
     label: str
     requires: frozenset = frozenset()
     weight: int = 1
+    aliases: tuple[str,...] = ()
+
+
+def _resolve(jobs,proposal):
+    """The executor supplies accepted names. A partial text hit is insufficient."""
+    if not isinstance(proposal,str):
+        return None
+    exact=proposal.strip()
+    names={exact,course._PREFIX.sub("",exact,count=1).strip()}-{""}
+    found=[i for i,job in enumerate(jobs) if names.intersection((job.label,*job.aliases))]
+    return found[0] if len(found)==1 else None
 
 
 def next_action(jobs,verified,allowed,*,pending=None,failed=(),route=None):
@@ -22,18 +33,19 @@ def next_action(jobs,verified,allowed,*,pending=None,failed=(),route=None):
         return None
     ready=set()
     while additions:={i for i,job in enumerate(jobs)
-                      if i in verified and i not in ready and job.requires<=ready}:
+                      if i in verified and i not in failed and i not in ready and job.requires<=ready}:
         ready.update(additions)
     candidates={i for i,j in enumerate(jobs) if i in allowed and i not in verified and
                 i not in failed and j.requires<=ready}
     if route is not None:
         if route.get("status") not in course.ACTION or route.get("veto"):
             return None
-        step=route["steps"][route["next"]]
-        def resolve(proposal):
-            found=[i for i,j in enumerate(jobs) if j.label in proposal]
-            return found[0] if len(found)==1 else None
-        i=resolve(step["text"])
+        steps=route.get("steps",())
+        index=route.get("next")
+        if type(index) is not int or not 0<=index<len(steps):
+            return None
+        step=steps[index]
+        i=_resolve(jobs,step.get("text"))
         if i not in candidates:
             return None
         # Check the proposal's entire dependency chain as well as the
@@ -42,15 +54,22 @@ def next_action(jobs,verified,allowed,*,pending=None,failed=(),route=None):
         seen=set()
         while todo:
             dep=todo.pop()
+            if type(dep) is not int or dep<0 or dep>=len(steps):
+                return None
             if dep in seen:
                 continue
             seen.add(dep)
-            if not isinstance(dep,int) or dep<0 or dep>=len(route["steps"]):
-                return None
-            parent=route["steps"][dep]
-            if resolve(parent["text"]) not in ready:
+            parent=steps[dep]
+            if _resolve(jobs,parent.get("text")) not in ready:
                 return None
             todo.extend(parent.get("requires",()))
+        # A cycle has no starting point even when the executor independently
+        # has files with these names.
+        confirmed=set()
+        while unlocked:={k for k in seen-confirmed if set(steps[k].get("requires",()))<=confirmed}:
+            confirmed.update(unlocked)
+        if seen-confirmed:
+            return None
         return i
     return course.next_ready(candidates,[j.weight for j in jobs],set(),pending)
 

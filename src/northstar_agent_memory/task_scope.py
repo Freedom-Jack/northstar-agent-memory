@@ -55,9 +55,9 @@ _READY=r"(?P<name>[^,.;!?\n]{1,100}?) (?:is |are |has |have |gets? )?(?:ready|do
 _BEFORE=re.compile(r"(?:until|before) "+_READY+r",? "+_OTHER_STEPS,re.I)
 _UNTIL=re.compile(_OTHER_STEPS+r" until "+_READY,re.I)
 _WAIT_FOR=re.compile(
-    r"(?P<name>[^,，。!?\n]{1,60}?)(?:完成|通过(?:检查|核验)?|修好|就绪|核实|核对完)(?:之)?前[,，]?"
+    r"(?P<name>[^,，。!?\n]{1,60}?)(?:完成|通过(?:检查|核验|复核|测试|校验|验证)?|修好|就绪|核实|核对完)(?:之)?前[,，]?"
     r"(?:全部|其他|其余|后续|别的)(?:工作|任务|部分|步骤|的)?(?:都)?(?:先)?(?:不许|禁止|不要|不能|不准|先别|别|不)(?:动|开始|做|推进|继续|执行)")
-_PERSONAL=re.compile(r"我|你|批准|允许|许可|同意|授权|等通知|\b(?:i|we|you|permission|approval|consent|authorization|pause)\b",re.I)
+_PERSONAL=re.compile(r"我|你|批准|允许|许可|同意|授权|等通知|\b(?:i|we|you|permission(?! (?:slips?|forms?)\b)|approval|consent|authorization|pause)\b",re.I)
 _OTHER_SCOPE=re.compile(r"(?:在我说.{1,6}前.{0,8})?(?:别|不|先别|先不|不要)(?:切换|转到|转题|转去|换题|转|切)|(?:别动|不碰|不动|别碰|不做|先放|别做|别管).{0,3}(?:其他|其它|另外|其余|别的)|"
                         r"(?:其他|其它|其余|别的).{0,8}(?:别动|不动|先放|别碰|别做)|"
                         r"\b(?:nothing else|leave (?:everything else|the rest)(?: alone)?|(?:don't|do not) touch anything else)\b")
@@ -82,14 +82,18 @@ _SIGNED=(
 )
 _ACCEPTED=re.compile(_APPROVAL_OBJECT+r"我(?:已经|已|亲自)?(?:验收|核对|检查)(?:过了|好了|完了),"
                      r"(?:没(?:有)?问题|无误|合格|通过了?)(?:,(?:请|可以)?继续(?:吧|做吧|推进)?)?")
-_REPAIR_PREFIX=re.compile(r"([^,]{1,60}?)(?:改完|修好|修完|改好|修正)(?:之)?后,(.+)")
+_REPAIR_PREFIX=(
+    re.compile(r"([^,]{1,60}?)(?:改完|修好|修完|改好|修正)(?:之)?后,(.+)"),
+    re.compile(r"(?:after (?:you )?|once you )(?:fix|repair|correct|revise)(?:ing)? (?:the )?([^,]{1,60}?),\s*(.+)"),
+    re.compile(r"(?:after|once) (?:the )?([^,]{1,60}?) (?:is|has been) (?:fixed|repaired|corrected|revised),\s*(.+)"),
+)
 # Sign-off takes stronger evidence than the act of inspecting something.
 # Check the complete utterance before splitting it into commands: a later
 # correction, rejection or doubt can qualify the earlier words.
 _DISPUTED=re.compile(
     r"不|未|否|没|待定|待核|存疑|有误|错|失败|撤回|收回|取消|拒绝|更正|其实|不过|但|暂缓|[?？]|"
     r"\b(?:no|not|never|didn't|don't|cannot|failed?|fails?|reject\w*|withdraw\w*|revok\w*|"
-    r"pending|uncertain|unless|except|however|but|mistake|correction)\b")
+    r"pending|uncertain|unless|except|however|but|mistake|correction|error|wrong|probably|maybe|tentative\w*)\b")
 _WAIT_FOR_OWNER=re.compile(
     r"(?:等我|在我|必须由我|需要我|要我|经我|直到我)(?:亲自|本人)?(?:确认|批准|签字|验收|同意|认可)|"
     r"\b(?:until i (?:approve|accept|sign off)|(?:requires?|await(?:ing)?|wait for|without) my (?:approval|sign.off|confirmation))\b")
@@ -159,10 +163,13 @@ def _clauses(text):
         personal=_object(_PERSONAL_WAIT,sentence)
         # Bind an introductory repair clause only to its own sign-off.
         # A second object or a different precondition keeps the generic veto.
-        if not personal and (lead:=_REPAIR_PREFIX.fullmatch(sentence)):
-            bound=_object(_PERSONAL_WAIT,lead[2])
-            if bound=="approval:"+lead[1]:
-                personal=bound
+        if not personal:
+            for form in _REPAIR_PREFIX:
+                if lead:=form.fullmatch(sentence):
+                    bound=_object(_PERSONAL_WAIT,lead[2])
+                    if bound=="approval:"+lead[1]:
+                        personal=bound
+                    break
         if personal:
             yield personal,sentence
             continue

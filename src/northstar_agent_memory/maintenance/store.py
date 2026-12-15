@@ -149,12 +149,21 @@ def add_revision(conn, pid, *, action, kind, topic, attribution, status="active"
             WHERE id=? ON CONFLICT(scope) DO UPDATE SET generation=generation+1""",(pid,))
 
 
+@reader_handles.reuse("notebook.db")
+@contextmanager
+def _epoch_reader(root):
+    # Use a separate autocommit reader, never an open journal transaction.
+    with closing(vault.connect(Path(root)/"notebook.db",root=root,read_only=True,timeout=10,
+                               isolation_level=None)) as conn:
+        yield conn
+
+
 def epochs(root, scopes):
     path = Path(root)/"notebook.db"
     if not path.is_file() or not scopes:
         return []
     # Sampling a delivery token cannot migrate a notebook or open the history for writing.
-    with closing(vault.connect(path,root=root,read_only=True,timeout=10)) as conn:
+    with _epoch_reader(root) as conn:
         if conn.execute("PRAGMA user_version").fetchone()[0] < 4:
             return []
         return [tuple(row) for row in conn.execute(

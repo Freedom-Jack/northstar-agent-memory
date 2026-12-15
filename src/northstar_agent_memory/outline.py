@@ -31,7 +31,8 @@ _DISCUSS = _rx(
 _ASK = _rx(
     r"请|帮我|替我|为我|我要|我想|我希望|我需要|带我|陪我|交给你|你来|"
     r"把.{1,42}(?:做|变|整理|制|改|交)|(?:^|[，：,])\s*(?:把|做|完成|制作|交付|准备|整理|实现|建|设计)|"
-    r"\b(?:please|i (?:want|need|have)|help me|prepare|build|deliver|make|finish|create|produce|turn .{1,50} into)\b")
+    r"\b(?:please|i (?:want|need|have)|help me|coach me|walk me through|take me through|lead me through|"
+    r"prepare|build|deliver|make|finish|create|produce|turn .{1,50} into)\b")
 _OUTCOME = _rx(
     r"整(?:个|套|场|份|本|站|体|条|门|轮)|一整|一套|全(?:部|套|场|程|面)|完整|成品|交付|"
     r"直接(?:可|能|使)?用|能用|可(?:用|运行|交给)|从.{1,32}(?:到|做起)|做成|做到|端到端|"
@@ -67,7 +68,7 @@ _HEAD = _rx(
     r"包括|涵盖|覆盖|(?:分|拆|划)(?:为|成)|练好|想练|要练|需要练|考查|依次(?:是|为)?|"
     r"(?:流程|安排|计划|步骤|分工|练习|环节|阶段|任务|[一二三四五六七八九十\d]+(?:块|项|部分|步))"
     r"(?:(?:如下|分别为|是|依次为)\s*[:：]?|\s*[:：])|"
-    r"\b(?:including|covering|includes?|consists? of|practice|steps?:|plan:|stages?:|tasks?:|"
+    r"\b(?:including|covering|(?:we|i)(?:'ll|’ll| will) cover|includes?|consists? of|practice|steps?:|plan:|stages?:|tasks?:|"
     r"(?:\w+ )?(?:sections|parts|phases):)\s*")
 _INTRO = _rx(r"^(?:(?:我们|我)(?:会|打算|将|来|准备|计划)|请(?:你)?(?:帮我)?|"
              r"(?:i|we)(?:'ll|’ll| will| plan to)\s+)")

@@ -40,6 +40,9 @@ def eval_destination(path=None):
         from .core.linux_storage import luks_device
         if not luks_device(base):
             raise ValueError("legacy evaluation files require a separately verified LUKS filesystem")
+    elif sys.platform=="darwin":
+        from .core.db import macos_protection_method
+        macos_protection_method(base)
     else:
         from .core.db import windows_protection_method
         windows_protection_method(base)

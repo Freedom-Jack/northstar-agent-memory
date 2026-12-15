@@ -127,7 +127,7 @@ def _permitted(db,project,reader,source):
             and not read_access._restrictions(db,pair,source or read_access._current(db,pair)))
 
 
-def _visible(root,project,reader,source,text,activities,*,owner=False):
+def _visible(root,project,reader,source,text,activities,*,owner=False,restrict_only=False):
     """Resolve live settings, optionally including evidence for the local owner.
 
     Even a scoped index only names possible candidates. Neither the index
@@ -196,7 +196,7 @@ def _visible(root,project,reader,source,text,activities,*,owner=False):
                 effect=prior[1] if edited else spec["effect"]
                 basis=(intent.scope.match_basis(dict(spec,effect=effect),text,activities,intent._PATTERNS)
                        if "operation" in spec else "exact" if code in names else None)
-                matched=bool(basis)
+                matched=bool(basis) and not (effect=="recall" and restrict_only)
                 if not owner and not matched:
                     continue
                 priority=2*bool(spec.get("target"))+bool(spec.get("output"))
@@ -224,8 +224,8 @@ def _visible(root,project,reader,source,text,activities,*,owner=False):
     return "ok",rows,token
 
 
-def _lookup(root,project,reader,source,text,activities):
-    status,rows,_=_visible(root,project,reader,source,text,activities)
+def _lookup(root,project,reader,source,text,activities,*,restrict_only=False):
+    status,rows,_=_visible(root,project,reader,source,text,activities,restrict_only=restrict_only)
     if status!="ok":
         return {"conflict" if status=="conflict" else "disabled"}
     return {r["effect"] for r in rows if r["matched"]}-{"clear"}
@@ -241,8 +241,8 @@ def preferences(root,project,reader,*,text=""):
     hidden=dict(status="disabled",items=[],revision="",route=None)
     if not _enabled():
         return hidden
-    task=intent.task(intent.request(text))
-    status,rows,token=_visible(root,project,reader,None,task,intent.activity(task),owner=True)
+    _,task,limited=intent.work_request(text)
+    status,rows,token=_visible(root,project,reader,None,task,intent.activity(task),owner=True,restrict_only=limited)
     if status!="ok":
         return dict(hidden,status="read_off")
     route=decide(root,project,reader,text,explicit=True) if text.strip() else None
@@ -304,20 +304,21 @@ def decide(root,project,reader,text,*,source=None,explicit=False):
         return result("normal","direct",rule if explicit else None)
     if not _enabled():
         return result("normal","disabled")
-    clean = intent.request(text)
-    task = intent.task(clean)
+    clean,task,limited = intent.work_request(text)
     activities = intent.activity(task)
-    review,fresh = intent.current(task)
-    verify = intent.fact_check(task)
+    authority=intent.task(clean) if limited else task
+    review,fresh = intent.current(authority)
+    verify = intent.fact_check(authority)
     if fresh and not verify:
         return result("independent","conflict" if review else "fresh","turn")
-    effects = _lookup(root,project,reader,source,task,activities)
+    effects = _lookup(root,project,reader,source,task,activities,restrict_only=limited)
     if "disabled" in effects:
         return result("normal","disabled")
     if "conflict" in effects or len(effects)>1:
         return result("independent","conflict","turn")
     if "independent" in effects:
-        if explicit and (verify or review and intent.exception(task)):
+        if (explicit and not limited and (verify or review and intent.exception(task))
+                and intent.single_task(task,activities)):
             return result("recall","verify" if fresh else "exception")
         return result("independent","standing","turn")
     if verify and fresh:

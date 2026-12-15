@@ -135,7 +135,7 @@ def _role(row):
         return "approach"
     if (row.get("speaker")=="assistant" or row.get("attribution") in {
             "not_adopted","system_inference","quoted_material","archived_paste"}
-            or kind in {"quote","assistant"} or _ATTRIBUTED.search(re.split(r"因为|\bbecause\b",text,1,flags=re.I)[0])):
+            or kind in {"quote","assistant"} or _ATTRIBUTED.search(re.split(r"因为|\bbecause\b",text,maxsplit=1,flags=re.I)[0])):
         return "other"
     if re.search(r"[?？]\s*$",text) or _UNRESOLVED.search(text):
         return "question"

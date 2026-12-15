@@ -97,8 +97,8 @@ def test_08_overview_open_cost_and_revocation(isolated_home,tmp_path,monkeypatch
     with reader(root,project) as call:
         assert OLD in str(call("overview"))
         # On 07 this one-item request opened profile/notebook/history 14/5/3 times.
-        assert opens["profile.db"]==3
-        assert 1<=opens["notebook.db"]<=3
+        assert opens["profile.db"]==2
+        assert 1<=opens["notebook.db"]<=2
         assert opens["history.db"]==1
         original=product._overview
         def interrupted(*args,**kwargs):
@@ -111,6 +111,76 @@ def test_08_overview_open_cost_and_revocation(isolated_home,tmp_path,monkeypatch
         monkeypatch.setattr(product,"_overview",interrupted)
         response=call("overview")
         assert response["status"] in {"selection_changed","read_off"} and OLD not in str(response)
+
+
+def test_09_home_returns_both_views_at_one_revision_or_neither(isolated_home,tmp_path,monkeypatch):
+    from collections import Counter
+    from pathlib import Path
+    from northstar_agent_memory.core import vault
+    monkeypatch.setenv("NORTHSTAR_WORKSPACE","1")
+    root=isolated_home/"landing"
+    project=policy.register(root,tmp_path)
+    record(root,project,"first","试用",[OLD],1)
+    opens=Counter()
+    connect=vault.connect
+    def counted(path,**kwargs):
+        opens[Path(path).name]+=1
+        return connect(path,**kwargs)
+    monkeypatch.setattr(vault,"connect",counted)
+    with reader(root,project) as call:
+        overview=call("overview")
+        assert "landing" not in overview
+        home=call("workspace")
+        separate=opens.copy()
+        opens.clear()
+        together=call("overview",landing=True)
+        assert together.pop("landing")==home and together==overview
+        assert opens["profile.db"]==2 and separate["profile.db"]==4
+        assert sum(opens.values())<sum(separate.values())
+        original=product._overview
+        def after_first_view(*args,**kwargs):
+            result=original(*args,**kwargs)
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                pool.submit(policy.select_sources,root,project,[],reader="reader").result(timeout=5)
+            return result
+        monkeypatch.setattr(product,"_overview",after_first_view)
+        response=call("overview",landing=True)
+        assert response=={"items":[],"status":"selection_changed"}
+        assert OLD not in str(response)
+
+
+def test_09_original_verifies_the_same_edition_and_drops_an_interrupted_read(isolated_home,tmp_path,monkeypatch):
+    root=isolated_home/"edition"
+    project=policy.register(root,tmp_path)
+    quote="我决定把展柜图案改为𠮷 😀 𝒜，因为容易辨认。"
+    record(root,project,"print","展柜",[quote],1)
+    with reader(root,project) as call:
+        item,=rows(call("overview"))
+        def reference(row):
+            return {**{k:row[k] for k in ("id","source_id","message_id","version")},"latest":row["version"]}
+        ref=reference(item)
+        source=call("edition_source",**ref)
+        assert source["edition"]["id"]==ref["id"] and source["messages"][0]["text"]==quote
+        assert "topics" not in source
+        assert "messages" not in call("edition_source",**dict(ref,message_id="other"))
+        call("correct",item_id=item["id"],expected_version=item["version"],action="replace",text="我决定改用圆点。")
+        assert call("edition_source",**ref)=={"status":"selection_changed","items":[]}
+        fresh=max(rows(call("overview")),key=lambda r:r["version"])
+        assert call("edition_source",**reference(fresh))["edition"]["text"]=="我决定改用圆点。"
+        # Force revocation after resolving the exact text, before delivery.
+        original=product._source
+        def interrupted(*args,**kwargs):
+            result=original(*args,**kwargs)
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                pool.submit(policy.select_sources,root,project,[],reader="reader").result(timeout=5)
+            return result
+        monkeypatch.setattr(product,"_source",interrupted)
+        for result in (call("edition_source",**reference(fresh)),call("edition_source",**reference(fresh))):
+            assert result["status"]=="selection_changed" and "messages" not in result and quote not in str(result)
+
+
 NEW = "昨天雨一大，三把伞上的号码都洇掉了。修伞摊以后改挂刻号铝牌，手写纸签就不用了。"
 
 

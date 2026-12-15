@@ -16,7 +16,9 @@ from northstar_agent_memory import paths
 
 MARKER = "vault.dpapi"
 LINUX_MARKER = "vault.keyfile"
-MARKERS = (MARKER, LINUX_MARKER)
+MAC_MARKER = "vault.macos-keyfile"
+MARKERS = (MARKER, LINUX_MARKER, MAC_MARKER)
+_FILE_MARKERS = {"linux":LINUX_MARKER, "darwin":MAC_MARKER}
 PENDING = MARKER + ".pending"
 STAGE = "profile.db.vault-stage"
 SQLITE_HEADER = b"SQLite format 3\0"
@@ -95,6 +97,22 @@ def _dpapi(payload, *, decrypt=False, entropy=None):
         kernel.LocalFree(outgoing.data)
 
 
+def _mounted(root, provider):
+    from . import keyfile_storage as files
+    if provider!=_FILE_MARKERS.get(sys.platform):
+        raise VaultError("this vault requires its original platform and independent mounted secret")
+    if provider==MAC_MARKER:
+        from .db import EncryptionRequired, macos_protection_method
+        try:
+            # Enrollment never uses the synthetic volume exemption. The
+            # operator supplies a separate file, never a login keychain item.
+            secret=files.mounted_key(root,explicit=True,check_volume=macos_protection_method)
+        except EncryptionRequired as exc:
+            raise VaultError("macOS vault requires verified encrypted storage for the profile and key") from exc
+        return secret,b"Northstar-macOS-Keyfile-1\0"
+    return files.mounted_key(root),files.KEY_HEADER
+
+
 def _key(root, name=None):
     name = name or _marker(root)
     path = root/name
@@ -104,12 +122,12 @@ def _key(root, name=None):
         data = file.read(32769)
     if len(data) > 32768:
         raise VaultError("invalid Northstar vault credential")
-    if name.removesuffix(".pending") == LINUX_MARKER:
-        if sys.platform != "linux":
-            raise VaultError("this vault requires Linux and the independent mounted secret")
-        from . import linux_storage as linux
-        key = linux.envelope(linux.mounted_key(root), data, linux.KEY_HEADER, decrypt=True)
-    elif data.startswith(KEY_HEADER):
+    provider=name.removesuffix(".pending")
+    if provider in _FILE_MARKERS.values():
+        from . import keyfile_storage as files
+        mounted,header=_mounted(root,provider)
+        key = files.envelope(mounted, data, header, decrypt=True)
+    elif provider==MARKER and sys.platform=="win32" and data.startswith(KEY_HEADER):
         key = _dpapi(data[len(KEY_HEADER):], decrypt=True)
     else:
         raise VaultError("invalid Northstar vault credential")
@@ -174,6 +192,12 @@ def attach(conn, root, path, alias):
     conn.execute(f"ATTACH DATABASE ? AS {alias}{clause}", (str(path),))
 
 
+def _snapshot(root, data, provider, *, decrypt):
+    from . import keyfile_storage as files
+    header=b"Northstar-macOS-AESGCM-1\0" if provider==MAC_MARKER else files.BLOB_HEADER
+    return files.envelope(files.snapshot_key(_key(root,provider),header=header),data,header,decrypt=decrypt)
+
+
 def protect(root, data: bytes):
     root = _root(root)
     if not enrolled(root):
@@ -181,9 +205,8 @@ def protect(root, data: bytes):
             from .db import require_encryption
             require_encryption(root)
         return data
-    if _marker(root) == LINUX_MARKER:
-        from . import linux_storage as linux
-        return linux.envelope(linux.snapshot_key(_key(root)), data, linux.BLOB_HEADER)
+    if (provider:=_marker(root)) in _FILE_MARKERS.values():
+        return _snapshot(root,data,provider,decrypt=False)
     return BLOB_HEADER + _dpapi(data, entropy=_key(root))
 
 
@@ -191,9 +214,8 @@ def unprotect(root, data: bytes):
     root = _root(root)
     if not enrolled(root):
         return data
-    if _marker(root) == LINUX_MARKER:
-        from . import linux_storage as linux
-        return linux.envelope(linux.snapshot_key(_key(root)), data, linux.BLOB_HEADER, decrypt=True)
+    if (provider:=_marker(root)) in _FILE_MARKERS.values():
+        return _snapshot(root,data,provider,decrypt=True)
     if not data.startswith(BLOB_HEADER):
         raise VaultError("missing protected snapshot envelope")
     return _dpapi(data[len(BLOB_HEADER):], decrypt=True, entropy=_key(root))
@@ -201,7 +223,7 @@ def unprotect(root, data: bytes):
 
 @contextmanager
 def _enrollment_lock(root):
-    if sys.platform == "linux":
+    if sys.platform in _FILE_MARKERS:
         import fcntl
         root.mkdir(mode=0o700, parents=True, exist_ok=True)
         lock = os.open(root, os.O_DIRECTORY | os.O_NOFOLLOW | os.O_RDONLY)
@@ -256,12 +278,12 @@ def verify(root):
 def enroll(root, *, create_key=False):
     """Convert only fresh registration metadata; a pending marker blocks app access until recovery finishes."""
     from .enrollment import _fresh_objects
-    if sys.platform not in ("win32", "linux"):
-        raise VaultError("vault enrollment requires Windows DPAPI or a Linux mounted secret")
+    if sys.platform!="win32" and sys.platform not in _FILE_MARKERS:
+        raise VaultError("vault enrollment requires Windows DPAPI or a supported mounted secret provider")
     if create_key and sys.platform != "linux":
         raise VaultError("--create-key is only available for a local Linux vault")
     root = _root(root).absolute()
-    name = LINUX_MARKER if sys.platform == "linux" else MARKER
+    name = _FILE_MARKERS.get(sys.platform,MARKER)
     profile, marker, pending, stage = (root/item for item in ("profile.db",name,name+".pending",STAGE))
     if root != paths.data_root().absolute() or any(p.is_symlink() or (p/".git").exists() for p in (root,*root.parents)):
         raise VaultError("choose the configured private Northstar profile outside Git and linked directories")
@@ -278,13 +300,14 @@ def enroll(root, *, create_key=False):
         else:
             _fresh_objects(root)
             key = secrets.token_bytes(32)
-            if sys.platform == "linux":
-                from . import linux_storage as linux
+            if sys.platform in _FILE_MARKERS:
+                from . import keyfile_storage as files
                 if create_key:
+                    from . import linux_storage as linux
                     linux.provision_key(root)
-                mounted = linux.mounted_key(root)
-                credential = linux.envelope(mounted, key, linux.KEY_HEADER)
-                if linux.envelope(mounted, credential, linux.KEY_HEADER, decrypt=True) != key:
+                mounted,header=_mounted(root,name)
+                credential = files.envelope(mounted, key, header)
+                if files.envelope(mounted, credential, header, decrypt=True) != key:
                     raise VaultError("vault key failed the mounted secret round trip")
             else:
                 wrapped = _dpapi(key)
@@ -319,7 +342,7 @@ def enroll(root, *, create_key=False):
         with closing(_open(profile,key,read_only=True)) as check:
             _verify(check)
         os.replace(pending,marker)
-        if sys.platform == "linux":
+        if sys.platform in _FILE_MARKERS:
             # Publish both renames durably before claiming success.
             directory = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
             try:

@@ -55,7 +55,10 @@ _TARGET_ZH = (
     r"立场|想法|思路|方案|做法|计划|安排|选择|建议|印象|资料|材料|笔记|经验|背景|内容|信息|回答|答复|东西|消息))"
     r"|(?:以前|之前|过去|历史|上次)(?=$|[\s,、]))"
 )
-_NOT_ZH = r"(?:别|不要|不必|无需|不用|不需要|请勿|勿|禁止|不(?:许|准|可以|允许|希望|想)(?:让)?你?|不)(?:再)?(?:去)?"
+_NO_PERMISSION_ZH = (r"(?:不|没(?:有)?|从未|并未|未曾|未)(?:曾经)?(?:允许|授权|同意|许可)(?:过)?(?:让)?你?|"
+                     r"(?:不代表|不等于|并不是说)你(?:可以|能)|你(?:不得|不能|无权)")
+_NOT_ZH = (r"(?:别|不要|不必|无需|不用|不需要|请勿|勿|禁止|不(?:许|准|可以|希望|想)(?:让)?你?|"
+           + _NO_PERMISSION_ZH + r"|不)(?:再)?(?:去)?")
 _READ_ZH = (
     r"(?:往回|回头)?(?:查看|查阅|查询|查找|查|看|读(?:取)?|访问|检索|搜(?:索)?|翻(?:查|出|看|阅|找)?|调用|调取|调阅|"
     r"提取|调出|加载|载入|回看|回顾|回忆|找|用|使用|动用|参考|参照|结合|引入|引用|依赖|借助|根据|借鉴)"
@@ -95,7 +98,10 @@ _TARGET_EN = (
     r"allocated|addresses|address|for caching|of|consumption|statistics|chips?|footprint|pressure|optimization|"
     r"(?:as|instead of|for) (?:\w+ ){0,5}(?:disk|storage|cache|caching|buffers?))\b)"
 )
-_NOT_EN = r"(?:do not|don't|must not|never|i (?:do not|don't) want you to|(?:i would|i'd) (?:rather you (?:didn't|did not)|prefer (?:that )?you not to)) "
+_NO_PERMISSION_EN = (r"you (?:may not|cannot|can't|are not (?:allowed|authorized) to|have no permission to)|"
+                     r"i (?:do not|don't|did not|didn't|never) (?:allow you to|authorize you to|think you should)")
+_NOT_EN = (r"(?:do not|don't|must not|never|i (?:do not|don't) want you to|"
+           + _NO_PERMISSION_EN + r"|(?:i would|i'd) (?:rather you (?:didn't|did not)|prefer (?:that )?you not to)) ")
 _ACCESS_EN = re.compile(
     r"\b(?:" + _NOT_EN + r"(?:use|read|access|refer (?:back )?to|draw on|rely on|look (?:up|through|(?:back )?at)|"
     r"consult|bring in|bring up|pull (?:in|up|from)|fetch|search|retrieve|check|load|open|review|go through|base (?:this|it) on)|"

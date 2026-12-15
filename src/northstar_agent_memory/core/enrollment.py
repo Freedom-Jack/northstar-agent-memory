@@ -51,7 +51,7 @@ def _fresh_objects(root, *, pending_key=None):
     for path in target.rglob("*"):
         _plain_object(path,device)
         name = path.relative_to(target).as_posix()
-        if pending_key is not None and path.is_file() and name in {"vault.dpapi.pending","vault.keyfile.pending","profile.db.vault-stage","profile.db.vault-stage-journal"}:
+        if pending_key is not None and path.is_file() and name in {"vault.dpapi.pending","vault.keyfile.pending","vault.macos-keyfile.pending","profile.db.vault-stage","profile.db.vault-stage-journal"}:
             pass
         elif path.is_dir() and name in allowed_dirs:
             pass

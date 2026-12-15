@@ -101,6 +101,15 @@ def _records(root, projects, args, bound, session, *, history=False, only_source
                 row = {**row,"status":"superseded"}
             if (visible:=_visible_passage(row,excluded)) is not None:
                 result.append(decision_read.evidence(visible,as_of))
+    # Preserve the source answer as context without labelling the entire
+    # answer declined when an active subpassage was accepted by its owner.
+    adopted={(r["scope"],r["source_id"],r["message_id"]) for r in result
+             if r.get("attribution")=="adopted_assistant" and r["status"]=="active"}
+    if adopted:
+        for row in result:
+            if (row.get("attribution")=="not_adopted" and row["status"]=="active"
+                    and (row["scope"],row["source_id"],row["message_id"]) in adopted):
+                row["adoption_status"]="partial"
     today=(as_of or datetime.now(timezone.utc).date().isoformat())[:10]
     return [dated_plan(r,today,result) for r in result]
 
@@ -154,16 +163,20 @@ def _archive_rows(root, scopes, args, bound, session, *, only_source=None):
         _, owned, held = gated_records(root,notebook,scopes,cutoff=cutoff)
         seen.update(owned)
     archive = []
-    with SQLiteHistoryStore(root) as store, policy.settings(root) as profile:
+    with SQLiteHistoryStore(root) as store:
         for scope in scopes:
             if scope in held:
                 continue
-            selected = policy.allowed_sources(root,scope,session,bound=bound)
+            # Read both filters from the same short snapshot. Release the
+            # profile before scanning text so a concurrent revoke can commit.
+            with policy.settings(root) as profile:
+                profile.execute("BEGIN")
+                selected = policy.sources_in(profile,scope,session,bound=bound)
+                removed = {r[0] for r in profile.execute("SELECT source FROM forgotten WHERE project=?", (scope,))}
             if only_source is not None:
                 selected = [only_source] if selected is None or only_source in selected else []
             if selected == []:
                 continue
-            removed = {r[0] for r in profile.execute("SELECT source FROM forgotten WHERE project=?", (scope,))}
             excluded = _forgotten_mentions(removed)
             query = """SELECT s.id source_id, m.id message_id, m.text, m.occurred_at, m.recorded_at,
                     m.speaker,m.origin,s.title FROM source s JOIN message m ON s.id=m.source_id AND s.tenant_id=m.tenant_id
@@ -335,6 +348,7 @@ def _recall(root, project, args, session, thread_source=None, *, owner_prompt=No
             cited = rank(query,assistant,today=reference) or sorted(assistant,key=lambda r:r.get("occurred_at") or "",reverse=True)
             found = (cited[:2]+[r for r in found if r not in cited[:2]])[:limit]
         if mode == "pull":
+            from . import authorship
             extra = bilingual.ranked(query,archive,concepts,today=reference)
             # Give original wording a bounded share of the evidence budget. Preserve additional clauses
             # from the same turn, without counting a verbatim duplicate as independent support.
@@ -360,7 +374,6 @@ def _recall(root, project, args, session, thread_source=None, *, owner_prompt=No
                 found = (samples+[r for r in found if r not in samples])[:limit]
                 if (workspace.enabled() and os.environ.get("NORTHSTAR_TRACE")!="0"
                         and not args.get("plain") and scopes==[project] and not args.get("include_assistant")):
-                    from . import authorship
                     found=authorship.linked(query,rows,archive,limit,args.get("_exclude_source")) or found
             if _CURRENT_AND_PAST.search(query) and _PAST.search(query):
                 from .retrieval import historical_comparison
@@ -370,6 +383,9 @@ def _recall(root, project, args, session, thread_source=None, *, owner_prompt=No
             from . import contextual
             if contextual.requested(query) and not _OWNERSHIP.search(query) and not _PAST.search(query):
                 found = contextual.packet(root,query,rows,archive,limit)
+            if (not (_CURRENT_AND_PAST.search(query) and _PAST.search(query))
+                    and (adopted:=authorship.accepted(query,ranked,rows))):
+                found=(adopted[:2]+[r for r in found if r not in adopted[:2]])[:limit]
     policy.signal(root,project,"delivered" if found else "abstained")
     result = {"items":[_public_row(row,args.get("as_of")) for row in found],"scopes":scopes}
     if inspect_work:

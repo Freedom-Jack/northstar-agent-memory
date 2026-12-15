@@ -24,7 +24,7 @@ _ACTIVITY = {
     "research": r"调研|资料搜集|研究综述|文献检索|\b(?:research|literature review)\b",
     "planning": r"制订计划|制定.{0,5}计划|做.{0,4}规划|排期|\b(?:planning|make a plan|schedule)\b",
     "debug": r"排错|排查|故障诊断|调试|\b(?:troubleshoot\w*|diagnos\w*|debug\w*)\b",
-    "writing": r"写作|起草|撰写|写.{0,5}(?:初稿|稿子|文案|短文)|\b(?:draft\w*|writing|write)\b",
+    "writing": r"写作|起草|撰写|写[^,。;!?:\n]{0,64}(?:初稿|稿子|文案|短文)|\b(?:draft\w*|writing|write)\b",
 }
 _PATTERNS={k:re.compile(p) for k,p in _ACTIVITY.items()}
 _HABIT=re.compile(
@@ -33,7 +33,9 @@ _HABIT=re.compile(
     r"\b(?:from now on|going forward|in (?:the )?future|always|never|every time|whenever|by default|"
     r"as a rule|each time|for future|all future|my preference)\b")
 _TEMPORARY=re.compile(r"(?:就|仅|只)?破例(?:一|这|这一)(?:回|次|轮)|(?:只|仅)(?:限)?这(?:一)?(?:轮|回|次|个问题)|仅本轮|本轮例外|(?:本|这)(?:次|场|个)?(?:会话|对话|聊天)|"
-                      r"\b(?:just this|this (?:time|turn) only|only for this|this (?:chat|conversation|session))\b")
+                      r"(?:本|这|此)一?(?:次|回|轮|问)(?!起|开始|以后|之后)|仅此一次|临时|破例|"
+                      r"\b(?:just this|only for this|this (?:time|turn|request|chat|conversation|session)|"
+                      r"just for now|today only|one[- ](?:off|time)|for this once)\b")
 _HISTORY=re.compile(r"历史(?:对话|聊天|记录|内容|资料|笔记)|(?:我的|你的)(?:历史|记忆)|"
                     r"记忆(?=$|[ ,。]|里|中|功能)|聊天记录|过往记录|"
                     + speech._PAST_ZH+r".{0,8}(?:记录|对话|聊天|材料|资料|想法|点子|决定|方案|笔记|讨论|结论|说过|内容)|"
@@ -68,17 +70,24 @@ _REFERRED=re.compile(
     r".{0,8}(?:建议|写|说|要求|认为|想|决定|偏好|希望|提醒|主张|告诉)|"
     r"\b(?:what if|if i said|i used to|said|says|suggested|asked|wrote|quoted|reported|"
     r"according to|should i|would it|example|suppose|copied|pasted|copy of|disagree|reject|other projects?)\b")
-_RESET=re.compile(r"(?:撤回|取消|收回|废止|作废|解除).{0,36}(?:要求|偏好|惯例|规则|限制|约定|习惯)|"
+_RESET=re.compile(r"(?:撤回|撤销|取消|收回|废止|作废|解除).{0,64}(?:要求|偏好|惯例|规则|限制|约定|习惯)|"
                   r"(?:偏好|规则|限制|约定).{0,12}(?:作废|取消|不再适用)|"
                   r"\b(?:withdraw|cancel|revoke|drop|remove|forget) (?:my |the )?(?:standing |previous |old )?(?:rule|preference|request|restriction)\b")
+_NOT_RESET=re.compile(
+    r"(?:不|别|没有|没|不要|不想|不能|无需|不必|打算|想过|考虑|是否|需要|如果|假如|要是).{0,7}(?:撤回|撤销|取消|收回|废止|作废|解除)|"
+    r"\b(?:not|never|don't|didn't|won't|can't|if|whether|unless|planning|considering|might|should i|can i|could i)\b")
 _GLOBAL=re.compile(r"所有(?:任务|问题|工作|活动|请求)|每次(?:提问|回答|请求|对话|聊天)|任何(?:任务|问题|工作)|"
                    r"\b(?:all (?:tasks|requests|questions)|every (?:task|request|question|chat|conversation))\b")
-_NEGATIVE=re.compile(r"(?:不要|不许|别|不准|不用|避免|禁止|不要再|无需|不需要|不(?:想|希望)(?:让)?你)"
+_NEGATIVE=re.compile(r"(?:"+speech._NO_PERMISSION_ZH+r"|不要|不许|别|不准|不可以|不用|避免|禁止|不要再|无需|不需要|不(?:想|希望)(?:让)?你)"
                      r".{0,8}(?:参考|检索|回顾|查|翻|用|读|看|调|带入)|"
-                     r"\b(?:avoid|never|do not|don't|without|please refrain from) (?:using|reading|relying|"
+                     r"\b(?:"+speech._NO_PERMISSION_EN+r"|avoid|never|do not|don't|without|please refrain from) (?:using|reading|relying|"
                      r"looking|checking|accessing|consulting|access|use|read|look|check|consult|refer|search|include)\b")
+_NONPERSONAL=re.compile(r"\b(?:history (?:of|books?|class|course|exam|lesson)|memory[- ](?:card|foam|leak|usage))\b")
 _UNCERTAIN=re.compile(r"可能|或许|还没决定|还在想|考虑一下|该不该|能否|要不要|不确定|也许|"
-                      r"\b(?:maybe|perhaps|might|undecided|unsure|not sure|considering)\b")
+                      r"有必要|会不会|是不是|凭什么|怎么能|谁说|是否允许|是否应该|不是让你|不是要你|没让你|"
+                      r"\b(?:maybe|perhaps|might|undecided|unsure|not sure|considering|should you|"
+                      r"do you think|would you normally|are you allowed|do you have (?:my )?permission|"
+                      r"not (?:saying|asking|suggesting)|didn't (?:ask|say)|did i (?:say|authorize|ask))\b")
 _EXCEPTION=re.compile(r"除非|例外|除了|但仅当|\b(?:unless|except(?: when)?|only if)\b")
 _NAMED=re.compile(r"(?:以后|今后|每次|每当)(?:做|进行|遇到)?(?:类似的?|同类的?)?([\u3400-\u9fff]{2,10}?)(?:时|都|一律|默认|请|不要|不能|别|先查)|"
                   r"\b(?:for future|during future|whenever (?:we|i|you) (?:do|run)) ([a-z]+(?: [a-z]+){0,2}?)(?:,| please| always| (?:do not|never))\b")
@@ -103,12 +112,34 @@ _FACT = re.compile(
     r"\b(?:previously|original|originally|agreed|earlier|prior|old|last time|previous|recorded|our decision|we chose)\b")
 
 
+def _typed(text):
+    parts=split_turn(text)
+    return " ".join(span.text(text) for span in parts.spans if span.origin=="typed").casefold()
+
+
 def request(text):
     """Keep the typed instruction above a transcript, attachment or pasted block."""
-    parts=split_turn(text)
-    typed=" ".join(span.text(text) for span in parts.spans if span.origin=="typed")
-    clean=_EXTERNAL.split(typed.casefold(),maxsplit=1)[0]
-    return speech._request(clean)
+    return speech._request(_EXTERNAL.split(_typed(text),maxsplit=1)[0])
+
+
+def work_request(text):
+    """Keep direct requests after closed quotations for restriction checks only.
+
+    Authority is still limited to request(). A reported permission, a quote
+    or a bare pasted transcript cannot turn into a new owner instruction.
+    """
+    typed=_typed(text)
+    cut=_EXTERNAL.search(typed)
+    clean=speech._request(typed[:cut.start()] if cut else typed)
+    work=task(clean)
+    if cut:
+        tail=typed[cut.end():].lstrip()
+        quote=speech._QUOTES.match(tail)
+        if quote:
+            suffix=speech._request(tail[quote.end():]).lstrip(" ,。.!?\n")
+            if suffix and activity(suffix):
+                return clean,work+"\n"+suffix,True
+    return clean,work,False
 
 
 def fingerprint(term):
@@ -148,9 +179,13 @@ def _positive(text):
     # the same clause. Mentioning human memory, then reading research, is
     # not a request to use the owner's past.
     for part in re.split(r"[,，:]|\b(?:and|but|or)\b",text):
-        if _NEGATIVE.search(part):
+        if _NEGATIVE.search(part) or _NONPERSONAL.search(part):
             continue
-        for action in _READ.finditer(part):
+        actions=list(_READ.finditer(part))
+        # A bare imperative is possible after a separate one-turn marker.
+        if imperative:=re.match(r"\s*(?:look|consult|read|check|use|review)\b",part):
+            actions.append(imperative)
+        for action in actions:
             for target in _HISTORY.finditer(part):
                 if target.start()>=action.end():
                     gap=part[action.end():target.start()].strip()
@@ -160,7 +195,7 @@ def _positive(text):
                     if verb in "查翻看找读用" and gap.startswith(verb):
                         gap=gap[1:]
                     if re.fullmatch(r"(?:一下|看|出|找|用|取|回|阅|翻|我的|我|你的|我们的|所有|已保存的|之前的){0,4}|"
-                                    r"(?:(?:at|into|back|up|the|my|our|your|saved|chat|conversation|relevant)\s*){0,5}",gap):
+                                    r"(?:(?:at|into|through|back|up|the|my|our|your|saved|chat|conversation|relevant)\s*){0,5}",gap):
                         return True
                 elif action.start()<=target.end() and action.end()>=target.end():
                     return True
@@ -191,7 +226,8 @@ def fact_check(text):
 def exception(text):
     """A new direct request to use old material, not a mention of it."""
     for sentence in speech._SENTENCE.split(text):
-        if (_REFERRED.search(sentence) or _UNCERTAIN.search(sentence)
+        if (_REFERRED.search(sentence) or _UNCERTAIN.search(sentence) or _NEGATIVE.search(sentence)
+                or _NONPERSONAL.search(sentence)
                 or re.search(r"如果|除非|要是|吗\s*$|能不能|可不可以|是否|\b(?:if|unless|may i|can i|can we)\b",sentence)):
             continue
         if _positive(sentence):
@@ -199,6 +235,22 @@ def exception(text):
         if speech._direct(sentence,speech._REVIEW):
             return True
     return False
+
+
+def single_task(text,activities):
+    """An exception cannot be shared with an independently scoped task.
+
+    The host has a single read window. A fact to check and one deliverable
+    can share that window. Distinct requests cannot safely share it.
+    """
+    if not activities:
+        return True
+    if len(activities)!=1:
+        return False
+    name=activities[0]
+    bindings={(b.output,b.subject) for sentence in speech._SENTENCE.split(text)
+              for b in scope.bindings(sentence,name,_PATTERNS[name])}
+    return len(bindings)<=1
 
 
 def novel(text):
@@ -214,6 +266,9 @@ def declarations(text,*,describe=False):
         if not sentence or _REFERRED.search(sentence) or _TEMPORARY.search(sentence):
             continue
         reset=_RESET.search(sentence)
+        if reset and (_NOT_RESET.search(sentence) or _EXCEPTION.search(sentence)
+                      or re.search(r"如果|假如|假设|要是|才会|万一",sentence)):
+            continue
         if not reset and not _HABIT.search(sentence):
             continue
         if not reset and not _HISTORY.search(sentence):
@@ -246,12 +301,19 @@ def declarations(text,*,describe=False):
             if effect=="recall" and (_EXCEPTION.search(sentence) or len(activities)>1):
                 continue
         for name in activities:
-            output,subject=scope.selector(main,name,_PATTERNS.get(name))
-            code,settings=scope.build(name,output,subject)
-            if code in result and result[code]["effect"]!=effect:
-                effect="conflict"
-            result[code]={"effect":effect,"named":name.startswith("local:"),**settings}
-            if describe:
-                focus=name.removeprefix("local:") if name.startswith("local:") else subject or "本项目内同类任务"
-                result[code].update(activity=scope.label(name,output),scope=focus)
+            bindings=scope.selectors(main,name,_PATTERNS.get(name))
+            if effect in {"recall","clear"} and len(bindings)!=1:
+                continue
+            for binding in bindings:
+                output,subject=binding.output,binding.subject
+                if effect in {"recall","clear"} and not scope.resolved(main,binding):
+                    # An unresolved beneficiary cannot create a universal
+                    # exception or remove a wider restriction.
+                    continue
+                code,settings=scope.build(name,output,subject)
+                choice="conflict" if code in result and result[code]["effect"]!=effect else effect
+                result[code]={"effect":choice,"named":name.startswith("local:"),**settings}
+                if describe:
+                    focus=name.removeprefix("local:") if name.startswith("local:") else subject or "本项目内同类任务"
+                    result[code].update(activity=scope.label(name,output),scope=focus)
     return result

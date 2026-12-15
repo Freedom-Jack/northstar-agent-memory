@@ -13,7 +13,7 @@ from northstar_agent_memory.core.ids import utc_now
 from northstar_agent_memory.core.reader import normalize_time
 from northstar_agent_memory.models.port import BudgetExceeded, ModelError
 
-from . import decisions
+from . import adoption, decisions
 from .extract import DEFAULT_TOPIC, extract, speech_in_reason
 from .legacy import gated_scope_held
 from .lifecycle import changes, resolve
@@ -159,23 +159,45 @@ def _adoption(conn, row):
     words = row["text"].strip()
     named = re.fullmatch(r"我(?:决定|已经|明确|正式)?采纳(?:了)?你(?:之前|刚才|先前)?(?:提出|提过|建议)?的[「“]?([^」”。！？\n]{3,80}?)[」”]?(?:这条|这个)?(?:建议|方案)[了。！]*", words)
     immediate = _ADOPT.fullmatch(words)
-    if not immediate and not named:
+    choice=adoption.restated(words)
+    if not immediate and not named and not choice:
         return
     prior = conn.execute("""SELECT m.id,m.speaker,m.text,m.origin FROM hist.message m WHERE tenant_id='local'
         AND source_id=? AND branch=? AND ordinal<? ORDER BY ordinal DESC""",
                          (row["source_id"],row["branch"],row["ordinal"]))
-    matches = [next(prior,None)] if immediate else [
+    matches = [next(prior,None)] if immediate or choice else [
         m for m in prior if m["speaker"] == "assistant" and named[1] == m["text"].strip(" 。.!！")]
-    if len(matches) != 1 or not (previous := matches[0]) or previous["origin"] != "assistant_output":
+    if (len(matches) != 1 or not (previous := matches[0]) or
+            previous["speaker"]!="assistant" or previous["origin"] != "assistant_output"):
+        return
+    selected=adoption.selected_span(previous["text"],choice) if choice else None
+    if choice and not selected:
         return
     for record in _active(conn,row["scope"],"assistant"):
         if (record["source_id"] == row["source_id"] and record["message_id"] == previous["id"]
                 and record["attribution"] == "not_adopted" and record["version"] == 1
+                and record["words"]==previous["text"]
                 and normalize_time(record["occurred_at"]) <= normalize_time(row["occurred_at"])):
+            if selected and selected!=(0,len(previous["text"])):
+                # A separate bounded edition can be withdrawn or corrected
+                # without changing the rest of the original answer. Only
+                # offsets enter the journal. Never copy the source text.
+                start,end=selected
+                uid=conn.execute("SELECT uid FROM passage WHERE id=?",(record["id"],)).fetchone()[0]
+                pid=key(row["scope"],uid,str(start),str(end))
+                if conn.execute("SELECT 1 FROM passage WHERE id=?",(pid,)).fetchone():
+                    return
+                stamp=utc_now()
+                conn.execute("INSERT INTO passage VALUES(?,?,?,?,?,?,?)",
+                             (pid,uid,start,end,"assistant",record["occurred_at"],stamp))
+                add_revision(conn,pid,action="extract",kind="assistant",topic=record["topic"],
+                             attribution="not_adopted",stamp=stamp)
+                record=dict(record,id=pid)
             _copy_revision(conn,record,action="adopt",status="active",via=row["message_id"],
                            reason="本人明确采纳了这条助手建议，尚无实践证明",kind="conclusion",
                            attribution="adopted_assistant")
             _later_decisions(conn,row,record["id"])
+            return
 
 
 def _decision_change(conn, scope, event, origin, *, backfill=None, rechecking=False):

@@ -128,11 +128,13 @@ def encryption_at_rest() -> tuple[bool, str]:
     if sys.platform != "darwin":
         return False, "not checked: this check reads FileVault, which is macOS only"
     root = data_root()
-    if core_db._is_test_run(root):
-        return False, "isolated synthetic profile; macOS volume protection was not measured"
     try:
+        if vault.enrolled(root):
+            return True, f"macOS verified volume + independent key file + SQLCipher {vault.verify(root)}"
+        if core_db._is_test_run(root):
+            return False, "isolated synthetic profile; macOS volume protection was not measured"
         return True, core_db.macos_protection_method(root)
-    except core_db.EncryptionRequired as err:
+    except (core_db.EncryptionRequired, vault.VaultError, OSError) as err:
         return False, str(err)
 
 
@@ -772,7 +774,8 @@ def cmd_capture_enroll(args: argparse.Namespace) -> int:
             raise ValueError("--create-key requires --vault")
         if getattr(args,"vault",False):
             version = vault.enroll(root, create_key=create_key)
-            provider = "Linux mounted secret" if sys.platform == "linux" else "Windows current-user DPAPI"
+            provider = {"linux":"Linux mounted secret","darwin":"macOS verified volume and independent key file",
+                        "win32":"Windows current-user DPAPI"}[sys.platform]
             print(f"Vault verified for {root} using SQLCipher {version} and {provider}.")
             return 0
         if args.efs:
@@ -957,7 +960,7 @@ def build_parser() -> argparse.ArgumentParser:
     enrollment = cap.add_parser("enroll", help="verify protection of this profile and authorize local capture")
     protection = enrollment.add_mutually_exclusive_group()
     protection.add_argument("--efs",action="store_true",help="apply Windows EFS only to an empty or freshly initialized private Northstar profile")
-    protection.add_argument("--vault",action="store_true",help="encrypt fresh Northstar databases and snapshots using Windows DPAPI or a Linux NORTHSTAR_VAULT_KEY_FILE")
+    protection.add_argument("--vault",action="store_true",help="encrypt fresh stores and snapshots using Windows DPAPI or NORTHSTAR_VAULT_KEY_FILE on Linux or macOS (verified encrypted volume required on macOS)")
     enrollment.add_argument("--create-key",action="store_true",help="on Linux, create a new 0400 recovery key under the user's XDG config directory with --vault")
     enrollment.set_defaults(func=cmd_capture_enroll)
     ci = cap.add_parser("install", help="put the capture hooks into a settings file or a plugin folder you name (never a default path)")
