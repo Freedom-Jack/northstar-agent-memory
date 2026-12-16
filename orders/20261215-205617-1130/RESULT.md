@@ -111,6 +111,26 @@ Same data, same drivers (byte-identical between versions), both hosts identical.
 4. **Signal lifetime counted from the offer.** Combined with three system-tool calls per protected store open, a slow machine turns an approved run into a hold.
 5. **Reader fidelity.** Partial adoption cannot be traced to the original quote; the rare characters are absent from the quote dialog; a homonym leaks. Human usefulness is untested.
 
+## Run cost and speed-ups (addendum after the return)
+
+Added after the verified return, at the owner's request. These are suggestions for Computer A: product and order changes that would make validation cheaper. Nothing in this run was changed by them.
+
+1. **Storage gate cost.**
+   - On macOS, every 09 store open runs `fdesetup`, `df` and two `diskutil` calls (`core/db.py`), with no caching.
+   - `diskutil` takes about 0.1 s at rest. Beside about 30 parallel jobs it took about 1.5 s per call, and preference cases then took 4–5 min each.
+   - The single 09 regression took 45 min, against 4 min for 08.
+   - Suggestion: cache the volume check per process and volume, and re-check only on failure.
+2. **Signal lifetime.**
+   - `sessions.TTL` (15 min) is counted from the offer's creation, not from the last verified step.
+   - Under load, approved protected catalog runs and three focused tests held instead of completing. Reruns cost about 50 min.
+   - Suggestion: count from the last verified step, or make the lifetime configurable for test harnesses.
+3. **Order scope.**
+   - The two host labels gave identical results on every set and arm in 09, as they did in 08.
+   - Suggestion: once identity is shown, run one host per set, and reuse unchanged matched results more aggressively.
+4. **Not CPU-bound.**
+   - The machine has 18 cores. The limits were the system-tool calls on each store open and the signal lifetime.
+   - The load average during the heavy phase was not recorded.
+
 ## Next action
 
-The order's author decides the fixes for risks 1–5. No follow-on work was started.
+The order's author decides the fixes for risks 1–5 and whether to adopt the speed-ups above. No follow-on work was started.
