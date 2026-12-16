@@ -1,0 +1,44 @@
+requirement,revision,evidence_group,status,missing_evidence
+"CP0 identity: parent, src, tests, uv.lock, plan blob, imports",10 (parent 09); 08 writer copy,static checks before scoring; every job asserts import location,covered,none
+CP0 clean checkouts before and after (ignored files included),"10, 09, 08 copy",git status --ignored before scoring and at return,covered,an ignored bytecode file from the pre-scoring import check was present during b03 and removed at about 06:50 UTC; compiled from the unchanged source (deviation)
+CP0 executable allowlist and isolation,"10, 09",b02-isoprobe 7/7 (b01 aborted: system interpreter),covered,none
+"CP0 frozen inputs, expectations, drivers; exclusive outputs",all batches,drivers/<batch> manifests; preregistration digests for every invented set,covered,none
+"CP1 16 prior sets, 198 rows, new session, both formats",10 vs 09,b03-prefs-prior10,covered,none
+"CP1 same session, both formats",10 vs 09,b14-same,covered,none
+CP1 --literal and --off controls,10 vs 09 (literal); 10 (off),b04-unseen (8 held-out sets),covered,"literal and off run on the 8 unseen sets, not repeated on the 16 prior sets; off = history-use layer disabled counterfactual, 10 only"
+"CP1 R1-R11, N1-N13","10 (09 reused, same commit)",b05-repro10; o1130 b06/b16,covered,none
+CP1 denominators 98 refuse / 100 allow / 50 hint,10 vs 09,b03-prefs-prior10 privacy rows,covered,none
+"CP1.1 four unseen domains, >=128 scored bilingual rows per format and version",10 vs 09,"b04-unseen (8 sets, 224 rows per format per version)",covered,none
+"CP1.2 compound rules: exception, same turn, rewrite, next turn, new session, ask, quote, negation, change of mind, withdraw, once, verify, judge-only",10 vs 09,b04-unseen rows 13-26; b16/b17 minimal sets,covered,none
+CP1.3 one invented minimal reproduction per failure family with opposite control,10 vs 09,"b16, b17, b19 (23 sets, 115 scored rows per format)",covered,none
+"CP1.3 pottery both languages, subject vs purpose separated",10 vs 09,b19-minrepro3 (m13 zh/en); f1/f2 in b03,covered,none
+CP2 real 08 and 09 writes reopened by 10,"08->10, 09->10",b07-reopen10,covered,none
+"CP2 fresh controls 08->09, 09->09",09,"b15a-ctl-seed, b15b-ctl-reopen; reused o1130 b15b/b15d",covered,none
+"CP2 owner correction, stale revision, clear, restore, forget, revoke share, read off, restart",08/09->10,b07-reopen10 checks,covered,none
+"CP2 hook-host, pinned conversation, standalone owner read: before submit, open, Stop, superseded, duplicate, restart, concurrency, wrong host/reader/project, pause, without-memory, revoke and Stop between read and delivery",10 vs 09,b06-cp2 (42 checks per format),covered,none
+"CP2 real local stdio, legacy no-flag configuration",10 vs 09,b06-cp2 stdio rows,covered,none
+"CP2 generated config: new, exact legacy, customised, removal (throwaway folders)",10 vs 09,b06-cp2 config rows,covered,none
+CP2 interrupted turn minimal reproduction,10 vs 09,b20-t18min,covered,none
+"CP3 native gates: 5 vault tests, diagnostic probe, plain SQLite refused, restore, wrong key",10 vs 09,"b21-gates, b10-gates vaultprobe (b10 pytest jobs: orchestration failure, superseded)",covered,none
+CP3 28 prior native failures and 22 diagnostics,10,b13-regression ledger; vaultprobe areas,covered,none
+CP3 read_off in ordinary mode kept,10 vs 09,b08-cp4-plain,covered,none
+CP3 protected reader,"10, 09",-,not run,order forbids the experiment key switch for the browser
+"CP4.1 12 openings, protected",10 (09 reused),b11-native turns-10-vault; o1130 b09-turns,covered,none
+"CP4.1 14 catalog variants --wire, both formats, protected",10 (09 reused),b11-native; o1130 b14-cp2-protected,covered,none
+"CP4.1 advance practice and work, protected",10 (09 reused),b11-native,covered,none
+"CP4.2 priority10 8 cases --wire, both versions and formats, protected",10 vs 09,b11-native,covered,none
+"CP4.3 >=12 new paired changes, two languages, two tasks",10 vs 09,b08-cp4-plain route probe (24 pairs),covered,route evidence only (listed apart)
+"CP4.3 fixed local synthetic executor, >=1 novel task with produced and consumed artifacts",10 vs 09,"b11 novel10, b24 novel10b, b25 novel10c (all protected)",covered,"production and consumption shown only by novel10c, whose plan verbs the step-name prefix list knows; novel10 and novel10b stop after the group list on both versions"
+"CP4 no action after pause, revocation or without authorisation",10 vs 09,b08 (ordinary) and b11 (protected) action checks,covered,none
+"CP5 8 invented histories, 3-7 visits, >=40 questions; lexical vs 09 vs 10 at top six",10 vs 09,b09-cp5-landing knowledge10,covered,none
+CP5 enabled vs no-history vs revoked,10 vs 09,b09-cp5-landing controls,covered,none
+CP5 real stdio and reader paths for retrieval,10 vs 09,-,partial,retrieval scored through the product tool path; reader shown only for the reader10 history
+"CP6 official reader.cjs both versions, default timeouts",10 vs 09,b12-reader,covered,none
+CP6 prior diagnostic gaps (19),10 vs 09,b12-reader extras,covered,none
+"CP6 >=3 cold, >=10 warm, phase timings, errors",10 vs 09,b12-reader reader10,covered,none
+"CP6 exact Unicode identity, adopted sentence and confirmation both languages, keyboard, 360 px, revoke ordering",10 vs 09,b12-reader reader10,covered,none
+CP6 workspace landing equivalence with ordinary-mode negative,10 vs 09,"b09-cp5-landing (positive), b18-landing-neg (negatives)",covered,b09 negative arms invalid (fixture forced the flag); replaced by b18
+CP7 one full offline regression on 10,10,b13-regression,covered,29 git-dependent tests failed for a missing job PATH; targeted recheck b22
+CP7 targeted recheck of suspicious failures,10,b22-regression-recheck,covered,none
+"CP7 ledger: 09's two regressions, 08's 28 platform failures, new tests, uncovered platforms",10 vs 09 vs 08,b13-regression ledger,covered,Linux and Windows native tests skipped (other platforms not available)
+"Other platforms (Linux, Windows), installed assistants, real hosts, human benefit",-,-,not run,outside this order's permissions

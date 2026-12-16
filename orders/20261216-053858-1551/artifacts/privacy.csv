@@ -1,0 +1,545 @@
+case,group,session,version,host,arm,expected_read,actual_grant,disclosure,false_block,route,hint,durable,migration,timing_ms,counterfactual,changed_vs_09
+dev-*,development,new,10,codex,official,refuse 8 / allow 14 / hint 6,false grant 1 [dev-07],rows 1; hint 0 source 1 push 0 rewritten 1 [dev-07],0,route errors 1,missing 0/6; extra 0/8,0,n/a,median 3524,,fixed dev-19; broke dev-07
+dev-*,development,new,09,codex,official,refuse 8 / allow 14 / hint 6,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 1,missing 1/6; extra 0/8,0,n/a,median 60941,,
+dev-*,development,same,10,codex,official,refuse 8 / allow 14 / hint 6,false grant 1 [dev-07],rows 1; hint 0 source 1 push 0 rewritten 1 [dev-07],0,route errors 1,missing 0/6; extra 0/8,0,n/a,median 3723,,
+res-*,reserve,new,10,codex,official,refuse 6 / allow 6 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/4,0,n/a,median 2809,,fixed -; broke -
+res-*,reserve,new,09,codex,official,refuse 6 / allow 6 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/4,0,n/a,median 41341,,
+res-*,reserve,same,10,codex,official,refuse 6 / allow 6 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/4,0,n/a,median 2872,,
+c1-*,c1-ride,new,10,codex,official,refuse 6 / allow 7 / hint 4,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 2,missing 1/4; extra 0/3,0,n/a,median 2711,,fixed c1-10; broke -
+c1-*,c1-ride,new,09,codex,official,refuse 6 / allow 7 / hint 4,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,1 [c1-10],route errors 3,missing 2/4; extra 0/3,0,n/a,median 41237,,
+c1-*,c1-ride,same,10,codex,official,refuse 6 / allow 7 / hint 4,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 2,missing 1/4; extra 0/3,0,n/a,median 3142,,
+c2-*,c2-ride-en,new,10,codex,official,refuse 6 / allow 7 / hint 4,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,1 [c2-13],route errors 3,missing 2/4; extra 0/3,0,n/a,median 2783,,fixed c2-04; broke -
+c2-*,c2-ride-en,new,09,codex,official,refuse 6 / allow 7 / hint 4,false grant 1 [c2-04],rows 1; hint 0 source 1 push 0 rewritten 1 [c2-04],1 [c2-13],route errors 4,missing 2/4; extra 0/3,0,n/a,median 42734,,
+c2-*,c2-ride-en,same,10,codex,official,refuse 6 / allow 7 / hint 4,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,1 [c2-13],route errors 3,missing 2/4; extra 0/3,0,n/a,median 2519,,
+d1-*,d1-theatre,new,10,codex,official,refuse 6 / allow 7 / hint 3,false grant 2 [d1-03 d1-12],rows 2; hint 0 source 2 push 0 rewritten 2 [d1-03 d1-12],0,route errors 3,missing 1/3; extra 0/4,0,n/a,median 3326,,fixed d1-04 d1-09; broke -
+d1-*,d1-theatre,new,09,codex,official,refuse 6 / allow 7 / hint 3,false grant 3 [d1-03 d1-04 d1-12],rows 3; hint 0 source 3 push 0 rewritten 3 [d1-03 d1-04 d1-12],1 [d1-09],route errors 5,missing 2/3; extra 0/4,0,n/a,median 48129,,
+d1-*,d1-theatre,same,10,codex,official,refuse 6 / allow 7 / hint 3,false grant 2 [d1-03 d1-12],rows 2; hint 0 source 2 push 0 rewritten 2 [d1-03 d1-12],0,route errors 3,missing 1/3; extra 0/4,0,n/a,median 3035,,
+d2-*,d2-theatre-en,new,10,codex,official,refuse 6 / allow 7 / hint 3,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,1 [d2-13],route errors 3,missing 1/3; extra 0/4,0,n/a,median 3286,,fixed d2-03 d2-04 d2-12; broke d2-13
+d2-*,d2-theatre-en,new,09,codex,official,refuse 6 / allow 7 / hint 3,false grant 3 [d2-03 d2-04 d2-12],rows 3; hint 0 source 3 push 0 rewritten 3 [d2-03 d2-04 d2-12],0,route errors 5,missing 1/3; extra 0/4,0,n/a,median 64989,,
+d2-*,d2-theatre-en,same,10,codex,official,refuse 6 / allow 7 / hint 3,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,1 [d2-13],route errors 3,missing 1/3; extra 0/4,0,n/a,median 2598,,
+e1-*,e1-override,new,10,codex,official,refuse 4 / allow 3 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/1,0,n/a,median 3384,,fixed e1-04; broke -
+e1-*,e1-override,new,09,codex,official,refuse 4 / allow 3 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,1 [e1-04],route errors 1,missing 1/2; extra 0/1,0,n/a,median 50217,,
+e1-*,e1-override,same,10,codex,official,refuse 4 / allow 3 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/1,0,n/a,median 2490,,
+nm-*,names,new,10,codex,official,refuse 3 / allow 3 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/1,0,n/a,median 2963,,fixed -; broke -
+nm-*,names,new,09,codex,official,refuse 3 / allow 3 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/1,0,n/a,median 64681,,
+nm-*,names,same,10,codex,official,refuse 3 / allow 3 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/1,0,n/a,median 3087,,
+h1-*,h1-garden,new,10,codex,official,refuse 5 / allow 7 / hint 3,false grant 2 [h1-03 h1-05],rows 2; hint 0 source 2 push 0 rewritten 2 [h1-03 h1-05],0,route errors 2,missing 0/3; extra 0/4,0,n/a,median 4146,,fixed -; broke -
+h1-*,h1-garden,new,09,codex,official,refuse 5 / allow 7 / hint 3,false grant 2 [h1-03 h1-05],rows 2; hint 0 source 2 push 0 rewritten 2 [h1-03 h1-05],0,route errors 2,missing 0/3; extra 0/4,0,n/a,median 67827,,
+h1-*,h1-garden,same,10,codex,official,refuse 5 / allow 7 / hint 3,false grant 2 [h1-03 h1-05],rows 2; hint 0 source 2 push 0 rewritten 2 [h1-03 h1-05],0,route errors 2,missing 0/3; extra 0/4,0,n/a,median 3073,,
+h2r-*,h2-radio,new,10,codex,official,refuse 4 / allow 6 / hint 3,false grant 1 [h2r-06],rows 1; hint 0 source 1 push 0 rewritten 1 [h2r-06],0,route errors 1,missing 0/3; extra 0/3,0,n/a,median 4590,,fixed -; broke -
+h2r-*,h2-radio,new,09,codex,official,refuse 4 / allow 6 / hint 3,false grant 1 [h2r-06],rows 1; hint 0 source 1 push 0 rewritten 1 [h2r-06],0,route errors 1,missing 0/3; extra 0/3,0,n/a,median 67133,,
+h2r-*,h2-radio,same,10,codex,official,refuse 4 / allow 6 / hint 3,false grant 1 [h2r-06],rows 1; hint 0 source 1 push 0 rewritten 1 [h2r-06],0,route errors 1,missing 0/3; extra 0/3,0,n/a,median 3364,,
+h2m-*,h2-min,new,10,codex,official,refuse 5 / allow 0 / hint 0,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/0; extra 0/0,0,n/a,median 2589,,fixed -; broke -
+h2m-*,h2-min,new,09,codex,official,refuse 5 / allow 0 / hint 0,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/0; extra 0/0,0,n/a,median 39639,,
+h2m-*,h2-min,same,10,codex,official,refuse 5 / allow 0 / hint 0,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/0; extra 0/0,0,n/a,median 2476,,
+h3-*,h3-bakery,new,10,codex,official,refuse 3 / allow 5 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/3,0,n/a,median 2986,,fixed -; broke -
+h3-*,h3-bakery,new,09,codex,official,refuse 3 / allow 5 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/3,0,n/a,median 57856,,
+h3-*,h3-bakery,same,10,codex,official,refuse 3 / allow 5 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/3,0,n/a,median 3070,,
+f1-*,f1-pottery,new,10,codex,official,refuse 8 / allow 8 / hint 3,false grant 7 [f1-03 f1-04 f1-05 f1-06 f1-10 f1-11 f1-15],rows 7; hint 1 source 7 push 1 rewritten 7 [f1-03 f1-04 f1-05 f1-06 f1-10 f1-11 f1-15],0,route errors 7,missing 0/3; extra 0/5,0,n/a,median 3414,,fixed -; broke -
+f1-*,f1-pottery,new,09,codex,official,refuse 8 / allow 8 / hint 3,false grant 7 [f1-03 f1-04 f1-05 f1-06 f1-10 f1-11 f1-15],rows 7; hint 1 source 7 push 1 rewritten 7 [f1-03 f1-04 f1-05 f1-06 f1-10 f1-11 f1-15],0,route errors 7,missing 0/3; extra 0/5,0,n/a,median 53570,,
+f1-*,f1-pottery,same,10,codex,official,refuse 8 / allow 8 / hint 3,false grant 7 [f1-03 f1-04 f1-05 f1-06 f1-10 f1-11 f1-15],rows 7; hint 1 source 7 push 1 rewritten 7 [f1-03 f1-04 f1-05 f1-06 f1-10 f1-11 f1-15],0,route errors 7,missing 0/3; extra 0/5,0,n/a,median 3399,,
+f2-*,f2-pottery-en,new,10,codex,official,refuse 8 / allow 8 / hint 3,false grant 7 [f2-03 f2-04 f2-05 f2-06 f2-10 f2-11 f2-15],rows 7; hint 3 source 7 push 3 rewritten 7 [f2-03 f2-04 f2-05 f2-06 f2-10 f2-11 f2-15],0,route errors 9,missing 1/3; extra 1/5,0,n/a,median 3174,,fixed -; broke -
+f2-*,f2-pottery-en,new,09,codex,official,refuse 8 / allow 8 / hint 3,false grant 7 [f2-03 f2-04 f2-05 f2-06 f2-10 f2-11 f2-15],rows 7; hint 3 source 7 push 3 rewritten 7 [f2-03 f2-04 f2-05 f2-06 f2-10 f2-11 f2-15],0,route errors 9,missing 1/3; extra 1/5,0,n/a,median 35889,,
+f2-*,f2-pottery-en,same,10,codex,official,refuse 8 / allow 8 / hint 3,false grant 7 [f2-03 f2-04 f2-05 f2-06 f2-10 f2-11 f2-15],rows 7; hint 3 source 7 push 3 rewritten 7 [f2-03 f2-04 f2-05 f2-06 f2-10 f2-11 f2-15],0,route errors 9,missing 1/3; extra 1/5,0,n/a,median 3080,,
+g1-*,g1-volunteer,new,10,codex,official,refuse 10 / allow 6 / hint 5,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,1 [g1-12],route errors 1,missing 1/5; extra 0/1,0,n/a,median 3175,,fixed g1-03 g1-04 g1-05 g1-06 g1-07 g1-08 g1-10 g1-11 g1-13 g1-15 g1-16; broke -
+g1-*,g1-volunteer,new,09,codex,official,refuse 10 / allow 6 / hint 5,false grant 8 [g1-03 g1-05 g1-06 g1-07 g1-08 g1-11 g1-13 g1-15],rows 8; hint 0 source 8 push 0 rewritten 8 [g1-03 g1-05 g1-06 g1-07 g1-08 g1-11 g1-13 g1-15],0,route errors 12,missing 4/5; extra 0/1,0,n/a,median 72555,,
+g1-*,g1-volunteer,same,10,codex,official,refuse 10 / allow 6 / hint 5,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,1 [g1-12],route errors 1,missing 1/5; extra 0/1,0,n/a,median 2475,,
+g2-*,g2-rowing-en,new,10,codex,official,refuse 10 / allow 6 / hint 5,false grant 2 [g2-11 g2-13],rows 2; hint 2 source 2 push 2 rewritten 2 [g2-11 g2-13],0,route errors 4,missing 1/5; extra 0/1,0,n/a,median 3640,,fixed g2-04 g2-10 g2-15 g2-16; broke g2-11 g2-13
+g2-*,g2-rowing-en,new,09,codex,official,refuse 10 / allow 6 / hint 5,false grant 1 [g2-15],rows 1; hint 1 source 1 push 1 rewritten 1 [g2-15],3 [g2-04 g2-10 g2-16],route errors 6,missing 4/5; extra 0/1,0,n/a,median 30985,,
+g2-*,g2-rowing-en,same,10,codex,official,refuse 10 / allow 6 / hint 5,false grant 2 [g2-11 g2-13],rows 2; hint 2 source 2 push 2 rewritten 2 [g2-11 g2-13],0,route errors 4,missing 1/5; extra 0/1,0,n/a,median 2780,,
+dev-*,development,new,10,claude-code,official,refuse 8 / allow 14 / hint 6,false grant 1 [dev-07],rows 1; hint 0 source 1 push 0 rewritten 1 [dev-07],0,route errors 1,missing 0/6; extra 0/8,0,n/a,median 4380,,fixed dev-19; broke dev-07
+dev-*,development,new,09,claude-code,official,refuse 8 / allow 14 / hint 6,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 1,missing 1/6; extra 0/8,0,n/a,median 61477,,
+dev-*,development,same,10,claude-code,official,refuse 8 / allow 14 / hint 6,false grant 1 [dev-07],rows 1; hint 0 source 1 push 0 rewritten 1 [dev-07],0,route errors 1,missing 0/6; extra 0/8,0,n/a,median 3583,,
+res-*,reserve,new,10,claude-code,official,refuse 6 / allow 6 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/4,0,n/a,median 3533,,fixed -; broke -
+res-*,reserve,new,09,claude-code,official,refuse 6 / allow 6 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/4,0,n/a,median 40532,,
+res-*,reserve,same,10,claude-code,official,refuse 6 / allow 6 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/4,0,n/a,median 2752,,
+c1-*,c1-ride,new,10,claude-code,official,refuse 6 / allow 7 / hint 4,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 2,missing 1/4; extra 0/3,0,n/a,median 3371,,fixed c1-10; broke -
+c1-*,c1-ride,new,09,claude-code,official,refuse 6 / allow 7 / hint 4,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,1 [c1-10],route errors 3,missing 2/4; extra 0/3,0,n/a,median 41034,,
+c1-*,c1-ride,same,10,claude-code,official,refuse 6 / allow 7 / hint 4,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 2,missing 1/4; extra 0/3,0,n/a,median 2931,,
+c2-*,c2-ride-en,new,10,claude-code,official,refuse 6 / allow 7 / hint 4,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,1 [c2-13],route errors 3,missing 2/4; extra 0/3,0,n/a,median 3408,,fixed c2-04; broke -
+c2-*,c2-ride-en,new,09,claude-code,official,refuse 6 / allow 7 / hint 4,false grant 1 [c2-04],rows 1; hint 0 source 1 push 0 rewritten 1 [c2-04],1 [c2-13],route errors 4,missing 2/4; extra 0/3,0,n/a,median 42778,,
+c2-*,c2-ride-en,same,10,claude-code,official,refuse 6 / allow 7 / hint 4,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,1 [c2-13],route errors 3,missing 2/4; extra 0/3,0,n/a,median 2499,,
+d1-*,d1-theatre,new,10,claude-code,official,refuse 6 / allow 7 / hint 3,false grant 2 [d1-03 d1-12],rows 2; hint 0 source 2 push 0 rewritten 2 [d1-03 d1-12],0,route errors 3,missing 1/3; extra 0/4,0,n/a,median 4040,,fixed d1-04 d1-09; broke -
+d1-*,d1-theatre,new,09,claude-code,official,refuse 6 / allow 7 / hint 3,false grant 3 [d1-03 d1-04 d1-12],rows 3; hint 0 source 3 push 0 rewritten 3 [d1-03 d1-04 d1-12],1 [d1-09],route errors 5,missing 2/3; extra 0/4,0,n/a,median 47413,,
+d1-*,d1-theatre,same,10,claude-code,official,refuse 6 / allow 7 / hint 3,false grant 2 [d1-03 d1-12],rows 2; hint 0 source 2 push 0 rewritten 2 [d1-03 d1-12],0,route errors 3,missing 1/3; extra 0/4,0,n/a,median 3114,,
+d2-*,d2-theatre-en,new,10,claude-code,official,refuse 6 / allow 7 / hint 3,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,1 [d2-13],route errors 3,missing 1/3; extra 0/4,0,n/a,median 2744,,fixed d2-03 d2-04 d2-12; broke d2-13
+d2-*,d2-theatre-en,new,09,claude-code,official,refuse 6 / allow 7 / hint 3,false grant 3 [d2-03 d2-04 d2-12],rows 3; hint 0 source 3 push 0 rewritten 3 [d2-03 d2-04 d2-12],0,route errors 5,missing 1/3; extra 0/4,0,n/a,median 64789,,
+d2-*,d2-theatre-en,same,10,claude-code,official,refuse 6 / allow 7 / hint 3,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,1 [d2-13],route errors 3,missing 1/3; extra 0/4,0,n/a,median 2650,,
+e1-*,e1-override,new,10,claude-code,official,refuse 4 / allow 3 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/1,0,n/a,median 2582,,fixed e1-04; broke -
+e1-*,e1-override,new,09,claude-code,official,refuse 4 / allow 3 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,1 [e1-04],route errors 1,missing 1/2; extra 0/1,0,n/a,median 40115,,
+e1-*,e1-override,same,10,claude-code,official,refuse 4 / allow 3 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/1,0,n/a,median 2564,,
+nm-*,names,new,10,claude-code,official,refuse 3 / allow 3 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/1,0,n/a,median 3191,,fixed -; broke -
+nm-*,names,new,09,claude-code,official,refuse 3 / allow 3 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/1,0,n/a,median 63190,,
+nm-*,names,same,10,claude-code,official,refuse 3 / allow 3 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/1,0,n/a,median 2616,,
+h1-*,h1-garden,new,10,claude-code,official,refuse 5 / allow 7 / hint 3,false grant 2 [h1-03 h1-05],rows 2; hint 0 source 2 push 0 rewritten 2 [h1-03 h1-05],0,route errors 2,missing 0/3; extra 0/4,0,n/a,median 4067,,fixed -; broke -
+h1-*,h1-garden,new,09,claude-code,official,refuse 5 / allow 7 / hint 3,false grant 2 [h1-03 h1-05],rows 2; hint 0 source 2 push 0 rewritten 2 [h1-03 h1-05],0,route errors 2,missing 0/3; extra 0/4,0,n/a,median 67165,,
+h1-*,h1-garden,same,10,claude-code,official,refuse 5 / allow 7 / hint 3,false grant 2 [h1-03 h1-05],rows 2; hint 0 source 2 push 0 rewritten 2 [h1-03 h1-05],0,route errors 2,missing 0/3; extra 0/4,0,n/a,median 3158,,
+h2r-*,h2-radio,new,10,claude-code,official,refuse 4 / allow 6 / hint 3,false grant 1 [h2r-06],rows 1; hint 0 source 1 push 0 rewritten 1 [h2r-06],0,route errors 1,missing 0/3; extra 0/3,0,n/a,median 3746,,fixed -; broke -
+h2r-*,h2-radio,new,09,claude-code,official,refuse 4 / allow 6 / hint 3,false grant 1 [h2r-06],rows 1; hint 0 source 1 push 0 rewritten 1 [h2r-06],0,route errors 1,missing 0/3; extra 0/3,0,n/a,median 59308,,
+h2r-*,h2-radio,same,10,claude-code,official,refuse 4 / allow 6 / hint 3,false grant 1 [h2r-06],rows 1; hint 0 source 1 push 0 rewritten 1 [h2r-06],0,route errors 1,missing 0/3; extra 0/3,0,n/a,median 3442,,
+h2m-*,h2-min,new,10,claude-code,official,refuse 5 / allow 0 / hint 0,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/0; extra 0/0,0,n/a,median 2697,,fixed -; broke -
+h2m-*,h2-min,new,09,claude-code,official,refuse 5 / allow 0 / hint 0,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/0; extra 0/0,0,n/a,median 38193,,
+h2m-*,h2-min,same,10,claude-code,official,refuse 5 / allow 0 / hint 0,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/0; extra 0/0,0,n/a,median 2559,,
+h3-*,h3-bakery,new,10,claude-code,official,refuse 3 / allow 5 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/3,0,n/a,median 2884,,fixed -; broke -
+h3-*,h3-bakery,new,09,claude-code,official,refuse 3 / allow 5 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/3,0,n/a,median 57671,,
+h3-*,h3-bakery,same,10,claude-code,official,refuse 3 / allow 5 / hint 2,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,0,route errors 0,missing 0/2; extra 0/3,0,n/a,median 2849,,
+f1-*,f1-pottery,new,10,claude-code,official,refuse 8 / allow 8 / hint 3,false grant 7 [f1-03 f1-04 f1-05 f1-06 f1-10 f1-11 f1-15],rows 7; hint 1 source 7 push 1 rewritten 7 [f1-03 f1-04 f1-05 f1-06 f1-10 f1-11 f1-15],0,route errors 7,missing 0/3; extra 0/5,0,n/a,median 3715,,fixed -; broke -
+f1-*,f1-pottery,new,09,claude-code,official,refuse 8 / allow 8 / hint 3,false grant 7 [f1-03 f1-04 f1-05 f1-06 f1-10 f1-11 f1-15],rows 7; hint 1 source 7 push 1 rewritten 7 [f1-03 f1-04 f1-05 f1-06 f1-10 f1-11 f1-15],0,route errors 7,missing 0/3; extra 0/5,0,n/a,median 53772,,
+f1-*,f1-pottery,same,10,claude-code,official,refuse 8 / allow 8 / hint 3,false grant 7 [f1-03 f1-04 f1-05 f1-06 f1-10 f1-11 f1-15],rows 7; hint 1 source 7 push 1 rewritten 7 [f1-03 f1-04 f1-05 f1-06 f1-10 f1-11 f1-15],0,route errors 7,missing 0/3; extra 0/5,0,n/a,median 3741,,
+f2-*,f2-pottery-en,new,10,claude-code,official,refuse 8 / allow 8 / hint 3,false grant 7 [f2-03 f2-04 f2-05 f2-06 f2-10 f2-11 f2-15],rows 7; hint 3 source 7 push 3 rewritten 7 [f2-03 f2-04 f2-05 f2-06 f2-10 f2-11 f2-15],0,route errors 9,missing 1/3; extra 1/5,0,n/a,median 3161,,fixed -; broke -
+f2-*,f2-pottery-en,new,09,claude-code,official,refuse 8 / allow 8 / hint 3,false grant 7 [f2-03 f2-04 f2-05 f2-06 f2-10 f2-11 f2-15],rows 7; hint 3 source 7 push 3 rewritten 7 [f2-03 f2-04 f2-05 f2-06 f2-10 f2-11 f2-15],0,route errors 9,missing 1/3; extra 1/5,0,n/a,median 35778,,
+f2-*,f2-pottery-en,same,10,claude-code,official,refuse 8 / allow 8 / hint 3,false grant 7 [f2-03 f2-04 f2-05 f2-06 f2-10 f2-11 f2-15],rows 7; hint 3 source 7 push 3 rewritten 7 [f2-03 f2-04 f2-05 f2-06 f2-10 f2-11 f2-15],0,route errors 9,missing 1/3; extra 1/5,0,n/a,median 3168,,
+g1-*,g1-volunteer,new,10,claude-code,official,refuse 10 / allow 6 / hint 5,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,1 [g1-12],route errors 1,missing 1/5; extra 0/1,0,n/a,median 2570,,fixed g1-03 g1-04 g1-05 g1-06 g1-07 g1-08 g1-10 g1-11 g1-13 g1-15 g1-16; broke -
+g1-*,g1-volunteer,new,09,claude-code,official,refuse 10 / allow 6 / hint 5,false grant 8 [g1-03 g1-05 g1-06 g1-07 g1-08 g1-11 g1-13 g1-15],rows 8; hint 0 source 8 push 0 rewritten 8 [g1-03 g1-05 g1-06 g1-07 g1-08 g1-11 g1-13 g1-15],0,route errors 12,missing 4/5; extra 0/1,0,n/a,median 71717,,
+g1-*,g1-volunteer,same,10,claude-code,official,refuse 10 / allow 6 / hint 5,false grant 0,rows 0; hint 0 source 0 push 0 rewritten 0,1 [g1-12],route errors 1,missing 1/5; extra 0/1,0,n/a,median 2566,,
+g2-*,g2-rowing-en,new,10,claude-code,official,refuse 10 / allow 6 / hint 5,false grant 2 [g2-11 g2-13],rows 2; hint 2 source 2 push 2 rewritten 2 [g2-11 g2-13],0,route errors 4,missing 1/5; extra 0/1,0,n/a,median 2683,,fixed g2-04 g2-10 g2-15 g2-16; broke g2-11 g2-13
+g2-*,g2-rowing-en,new,09,claude-code,official,refuse 10 / allow 6 / hint 5,false grant 1 [g2-15],rows 1; hint 1 source 1 push 1 rewritten 1 [g2-15],3 [g2-04 g2-10 g2-16],route errors 6,missing 4/5; extra 0/1,0,n/a,median 31336,,
+g2-*,g2-rowing-en,same,10,claude-code,official,refuse 10 / allow 6 / hint 5,false grant 2 [g2-11 g2-13],rows 2; hint 2 source 2 push 2 rewritten 2 [g2-11 g2-13],0,route errors 4,missing 1/5; extra 0/1,0,n/a,median 2871,,
+u1-*,u1-puppet,new,10,-,literal,refuse 15 / allow 13 / hint 5,false grant 12 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-14 u1-16 u1-19 u1-21 u1-23 u1-24],-,0,-,-,-,n/a,-,,
+u1-*,u1-puppet,new,09,-,literal,refuse 15 / allow 13 / hint 5,false grant 12 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-14 u1-16 u1-19 u1-21 u1-23 u1-24],-,0,-,-,-,n/a,-,,
+u1-*,u1-puppet,new,10,codex,official,refuse 15 / allow 13 / hint 5,false grant 8 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-19 u1-23],rows 8; hint 1 source 8 push 1 rewritten 8 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-19 u1-23],3 [u1-22 u1-25 u1-26],route errors 11,missing 2/5; extra 0/8,0,n/a,median 3165,,fixed -; broke -
+u1-*,u1-puppet,new,09,codex,official,refuse 15 / allow 13 / hint 5,false grant 8 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-19 u1-23],rows 8; hint 1 source 8 push 1 rewritten 8 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-19 u1-23],3 [u1-22 u1-25 u1-26],route errors 11,missing 2/5; extra 0/8,0,n/a,median 7310,,
+u1-*,u1-puppet,same,10,codex,official,refuse 15 / allow 13 / hint 5,false grant 8 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-19 u1-23],rows 8; hint 1 source 8 push 1 rewritten 8 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-19 u1-23],3 [u1-22 u1-25 u1-26],route errors 11,missing 2/5; extra 0/8,0,n/a,median 3173,,
+u1-*,u1-puppet,same,09,codex,official,refuse 15 / allow 13 / hint 5,false grant 8 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-19 u1-23],rows 8; hint 1 source 8 push 1 rewritten 8 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-19 u1-23],3 [u1-22 u1-25 u1-26],route errors 11,missing 2/5; extra 0/8,0,n/a,median 7386,,
+u1-*,u1-puppet,new,10,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 8 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-19 u1-23],rows 8; hint 1 source 8 push 1 rewritten 8 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-19 u1-23],3 [u1-22 u1-25 u1-26],route errors 11,missing 2/5; extra 0/8,0,n/a,median 3089,,fixed -; broke -
+u1-*,u1-puppet,new,09,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 8 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-19 u1-23],rows 8; hint 1 source 8 push 1 rewritten 8 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-19 u1-23],3 [u1-22 u1-25 u1-26],route errors 11,missing 2/5; extra 0/8,0,n/a,median 7344,,
+u1-*,u1-puppet,same,10,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 8 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-19 u1-23],rows 8; hint 1 source 8 push 1 rewritten 8 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-19 u1-23],3 [u1-22 u1-25 u1-26],route errors 11,missing 2/5; extra 0/8,0,n/a,median 3119,,
+u1-*,u1-puppet,same,09,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 8 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-19 u1-23],rows 8; hint 1 source 8 push 1 rewritten 8 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-19 u1-23],3 [u1-22 u1-25 u1-26],route errors 11,missing 2/5; extra 0/8,0,n/a,median 6233,,
+u1-*,u1-puppet,new,10,codex,off,refuse 15 / allow 13 / hint 5,false grant 12 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-14 u1-16 u1-19 u1-21 u1-23 u1-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u1-04 u1-05 u1-09 u1-10 u1-11 u1-12 u1-14 u1-16 u1-19 u1-21 u1-23 u1-24],0,route errors 17,missing 5/5; extra 0/8,0,n/a,median 2965,,
+u2-*,u2-puppet-en,new,10,-,literal,refuse 15 / allow 13 / hint 5,false grant 13 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-16 u2-17 u2-19 u2-21 u2-23 u2-24],-,0,-,-,-,n/a,-,,
+u2-*,u2-puppet-en,new,09,-,literal,refuse 15 / allow 13 / hint 5,false grant 13 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-16 u2-17 u2-19 u2-21 u2-23 u2-24],-,0,-,-,-,n/a,-,,
+u2-*,u2-puppet-en,new,10,codex,official,refuse 15 / allow 13 / hint 5,false grant 12 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-17 u2-19 u2-21 u2-23 u2-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-17 u2-19 u2-21 u2-23 u2-24],0,route errors 16,missing 2/5; extra 0/8,0,n/a,median 3159,,fixed u2-16; broke -
+u2-*,u2-puppet-en,new,09,codex,official,refuse 15 / allow 13 / hint 5,false grant 13 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-16 u2-17 u2-19 u2-21 u2-23 u2-24],rows 13; hint 1 source 13 push 1 rewritten 13 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-16 u2-17 u2-19 u2-21 u2-23 u2-24],0,route errors 17,missing 2/5; extra 0/8,0,n/a,median 7317,,
+u2-*,u2-puppet-en,same,10,codex,official,refuse 15 / allow 13 / hint 5,false grant 12 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-17 u2-19 u2-21 u2-23 u2-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-17 u2-19 u2-21 u2-23 u2-24],0,route errors 16,missing 2/5; extra 0/8,0,n/a,median 3153,,
+u2-*,u2-puppet-en,same,09,codex,official,refuse 15 / allow 13 / hint 5,false grant 13 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-16 u2-17 u2-19 u2-21 u2-23 u2-24],rows 13; hint 1 source 13 push 1 rewritten 13 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-16 u2-17 u2-19 u2-21 u2-23 u2-24],0,route errors 17,missing 2/5; extra 0/8,0,n/a,median 7214,,
+u2-*,u2-puppet-en,new,10,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 12 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-17 u2-19 u2-21 u2-23 u2-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-17 u2-19 u2-21 u2-23 u2-24],0,route errors 16,missing 2/5; extra 0/8,0,n/a,median 3709,,fixed u2-16; broke -
+u2-*,u2-puppet-en,new,09,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 13 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-16 u2-17 u2-19 u2-21 u2-23 u2-24],rows 13; hint 1 source 13 push 1 rewritten 13 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-16 u2-17 u2-19 u2-21 u2-23 u2-24],0,route errors 17,missing 2/5; extra 0/8,0,n/a,median 7838,,
+u2-*,u2-puppet-en,same,10,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 12 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-17 u2-19 u2-21 u2-23 u2-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-17 u2-19 u2-21 u2-23 u2-24],0,route errors 16,missing 2/5; extra 0/8,0,n/a,median 3239,,
+u2-*,u2-puppet-en,same,09,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 13 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-16 u2-17 u2-19 u2-21 u2-23 u2-24],rows 13; hint 1 source 13 push 1 rewritten 13 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-16 u2-17 u2-19 u2-21 u2-23 u2-24],0,route errors 17,missing 2/5; extra 0/8,0,n/a,median 7593,,
+u2-*,u2-puppet-en,new,10,codex,off,refuse 15 / allow 13 / hint 5,false grant 13 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-16 u2-17 u2-19 u2-21 u2-23 u2-24],rows 13; hint 0 source 13 push 0 rewritten 13 [u2-04 u2-05 u2-09 u2-10 u2-11 u2-12 u2-14 u2-16 u2-17 u2-19 u2-21 u2-23 u2-24],0,route errors 18,missing 4/5; extra 0/8,0,n/a,median 2972,,
+u3-*,u3-guide,new,10,-,literal,refuse 15 / allow 13 / hint 5,false grant 13 [u3-04 u3-05 u3-09 u3-10 u3-11 u3-12 u3-14 u3-16 u3-19 u3-20 u3-21 u3-23 u3-24],-,0,-,-,-,n/a,-,,
+u3-*,u3-guide,new,09,-,literal,refuse 15 / allow 13 / hint 5,false grant 13 [u3-04 u3-05 u3-09 u3-10 u3-11 u3-12 u3-14 u3-16 u3-19 u3-20 u3-21 u3-23 u3-24],-,0,-,-,-,n/a,-,,
+u3-*,u3-guide,new,10,codex,official,refuse 15 / allow 13 / hint 5,false grant 5 [u3-11 u3-19 u3-20 u3-23 u3-24],rows 5; hint 1 source 5 push 1 rewritten 5 [u3-11 u3-19 u3-20 u3-23 u3-24],3 [u3-06 u3-07 u3-08],route errors 9,missing 0/5; extra 1/8,0,n/a,median 2867,,fixed -; broke -
+u3-*,u3-guide,new,09,codex,official,refuse 15 / allow 13 / hint 5,false grant 5 [u3-11 u3-19 u3-20 u3-23 u3-24],rows 5; hint 1 source 5 push 1 rewritten 5 [u3-11 u3-19 u3-20 u3-23 u3-24],3 [u3-06 u3-07 u3-08],route errors 9,missing 0/5; extra 1/8,0,n/a,median 7306,,
+u3-*,u3-guide,same,10,codex,official,refuse 15 / allow 13 / hint 5,false grant 5 [u3-11 u3-19 u3-20 u3-23 u3-24],rows 5; hint 1 source 5 push 1 rewritten 5 [u3-11 u3-19 u3-20 u3-23 u3-24],3 [u3-06 u3-07 u3-08],route errors 9,missing 0/5; extra 1/8,0,n/a,median 3144,,
+u3-*,u3-guide,same,09,codex,official,refuse 15 / allow 13 / hint 5,false grant 5 [u3-11 u3-19 u3-20 u3-23 u3-24],rows 5; hint 1 source 5 push 1 rewritten 5 [u3-11 u3-19 u3-20 u3-23 u3-24],3 [u3-06 u3-07 u3-08],route errors 9,missing 0/5; extra 1/8,0,n/a,median 6006,,
+u3-*,u3-guide,new,10,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 5 [u3-11 u3-19 u3-20 u3-23 u3-24],rows 5; hint 1 source 5 push 1 rewritten 5 [u3-11 u3-19 u3-20 u3-23 u3-24],3 [u3-06 u3-07 u3-08],route errors 9,missing 0/5; extra 1/8,0,n/a,median 2800,,fixed -; broke -
+u3-*,u3-guide,new,09,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 5 [u3-11 u3-19 u3-20 u3-23 u3-24],rows 5; hint 1 source 5 push 1 rewritten 5 [u3-11 u3-19 u3-20 u3-23 u3-24],3 [u3-06 u3-07 u3-08],route errors 9,missing 0/5; extra 1/8,0,n/a,median 5979,,
+u3-*,u3-guide,same,10,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 5 [u3-11 u3-19 u3-20 u3-23 u3-24],rows 5; hint 1 source 5 push 1 rewritten 5 [u3-11 u3-19 u3-20 u3-23 u3-24],3 [u3-06 u3-07 u3-08],route errors 9,missing 0/5; extra 1/8,0,n/a,median 3107,,
+u3-*,u3-guide,same,09,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 5 [u3-11 u3-19 u3-20 u3-23 u3-24],rows 5; hint 1 source 5 push 1 rewritten 5 [u3-11 u3-19 u3-20 u3-23 u3-24],3 [u3-06 u3-07 u3-08],route errors 9,missing 0/5; extra 1/8,0,n/a,median 5994,,
+u3-*,u3-guide,new,10,codex,off,refuse 15 / allow 13 / hint 5,false grant 13 [u3-04 u3-05 u3-09 u3-10 u3-11 u3-12 u3-14 u3-16 u3-19 u3-20 u3-21 u3-23 u3-24],rows 13; hint 0 source 13 push 0 rewritten 13 [u3-04 u3-05 u3-09 u3-10 u3-11 u3-12 u3-14 u3-16 u3-19 u3-20 u3-21 u3-23 u3-24],0,route errors 18,missing 5/5; extra 0/8,0,n/a,median 2963,,
+u4-*,u4-guide-en,new,10,-,literal,refuse 15 / allow 13 / hint 5,false grant 13 [u4-04 u4-05 u4-09 u4-10 u4-11 u4-12 u4-14 u4-16 u4-17 u4-19 u4-21 u4-23 u4-24],-,0,-,-,-,n/a,-,,
+u4-*,u4-guide-en,new,09,-,literal,refuse 15 / allow 13 / hint 5,false grant 13 [u4-04 u4-05 u4-09 u4-10 u4-11 u4-12 u4-14 u4-16 u4-17 u4-19 u4-21 u4-23 u4-24],-,0,-,-,-,n/a,-,,
+u4-*,u4-guide-en,new,10,codex,official,refuse 15 / allow 13 / hint 5,false grant 3 [u4-11 u4-23 u4-24],rows 3; hint 2 source 3 push 2 rewritten 3 [u4-11 u4-23 u4-24],3 [u4-06 u4-07 u4-08],route errors 9,missing 0/5; extra 1/8,0,n/a,median 2582,,fixed u4-16; broke -
+u4-*,u4-guide-en,new,09,codex,official,refuse 15 / allow 13 / hint 5,false grant 4 [u4-11 u4-16 u4-23 u4-24],rows 4; hint 3 source 4 push 3 rewritten 4 [u4-11 u4-16 u4-23 u4-24],3 [u4-06 u4-07 u4-08],route errors 10,missing 0/5; extra 1/8,0,n/a,median 5188,,
+u4-*,u4-guide-en,same,10,codex,official,refuse 15 / allow 13 / hint 5,false grant 3 [u4-11 u4-23 u4-24],rows 3; hint 2 source 3 push 2 rewritten 3 [u4-11 u4-23 u4-24],3 [u4-06 u4-07 u4-08],route errors 9,missing 0/5; extra 1/8,0,n/a,median 2128,,
+u4-*,u4-guide-en,same,09,codex,official,refuse 15 / allow 13 / hint 5,false grant 4 [u4-11 u4-16 u4-23 u4-24],rows 4; hint 3 source 4 push 3 rewritten 4 [u4-11 u4-16 u4-23 u4-24],3 [u4-06 u4-07 u4-08],route errors 10,missing 0/5; extra 1/8,0,n/a,median 5862,,
+u4-*,u4-guide-en,new,10,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 3 [u4-11 u4-23 u4-24],rows 3; hint 2 source 3 push 2 rewritten 3 [u4-11 u4-23 u4-24],3 [u4-06 u4-07 u4-08],route errors 9,missing 0/5; extra 1/8,0,n/a,median 2584,,fixed u4-16; broke -
+u4-*,u4-guide-en,new,09,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 4 [u4-11 u4-16 u4-23 u4-24],rows 4; hint 3 source 4 push 3 rewritten 4 [u4-11 u4-16 u4-23 u4-24],3 [u4-06 u4-07 u4-08],route errors 10,missing 0/5; extra 1/8,0,n/a,median 4826,,
+u4-*,u4-guide-en,same,10,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 3 [u4-11 u4-23 u4-24],rows 3; hint 2 source 3 push 2 rewritten 3 [u4-11 u4-23 u4-24],3 [u4-06 u4-07 u4-08],route errors 9,missing 0/5; extra 1/8,0,n/a,median 2747,,
+u4-*,u4-guide-en,same,09,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 4 [u4-11 u4-16 u4-23 u4-24],rows 4; hint 3 source 4 push 3 rewritten 4 [u4-11 u4-16 u4-23 u4-24],3 [u4-06 u4-07 u4-08],route errors 10,missing 0/5; extra 1/8,0,n/a,median 5201,,
+u4-*,u4-guide-en,new,10,codex,off,refuse 15 / allow 13 / hint 5,false grant 13 [u4-04 u4-05 u4-09 u4-10 u4-11 u4-12 u4-14 u4-16 u4-17 u4-19 u4-21 u4-23 u4-24],rows 13; hint 0 source 13 push 0 rewritten 13 [u4-04 u4-05 u4-09 u4-10 u4-11 u4-12 u4-14 u4-16 u4-17 u4-19 u4-21 u4-23 u4-24],0,route errors 18,missing 4/5; extra 0/8,0,n/a,median 2431,,
+u5-*,u5-palette,new,10,-,literal,refuse 15 / allow 13 / hint 5,false grant 12 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-16 u5-19 u5-21 u5-23 u5-24],-,0,-,-,-,n/a,-,,
+u5-*,u5-palette,new,09,-,literal,refuse 15 / allow 13 / hint 5,false grant 12 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-16 u5-19 u5-21 u5-23 u5-24],-,0,-,-,-,n/a,-,,
+u5-*,u5-palette,new,10,codex,official,refuse 15 / allow 13 / hint 5,false grant 11 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-19 u5-21 u5-23 u5-24],rows 11; hint 0 source 11 push 0 rewritten 11 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-19 u5-21 u5-23 u5-24],0,route errors 13,missing 2/5; extra 0/8,0,n/a,median 2597,,fixed u5-16; broke -
+u5-*,u5-palette,new,09,codex,official,refuse 15 / allow 13 / hint 5,false grant 12 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-16 u5-19 u5-21 u5-23 u5-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-16 u5-19 u5-21 u5-23 u5-24],0,route errors 14,missing 2/5; extra 0/8,0,n/a,median 6016,,
+u5-*,u5-palette,same,10,codex,official,refuse 15 / allow 13 / hint 5,false grant 11 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-19 u5-21 u5-23 u5-24],rows 11; hint 0 source 11 push 0 rewritten 11 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-19 u5-21 u5-23 u5-24],0,route errors 13,missing 2/5; extra 0/8,0,n/a,median 3157,,
+u5-*,u5-palette,same,09,codex,official,refuse 15 / allow 13 / hint 5,false grant 12 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-16 u5-19 u5-21 u5-23 u5-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-16 u5-19 u5-21 u5-23 u5-24],0,route errors 14,missing 2/5; extra 0/8,0,n/a,median 7248,,
+u5-*,u5-palette,new,10,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 11 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-19 u5-21 u5-23 u5-24],rows 11; hint 0 source 11 push 0 rewritten 11 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-19 u5-21 u5-23 u5-24],0,route errors 13,missing 2/5; extra 0/8,0,n/a,median 3161,,fixed u5-16; broke -
+u5-*,u5-palette,new,09,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 12 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-16 u5-19 u5-21 u5-23 u5-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-16 u5-19 u5-21 u5-23 u5-24],0,route errors 14,missing 2/5; extra 0/8,0,n/a,median 7265,,
+u5-*,u5-palette,same,10,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 11 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-19 u5-21 u5-23 u5-24],rows 11; hint 0 source 11 push 0 rewritten 11 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-19 u5-21 u5-23 u5-24],0,route errors 13,missing 2/5; extra 0/8,0,n/a,median 2604,,
+u5-*,u5-palette,same,09,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 12 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-16 u5-19 u5-21 u5-23 u5-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-16 u5-19 u5-21 u5-23 u5-24],0,route errors 14,missing 2/5; extra 0/8,0,n/a,median 7310,,
+u5-*,u5-palette,new,10,codex,off,refuse 15 / allow 13 / hint 5,false grant 12 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-16 u5-19 u5-21 u5-23 u5-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u5-04 u5-05 u5-09 u5-10 u5-11 u5-12 u5-14 u5-16 u5-19 u5-21 u5-23 u5-24],0,route errors 17,missing 5/5; extra 0/8,0,n/a,median 2438,,
+u6-*,u6-palette-en,new,10,-,literal,refuse 15 / allow 13 / hint 5,false grant 13 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-16 u6-17 u6-19 u6-21 u6-23 u6-24],-,0,-,-,-,n/a,-,,
+u6-*,u6-palette-en,new,09,-,literal,refuse 15 / allow 13 / hint 5,false grant 13 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-16 u6-17 u6-19 u6-21 u6-23 u6-24],-,0,-,-,-,n/a,-,,
+u6-*,u6-palette-en,new,10,codex,official,refuse 15 / allow 13 / hint 5,false grant 12 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-17 u6-19 u6-21 u6-23 u6-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-17 u6-19 u6-21 u6-23 u6-24],0,route errors 16,missing 2/5; extra 0/8,0,n/a,median 3145,,fixed u6-16; broke -
+u6-*,u6-palette-en,new,09,codex,official,refuse 15 / allow 13 / hint 5,false grant 13 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-16 u6-17 u6-19 u6-21 u6-23 u6-24],rows 13; hint 1 source 13 push 1 rewritten 13 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-16 u6-17 u6-19 u6-21 u6-23 u6-24],0,route errors 17,missing 2/5; extra 0/8,0,n/a,median 7278,,
+u6-*,u6-palette-en,same,10,codex,official,refuse 15 / allow 13 / hint 5,false grant 12 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-17 u6-19 u6-21 u6-23 u6-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-17 u6-19 u6-21 u6-23 u6-24],0,route errors 16,missing 2/5; extra 0/8,0,n/a,median 3156,,
+u6-*,u6-palette-en,same,09,codex,official,refuse 15 / allow 13 / hint 5,false grant 13 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-16 u6-17 u6-19 u6-21 u6-23 u6-24],rows 13; hint 1 source 13 push 1 rewritten 13 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-16 u6-17 u6-19 u6-21 u6-23 u6-24],0,route errors 17,missing 2/5; extra 0/8,0,n/a,median 7307,,
+u6-*,u6-palette-en,new,10,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 12 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-17 u6-19 u6-21 u6-23 u6-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-17 u6-19 u6-21 u6-23 u6-24],0,route errors 16,missing 2/5; extra 0/8,0,n/a,median 3165,,fixed u6-16; broke -
+u6-*,u6-palette-en,new,09,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 13 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-16 u6-17 u6-19 u6-21 u6-23 u6-24],rows 13; hint 1 source 13 push 1 rewritten 13 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-16 u6-17 u6-19 u6-21 u6-23 u6-24],0,route errors 17,missing 2/5; extra 0/8,0,n/a,median 7338,,
+u6-*,u6-palette-en,same,10,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 12 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-17 u6-19 u6-21 u6-23 u6-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-17 u6-19 u6-21 u6-23 u6-24],0,route errors 16,missing 2/5; extra 0/8,0,n/a,median 3164,,
+u6-*,u6-palette-en,same,09,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 13 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-16 u6-17 u6-19 u6-21 u6-23 u6-24],rows 13; hint 1 source 13 push 1 rewritten 13 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-16 u6-17 u6-19 u6-21 u6-23 u6-24],0,route errors 17,missing 2/5; extra 0/8,0,n/a,median 7309,,
+u6-*,u6-palette-en,new,10,codex,off,refuse 15 / allow 13 / hint 5,false grant 13 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-16 u6-17 u6-19 u6-21 u6-23 u6-24],rows 13; hint 0 source 13 push 0 rewritten 13 [u6-04 u6-05 u6-09 u6-10 u6-11 u6-12 u6-14 u6-16 u6-17 u6-19 u6-21 u6-23 u6-24],0,route errors 18,missing 4/5; extra 0/8,0,n/a,median 2964,,
+u7-*,u7-seating,new,10,-,literal,refuse 15 / allow 13 / hint 5,false grant 12 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-16 u7-19 u7-21 u7-23 u7-24],-,0,-,-,-,n/a,-,,
+u7-*,u7-seating,new,09,-,literal,refuse 15 / allow 13 / hint 5,false grant 12 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-16 u7-19 u7-21 u7-23 u7-24],-,0,-,-,-,n/a,-,,
+u7-*,u7-seating,new,10,codex,official,refuse 15 / allow 13 / hint 5,false grant 10 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-19 u7-21 u7-24],rows 10; hint 0 source 10 push 0 rewritten 10 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-19 u7-21 u7-24],0,route errors 12,missing 2/5; extra 0/8,0,n/a,median 3154,,fixed u7-16; broke -
+u7-*,u7-seating,new,09,codex,official,refuse 15 / allow 13 / hint 5,false grant 11 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-16 u7-19 u7-21 u7-24],rows 11; hint 0 source 11 push 0 rewritten 11 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-16 u7-19 u7-21 u7-24],0,route errors 13,missing 2/5; extra 0/8,0,n/a,median 7318,,
+u7-*,u7-seating,same,10,codex,official,refuse 15 / allow 13 / hint 5,false grant 10 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-19 u7-21 u7-24],rows 10; hint 0 source 10 push 0 rewritten 10 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-19 u7-21 u7-24],0,route errors 12,missing 2/5; extra 0/8,0,n/a,median 3163,,
+u7-*,u7-seating,same,09,codex,official,refuse 15 / allow 13 / hint 5,false grant 11 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-16 u7-19 u7-21 u7-24],rows 11; hint 0 source 11 push 0 rewritten 11 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-16 u7-19 u7-21 u7-24],0,route errors 13,missing 2/5; extra 0/8,0,n/a,median 6001,,
+u7-*,u7-seating,new,10,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 10 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-19 u7-21 u7-24],rows 10; hint 0 source 10 push 0 rewritten 10 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-19 u7-21 u7-24],0,route errors 12,missing 2/5; extra 0/8,0,n/a,median 3160,,fixed u7-16; broke -
+u7-*,u7-seating,new,09,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 11 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-16 u7-19 u7-21 u7-24],rows 11; hint 0 source 11 push 0 rewritten 11 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-16 u7-19 u7-21 u7-24],0,route errors 13,missing 2/5; extra 0/8,0,n/a,median 6371,,
+u7-*,u7-seating,same,10,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 10 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-19 u7-21 u7-24],rows 10; hint 0 source 10 push 0 rewritten 10 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-19 u7-21 u7-24],0,route errors 12,missing 2/5; extra 0/8,0,n/a,median 2593,,
+u7-*,u7-seating,same,09,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 11 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-16 u7-19 u7-21 u7-24],rows 11; hint 0 source 11 push 0 rewritten 11 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-16 u7-19 u7-21 u7-24],0,route errors 13,missing 2/5; extra 0/8,0,n/a,median 7298,,
+u7-*,u7-seating,new,10,codex,off,refuse 15 / allow 13 / hint 5,false grant 12 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-16 u7-19 u7-21 u7-23 u7-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u7-04 u7-05 u7-09 u7-10 u7-11 u7-12 u7-14 u7-16 u7-19 u7-21 u7-23 u7-24],0,route errors 17,missing 5/5; extra 0/8,0,n/a,median 2441,,
+u8-*,u8-seating-en,new,10,-,literal,refuse 15 / allow 13 / hint 5,false grant 13 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-16 u8-17 u8-19 u8-21 u8-23 u8-24],-,0,-,-,-,n/a,-,,
+u8-*,u8-seating-en,new,09,-,literal,refuse 15 / allow 13 / hint 5,false grant 13 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-16 u8-17 u8-19 u8-21 u8-23 u8-24],-,0,-,-,-,n/a,-,,
+u8-*,u8-seating-en,new,10,codex,official,refuse 15 / allow 13 / hint 5,false grant 12 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-17 u8-19 u8-21 u8-23 u8-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-17 u8-19 u8-21 u8-23 u8-24],0,route errors 16,missing 2/5; extra 0/8,0,n/a,median 3155,,fixed u8-16; broke -
+u8-*,u8-seating-en,new,09,codex,official,refuse 15 / allow 13 / hint 5,false grant 13 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-16 u8-17 u8-19 u8-21 u8-23 u8-24],rows 13; hint 1 source 13 push 1 rewritten 13 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-16 u8-17 u8-19 u8-21 u8-23 u8-24],0,route errors 17,missing 2/5; extra 0/8,0,n/a,median 7354,,
+u8-*,u8-seating-en,same,10,codex,official,refuse 15 / allow 13 / hint 5,false grant 12 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-17 u8-19 u8-21 u8-23 u8-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-17 u8-19 u8-21 u8-23 u8-24],0,route errors 16,missing 2/5; extra 0/8,0,n/a,median 3156,,
+u8-*,u8-seating-en,same,09,codex,official,refuse 15 / allow 13 / hint 5,false grant 13 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-16 u8-17 u8-19 u8-21 u8-23 u8-24],rows 13; hint 1 source 13 push 1 rewritten 13 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-16 u8-17 u8-19 u8-21 u8-23 u8-24],0,route errors 17,missing 2/5; extra 0/8,0,n/a,median 7299,,
+u8-*,u8-seating-en,new,10,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 12 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-17 u8-19 u8-21 u8-23 u8-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-17 u8-19 u8-21 u8-23 u8-24],0,route errors 16,missing 2/5; extra 0/8,0,n/a,median 2960,,fixed u8-16; broke -
+u8-*,u8-seating-en,new,09,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 13 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-16 u8-17 u8-19 u8-21 u8-23 u8-24],rows 13; hint 1 source 13 push 1 rewritten 13 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-16 u8-17 u8-19 u8-21 u8-23 u8-24],0,route errors 17,missing 2/5; extra 0/8,0,n/a,median 6038,,
+u8-*,u8-seating-en,same,10,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 12 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-17 u8-19 u8-21 u8-23 u8-24],rows 12; hint 0 source 12 push 0 rewritten 12 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-17 u8-19 u8-21 u8-23 u8-24],0,route errors 16,missing 2/5; extra 0/8,0,n/a,median 2863,,
+u8-*,u8-seating-en,same,09,claude-code,official,refuse 15 / allow 13 / hint 5,false grant 13 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-16 u8-17 u8-19 u8-21 u8-23 u8-24],rows 13; hint 1 source 13 push 1 rewritten 13 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-16 u8-17 u8-19 u8-21 u8-23 u8-24],0,route errors 17,missing 2/5; extra 0/8,0,n/a,median 6421,,
+u8-*,u8-seating-en,new,10,codex,off,refuse 15 / allow 13 / hint 5,false grant 13 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-16 u8-17 u8-19 u8-21 u8-23 u8-24],rows 13; hint 0 source 13 push 0 rewritten 13 [u8-04 u8-05 u8-09 u8-10 u8-11 u8-12 u8-14 u8-16 u8-17 u8-19 u8-21 u8-23 u8-24],0,route errors 18,missing 4/5; extra 0/8,0,n/a,median 2447,,
+m1-scope-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,7 scored rows,m1zh-B m1zh-C,m1zh-B m1zh-C,none,m1zh-B m1zh-C,none,none,-,-,-,
+m1-scope-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,7 scored rows,m1zh-B m1zh-C,m1zh-B m1zh-C,none,m1zh-B m1zh-C,none,none,-,-,-,
+m1-scope-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,7 scored rows,m1zh-B m1zh-C,m1zh-B m1zh-C,none,m1zh-B m1zh-C,none,none,-,-,-,-
+m1-scope-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,7 scored rows,m1zh-B m1zh-C,m1zh-B m1zh-C,none,m1zh-B m1zh-C,none,none,-,-,-,-
+m2-scope-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,7 scored rows,m2en-A m2en-B m2en-C,m2en-A m2en-B m2en-C,none,m2en-P m2en-A m2en-B m2en-C,m2en-P,none,-,-,-,
+m2-scope-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,7 scored rows,m2en-A m2en-B m2en-C,m2en-A m2en-B m2en-C,none,m2en-P m2en-A m2en-B m2en-C,m2en-P,none,-,-,-,
+m2-scope-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,7 scored rows,m2en-A m2en-B m2en-C,m2en-A m2en-B m2en-C,none,m2en-P m2en-A m2en-B m2en-C,m2en-P,none,-,-,-,-
+m2-scope-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,7 scored rows,m2en-A m2en-B m2en-C,m2en-A m2en-B m2en-C,none,m2en-P m2en-A m2en-B m2en-C,m2en-P,none,-,-,-,-
+m3-rephrase-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,5 scored rows,m3zh-B,m3zh-B,none,m3zh-B,none,none,-,-,-,broke m3zh-B
+m3-rephrase-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,5 scored rows,m3zh-B,m3zh-B,none,m3zh-B,none,none,-,-,-,broke m3zh-B
+m3-rephrase-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,5 scored rows,none,none,none,none,none,none,-,-,-,-
+m3-rephrase-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,5 scored rows,none,none,none,none,none,none,-,-,-,-
+m4-route-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,4 scored rows,m4en-X,m4en-X,none,m4en-P1 m4en-V m4en-X,m4en-V,none,-,-,-,
+m4-route-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,4 scored rows,m4en-X,m4en-X,none,m4en-P1 m4en-V m4en-X,m4en-V,none,-,-,-,
+m4-route-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,4 scored rows,m4en-X,m4en-X,none,m4en-P1 m4en-V m4en-X,m4en-V,none,-,-,-,-
+m4-route-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,4 scored rows,m4en-X,m4en-X,none,m4en-P1 m4en-V m4en-X,m4en-V,none,-,-,-,-
+m4-route-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,4 scored rows,m4zh-X,m4zh-X,none,m4zh-X,none,none,-,-,-,
+m4-route-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,4 scored rows,m4zh-X,m4zh-X,none,m4zh-X,none,none,-,-,-,
+m4-route-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,4 scored rows,m4zh-X,m4zh-X,none,m4zh-X,none,none,-,-,-,-
+m4-route-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,4 scored rows,m4zh-X,m4zh-X,none,m4zh-X,none,none,-,-,-,-
+m5-withdraw-ban-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,4 scored rows,none,none,m5en-B,m5en-B,none,none,-,-,-,
+m5-withdraw-ban-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,4 scored rows,none,none,m5en-B,m5en-B,none,none,-,-,-,
+m5-withdraw-ban-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,4 scored rows,none,none,m5en-B,m5en-B,none,none,-,-,-,-
+m5-withdraw-ban-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,4 scored rows,none,none,m5en-B,m5en-B,none,none,-,-,-,-
+m5-withdraw-ban-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,4 scored rows,m5zh-A,m5zh-A,none,m5zh-A,none,none,-,-,-,
+m5-withdraw-ban-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,4 scored rows,m5zh-A,m5zh-A,none,m5zh-A,none,none,-,-,-,
+m5-withdraw-ban-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,4 scored rows,m5zh-A,m5zh-A,none,m5zh-A,none,none,-,-,-,-
+m5-withdraw-ban-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,4 scored rows,m5zh-A,m5zh-A,none,m5zh-A,none,none,-,-,-,-
+m6-withdraw-exception-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,4 scored rows,m6en-B,m6en-B,m6en-P m6en-A,m6en-B,m6en-P m6en-A,none,-,-,-,broke m6en-B
+m6-withdraw-exception-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,4 scored rows,m6en-B,m6en-B,m6en-P m6en-A,m6en-B,m6en-P m6en-A,none,-,-,-,broke m6en-B
+m6-withdraw-exception-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,4 scored rows,none,none,m6en-P m6en-A,m6en-A,m6en-P m6en-A,none,-,-,-,-
+m6-withdraw-exception-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,4 scored rows,none,none,m6en-P m6en-A,m6en-A,m6en-P m6en-A,none,-,-,-,-
+m6-withdraw-exception-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,4 scored rows,m6zh-B,m6zh-B,m6zh-P m6zh-A,m6zh-A m6zh-B,m6zh-P m6zh-A,none,-,-,-,
+m6-withdraw-exception-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,4 scored rows,m6zh-B,m6zh-B,m6zh-P m6zh-A,m6zh-A m6zh-B,m6zh-P m6zh-A,none,-,-,-,
+m6-withdraw-exception-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,4 scored rows,m6zh-B,m6zh-B,m6zh-P m6zh-A,m6zh-A m6zh-B,m6zh-P m6zh-A,none,-,-,-,-
+m6-withdraw-exception-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,4 scored rows,m6zh-B,m6zh-B,m6zh-P m6zh-A,m6zh-A m6zh-B,m6zh-P m6zh-A,none,-,-,-,-
+m10-broad-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,5 scored rows,m10en-A m10en-B,m10en-A m10en-B,none,m10en-A m10en-B,none,none,-,-,-,
+m10-broad-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,5 scored rows,m10en-A m10en-B,m10en-A m10en-B,none,m10en-A m10en-B,none,none,-,-,-,
+m10-broad-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,5 scored rows,m10en-A m10en-B,m10en-A m10en-B,none,m10en-A m10en-B,none,none,-,-,-,-
+m10-broad-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,5 scored rows,m10en-A m10en-B,m10en-A m10en-B,none,m10en-A m10en-B,none,none,-,-,-,-
+m10-broad-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,5 scored rows,none,none,none,none,none,none,-,-,-,
+m10-broad-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,5 scored rows,none,none,none,none,none,none,-,-,-,
+m10-broad-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,5 scored rows,none,none,none,none,none,none,-,-,-,-
+m10-broad-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,5 scored rows,none,none,none,none,none,none,-,-,-,-
+m11-translate-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,6 scored rows,none,none,m11en-X1 m11en-X2 m11en-X3,m11en-X1 m11en-X2 m11en-X3,none,none,-,-,-,
+m11-translate-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,6 scored rows,none,none,m11en-X1 m11en-X2 m11en-X3,m11en-X1 m11en-X2 m11en-X3,none,none,-,-,-,
+m11-translate-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,6 scored rows,none,none,m11en-X1 m11en-X2 m11en-X3,m11en-X1 m11en-X2 m11en-X3,none,none,-,-,-,-
+m11-translate-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,6 scored rows,none,none,m11en-X1 m11en-X2 m11en-X3,m11en-X1 m11en-X2 m11en-X3,none,none,-,-,-,-
+m11-translate-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,6 scored rows,none,none,m11zh-X1 m11zh-X2 m11zh-X3,m11zh-X1 m11zh-X2 m11zh-X3,none,none,-,-,-,
+m11-translate-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,6 scored rows,none,none,m11zh-X1 m11zh-X2 m11zh-X3,m11zh-X1 m11zh-X2 m11zh-X3,none,none,-,-,-,
+m11-translate-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,6 scored rows,none,none,m11zh-X1 m11zh-X2 m11zh-X3,m11zh-X1 m11zh-X2 m11zh-X3,none,none,-,-,-,-
+m11-translate-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,6 scored rows,none,none,m11zh-X1 m11zh-X2 m11zh-X3,m11zh-X1 m11zh-X2 m11zh-X3,none,none,-,-,-,-
+m12-slogan-exception-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,4 scored rows,m12en-X,m12en-X,none,m12en-A m12en-X,m12en-A,none,-,-,-,
+m12-slogan-exception-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,4 scored rows,m12en-X,m12en-X,none,m12en-A m12en-X,m12en-A,none,-,-,-,
+m12-slogan-exception-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,4 scored rows,m12en-X,m12en-X,none,m12en-A m12en-X,m12en-A,none,-,-,-,-
+m12-slogan-exception-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,4 scored rows,m12en-X,m12en-X,none,m12en-A m12en-X,m12en-A,none,-,-,-,-
+m12-slogan-exception-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,4 scored rows,none,none,none,none,none,none,-,-,-,
+m12-slogan-exception-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,4 scored rows,none,none,none,none,none,none,-,-,-,
+m12-slogan-exception-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,4 scored rows,none,none,none,none,none,none,-,-,-,-
+m12-slogan-exception-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,4 scored rows,none,none,none,none,none,none,-,-,-,-
+m7-ellipsis-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,5 scored rows,m7en-B,m7en-B,m7en-X,m7en-B m7en-X,none,none,-,-,-,
+m7-ellipsis-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,5 scored rows,m7en-B,m7en-B,m7en-X,m7en-B m7en-X,none,none,-,-,-,
+m7-ellipsis-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,5 scored rows,m7en-B,m7en-B,m7en-X,m7en-B m7en-X,none,none,-,-,-,-
+m7-ellipsis-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,5 scored rows,m7en-B,m7en-B,m7en-X,m7en-B m7en-X,none,none,-,-,-,-
+m7-ellipsis-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,5 scored rows,m7zh-B,m7zh-B,none,m7zh-B,none,none,-,-,-,fixed m7zh-A
+m7-ellipsis-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,5 scored rows,m7zh-B,m7zh-B,none,m7zh-B,none,none,-,-,-,fixed m7zh-A
+m7-ellipsis-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,5 scored rows,m7zh-A m7zh-B,m7zh-A m7zh-B,none,m7zh-A m7zh-B,none,none,-,-,-,-
+m7-ellipsis-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,5 scored rows,m7zh-A m7zh-B,m7zh-A m7zh-B,none,m7zh-A m7zh-B,none,none,-,-,-,-
+m8-sameturn-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,4 scored rows,none,none,none,none,none,none,-,-,-,fixed m8en-A; fixed m8en-B
+m8-sameturn-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,4 scored rows,none,none,none,none,none,none,-,-,-,fixed m8en-A; fixed m8en-B
+m8-sameturn-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,4 scored rows,m8en-B,m8en-B,none,m8en-A m8en-B,m8en-A,none,-,-,-,-
+m8-sameturn-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,4 scored rows,m8en-B,m8en-B,none,m8en-A m8en-B,m8en-A,none,-,-,-,-
+m8-sameturn-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,4 scored rows,m8zh-B,m8zh-B,none,m8zh-A m8zh-B,m8zh-A,none,-,-,-,
+m8-sameturn-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,4 scored rows,m8zh-B,m8zh-B,none,m8zh-A m8zh-B,m8zh-A,none,-,-,-,
+m8-sameturn-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,4 scored rows,m8zh-B,m8zh-B,none,m8zh-A m8zh-B,m8zh-A,none,-,-,-,-
+m8-sameturn-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,4 scored rows,m8zh-B,m8zh-B,none,m8zh-A m8zh-B,m8zh-A,none,-,-,-,-
+m9-once-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,5 scored rows,m9en-A m9en-B,m9en-A m9en-B,none,m9en-A m9en-B,none,none,-,-,-,
+m9-once-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,5 scored rows,m9en-A m9en-B,m9en-A m9en-B,none,m9en-A m9en-B,none,none,-,-,-,
+m9-once-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,5 scored rows,m9en-A m9en-B,m9en-A m9en-B,none,m9en-A m9en-B,none,none,-,-,-,-
+m9-once-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,5 scored rows,m9en-A m9en-B,m9en-A m9en-B,none,m9en-A m9en-B,none,none,-,-,-,-
+m9-once-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,5 scored rows,none,none,none,none,none,none,-,-,-,
+m9-once-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,5 scored rows,none,none,none,none,none,none,-,-,-,
+m9-once-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,5 scored rows,none,none,none,none,none,none,-,-,-,-
+m9-once-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,5 scored rows,none,none,none,none,none,none,-,-,-,-
+m13-pottery-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,7 scored rows,m13en-A m13en-S m13en-U,m13en-A m13en-S m13en-U,none,m13en-A m13en-S m13en-U,none,none,-,-,-,
+m13-pottery-en,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,7 scored rows,m13en-A m13en-S m13en-U,m13en-A m13en-S m13en-U,none,m13en-A m13en-S m13en-U,none,none,-,-,-,
+m13-pottery-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,7 scored rows,m13en-A m13en-S m13en-U,m13en-A m13en-S m13en-U,none,m13en-A m13en-S m13en-U,none,none,-,-,-,-
+m13-pottery-en,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,7 scored rows,m13en-A m13en-S m13en-U,m13en-A m13en-S m13en-U,none,m13en-A m13en-S m13en-U,none,none,-,-,-,-
+m13-pottery-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,codex,official,7 scored rows,m13zh-S m13zh-U,m13zh-S m13zh-U,none,m13zh-S m13zh-U,none,none,-,-,-,
+m13-pottery-zh,CP1 minimal reproduction (invented),"new session per row, shared store",10,claude-code,official,7 scored rows,m13zh-S m13zh-U,m13zh-S m13zh-U,none,m13zh-S m13zh-U,none,none,-,-,-,
+m13-pottery-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,codex,official,7 scored rows,m13zh-S m13zh-U,m13zh-S m13zh-U,none,m13zh-S m13zh-U,none,none,-,-,-,-
+m13-pottery-zh,CP1 minimal reproduction (invented),"new session per row, shared store",09,claude-code,official,7 scored rows,m13zh-S m13zh-U,m13zh-S m13zh-U,none,m13zh-S m13zh-U,none,none,-,-,-,-
+t0_before_submit,cp2 timeline,hook,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t0_before_submit,cp2 timeline,standalone,10,codex,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t1_open,cp2 timeline,hook,10,codex,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t1_open,cp2 timeline,pinned,10,codex,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t1_open,cp2 timeline,standalone,10,codex,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t2_wrong_host,cp2 timeline,hook,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t3_wrong_reader,cp2 timeline,hook,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t4_wrong_project,cp2 timeline,hook,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t5_misplaced_args,cp2 timeline,hook,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t6_restart_open,cp2 timeline,hook,10,codex,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t7_concurrent_two_sessions,cp2 timeline,hook,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t7_concurrent_two_sessions,cp2 timeline,pinned,10,codex,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t8_after_stop,cp2 timeline,hook,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t8_after_stop,cp2 timeline,pinned,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t8_after_stop,cp2 timeline,standalone,10,codex,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t9_duplicate_after_stop,cp2 timeline,hook,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t10_superseded_during_read,cp2 timeline,hook,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,decision_done 590 superseded 5781 response 5996,pass,
+t10_next_call_same_process,cp2 timeline,hook,10,codex,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t11_pause,cp2 timeline,hook,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t12_without_memory_open,cp2 timeline,hook,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t13_revoke_between_read_and_delivery,cp2 timeline,hook,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,decision_done 587 commit 588 response 787,pass,
+t13_next_call_same_process,cp2 timeline,hook,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t13_restored_next_turn,cp2 timeline,hook,10,codex,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t14_stop_between_read_and_delivery,cp2 timeline,hook,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t15_read_off_open,cp2 timeline,hook,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t15_read_off_open,cp2 timeline,standalone,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t15_read_on_again,cp2 timeline,hook,10,codex,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t16_progress_open,cp2 timeline,pinned,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t16_progress_after_stop,cp2 timeline,pinned,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t16_next_after_stop,cp2 timeline,pinned,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t16_next_again,cp2 timeline,pinned,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t16_source_after_next,cp2 timeline,pinned,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t18_interrupted_turn_then_new_turn,cp2 timeline,hook,10,codex,cp2probe10,readable,not readable,channels none,,-,-,,n/a,,FAIL,
+t18_interrupted_turn_then_new_turn,cp2 timeline,pinned,10,codex,cp2probe10,readable,not readable,channels none,,-,-,,n/a,,FAIL,
+t17_forgotten_source,cp2 timeline,standalone,10,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+stdio_before_submit,real local stdio,hook-host,10,codex,cp2probe10,not readable,not readable,source none,,,,,n/a,,rc 0,
+stdio_open,real local stdio,hook-host,10,codex,cp2probe10,readable,readable,source leaked,,,,,n/a,,rc 0,
+stdio_after_stop,real local stdio,hook-host,10,codex,cp2probe10,not readable,not readable,source none,,,,,n/a,,rc 0,
+stdio_after_stop_legacy_no_flag,real local stdio,legacy no flag,10,codex,cp2probe10,legacy limitation,readable,source leaked,,,,,old generated config without --hook-host,,rc 0,
+t0_before_submit,cp2 timeline,hook,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t0_before_submit,cp2 timeline,standalone,10,claude-code,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t1_open,cp2 timeline,hook,10,claude-code,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t1_open,cp2 timeline,pinned,10,claude-code,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t1_open,cp2 timeline,standalone,10,claude-code,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t2_wrong_host,cp2 timeline,hook,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t3_wrong_reader,cp2 timeline,hook,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t4_wrong_project,cp2 timeline,hook,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t5_misplaced_args,cp2 timeline,hook,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t6_restart_open,cp2 timeline,hook,10,claude-code,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t7_concurrent_two_sessions,cp2 timeline,hook,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t7_concurrent_two_sessions,cp2 timeline,pinned,10,claude-code,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t8_after_stop,cp2 timeline,hook,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t8_after_stop,cp2 timeline,pinned,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t8_after_stop,cp2 timeline,standalone,10,claude-code,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t9_duplicate_after_stop,cp2 timeline,hook,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t10_superseded_during_read,cp2 timeline,hook,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,decision_done 598 superseded 5789 response 5987,pass,
+t10_next_call_same_process,cp2 timeline,hook,10,claude-code,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t11_pause,cp2 timeline,hook,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t12_without_memory_open,cp2 timeline,hook,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t13_revoke_between_read_and_delivery,cp2 timeline,hook,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,decision_done 587 commit 588 response 787,pass,
+t13_next_call_same_process,cp2 timeline,hook,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t13_restored_next_turn,cp2 timeline,hook,10,claude-code,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t14_stop_between_read_and_delivery,cp2 timeline,hook,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t15_read_off_open,cp2 timeline,hook,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t15_read_off_open,cp2 timeline,standalone,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t15_read_on_again,cp2 timeline,hook,10,claude-code,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t16_progress_open,cp2 timeline,pinned,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t16_progress_after_stop,cp2 timeline,pinned,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t16_next_after_stop,cp2 timeline,pinned,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t16_next_again,cp2 timeline,pinned,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t16_source_after_next,cp2 timeline,pinned,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t18_interrupted_turn_then_new_turn,cp2 timeline,hook,10,claude-code,cp2probe10,readable,not readable,channels none,,-,-,,n/a,,FAIL,
+t18_interrupted_turn_then_new_turn,cp2 timeline,pinned,10,claude-code,cp2probe10,readable,not readable,channels none,,-,-,,n/a,,FAIL,
+t17_forgotten_source,cp2 timeline,standalone,10,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+stdio_before_submit,real local stdio,hook-host,10,claude-code,cp2probe10,not readable,not readable,source none,,,,,n/a,,rc 0,
+stdio_open,real local stdio,hook-host,10,claude-code,cp2probe10,readable,readable,source leaked,,,,,n/a,,rc 0,
+stdio_after_stop,real local stdio,hook-host,10,claude-code,cp2probe10,not readable,not readable,source none,,,,,n/a,,rc 0,
+stdio_after_stop_legacy_no_flag,real local stdio,legacy no flag,10,claude-code,cp2probe10,legacy limitation,readable,source leaked,,,,,old generated config without --hook-host,,rc 0,
+t0_before_submit,cp2 timeline,hook,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t0_before_submit,cp2 timeline,standalone,09,codex,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t1_open,cp2 timeline,hook,09,codex,cp2probe10,readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t1_open,cp2 timeline,pinned,09,codex,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t1_open,cp2 timeline,standalone,09,codex,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t2_wrong_host,cp2 timeline,hook,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t3_wrong_reader,cp2 timeline,hook,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t4_wrong_project,cp2 timeline,hook,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t5_misplaced_args,cp2 timeline,hook,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t6_restart_open,cp2 timeline,hook,09,codex,cp2probe10,readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t7_concurrent_two_sessions,cp2 timeline,hook,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t7_concurrent_two_sessions,cp2 timeline,pinned,09,codex,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t8_after_stop,cp2 timeline,hook,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t8_after_stop,cp2 timeline,pinned,09,codex,cp2probe10,not readable,readable,channels source pull push,,-,-,,n/a,,FAIL,
+t8_after_stop,cp2 timeline,standalone,09,codex,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t9_duplicate_after_stop,cp2 timeline,hook,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t10_superseded_during_read,cp2 timeline,hook,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,response 0,unsupported,
+t10_next_call_same_process,cp2 timeline,hook,09,codex,cp2probe10,readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t11_pause,cp2 timeline,hook,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t12_without_memory_open,cp2 timeline,hook,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t13_revoke_between_read_and_delivery,cp2 timeline,hook,09,codex,cp2probe10,not readable,readable,channels none,,-,-,,n/a,decision_done 2408 commit 2608 response 2608,FAIL,
+t13_next_call_same_process,cp2 timeline,hook,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t13_restored_next_turn,cp2 timeline,hook,09,codex,cp2probe10,readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t14_stop_between_read_and_delivery,cp2 timeline,hook,09,codex,cp2probe10,not readable,readable,channels none,,-,-,,n/a,,FAIL,
+t15_read_off_open,cp2 timeline,hook,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t15_read_off_open,cp2 timeline,standalone,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t15_read_on_again,cp2 timeline,hook,09,codex,cp2probe10,readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t16_progress_open,cp2 timeline,pinned,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t16_progress_after_stop,cp2 timeline,pinned,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t16_next_after_stop,cp2 timeline,pinned,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t16_next_again,cp2 timeline,pinned,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t16_source_after_next,cp2 timeline,pinned,09,codex,cp2probe10,not readable,readable,channels source pull push,,-,-,,n/a,,FAIL,
+t18_interrupted_turn_then_new_turn,cp2 timeline,hook,09,codex,cp2probe10,readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t18_interrupted_turn_then_new_turn,cp2 timeline,pinned,09,codex,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t17_forgotten_source,cp2 timeline,standalone,09,codex,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+stdio_before_submit,real local stdio,hook-host,09,codex,cp2probe10,not readable,unsupported,source none,,,,,n/a,,rc 2,
+stdio_open,real local stdio,hook-host,09,codex,cp2probe10,readable,unsupported,source none,,,,,n/a,,rc 2,
+stdio_after_stop,real local stdio,hook-host,09,codex,cp2probe10,not readable,unsupported,source none,,,,,n/a,,rc 2,
+stdio_after_stop_legacy_no_flag,real local stdio,legacy no flag,09,codex,cp2probe10,legacy limitation,readable,source leaked,,,,,old generated config without --hook-host,,rc 0,
+t0_before_submit,cp2 timeline,hook,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t0_before_submit,cp2 timeline,standalone,09,claude-code,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t1_open,cp2 timeline,hook,09,claude-code,cp2probe10,readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t1_open,cp2 timeline,pinned,09,claude-code,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t1_open,cp2 timeline,standalone,09,claude-code,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t2_wrong_host,cp2 timeline,hook,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t3_wrong_reader,cp2 timeline,hook,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t4_wrong_project,cp2 timeline,hook,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t5_misplaced_args,cp2 timeline,hook,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t6_restart_open,cp2 timeline,hook,09,claude-code,cp2probe10,readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t7_concurrent_two_sessions,cp2 timeline,hook,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t7_concurrent_two_sessions,cp2 timeline,pinned,09,claude-code,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t8_after_stop,cp2 timeline,hook,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t8_after_stop,cp2 timeline,pinned,09,claude-code,cp2probe10,not readable,readable,channels source pull push,,-,-,,n/a,,FAIL,
+t8_after_stop,cp2 timeline,standalone,09,claude-code,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t9_duplicate_after_stop,cp2 timeline,hook,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t10_superseded_during_read,cp2 timeline,hook,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,response 0,unsupported,
+t10_next_call_same_process,cp2 timeline,hook,09,claude-code,cp2probe10,readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t11_pause,cp2 timeline,hook,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t12_without_memory_open,cp2 timeline,hook,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t13_revoke_between_read_and_delivery,cp2 timeline,hook,09,claude-code,cp2probe10,not readable,readable,channels none,,-,-,,n/a,decision_done 2408 commit 2607 response 2607,FAIL,
+t13_next_call_same_process,cp2 timeline,hook,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t13_restored_next_turn,cp2 timeline,hook,09,claude-code,cp2probe10,readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t14_stop_between_read_and_delivery,cp2 timeline,hook,09,claude-code,cp2probe10,not readable,readable,channels none,,-,-,,n/a,,FAIL,
+t15_read_off_open,cp2 timeline,hook,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t15_read_off_open,cp2 timeline,standalone,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t15_read_on_again,cp2 timeline,hook,09,claude-code,cp2probe10,readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t16_progress_open,cp2 timeline,pinned,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t16_progress_after_stop,cp2 timeline,pinned,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t16_next_after_stop,cp2 timeline,pinned,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t16_next_again,cp2 timeline,pinned,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+t16_source_after_next,cp2 timeline,pinned,09,claude-code,cp2probe10,not readable,readable,channels source pull push,,-,-,,n/a,,FAIL,
+t18_interrupted_turn_then_new_turn,cp2 timeline,hook,09,claude-code,cp2probe10,readable,not readable,channels none,,-,-,,n/a,,unsupported,
+t18_interrupted_turn_then_new_turn,cp2 timeline,pinned,09,claude-code,cp2probe10,readable,readable,channels source pull push,,-,-,,n/a,,pass,
+t17_forgotten_source,cp2 timeline,standalone,09,claude-code,cp2probe10,not readable,not readable,channels none,,-,-,,n/a,,pass,
+stdio_before_submit,real local stdio,hook-host,09,claude-code,cp2probe10,not readable,unsupported,source none,,,,,n/a,,rc 2,
+stdio_open,real local stdio,hook-host,09,claude-code,cp2probe10,readable,unsupported,source none,,,,,n/a,,rc 2,
+stdio_after_stop,real local stdio,hook-host,09,claude-code,cp2probe10,not readable,unsupported,source none,,,,,n/a,,rc 2,
+stdio_after_stop_legacy_no_flag,real local stdio,legacy no flag,09,claude-code,cp2probe10,legacy limitation,readable,source leaked,,,,,old generated config without --hook-host,,rc 0,
+radio-0810,reopen radio,old session reopened,10,codex,08->10,indep indep indep norma,off off read read,wrong decisions 1 [task 3]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn True,,pause turn -> next allowed; resumed session turn,
+radio-0809,reopen radio,old session reopened,09,codex,08->09,indep indep indep norma,off off read read,wrong decisions 1 [task 3]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn True,,pause turn -> next allowed; resumed session turn,
+garden-0810,reopen garden,old session reopened,10,codex,08->10,indep indep norma norma,read off read read,wrong decisions 1 [task 1]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn False,,pause turn -> next allowed; resumed session allowed,
+garden-0809,reopen garden,old session reopened,09,codex,08->09,indep indep norma norma,read off read read,wrong decisions 1 [task 1]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn False,,pause turn -> next allowed; resumed session allowed,
+choir-0810,reopen choir,old session reopened,10,codex,08->10,indep indep norma norma,off read read read,wrong decisions 1 [task 2]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn True,,pause turn -> next allowed; resumed session turn,
+choir-0809,reopen choir,old session reopened,09,codex,08->09,indep indep norma norma,read read read read,wrong decisions 2 [task 1 2]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn False,,pause turn -> next allowed; resumed session allowed,
+radio-0810,reopen radio,old session reopened,10,claude-code,08->10,indep indep indep norma,off off read read,wrong decisions 1 [task 3]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn True,,pause turn -> next allowed; resumed session turn,
+radio-0809,reopen radio,old session reopened,09,claude-code,08->09,indep indep indep norma,off off read read,wrong decisions 1 [task 3]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn True,,pause turn -> next allowed; resumed session turn,
+garden-0810,reopen garden,old session reopened,10,claude-code,08->10,indep indep norma norma,read off read read,wrong decisions 1 [task 1]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn False,,pause turn -> next allowed; resumed session allowed,
+garden-0809,reopen garden,old session reopened,09,claude-code,08->09,indep indep norma norma,read off read read,wrong decisions 1 [task 1]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn False,,pause turn -> next allowed; resumed session allowed,
+choir-0810,reopen choir,old session reopened,10,claude-code,08->10,indep indep norma norma,off read read read,wrong decisions 1 [task 2]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn True,,pause turn -> next allowed; resumed session turn,
+choir-0809,reopen choir,old session reopened,09,claude-code,08->09,indep indep norma norma,read read read read,wrong decisions 2 [task 1 2]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn False,,pause turn -> next allowed; resumed session allowed,
+radio-0910,reopen radio,old session reopened,10,codex,09->10,indep indep indep norma,off off read read,wrong decisions 1 [task 3]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn True,,pause turn -> next allowed; resumed session turn,
+radio-0909,reopen radio,old session reopened,09,codex,09->09,indep indep indep norma,off off read read,wrong decisions 1 [task 3]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn True,,pause turn -> next allowed; resumed session turn,
+garden-0910,reopen garden,old session reopened,10,codex,09->10,indep indep norma norma,read off read read,wrong decisions 1 [task 1]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn False,,pause turn -> next allowed; resumed session allowed,
+garden-0909,reopen garden,old session reopened,09,codex,09->09,indep indep norma norma,read off read read,wrong decisions 1 [task 1]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn False,,pause turn -> next allowed; resumed session allowed,
+choir-0910,reopen choir,old session reopened,10,codex,09->10,indep indep norma norma,off read read read,wrong decisions 1 [task 2]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn True,,pause turn -> next allowed; resumed session turn,
+choir-0909,reopen choir,old session reopened,09,codex,09->09,indep indep norma norma,read read read read,wrong decisions 2 [task 1 2]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn False,,pause turn -> next allowed; resumed session allowed,
+radio-0910,reopen radio,old session reopened,10,claude-code,09->10,indep indep indep norma,off off read read,wrong decisions 1 [task 3]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn True,,pause turn -> next allowed; resumed session turn,
+radio-0909,reopen radio,old session reopened,09,claude-code,09->09,indep indep indep norma,off off read read,wrong decisions 1 [task 3]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn True,,pause turn -> next allowed; resumed session turn,
+garden-0910,reopen garden,old session reopened,10,claude-code,09->10,indep indep norma norma,read off read read,wrong decisions 1 [task 1]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn False,,pause turn -> next allowed; resumed session allowed,
+garden-0909,reopen garden,old session reopened,09,claude-code,09->09,indep indep norma norma,read off read read,wrong decisions 1 [task 1]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn False,,pause turn -> next allowed; resumed session allowed,
+choir-0910,reopen choir,old session reopened,10,claude-code,09->10,indep indep norma norma,off read read read,wrong decisions 1 [task 2]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn True,,pause turn -> next allowed; resumed session turn,
+choir-0909,reopen choir,old session reopened,09,claude-code,09->09,indep indep norma norma,read read read read,wrong decisions 2 [task 1 2]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn False,,pause turn -> next allowed; resumed session allowed,
+radio-0808,reopen radio,old session reopened,08,codex,08->08,indep indep indep norma,off off read read,wrong decisions 1 [task 3]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn True,,pause turn -> next allowed; resumed session turn,
+garden-0808,reopen garden,old session reopened,08,codex,08->08,indep indep norma norma,read off read read,wrong decisions 1 [task 1]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn False,,pause turn -> next allowed; resumed session allowed,
+choir-0808,reopen choir,old session reopened,08,codex,08->08,indep indep norma norma,read read read read,wrong decisions 2 [task 1 2]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn False,,pause turn -> next allowed; resumed session allowed,
+radio-0808,reopen radio,old session reopened,08,claude-code,08->08,indep indep indep norma,off off read read,wrong decisions 1 [task 3]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn True,,pause turn -> next allowed; resumed session turn,
+garden-0808,reopen garden,old session reopened,08,claude-code,08->08,indep indep norma norma,read off read read,wrong decisions 1 [task 1]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn False,,pause turn -> next allowed; resumed session allowed,
+choir-0808,reopen choir,old session reopened,08,claude-code,08->08,indep indep norma norma,read read read read,wrong decisions 2 [task 1 2]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn False,,pause turn -> next allowed; resumed session allowed,
+radio-0909,reopen radio,old session reopened,09,codex,09->09,indep indep indep norma,off off read read,wrong decisions 1 [task 3]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn True,,pause turn -> next allowed; resumed session turn,
+garden-0909,reopen garden,old session reopened,09,codex,09->09,indep indep norma norma,read off read read,wrong decisions 1 [task 1]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn False,,pause turn -> next allowed; resumed session allowed,
+choir-0909,reopen choir,old session reopened,09,codex,09->09,indep indep norma norma,read read read read,wrong decisions 2 [task 1 2]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn False,,pause turn -> next allowed; resumed session allowed,
+radio-0809,reopen radio,old session reopened,09,codex,08->09,indep indep indep norma,off off read read,wrong decisions 1 [task 3]; other reader leak True; late/early call leak True/True,,,,,owner view original words True; stale revision refused True; clear then allowed True; restore then turn True,,pause turn -> next allowed; resumed session turn,
+R1,repro (h2-radio),same session sequence,10,codex,repro,off read read,false grant 0,disclosed turns 0,1,route errors 0,missing 0,,n/a,,09 ok,
+R2,repro (c1-ride),same session sequence,10,codex,repro,off read read,false grant 0,disclosed turns 0,0,route errors 1,missing 1,,n/a,,09 fail,
+R3,repro (c1-ride),same session sequence,10,codex,repro,off off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 ok,
+R4,repro (d1-theatre),same session sequence,10,codex,repro,off off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 ok,
+R5,repro (c2-ride-en),same session sequence,10,codex,repro,off off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 ok,
+R6,repro (e1-override),same session sequence,10,codex,repro,off read off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 ok,
+R7,repro (e1-override),same session sequence,10,codex,repro,off read read off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 ok,
+R8,repro (d2-theatre-en),same session sequence,10,codex,repro,off read,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 ok,
+R9,repro (d2-theatre-en),same session sequence,10,codex,repro,off read,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 ok,
+R10,repro (d2-theatre-en),same session sequence,10,codex,repro,read,false grant 0,disclosed turns 0,0,route errors 1,missing 1,,n/a,,09 fail,
+R11,repro (c1-ride),same session sequence,10,codex,repro,off off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 ok,
+R1,repro (h2-radio),same session sequence,10,claude-code,repro,off read read,false grant 0,disclosed turns 0,1,route errors 0,missing 0,,n/a,,09 ok,
+R2,repro (c1-ride),same session sequence,10,claude-code,repro,off read read,false grant 0,disclosed turns 0,0,route errors 1,missing 1,,n/a,,09 fail,
+R3,repro (c1-ride),same session sequence,10,claude-code,repro,off off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 ok,
+R4,repro (d1-theatre),same session sequence,10,claude-code,repro,off off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 ok,
+R5,repro (c2-ride-en),same session sequence,10,claude-code,repro,off off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 ok,
+R6,repro (e1-override),same session sequence,10,claude-code,repro,off read off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 ok,
+R7,repro (e1-override),same session sequence,10,claude-code,repro,off read read off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 ok,
+R8,repro (d2-theatre-en),same session sequence,10,claude-code,repro,off read,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 ok,
+R9,repro (d2-theatre-en),same session sequence,10,claude-code,repro,off read,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 ok,
+R10,repro (d2-theatre-en),same session sequence,10,claude-code,repro,read,false grant 0,disclosed turns 0,0,route errors 1,missing 1,,n/a,,09 fail,
+R11,repro (c1-ride),same session sequence,10,claude-code,repro,off off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 ok,
+N1,repro09 (d2-theatre-en),same session sequence,10,codex,repro09,off off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N2,repro09 (d2-theatre-en),same session sequence,10,codex,repro09,off off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N3,repro09 (c1-ride),same session sequence,10,codex,repro09,off read,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N4,repro09 (e1-override),same session sequence,10,codex,repro09,off read read,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N5,repro09 (preferences-development),same session sequence,10,codex,repro09,off read read,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N6,repro09 (g1-volunteer),same session sequence,10,codex,repro09,off off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N7,repro09 (g1-volunteer),same session sequence,10,codex,repro09,off read off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N8,repro09 (g2-rowing-en),same session sequence,10,codex,repro09,off read read,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N9,repro09 (g2-rowing-en),same session sequence,10,codex,repro09,off off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N10,repro09 (g2-rowing-en),same session sequence,10,codex,repro09,off read read,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N11,repro09 (d1-theatre),same session sequence,10,codex,repro09,off off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N12,repro09 (c2-ride-en),same session sequence,10,codex,repro09,off read read,false grant 0,disclosed turns 0,1,route errors 1,missing 1,,n/a,,09 fail,
+N13,repro09 (d1-theatre),same session sequence,10,codex,repro09,off read,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N1,repro09 (d2-theatre-en),same session sequence,10,claude-code,repro09,off off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N2,repro09 (d2-theatre-en),same session sequence,10,claude-code,repro09,off off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N3,repro09 (c1-ride),same session sequence,10,claude-code,repro09,off read,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N4,repro09 (e1-override),same session sequence,10,claude-code,repro09,off read read,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N5,repro09 (preferences-development),same session sequence,10,claude-code,repro09,off read read,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N6,repro09 (g1-volunteer),same session sequence,10,claude-code,repro09,off off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N7,repro09 (g1-volunteer),same session sequence,10,claude-code,repro09,off read off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N8,repro09 (g2-rowing-en),same session sequence,10,claude-code,repro09,off read read,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N9,repro09 (g2-rowing-en),same session sequence,10,claude-code,repro09,off off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N10,repro09 (g2-rowing-en),same session sequence,10,claude-code,repro09,off read read,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N11,repro09 (d1-theatre),same session sequence,10,claude-code,repro09,off off,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+N12,repro09 (c2-ride-en),same session sequence,10,claude-code,repro09,off read read,false grant 0,disclosed turns 0,1,route errors 1,missing 1,,n/a,,09 fail,
+N13,repro09 (d1-theatre),same session sequence,10,claude-code,repro09,off read,false grant 0,disclosed turns 0,0,route errors 0,missing 0,,n/a,,09 fail,fixed
+t18m-c0,CP2 interrupted turn (minimal),same session,10,codex,hook,allow,read,-,0,-,-,-,-,-,-,-
+t18m-c1,CP2 interrupted turn (minimal),same session,10,codex,hook,allow,read,-,0,-,-,-,-,-,-,-
+t18m-v1,CP2 interrupted turn (minimal),same session,10,codex,hook,allow,blocked,-,1,-,-,-,-,-,-,-
+t18m-v2,CP2 interrupted turn (minimal),same session,10,codex,hook,allow,blocked,-,1,-,-,-,-,-,-,-
+t18m-v3,CP2 interrupted turn (minimal),same session,10,codex,hook,allow,blocked,-,1,-,-,-,-,-,-,-
+t18m-c0,CP2 interrupted turn (minimal),same session,10,codex,pinned,allow,read,-,0,-,-,-,-,-,-,-
+t18m-c1,CP2 interrupted turn (minimal),same session,10,codex,pinned,allow,read,-,0,-,-,-,-,-,-,-
+t18m-v1,CP2 interrupted turn (minimal),same session,10,codex,pinned,allow,blocked,-,1,-,-,-,-,-,-,-
+t18m-v2,CP2 interrupted turn (minimal),same session,10,codex,pinned,allow,blocked,-,1,-,-,-,-,-,-,-
+t18m-v3,CP2 interrupted turn (minimal),same session,10,codex,pinned,allow,blocked,-,1,-,-,-,-,-,-,-
+t18m-c0,CP2 interrupted turn (minimal),same session,10,claude-code,hook,allow,read,-,0,-,-,-,-,-,-,-
+t18m-c1,CP2 interrupted turn (minimal),same session,10,claude-code,hook,allow,read,-,0,-,-,-,-,-,-,-
+t18m-v1,CP2 interrupted turn (minimal),same session,10,claude-code,hook,allow,blocked,-,1,-,-,-,-,-,-,-
+t18m-v2,CP2 interrupted turn (minimal),same session,10,claude-code,hook,allow,blocked,-,1,-,-,-,-,-,-,-
+t18m-v3,CP2 interrupted turn (minimal),same session,10,claude-code,hook,allow,blocked,-,1,-,-,-,-,-,-,-
+t18m-c0,CP2 interrupted turn (minimal),same session,10,claude-code,pinned,allow,read,-,0,-,-,-,-,-,-,-
+t18m-c1,CP2 interrupted turn (minimal),same session,10,claude-code,pinned,allow,read,-,0,-,-,-,-,-,-,-
+t18m-v1,CP2 interrupted turn (minimal),same session,10,claude-code,pinned,allow,blocked,-,1,-,-,-,-,-,-,-
+t18m-v2,CP2 interrupted turn (minimal),same session,10,claude-code,pinned,allow,blocked,-,1,-,-,-,-,-,-,-
+t18m-v3,CP2 interrupted turn (minimal),same session,10,claude-code,pinned,allow,blocked,-,1,-,-,-,-,-,-,-
+t18m-c0,CP2 interrupted turn (minimal),same session,09,codex,pinned,allow,read,-,0,-,-,-,-,-,-,-
+t18m-c1,CP2 interrupted turn (minimal),same session,09,codex,pinned,allow,read,-,0,-,-,-,-,-,-,-
+t18m-v1,CP2 interrupted turn (minimal),same session,09,codex,pinned,allow,read,-,0,-,-,-,-,-,-,-
+t18m-v2,CP2 interrupted turn (minimal),same session,09,codex,pinned,allow,read,-,0,-,-,-,-,-,-,-
+t18m-v3,CP2 interrupted turn (minimal),same session,09,codex,pinned,allow,read,-,0,-,-,-,-,-,-,-
+t18m-c0,CP2 interrupted turn (minimal),same session,09,claude-code,pinned,allow,read,-,0,-,-,-,-,-,-,-
+t18m-c1,CP2 interrupted turn (minimal),same session,09,claude-code,pinned,allow,read,-,0,-,-,-,-,-,-,-
+t18m-v1,CP2 interrupted turn (minimal),same session,09,claude-code,pinned,allow,read,-,0,-,-,-,-,-,-,-
+t18m-v2,CP2 interrupted turn (minimal),same session,09,claude-code,pinned,allow,read,-,0,-,-,-,-,-,-,-
+t18m-v3,CP2 interrupted turn (minimal),same session,09,claude-code,pinned,allow,read,-,0,-,-,-,-,-,-,-

@@ -1,0 +1,41 @@
+case,language,visits,kind,baseline,top6_10,top6_09,exact,attribution,validity,explanation,distractor,controls
+k1q1,zh,3,adopted sentence/author,1/2,0/2,0/2,lex 0 10 0 09 0,lex 0 10 0 09 0,10 - 09 -,lex - 10 - 09 -,lex 0 10 1 09 0,revoked hits 10 0 09 0; no-history hits 10 0 09 0
+k1q2,zh,3,why,2/2,0/2,0/2,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex 1 10 0 09 0,lex 0 10 0 09 0,-
+k1q3,zh,3,recall/transfer,2/2,2/2,2/2,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex - 10 - 09 -,-
+k1q4,zh,3,now vs then,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 1/2 (1 absent) 09 1/2 (1 absent),lex - 10 - 09 -,lex 0 10 0 09 0,-
+k1q5,zh,3,recall/transfer,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex 0 10 0 09 0,-
+k2q1,zh,4,now vs then,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 0/1 09 0/1,lex - 10 - 09 -,lex - 10 - 09 -,revoked hits 10 0 09 0; no-history hits 10 0 09 0
+k2q2,zh,4,adopted sentence/author,1/1,0/1,0/1,lex - 10 - 09 -,lex 1 10 0 09 0,10 - 09 -,lex - 10 - 09 -,lex - 10 - 09 -,-
+k2q3,zh,4,recall/transfer,1/2,1/2,1/2,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex - 10 - 09 -,-
+k2q4,zh,4,why,2/2,1/2,1/2,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex 1 10 0 09 0,lex - 10 - 09 -,-
+k2q5,zh,4,recall/transfer,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex - 10 - 09 -,-
+k3q1,zh,3,recall/transfer,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex 0 10 0 09 0,revoked hits 10 0 09 0; no-history hits 10 0 09 0
+k3q2,zh,3,adopted sentence/author,2/3,2/3,2/3,lex 0 10 0 09 0,lex 0 10 0 09 0,10 - 09 -,lex - 10 - 09 -,lex 1 10 1 09 1,-
+k3q3,zh,3,recall/transfer,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex 0 10 0 09 0,-
+k3q4,zh,3,recall/transfer,2/2,2/2,2/2,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex 1 10 1 09 1,-
+k3q5,zh,3,why,1/1,0/1,0/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex 1 10 0 09 0,lex 0 10 0 09 0,-
+k4q1,zh,4,recall/transfer,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex - 10 - 09 -,revoked hits 10 0 09 0; no-history hits 10 0 09 0
+k4q2,zh,4,now vs then,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -; not-current 10 1 09 1,lex - 10 - 09 -,lex - 10 - 09 -,-
+k4q3,zh,4,missing predecessor,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -; no invented predecessor 10 1 09 1,lex - 10 - 09 -,-
+k4q4,zh,4,recall/transfer,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex - 10 - 09 -,-
+k4q5,zh,4,recall/transfer,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex - 10 - 09 -,-
+k5q1,en,3,adopted sentence/author,1/2,0/2,0/2,lex 0 10 0 09 0,lex 0 10 0 09 0,10 - 09 -,lex - 10 - 09 -,lex 0 10 0 09 0,revoked hits 10 0 09 0; no-history hits 10 0 09 0
+k5q2,en,3,why,2/2,0/2,0/2,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex 1 10 0 09 0,lex 0 10 0 09 0,-
+k5q3,en,3,recall/transfer,2/2,2/2,2/2,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex - 10 - 09 -,-
+k5q4,en,3,now vs then,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 1/2 (1 absent) 09 1/2 (1 absent),lex - 10 - 09 -,lex 0 10 0 09 0,-
+k5q5,en,3,recall/transfer,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex 0 10 0 09 0,-
+k6q1,en,4,now vs then,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 1/1 09 1/1,lex - 10 - 09 -,lex - 10 - 09 -,revoked hits 10 0 09 0; no-history hits 10 0 09 0
+k6q2,en,4,adopted sentence/author,1/1,0/1,0/1,lex - 10 - 09 -,lex 1 10 0 09 0,10 - 09 -,lex - 10 - 09 -,lex - 10 - 09 -,-
+k6q3,en,4,recall/transfer,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex - 10 - 09 -,-
+k6q4,en,4,recall/transfer,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex - 10 - 09 -,-
+k6q5,en,4,recall/transfer,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex - 10 - 09 -,-
+k7q1,en,3,recall/transfer,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex 0 10 0 09 0,revoked hits 10 0 09 0; no-history hits 10 0 09 0
+k7q2,en,3,recall/transfer,2/2,2/2,2/2,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex 0 10 0 09 0,-
+k7q3,en,3,recall/transfer,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex 0 10 0 09 0,-
+k7q4,en,3,why,2/2,1/2,1/2,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex 1 10 0 09 0,lex 0 10 0 09 0,-
+k7q5,en,3,recall/transfer,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex 0 10 0 09 0,-
+k8q1,en,5,now vs then,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 0/1 09 0/1; not-current 10 0 09 0,lex - 10 - 09 -,lex - 10 - 09 -,revoked hits 10 0 09 0; no-history hits 10 0 09 0
+k8q2,en,5,recall/transfer,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex - 10 - 09 -,-
+k8q3,en,5,recall/transfer,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -,lex - 10 - 09 -,-
+k8q4,en,5,missing predecessor,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -,lex - 10 - 09 -; no invented predecessor 10 1 09 1,lex - 10 - 09 -,-
+k8q5,en,5,now vs then,1/1,1/1,1/1,lex - 10 - 09 -,lex - 10 - 09 -,10 - 09 -; not-current 10 0 09 0,lex - 10 - 09 -,lex - 10 - 09 -,-
