@@ -313,6 +313,7 @@ def _recall(root, project, args, session, thread_source=None, *, owner_prompt=No
         archive = bilingual.identifier_matches(query,_archive_rows(root,scopes,args,project,session))
     rows = _thread_goals(root,scopes,args,project,session,rows,archive if mode=="pull" else None)
     rows = [r for r in rows if r["status"]=="active"]
+    visible = rows
     asks_origin = bool(_ASKS_ASSISTANT.search(query) or _OWNERSHIP.search(query) or draft_review.requested(query))
     if mode=="pull" and not asks_origin:
         # Avoid widening a typed quotation or a machine-categorized proposal
@@ -394,6 +395,18 @@ def _recall(root, project, args, session, thread_source=None, *, owner_prompt=No
             if not asks_origin and not args.get("plain") and not args.get("include_assistant"):
                 from .retrieval import specific_attribute
                 found=specific_attribute(query,found)
+            if (scopes==[project] and not args.get("as_of") and not args.get("include_assistant")
+                    and not args.get("plain") and not draft_review.requested(query)
+                    and not (_CURRENT_AND_PAST.search(query) and _PAST.search(query))
+                    and len(subject:=authorship.choice_subject(query))>=2):
+                from . import prior_choice
+                exclude=args.get("_exclude_source")
+                if _PAST.search(query) or re.search(r"当初|最初|\boriginally\b",query,re.I):
+                    history=_records(root,scopes,args,project,session,history=True)
+                    found=prior_choice.recover(query,history,found,limit,exclude=exclude,
+                                               endpoints=[*visible,*archive],subject=subject)
+                if not any(r.get("disposition") for r in found):
+                    found=prior_choice.explain(query,subject,visible,archive,found,limit,exclude=exclude)
     policy.signal(root,project,"delivered" if found else "abstained")
     result = {"items":[_public_row(row,args.get("as_of")) for row in found],"scopes":scopes}
     if inspect_work:
@@ -656,7 +669,7 @@ def _read_tool(root,project,name,args,session,prior,thread_source=None,*,owner_p
                 or not read_access.thread_matches(project,session,thread_source)):
             raise PermissionError("progress requires a bound conversation")
         # Read-only. Do not issue, supersede, accept or return a capability.
-        report, _, current = sessions._report(root,project,session,thread_source)
+        report, _, current = sessions._report(root,project,session,thread_source,resume=True)
         if not current() or not sessions.trajectory_enabled():
             raise PermissionError("conversation changed during review")
         offer = report.get("suggestion")

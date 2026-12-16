@@ -147,7 +147,7 @@ def _messages(root, project, reader, source):
     return _snapshot(root,project,reader,source)[:2]
 
 
-def _report(root, project, reader, source, *, verify=False, practice=False):
+def _report(root, project, reader, source, *, verify=False, practice=False, resume=False):
     if not enabled() or not policy.enabled(root,project,"read",reader):
         raise PermissionError("conversation review disabled")
     token = policy.delivery_token(root,project,reader)
@@ -156,11 +156,17 @@ def _report(root, project, reader, source, *, verify=False, practice=False):
     checks = progress_enabled()
     local = trajectory_enabled()
     semantic = reasoning.enabled()
+    prior=None
+    if resume and checks and not omitted and not practice and not verify:
+        from . import resumption, course
+        if course.enabled():
+            prior=resumption.previous(root,project,reader,source,messages)
     def current():
         return (enabled() and local == trajectory_enabled() and checks == progress_enabled() and semantic == reasoning.enabled()
                 and policy.enabled(root,project,"read",reader)
                 and token == policy.delivery_token(root,project,reader)
-                and snapshot == _snapshot(root,project,reader,source))
+                and snapshot == _snapshot(root,project,reader,source)
+                and (not prior or prior==resumption.previous(root,project,reader,source,messages)))
     if local:
         from . import trajectory
         # Always bind to the full authorized transcript, including rows outside
@@ -170,7 +176,7 @@ def _report(root, project, reader, source, *, verify=False, practice=False):
             from . import session_check
             from . import course
             doc=course.document(root,project,reader,messages,work) if not omitted and course.enabled() else None
-            report = session_check.inspect(messages,work,last,practice=practice,document=doc)
+            report = session_check.inspect(messages,work,last,practice=practice,document=doc,previous=prior)
             if omitted:
                 session_check.incomplete(report,omitted)
             if not policy.enabled(root,project,"update"):

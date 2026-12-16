@@ -251,6 +251,10 @@ def test_10_then_and_now_keeps_separate_verified_roles_in_one_pull(desk):
     assert context["speaker"]=="assistant" and context["attribution"]=="assistant_context"
     assert context["use"]=="evidence_only" and context["validity"]!="current"
     assert by_text[now]["validity"]=="current"
+    past=call(desk,"recall",query="雾岬义卖的号码牌当初为何这样选？",limit=6)["items"]
+    assert {proposal,explanation,confirmation,"我撤回雾岬义卖号码牌用纸签的决定。"}<={r["text"] for r in past}
+    assert next(r for r in past if r["text"]==proposal)["validity"]=="historical"
+    assert other not in str(past)
     from northstar_agent_memory import prior_choice
     history=product._records(desk[0],[desk[1]],{},desk[1],"r",history=True)
     bare=[row for row in items if row["speaker"]=="user"]
@@ -268,6 +272,56 @@ def test_10_then_and_now_keeps_separate_verified_roles_in_one_pull(desk):
     assert not any(r["source_id"]=="first" for r in restricted)
     assert explanation not in str(restricted) and confirmation not in str(restricted)
     assert now in str(restricted)
+
+
+def test_11_current_reason_is_evidence_from_its_author_not_a_user_belief(desk):
+    chosen="I suggest using canvas for the Kestrel field log."
+    reason="This lets volunteers mend it on site."
+    other="I suggest using blue for the tent."
+    reply="I accept your suggestion: Use canvas for the Kestrel field log."
+    put(desk,"trip",("assistant"," ".join((chosen,reason,other))),reply)
+    put(desk,"camp","I decided to use canvas for the Kestrel camp shelter.",day=2)
+    def ask(query):
+        return call(desk,"recall",query=query,mode="pull",limit=6)["items"]
+    question="Why did we choose canvas for the Kestrel field log?"
+    items=ask(question)
+    assert [r["text"] for r in items[:3]]==[chosen,reply,reason],[(r["text"],r["attribution"]) for r in items]
+    assert items[0]["attribution"]=="adopted_assistant" and items[1]["speaker"]=="user"
+    assert [r["choice_part"] for r in items[:3]]==["proposal","confirmation","context"]
+    assert items[2]["attribution"]=="assistant_context" and items[2]["use"]=="evidence_only"
+    assert items[2]["validity"]!="current" and other not in str(items)
+    origin=ask("Who suggested canvas for the Kestrel field log and what did I accept?")
+    assert [r["text"] for r in origin[:2]]==[chosen,reply]
+    assert other not in str(origin) and reason not in str(origin)
+    assert reason not in str(ask("What did I choose for the Kestrel field log?"))
+    policy.select_sources(*desk,["camp"],reader="r")
+    assert reason not in str(ask(question))
+
+
+def test_11_no_assistant_rationale_for_a_different_item_at_the_same_place(desk):
+    chosen="我建议霜林展览的席位牌用竹片。"
+    reason="这样可以反复擦写。"
+    reply="好，就按你说的，霜林展览席位牌用竹片。"
+    put(desk,"nameplate",("assistant",chosen+reason),reply)
+    put(desk,"sign","我决定霜林展览的指路牌用木板，因为它更显眼。",day=2)
+    def ask(query):
+        return call(desk,"recall",query=query,mode="pull",limit=6)["items"]
+    assert reason not in str(ask("霜林展览的指路牌为什么选木板？"))
+    rows=ask("霜林展览的席位牌为什么这么选？")
+    assert [r["text"] for r in rows[:3]]==[chosen,reply,reason]
+    # An explicit request for the unselected parts can return the full answer.
+    assert not any(r["attribution"]=="assistant_context" for r in ask("霜林展览的席位牌有哪些建议没采纳？"))
+
+
+def test_11_an_ordinal_reply_can_be_found_without_matching_any_subject_words(desk):
+    one="Use lime for the river tent."
+    two="Use linen for the river journal."
+    reply="I'll go with the second option."
+    put(desk,"outdoors",("assistant","(1) "+one+"\n(2) "+two),reply)
+    items=call(desk,"recall",query="Which suggestion did I accept for the river journal?",limit=2)["items"]
+    assert [r["text"] for r in items]==[two,reply],[(r["text"],r["attribution"]) for r in items]
+    assert items[0]["change_evidence"]["message_id"]==items[1]["message_id"]
+    assert one not in str(items)
 
 
 def test_10_exact_object_beats_shared_place_for_a_single_attribute(desk):

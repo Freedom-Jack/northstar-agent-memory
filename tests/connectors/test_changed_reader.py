@@ -102,6 +102,58 @@ def test_10_exact_edition_includes_the_typed_acceptance_at_the_same_cutoff(isola
         assert "confirmation" not in call("edition_source",**ref)
 
 
+def test_11_reader_opens_a_verified_change_with_both_original_voices(isolated_home,tmp_path):
+    root=isolated_home/"past-choice"
+    project=policy.register(root,tmp_path)
+    proposal="我建议白榆义卖的号码牌用纸签。"
+    reason="现场缺一张时可以手写补做。"
+    other="我建议白榆义卖的窗帘用白色。"
+    acceptance="好，就按你说的，白榆义卖号码牌用纸签。"
+    changed="我撤回白榆义卖号码牌用纸签的决定。"
+    current="我决定把白榆义卖的号码牌改为刻字木片。"
+    def visit(sid,day,*lines):
+        stamp=f"2026-03-{day:02}T09:00:00Z"
+        messages=[Message(f"{sid}-{n}",sid,n,speaker,text,occurred_at=stamp,
+                          origin="typed" if speaker=="user" else "assistant_output")
+                  for n,(speaker,text) in enumerate(lines)]
+        with SQLiteHistoryStore(root) as history:
+            history.add_source_from_transcript(Source(sid,title="义卖",app="codex",started_at=stamp,
+                                                       messages=messages),scope=project)
+        assert product.notify_capture(root,project)["pending"]==0
+    visit("spring",1,("user","我的目标是让白榆义卖的志愿者快速交班。"),
+          ("assistant",proposal+reason+other),("user",acceptance))
+    with reader(root,project) as call:
+        old,=[r for r in rows(call("overview")) if r.get("action")=="adopt"]
+        ref={k:old[k] for k in ("id","source_id","message_id","version")}
+        assert "disposition" not in call("edition_source",**ref,latest=old["version"])
+    visit("later",19,("user","白榆义卖遇雨，两张纸签上的字模糊了。"),("user",changed),("user",current))
+    with reader(root,project) as call:
+        recalled=call("recall",query="白榆义卖的号码牌当时为什么这样选，现场出了什么问题，现在用什么？",mode="pull")
+        prior,=[r for r in recalled["items"] if r.get("id")==ref["id"]]
+        assert prior["disposition"]["message_id"]=="later-1" and prior["validity"]=="historical"
+        assert {r["choice_part"]:r["text"] for r in recalled["items"] if "choice_part" in r}=={
+            "proposal":proposal,"context":reason,"confirmation":acceptance,"disposition":changed}
+        assert call("edition_source",**ref,latest=old["version"])["status"]=="selection_changed"
+        head=max((r for r in rows(call("overview")) if r["id"]==ref["id"]),key=lambda r:r["version"])
+        assert head["status"]=="retracted"
+        link=dict(ref,latest=head["version"])
+        data=call("edition_source",**link)
+        assert data["messages"][0]["text"]==proposal+reason+other
+        assert data["confirmation"]["text"]==acceptance
+        assert data["disposition"]["text"]==changed
+        assert data["disposition"]["source_id"]=="later" and data["disposition"]["message_id"]=="later-1"
+        assert data["disposition"]["status"]=="retracted" and data["disposition"]["speaker"]=="user"
+        assert current not in str(data)
+        from_head=call("edition_source",**dict(link,version=head["version"]))
+        assert from_head["edition"]["version"]==head["version"]
+        assert from_head["adoption"]["version"]==old["version"] and from_head["adoption"]["text"]==proposal
+        assert from_head["confirmation"]==data["confirmation"] and from_head["disposition"]==data["disposition"]
+        assert "disposition" not in call("edition_source",**link,as_of="2026-03-03")
+        policy.select_sources(root,project,["spring"],reader="reader")
+        hidden=call("edition_source",**link)
+        assert "disposition" not in hidden and changed not in str(hidden) and "later-1" not in str(hidden)
+
+
 def test_08_reading_cues_belong_to_the_exact_visible_edition():
     from northstar_agent_memory.decision_read import reading_cues
     row=dict(kind="decision",status="active",attribution="user_corrected",

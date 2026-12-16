@@ -21,6 +21,23 @@ def _key(row):
     return (row["source_id"],row["message_id"]) if row else None
 
 
+def links_change(old,head,change):
+    """Both directions must name the exact, visible, next edition of this choice."""
+    return (old.get("action")=="adopt" and old.get("attribution")=="adopted_assistant"
+            and old.get("status")=="superseded" and old["speaker"]=="assistant"
+            and old["text"]==old.get("source_quote") and old.get("change_evidence") is not None
+            and old["scope"]==head["scope"]==change["scope"] and old["id"]==head["id"]
+            and _key(old)==_key(head) and head["version"]==old["version"]+1
+            and head["action"] in {"natural_withdraw","supersede"}
+            and head["status"] in {"retracted","superseded"}
+            and change["kind"] in {"decision_change","decision"}
+            and change["speaker"]=="user" and change["status"]=="active"
+            and change["attribution"]=="user_stated" and change["text"]==change.get("source_quote")
+            and _key(change)==_key(head.get("change_evidence"))!=_key(old["change_evidence"])
+            and any(ref["id"]==head["id"] and ref["version"]==head["version"]
+                    and _key(ref)==_key(head) for ref in change.get("predecessor_evidence",())))
+
+
 def _context(query,old,rows):
     """Quote at most one following sentence. Never infer that the owner accepted it."""
     if not _WHY.search(query):
@@ -49,11 +66,56 @@ def _context(query,old,rows):
                 occurred_at=old["occurred_at"],recorded_at=old["recorded_at"])
 
 
-def recover(query,history,ranked,limit,*,exclude=None):
-    """Require both typed endpoints in this pull and one intact, superseded choice."""
+def explain(query,words,visible,archive,ranked,limit,*,exclude=None):
+    """A confirmation such as 'the second one' has no lexical subject.
+
+    Follow the stored acceptance edge, never the order in the search results.
+    An adjacent explanation stays an assistant quotation, even if it explains
+    the chosen suggestion perfectly. No new source is read for this join.
+    """
+    if limit<2 or len(words)<2:
+        return ranked
+    choices=[]
+    for row in visible:
+        if (row["source_id"]==exclude or row.get("action")!="adopt" or row["status"]!="active"
+                or row.get("attribution")!="adopted_assistant" or row["speaker"]!="assistant"
+                or row["text"]!=row.get("source_quote") or not row.get("change_evidence")):
+            continue
+        overlap=len(words & tokens(row["text"]))
+        if overlap>=2 and overlap*3>=len(words)*2:
+            choices.append((overlap,row))
+    if not choices:
+        return ranked
+    best=max(n for n,_ in choices)
+    winners=[r for n,r in choices if n==best]
+    if len(winners)!=1:
+        return ranked
+    choice=winners[0]
+    if _WHY.search(query) and any(r["kind"]=="decision" and r["status"]=="active"
+            and len(words & tokens(r["text"]))>best for r in ranked):
+        return ranked
+    key=_key(choice["change_evidence"])
+    if key[0]!=choice["source_id"]:
+        return ranked
+    replies=[r for r in [*archive,*visible] if _key(r)==key and r["speaker"]=="user"
+             and r["scope"]==choice["scope"] and r.get("version")==1
+             and r["text"]==r.get("source_quote") and r["kind"]!="needs_confirmation"
+             and r["attribution"] in {"archived_user_turn","user_stated"}]
+    if not replies:
+        return ranked
+    ordered=[dict(choice,choice_part="proposal"),dict(replies[0],choice_part="confirmation")]
+    nearby=_context(query,choice,[r for r in visible if _key(r)==_key(choice)])
+    if nearby:
+        ordered.append(dict(nearby,choice_part="context"))
+    rest=[r for r in ranked if _key(r) not in {key,_key(choice)}]
+    return (ordered+rest)[:limit]
+
+
+def recover(query,history,ranked,limit,*,exclude=None,endpoints=(),subject=None):
+    """Both typed endpoints must be visible and the superseded choice unambiguous."""
     if limit<4:
         return ranked
-    users={_key(r):r for r in ranked if r.get("speaker")=="user" and r["source_id"]!=exclude
+    users={_key(r):r for r in [*endpoints,*ranked] if r.get("speaker")=="user" and r["source_id"]!=exclude
            and r["status"] in {"active","archive"} and r["kind"]!="needs_confirmation"
            and r.get("attribution") in {"user_stated","archived_user_turn"}}
     heads={}
@@ -61,21 +123,18 @@ def recover(query,history,ranked,limit,*,exclude=None):
         if row["id"] not in heads or row["version"]>heads[row["id"]]["version"]:
             heads[row["id"]]=row
     choices=[]
-    words=tokens(query)
+    words=subject or tokens(query)
     for old in history:
         if (old.get("action")!="adopt" or old.get("attribution")!="adopted_assistant"
                 or old["status"]!="superseded" or old["source_id"]==exclude
                 or old["speaker"]!="assistant" or old["text"]!=old.get("source_quote")):
             continue
         head=heads[old["id"]]
+        if subject and len(words & tokens(old["text"]))*3<len(words)*2:
+            continue
         accept=users.get(_key(old.get("change_evidence")))
         change=users.get(_key(head.get("change_evidence")))
-        if (not accept or not change or accept is change or head["version"]!=old["version"]+1
-                or head["action"] not in {"natural_withdraw","supersede"}
-                or head["status"] not in {"retracted","superseded"}
-                or change["kind"] not in {"decision_change","decision"}
-                or not any(ref["id"]==head["id"] and ref["version"]==head["version"]
-                           and _key(ref)==_key(head) for ref in change.get("predecessor_evidence",()))
+        if (not accept or not change or not links_change(old,head,change)
                 or len(words & tokens(old["text"]) & tokens(change["text"]))<2):
             continue
         choices.append((old,accept,change,head))
@@ -89,12 +148,14 @@ def recover(query,history,ranked,limit,*,exclude=None):
              and len(words & tokens(r["text"]) & tokens(old["text"]))>=2]
     if len(current)>1:
         return ranked
-    ordered=[*current,evidence,accept,change]
+    ordered=[*current,dict(evidence,choice_part="proposal"),dict(accept,choice_part="confirmation"),
+             dict(change,choice_part="disposition")]
     if context and len(ordered)<limit:
-        ordered.append(context)
+        ordered.append(dict(context,choice_part="context"))
     # Give original user observations from the visit recording the change
     # a chance before weaker matches on a shared place or topic title.
     visits={accept["source_id"],change["source_id"]}
-    rest=[r for r in ranked if r not in ordered and _key(r)!=_key(old)]
+    used={_key(old),_key(accept),_key(change)}
+    rest=[r for r in ranked if r not in ordered and _key(r) not in used]
     rest.sort(key=lambda r:(r["source_id"] not in visits,r["source_id"]!=change["source_id"]))
     return (ordered+rest)[:limit]

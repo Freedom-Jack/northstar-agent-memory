@@ -19,12 +19,13 @@ _CHOICE=re.compile(
     r"(?:(?:i |we )?(?:suggest|recommend|propose) )?(?:use|using|choose|choosing) (?P<object>[\w '’-]{2,94})",re.I)
 _ORDER=("first","second","third","fourth","fifth","sixth","seventh","eighth","ninth")
 _ORDINAL=re.compile(
-    r"我(?:决定|明确)?(?:只|仅)?(?:采纳|接受)(?:你(?:刚才|提出|建议)?的)?第([一二三四五六七八九1-9])(?:条|项|个)(?:建议|方案)?|"
-    r"i (?:only )?(?:adopt|accept) (?:only )?(?:the|your) ("+"|".join(_ORDER)+r") (?:proposal|suggestion|recommendation|option)")
+    r"我(?:决定|明确|就)?(?:只|仅)?(?:采纳|接受|选)(?:你(?:刚才|提出|建议)?的)?第([一二三四五六七八九1-9])(?:条|项|个)(?:建议|方案)?|"
+    r"(?:i (?:only )?(?:adopt|accept|choose)|i(?:'ll| will) go with|let's go with) (?:only )?"
+    r"(?:the|your) ("+"|".join(_ORDER)+r") (?:proposal|suggestion|recommendation|option)(?: only)?")
 _REMAINDER=re.compile(
     r"[,;。.!]\s*(?:(?:其余|其他|剩下)(?:的|建议|部分|方案)*(?:先|暂时|都)?(?:不采纳|不采用|不接受|不考虑|搁置|保留意见)|"
     r"(?:i (?:reject|decline)|not) the rest)[。.!]*$")
-_NUMBER=re.compile(r"^\s*([1-9])[.)、．]\s*")
+_NUMBER=re.compile(r"^[ \t]*(?:[（(]([1-9])[）)]|([1-9])[.)、．）])[ \t]*",re.M)
 
 
 def _choice(text):
@@ -60,7 +61,7 @@ def _numbered(answer):
         if not line[0].strip():
             continue
         number=_NUMBER.match(line[0])
-        if not number or int(number[1])!=len(parts)+1:
+        if not number or int(number[1] or number[2])!=len(parts)+1:
             return []
         words=line[0][number.end():].rstrip()
         if not (selected:=_choice(words)):
@@ -72,7 +73,7 @@ def _numbered(answer):
 
 def multiple_suggestions(answer):
     """A singular acknowledgement cannot approve several distinct choices."""
-    if len(re.findall(r"(?m)^\s*[1-9][.)、．]",answer))>1:
+    if len(_NUMBER.findall(answer))>1:
         return True
     return sum(bool(_choice(part)) for part in re.split(r"[。；;.!！\n]",answer))>1
 
@@ -87,7 +88,7 @@ def selected_span(answer,choice):
     if numbered:
         matches=[span for value,span in numbered if value==choice]
         return matches[0] if len(matches)==1 else None
-    if re.search(r"(?m)^\s*[1-9][.)、．]",answer):
+    if _NUMBER.search(answer):
         return None
     candidates=[]
     for part in re.finditer(r"[^。；;.!！\n]+[。；;.!！]?",answer):

@@ -73,9 +73,17 @@ _HEAD = _rx(
 _INTRO = _rx(r"^(?:(?:我们|我)(?:会|打算|将|来|准备|计划)|请(?:你)?(?:帮我)?|"
              r"(?:i|we)(?:'ll|’ll| will| plan to)\s+)")
 _LIST = _rx(r"、|，|,|以及|和|\band\b")
-_ACTION = _rx(r"^(?:做|写|编|练|画|排|制|校|剪|查|试|印|拍|收|测|选|调|建|录|审|装订|整理|清点|生成|准备|模拟|设计|检查|"
-              r"验证|核对|标注|打包|完成|梳理|发布|撰写|制作|汇总|"
-              r"(?:make|write|draft|create|prepare|record|collect|check|edit|test|build|compile|design|review|run|publish)\b)")
+# A plan and the consumer must agree on where the operation ends and the
+# object begins. Recognition of a step alone never makes it executable.
+_OUTPUT_WORDS=(
+    r"做出|完成|制作|处理|整理|生成|编写|撰写|绘制|绘画|起草|汇总|梳理|标注|清点|"
+    r"检查|测试|准备|设计|修复|建立|创建|核对|调整|改进|添加|练习|"
+    r"练|(?:画|写|做)(?=[\u3400-\u9fff]{2})|"
+    r"(?:build|create|prepare|compile|generate|write|draw|sketch|test|check|make|draft|collect|"
+    r"design|practi[cs]e)\s+(?:(?:the|an?)\s+)?")
+OUTPUT_PREFIX=_rx(r"^(?:"+_OUTPUT_WORDS+r")")
+_ACTION = _rx(r"^(?:"+_OUTPUT_WORDS+r"|做|写|编|练|画|排|制|校|剪|查|试|印|拍|收|测|选|调|建|录|审|装订|模拟|"
+              r"验证|打包|发布|(?:record|edit|review|run|publish)\b)")
 _NAMED = _rx(r"按(?:照)?|依照|参照|根据|采用|遵循|照着|\b(?:follow|according to|use)\b")
 _DENY_FILE = _rx(r"不用|别用|别按|不(?:要|再)?按|过时|作废|\b(?:don't|do not|obsolete|outdated|superseded)\b")
 _ARROW = _rx(r"\s*(?:→|->|⇒)\s*")

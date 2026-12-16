@@ -61,7 +61,7 @@ class Host:
         from northstar_agent_memory.core.ids import utc_now
         with SQLiteHistoryStore(self.root) as db:
             n=db.conn.execute("SELECT MAX(ordinal)+1 FROM message WHERE source_id=?",(self.source,)).fetchone()[0]
-            record=Message(f"local-observed-{n}",self.source,n,"assistant",answer,occurred_at=utc_now(),
+            record=Message(f"local-observed-{self.source}-{n}",self.source,n,"assistant",answer,occurred_at=utc_now(),
                     origin="assistant_output",meta={"native_turn_id":str(self.turn),"capture":"synthetic-executor"})
             db.append_message(record)
         product.after_capture(self.root,self.pid)

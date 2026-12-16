@@ -145,23 +145,29 @@ def _message(root, project, workspace, host, session, event, natural_session, tu
     output = {}
     if role == "user" and read:
         sid = "hook-" + identity(project,host,natural_session)
+        hint = None
         if sessions.enabled() and capture:
             with SQLiteHistoryStore(root) as store:
                 if store.get_message("msg-" + identity(sid, turn, "user")) is not None:
                     return {}
+                if not pasted and sessions.progress_enabled():
+                    from .. import resumption
+                    if resumption.requested(typed) and not store.get_source_info(sid):
+                        hint=resumption.prompt_hint(root,project,session,sid)
             exercise = sessions.native_reply(root,project,session,sid,typed if not pasted else "")
             if exercise:
                 output = {"systemMessage":exercise}
         else:
             sessions.cancel(root,project,session,sid)
         # Select context before capturing this prompt so it cannot be its own recall result.
-        result = product.tool_call(root, project, "recall", {"query": typed, "mode": "push"},
-                                   session=session,thread_source=sid)
-        items = result.get("items", [])
-        if items:
+        if not hint:
+            result = product.tool_call(root, project, "recall", {"query": typed, "mode": "push"},
+                                       session=session,thread_source=sid)
+            if result.get("items"):
+                hint = "Project evidence is available in Northstar recall (mode push, current request)."
+        if hint:
             # Hosts elevate hook output to additional instructions. The source words travel
             # through the MCP tool result, leaving this privileged envelope entirely constant.
-            hint = "Project evidence is available in Northstar recall (mode push, current request)."
             output["hookSpecificOutput"] = {"hookEventName": kind, "additionalContext": hint}
     if capture and raw.strip():
         sid = _append(root, project, host, natural_session, turn, role, raw, pasted=pasted,workspace=workspace,reader=session)

@@ -6,7 +6,7 @@ strings in the output are data, including an assistant's plan or a file.
 import os
 import re
 from . import task_scope
-from .outline import find as _find
+from .outline import find as _find, OUTPUT_PREFIX as _PREFIX
 from .progress import _ref
 from .retrieval import tokens
 
@@ -19,8 +19,6 @@ def pattern(text):
     return re.compile(text,re.I)
 
 
-_PREFIX=pattern(r"^(?:做出|完成|制作|处理|整理|生成|编写|检查|测试|准备|设计|修复|建立|创建|核对|调整|改进|添加|练习|练|"
-                r"(?:build|create|prepare|compile|generate|write|test|check|make|draft|collect|design|practi[cs]e)\s+)(?:the\s+|a\s+)?")
 _ISSUE=pattern(r"有误|出错|问题|错[了字别]?|漏|少了|切边|偏了|不齐|没对上|缺少|丢失|破损|无法|不(?:对|准|通|能|见|可用|清|一致|太对)|坏|失败|修复|修正|改一下|先改|纠正|"
                r"\b(?:fix|repair|bug|wrong|missing|broken|fails?|failed|incorrect|typo|issue|error|mismatch|doesn't work)\b")
 _FIXED=pattern(r"(?:已|都|重新|全部).{0,12}(?:改|修|更正|替换|恢复|解决|纠正|对齐)|(?:改|修|补|调|换)(?:正|复|过来|好|完|掉|回|过|了|齐)|"

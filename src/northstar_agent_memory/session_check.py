@@ -128,7 +128,7 @@ def _version_report(state,review,rows,permitted):
                 source_id=goal["source_id"],exercise={"kind":"handoff"})
 
 
-def inspect(rows,work,last,*,practice=False,document=None):
+def inspect(rows,work,last,*,practice=False,document=None,previous=None):
     report = trajectory.report(rows,practice=practice)
     state = report["state"]
     if state.get("status")=="unavailable":
@@ -153,6 +153,9 @@ def inspect(rows,work,last,*,practice=False,document=None):
             review.pop("next",None)
     from . import course
     route=course.inspect(rows,work,latest,document) if course.enabled() and not review else None
+    if previous and not route and not review:
+        from . import resumption
+        route=resumption.route(previous,rows,latest)
     if route:
         state["course"]=route
         # Keep evidence of practice, critique and improvement. A second
@@ -211,16 +214,19 @@ def signal(report):
 
 
 def for_assistant(state):
-    """One source address per packet. Retain edition and span on each quote."""
+    """Preserve each quote's source when a course spans two visits."""
+    continued=(state.get("course") or {}).get("continued_from")
     def compact(value):
         if isinstance(value,list):
             return [compact(v) for v in value]
         if not isinstance(value,dict):
             return value
         return {k:compact(v) for k,v in value.items()
-                if k not in {"id","recorded_at","origin","turn_id","source_id","goal_version","diagnostics"}}
+                if k not in {"id","recorded_at","origin","turn_id","goal_version","diagnostics"}
+                and (k!="source_id" or continued)}
     summary=compact(state)
-    summary["source_id"]=(state.get("goal") or (state.get("latest") or {}).get("question") or {}).get("source_id")
+    latest=(state.get("latest") or {}).get("question") or {}
+    summary["source_id"]=(latest if continued else state.get("goal") or latest).get("source_id")
     summary["coverage"]={key:{k:v for k,v in value.items() if k in {"stage","level","summary","evidence"}}
                          for key,value in summary.get("coverage",{}).items()}
     for work,raw in zip(summary.get("work",[]),state.get("work",[])):

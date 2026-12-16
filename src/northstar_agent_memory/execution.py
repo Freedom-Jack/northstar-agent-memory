@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from time import time
 
-from . import course, task_scope, policy, read_access, course_notice
+from . import course, task_scope, policy, read_access, course_notice, outline
 
 
 @dataclass(frozen=True)
@@ -18,7 +18,7 @@ def _resolve(jobs,proposal):
     if not isinstance(proposal,str):
         return None
     exact=proposal.strip()
-    names={exact,course._PREFIX.sub("",exact,count=1).strip()}-{""}
+    names={exact,outline.OUTPUT_PREFIX.sub("",exact,count=1).strip()}-{""}
     found=[i for i,job in enumerate(jobs) if names.intersection((job.label,*job.aliases))]
     return found[0] if len(found)==1 else None
 
@@ -111,6 +111,7 @@ class Listener:
             return bool(a and b and a.get("message_id") and all(a.get(k)==b.get(k)
                         for k in ("message_id","version","speaker","start","end","text","sha256")))
         if (time()>=self.signal["expires"] or not latest.get("answer")
+                or route.get("continued_from")!=original.get("continued_from")
                 or not matches(latest.get("question"),self.signal["latest"]["question"])
                 or not matches(route.get("goal"),original["goal"]) or not matches(route.get("plan"),original["plan"])
                 or self.first and route.get("next")!=original["next"]):

@@ -140,6 +140,33 @@ class Catalog:
         del self.gaps[i]
         return True
 
+    def recover(self,course):
+        """Recompute claimed sheets from this input. Never open a path from text."""
+        claimed=[]
+        mapped=set()
+        for step in course["steps"]:
+            index=execution._resolve(self.jobs,step["text"])
+            if index is None or index in mapped:
+                return False
+            mapped.add(index)
+            if step.get("status") in {"verified","reported"}:
+                if index==self.package or index not in self.allowed or index not in self.ceiling:
+                    return False
+                expected,gaps=_sheet(self.labels[index],self.records,index)
+                if gaps:
+                    return False
+                path=self.root/_file(index,expected)
+                if not _valid(path,expected):
+                    return False
+                claimed.append((index,path,expected))
+        if mapped!=set(range(len(self.jobs))) or self._read()!=self.raw:
+            return False
+        for index,path,data in claimed:
+            self.proof[index]=path,data
+            self.reused.append(dict(job=self.jobs[index].label,path=path.name,
+                                    sha256=sha256(data).hexdigest()))
+        return True
+
     def _destination(self,path,data):
         # A digest in a file name is a lookup key, not proof of its contents.
         # Never overwrite, move, rename or package a manually changed file.
@@ -246,6 +273,12 @@ class CatalogWorker:
         if not self.accepted:
             entry["status"]="declined"
             return entry
+        if route.get("continued_from"):
+            try:
+                if not self.listener.still_live() or not self.catalog.recover(route):
+                    return dict(entry,status="conflict",reason="上次的计划或已完成文件与本次材料不符，已保留原件。")
+            except (ValueError,OSError,csv.Error):
+                return dict(entry,status="held",reason="暂时无法核对上次的交付物。")
         entry["accepted"]=True
         return self._advance(entry)
 

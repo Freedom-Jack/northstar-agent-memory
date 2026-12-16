@@ -328,21 +328,33 @@ async function detail(row,{readOnly=false,label=""}={}){
     add(body,"h3","本人更正 · 版本 "+row.version);add(body,"p",row.text);
     add(body,"small","下方保留最初的原文，内容可能与更正不同。");
   }
-  const adopted=row.attribution==="adopted_assistant" && row.action==="adopt";
-  if(adopted && Number.isInteger(row.start) && Number.isInteger(row.end)){
-    const original=data.messages.find(m=>m.id===row.message_id && m.speaker==="assistant");
-    if(!original || Array.from(original.text).slice(row.start,row.end).join("")!==row.text)
+  const selection=data.adoption||row;
+  const adopted=selection.attribution==="adopted_assistant" && selection.action==="adopt";
+  if(adopted && Number.isInteger(selection.start) && Number.isInteger(selection.end)){
+    const original=data.messages.find(m=>m.id===selection.message_id && m.speaker==="assistant");
+    if(!original || selection.id!==row.id || selection.source_id!==row.source_id ||
+       selection.message_id!==row.message_id ||
+       Array.from(original.text).slice(selection.start,selection.end).join("")!==selection.text)
       throw Error("采纳范围已变更，请重新查找。");
-    add(body,"h3","本人采纳的部分");
-    add(body,"p",row.text,"excerpt");
+    add(body,"h3",data.disposition?"本人当时采纳的部分":"本人采纳的部分");
+    identifyEvidence(add(body,"p",selection.text,"excerpt"),selection);
     if(data.confirmation){
-      if(data.confirmation.id!==row.change_evidence?.message_id || data.confirmation.speaker!=="user")
+      if(data.confirmation.id!==selection.change_evidence?.message_id || data.confirmation.speaker!=="user")
         throw Error("采纳依据已变更，请重新查找。");
-      const pair=identifyEvidence(add(body,"section","","confirmation"),row.change_evidence);
+      const pair=identifyEvidence(add(body,"section","","confirmation"),selection.change_evidence);
       add(pair,"h3","本人采纳时的原话");
       add(pair,"small",readableTime(data.confirmation.occurred_at));
       add(pair,"p",data.confirmation.text);
-    }else if(!row.change_evidence)add(body,"small","本人在资料库中标记采纳，没有对应的对话确认。");
+    }else if(!selection.change_evidence)add(body,"small","本人在资料库中标记采纳，没有对应的对话确认。");
+    if(data.disposition){
+      const later=data.disposition;
+      if(!data.confirmation || later.speaker!=="user" || !["retracted","superseded"].includes(later.status))
+        throw Error("变更依据已变更，请重新查找。");
+      const change=identifyEvidence(add(body,"section","","disposition"),later);
+      add(change,"h3",later.status==="retracted"?"本人后来撤回了这项决定":"本人后来更改了这项决定");
+      add(change,"small",readableTime(later.occurred_at));
+      add(change,"p",later.text);
+    }
     add(body,"small","下方是助手的完整原话。其余内容的采纳情况需要分别核对。");
   }
   for(const m of data.messages){
@@ -494,8 +506,8 @@ function entry(parent,row,{summary=false}={}){
   const statement=add(div,"p",readable+(row.truncated?"…":""),"statement");
   markCues(statement,row);
   if(marked && row.kind==="needs_confirmation")add(div,"p","还不能确定这次变更指向哪项决定。","meta");
-  const paired=row.attribution==="adopted_assistant" && row.change_evidence;
-  const evidence=button(div,paired?"查看建议与采纳原话":"查看依据",()=>detail(row));
+  const paired=row.attribution==="adopted_assistant" && row.action==="adopt" && row.change_evidence;
+  const evidence=button(div,paired?(row.disposition?"查看采纳与后来的变更":"查看建议与采纳原话"):"查看依据",()=>detail(row));
   identifyEvidence(evidence,row);
   evidence.setAttribute("aria-haspopup","dialog");
   if(map.compare_enabled && row.anchors){
@@ -712,6 +724,33 @@ async function refresh(){
 el("decisions").onclick=()=>{progressReader.leave();workReader.leave();active=null;refresh().catch(fail);};
 el("search").onsubmit=event=>{event.preventDefault();search(false).catch(fail);};
 el("plain").onclick=()=>search(true).catch(fail);
+function searchEntries(parent,rows){
+  // Only the evidence join supplies these roles. No guessing from adjacent
+  // search hits or topic names. Keep every item's source and edit controls.
+  const labels={proposal:"助手提出，本人采纳",confirmation:"本人确认",context:"助手在建议后的原话",
+                disposition:"本人后来的变更"};
+  const parts=rows.filter(r=>Object.hasOwn(labels,r.choice_part));
+  const changed=parts.some(r=>r.choice_part==="disposition");
+  let story;
+  for(const row of rows){
+    if(!parts.includes(row)){
+      entry(parent,row);
+      continue;
+    }
+    if(!story){
+      story=add(parent,"section","","choice-story");
+      add(story,"h2",changed?"当时的选择与后来的变更":"这项建议是怎样采纳的");
+      story.setAttribute("aria-label",story.firstElementChild.textContent);
+      for(const role of ["proposal","context","confirmation","disposition"]){
+        const part=parts.find(r=>r.choice_part===role);
+        if(!part)continue;
+        const group=add(story,"div","","choice-part");
+        add(group,"h3",labels[role]);
+        entry(group,part);
+      }
+    }
+  }
+}
 async function search(plain){
   progressReader.leave();
   const query=el("query").value;
@@ -743,7 +782,7 @@ async function search(plain){
   }
   el("title").textContent="查找结果";el("status").textContent=data.items.length+" 条";
   if(map.workspace_enabled)workReader.invite(result,query);
-  for(const row of data.items)entry(result,row);
+  searchEntries(result,data.items);
   button(result,"返回地图",refresh);
 }
 el("candidates").onclick=async()=>{

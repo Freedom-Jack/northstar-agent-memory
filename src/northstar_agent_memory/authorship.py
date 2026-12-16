@@ -15,6 +15,17 @@ _QUESTION=re.compile(
     r"\b(?:which|what|did|i|we|adopt(?:ed)?|accept(?:ed)?|the|assistant|suggestions?|proposals?|for|my|your|our)\b",re.I)
 
 
+def choice_subject(query):
+    """Shared subject terms for an explicit, affirmative origin or reason question."""
+    if _NEGATED.search(query) or not (_WHO.search(query) or _ADOPTED.search(query)
+            or re.search(r"谁的建议|为什么|为何|理由|原因|\b(?:whose|why|reason|rationale)\b",query,re.I)):
+        return set()
+    subject=re.sub(r"当时|当初|最初|为什么|为何|谁的?|最早|提出|采纳|采用|(?:这么|这样)?选(?:择)?|理由|原因|决定|哪个|哪句|哪一|"
+                   r"\b(?:who|whose|why|reason|rationale|choose|chosen|choice|suggested|proposed|first|originally|go)\b",
+                   " ",_QUESTION.sub(" ",query),flags=re.I)
+    return _terms(subject)
+
+
 def accepted(query,ranked,rows):
     """Only promote a current, cited acceptance for a matching question."""
     if not _ADOPTED.search(query) or _NEGATED.search(query):

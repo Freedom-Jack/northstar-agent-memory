@@ -147,7 +147,7 @@ def take(root,p,r,source):
     if not old or old["version"]!=sessions._digest(policy.delivery_token(root,p,r)):
         return empty
     try:
-        report,_,current=sessions._report(root,p,r,source)
+        report,_,current=sessions._report(root,p,r,source,resume=True)
     except PermissionError:
         return empty
     state=report["state"]

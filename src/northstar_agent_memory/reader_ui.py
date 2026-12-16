@@ -62,6 +62,23 @@ def _edition_source(root,project,session,args):
             source["messages"][0]["id"]!=args["message_id"]):
         return stale
     edition=match[0]
+    # Opening the original proposal or the exact later withdrawal should
+    # tell the same story. Use only the already authorized, dated records.
+    # The client cannot supply a second source or choose a change by text.
+    head=max(editions,key=lambda r:r["version"])
+    if head.get("action") in {"natural_withdraw","supersede"} and edition["version"]>=head["version"]-1:
+        from .prior_choice import links_change
+        previous=[r for r in editions if r["version"]==head["version"]-1 and r.get("action")=="adopt"]
+        if len(previous)==1:
+            changes=[r for r in rows if links_change(previous[0],head,r)]
+            if len(changes)==1:
+                edition=previous[0]
+                change=changes[0]
+                quote={k:change[k] for k in ("id","version","source_id","message_id","speaker",
+                                              "occurred_at","start","end","text")}
+                source=dict(source,adoption={k:edition[k] for k in ("id","version","source_id","message_id",
+                            "change_evidence","start","end","text","attribution","action")},
+                            disposition=dict(quote,status=head["status"]))
     if (edition.get("attribution")=="adopted_assistant" and edition.get("action")=="adopt"
             and edition.get("change_evidence")):
         message=source["messages"][0]

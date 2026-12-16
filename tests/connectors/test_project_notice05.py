@@ -107,6 +107,30 @@ def test_only_the_completed_turn_is_eligible_once(desk):
     assert desk.take(client)=={"status":"quiet"}
 
 
+def test_11_continuation_before_first_answer_has_two_sources_and_no_action(desk):
+    desk.submit(2,ISSUE)
+    desk.stop(2,NOTE)
+    desk.emit(2,"SessionEnd")
+    old=desk.source
+    desk.native="next-visit"
+    desk.source="hook-"+hooks.identity(desk.pid,desk.host,desk.native)
+    hint=desk.submit(1,"Pick up where we left off.")
+    assert "session_progress" in str(hint) and old not in str(hint) and REQUEST not in str(hint)
+    client=desk.client()
+    result=client.request(dict(id=1,jsonrpc="2.0",method="tools/call",
+                               params=dict(name="session_progress",arguments={})))
+    reply=json.loads(result["result"]["content"][0]["text"])
+    state=reply["state"]
+    course=state["course"]
+    assert state["answer_pending"] and course["status"]=="pending" and course["next"] is None
+    assert course["continued_from"]==course["goal"]["source_id"]==course["issue"]["source_id"]==old
+    assert state["source_id"]==state["latest"]["question"]["source_id"]==desk.source
+    assert not reply.get("suggestion") and desk.take(client)=={"status":"quiet"}
+    desk.stop(1,"我会先核对目录里的成品和原始记录。")
+    assert desk.take(client)["status"]=="available"
+    assert desk.take(client)=={"status":"quiet"}
+
+
 def test_10_after_stop_progress_is_timed_and_cannot_be_used_for_other_tools(desk):
     from northstar_agent_memory import sessions
     desk.submit(2,ISSUE)
