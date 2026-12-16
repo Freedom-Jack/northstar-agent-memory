@@ -1,0 +1,155 @@
+run,version,kind,metric,value,unit,notes
+"official reader.cjs (unchanged, default waits), serial, no other load",09,status,exit_code,0,code,launcher exit 0
+"official reader.cjs (unchanged, default waits), serial, no other load",09,status,journey_complete,1,bool,
+"official reader.cjs (unchanged, default waits), serial, no other load",09,fidelity,checks_passed,56/56,checks,
+"official reader.cjs (unchanged, default waits), serial, no other load",09,fidelity,page_errors,0,count,
+"official reader.cjs (unchanged, default waits), serial, no other load",09,provenance,browser,160.0.8195.19,version,"headless shell, loopback only"
+"official reader.cjs (unchanged, default waits), serial, no other load",09,timing,start_to_first_overview_response,15318,ms since launch,includes building the temporary library and starting the browser; not separable in the official script
+"official reader.cjs (unchanged, default waits), serial, no other load",09,timing,navigation_to_first_content,-,-,not recorded by the official script (see diagnostic first_screen)
+"official reader.cjs (unchanged, default waits), serial, no other load",09,timing,interaction_median,1806,ms,n=10 timed questions
+"official reader.cjs (unchanged, default waits), serial, no other load",09,timing,interaction_p90,1829,ms,long tail
+"official reader.cjs (unchanged, default waits), serial, no other load",09,timing,interaction_max,1855,ms,
+"official reader.cjs (unchanged, default waits), serial, no other load",09,timing,last_api_response,98754,ms since launch,
+"official reader.cjs (unchanged, default waits), serial, no other load",09,timing,wall_total,99.4,s,launcher start to exit
+"official reader.cjs (unchanged, default waits), serial, no other load",09,timing,original_quote_requests,3,count,the official script does not time the detail view
+"official reader.cjs (unchanged, default waits), serial, no other load",09,fidelity,phone_views_fit,13/13,views,360 px viewport
+"official reader.cjs (unchanged, default waits), serial, no other load",08,status,exit_code,0,code,launcher exit 0
+"official reader.cjs (unchanged, default waits), serial, no other load",08,status,journey_complete,1,bool,
+"official reader.cjs (unchanged, default waits), serial, no other load",08,fidelity,checks_passed,56/56,checks,
+"official reader.cjs (unchanged, default waits), serial, no other load",08,fidelity,page_errors,0,count,
+"official reader.cjs (unchanged, default waits), serial, no other load",08,provenance,browser,160.0.8195.19,version,"headless shell, loopback only"
+"official reader.cjs (unchanged, default waits), serial, no other load",08,timing,start_to_first_overview_response,14710,ms since launch,includes building the temporary library and starting the browser; not separable in the official script
+"official reader.cjs (unchanged, default waits), serial, no other load",08,timing,navigation_to_first_content,-,-,not recorded by the official script (see diagnostic first_screen)
+"official reader.cjs (unchanged, default waits), serial, no other load",08,timing,interaction_median,2338,ms,n=10 timed questions
+"official reader.cjs (unchanged, default waits), serial, no other load",08,timing,interaction_p90,2391,ms,long tail
+"official reader.cjs (unchanged, default waits), serial, no other load",08,timing,interaction_max,2404,ms,
+"official reader.cjs (unchanged, default waits), serial, no other load",08,timing,last_api_response,117443,ms since launch,
+"official reader.cjs (unchanged, default waits), serial, no other load",08,timing,wall_total,117.7,s,launcher start to exit
+"official reader.cjs (unchanged, default waits), serial, no other load",08,timing,original_quote_requests,3,count,the official script does not time the detail view
+"official reader.cjs (unchanged, default waits), serial, no other load",08,fidelity,phone_views_fit,13/13,views,360 px viewport
+protected mode reader,09,status,not_run,-,-,"protocol sets NS_EXPERIMENT_MAC_VAULT only for turns, catalog and advance; the reader's temporary library is ordinary mode"
+protected mode reader,08,status,not_run,-,-,"protocol sets NS_EXPERIMENT_MAC_VAULT only for turns, catalog and advance; the reader's temporary library is ordinary mode"
+"diagnostic extra samples (preregistered visits, serial)",09,status,complete,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,checks_passed,13/19,checks,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,topic A answers stay on topic A,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,original-quote dialog by keyboard; focus returns,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,every UI cue mark starts with explicit cue wording,1,bool,1
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,CN partial adoption: adopted part shown,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,CN partial adoption: original-quote button on adopted row,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,EN partial adoption: adopted part shown,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,EN partial adoption: original-quote button on adopted row,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,homonym 雾港码头 not in 价目牌 answer,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,"quoted, discussed or unadopted suggestions never become owner decisions",1,bool,0
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,partial adoption rows carry only the adopted span,0,bool,0
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,initial merged overview equals a separately loaded overview,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,query box reachable by keyboard,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,360 px width without horizontal overflow (long and non-BMP text),1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,concurrent tab A only topic A,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,concurrent tab B only topic B,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,in-flight read after revoke shows no protected text,1,bool,selection_changed
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,stale tab after revoke returns no protected text,1,bool,items
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,fresh query after restore,1,bool,items
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,no page error,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,topic_a_first,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,owner_decision_shown,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,reason_shown,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,condition_shown,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,adopted_assistant_shown,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,not_adopted_shown,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,adjacent_observation_shown,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,correction_shown,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,older_version_shown,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,other_topic_leak,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,detail_has_topic,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,detail_rare_chars,0,count,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,long_text_rare_chars,3,count,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,long_detail_rare_chars,0,count,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,ui_marks,1,count,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,condition_shown_cn,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,withdrawal_visible,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,decision_rows_seen,45,count,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,partial_rows,0,count,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,merged_view.has_landing,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,merged_view.overview_equal,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,merged_view.workspace_keys_equal,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,asof_early_text_has_topic,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,read_status_label,读取权限 · 可读,-,
+"diagnostic extra samples (preregistered visits, serial)",09,revocation,revoke_order,response-after-commit,-,
+"diagnostic extra samples (preregistered visits, serial)",09,revocation,inflight_status,selection_changed,-,
+"diagnostic extra samples (preregistered visits, serial)",09,revocation,dom_items_after_revoke,1,count,
+"diagnostic extra samples (preregistered visits, serial)",09,revocation,stale_items,2,count,
+"diagnostic extra samples (preregistered visits, serial)",09,revocation,t_commit,263,ms after the in-flight question was sent,
+"diagnostic extra samples (preregistered visits, serial)",09,revocation,t_response,1713,ms after the in-flight question was sent,
+"diagnostic extra samples (preregistered visits, serial)",09,revocation,t_ui_settled,6178,ms after the in-flight question was sent,
+"diagnostic extra samples (preregistered visits, serial)",09,fidelity,reading_cues_valid,25/25,rows,"explicit cue wording, offsets, eligible kind/attribution/status"
+"diagnostic extra samples (preregistered visits, serial)",09,timing,first_screen,2355,ms,diagnostic only
+"diagnostic extra samples (preregistered visits, serial)",09,timing,detail_open,4795,ms,diagnostic only
+"diagnostic extra samples (preregistered visits, serial)",09,timing,question_median,2101,ms,n=13
+"diagnostic extra samples (preregistered visits, serial)",09,timing,question_p90,2914,ms,
+"diagnostic extra samples (preregistered visits, serial)",09,open_counts,library_opens_per_edition_source,6,SQLite connections per request (median),n=1 min=6 max=6; not a latency
+"diagnostic extra samples (preregistered visits, serial)",09,open_counts,library_opens_per_overview,7,SQLite connections per request (median),n=14 min=5 max=8; not a latency
+"diagnostic extra samples (preregistered visits, serial)",09,open_counts,library_opens_per_read_status,1,SQLite connections per request (median),n=48 min=1 max=1; not a latency
+"diagnostic extra samples (preregistered visits, serial)",09,open_counts,library_opens_per_recall,7,SQLite connections per request (median),n=14 min=6 max=8; not a latency
+"diagnostic extra samples (preregistered visits, serial)",09,open_counts,library_opens_per_workspace,8,SQLite connections per request (median),n=2 min=7 max=8; not a latency
+"diagnostic extra samples (preregistered visits, serial)",08,status,complete,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,checks_passed,13/19,checks,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,topic A answers stay on topic A,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,original-quote dialog by keyboard; focus returns,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,every UI cue mark starts with explicit cue wording,1,bool,1
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,CN partial adoption: adopted part shown,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,CN partial adoption: original-quote button on adopted row,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,EN partial adoption: adopted part shown,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,EN partial adoption: original-quote button on adopted row,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,homonym 雾港码头 not in 价目牌 answer,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,"quoted, discussed or unadopted suggestions never become owner decisions",1,bool,0
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,partial adoption rows carry only the adopted span,0,bool,0
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,initial merged overview equals a separately loaded overview,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,query box reachable by keyboard,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,360 px width without horizontal overflow (long and non-BMP text),1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,concurrent tab A only topic A,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,concurrent tab B only topic B,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,in-flight read after revoke shows no protected text,1,bool,selection_changed
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,stale tab after revoke returns no protected text,1,bool,items
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,fresh query after restore,1,bool,items
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,no page error,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,topic_a_first,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,owner_decision_shown,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,reason_shown,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,condition_shown,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,adopted_assistant_shown,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,not_adopted_shown,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,adjacent_observation_shown,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,correction_shown,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,older_version_shown,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,other_topic_leak,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,detail_has_topic,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,detail_rare_chars,0,count,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,long_text_rare_chars,3,count,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,long_detail_rare_chars,0,count,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,ui_marks,1,count,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,condition_shown_cn,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,withdrawal_visible,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,decision_rows_seen,45,count,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,partial_rows,0,count,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,merged_view.has_landing,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,merged_view.overview_equal,1,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,merged_view.workspace_keys_equal,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,asof_early_text_has_topic,0,bool,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,read_status_label,读取权限 · 可读,-,
+"diagnostic extra samples (preregistered visits, serial)",08,revocation,revoke_order,response-after-commit,-,
+"diagnostic extra samples (preregistered visits, serial)",08,revocation,inflight_status,selection_changed,-,
+"diagnostic extra samples (preregistered visits, serial)",08,revocation,dom_items_after_revoke,1,count,
+"diagnostic extra samples (preregistered visits, serial)",08,revocation,stale_items,2,count,
+"diagnostic extra samples (preregistered visits, serial)",08,revocation,t_commit,221,ms after the in-flight question was sent,
+"diagnostic extra samples (preregistered visits, serial)",08,revocation,t_response,2848,ms after the in-flight question was sent,
+"diagnostic extra samples (preregistered visits, serial)",08,revocation,t_ui_settled,5853,ms after the in-flight question was sent,
+"diagnostic extra samples (preregistered visits, serial)",08,fidelity,reading_cues_valid,26/26,rows,"explicit cue wording, offsets, eligible kind/attribution/status"
+"diagnostic extra samples (preregistered visits, serial)",08,timing,first_screen,4361,ms,diagnostic only
+"diagnostic extra samples (preregistered visits, serial)",08,timing,detail_open,6797,ms,diagnostic only
+"diagnostic extra samples (preregistered visits, serial)",08,timing,question_median,2755,ms,n=13
+"diagnostic extra samples (preregistered visits, serial)",08,timing,question_p90,3968,ms,
+"diagnostic extra samples (preregistered visits, serial)",08,open_counts,library_opens_per_overview,7,SQLite connections per request (median),n=15 min=7 max=7; not a latency
+"diagnostic extra samples (preregistered visits, serial)",08,open_counts,library_opens_per_read_status,1,SQLite connections per request (median),n=62 min=1 max=1; not a latency
+"diagnostic extra samples (preregistered visits, serial)",08,open_counts,library_opens_per_recall,11,SQLite connections per request (median),n=14 min=9 max=11; not a latency
+"diagnostic extra samples (preregistered visits, serial)",08,open_counts,library_opens_per_source,6,SQLite connections per request (median),n=1 min=6 max=6; not a latency
+"diagnostic extra samples (preregistered visits, serial)",08,open_counts,library_opens_per_workspace,11,SQLite connections per request (median),n=9 min=10 max=11; not a latency
