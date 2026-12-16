@@ -68,6 +68,40 @@ def original(call, ref):
 OLD = "我决定给修伞摊的伞挂手写纸签，因为便宜，丢了也好补。"
 
 
+def test_10_exact_edition_includes_the_typed_acceptance_at_the_same_cutoff(isolated_home,tmp_path):
+    root=isolated_home/"pair"
+    project=policy.register(root,tmp_path)
+    stamp="2026-02-04T09:00:00Z"
+    selected="建议𠮷野展签用宋体。"
+    answer="1、建议展板标题用黑体。\n2、"+selected
+    reply="我只采纳第二条建议，其他先不采纳。"
+    def put(sid,lines):
+        messages=[Message(f"{sid}-{i}",sid,i,who,text,occurred_at=stamp,
+                          origin="typed" if who=="user" else "assistant_output")
+                  for i,(who,text) in enumerate(lines)]
+        with SQLiteHistoryStore(root) as history:
+            history.add_source_from_transcript(Source(sid,title="展签",app="codex",started_at=stamp,
+                                                messages=messages),scope=project)
+        assert product.notify_capture(root,project)["pending"]==0
+    put("pair",[("assistant",answer),("user",reply)])
+    long="我决定把展签标在"+"墙面"*240+"𠮷 😀 𝒜 的旁边。"
+    put("symbols",[("user",long)])
+    with reader(root,project) as call:
+        view=call("overview")
+        item,=[r for r in rows(view) if r.get("attribution")=="adopted_assistant"]
+        assert item["text"]==selected and answer[item["start"]:item["end"]]==selected
+        ref={key:item[key] for key in ("id","source_id","message_id","version")}
+        ref["latest"]=ref["version"]
+        data=call("edition_source",**ref)
+        assert data["confirmation"]["text"]==reply and data["confirmation"]["speaker"]=="user"
+        assert data["messages"][0]["text"]==answer
+        assert "confirmation" not in call("edition_source",**dict(ref,message_id="pair-1"))
+        assert "confirmation" not in call("edition_source",**ref,as_of="2026-01-01")
+        assert original(call,dict(source_id="symbols",message_id="symbols-0"))==long
+        policy.select_sources(root,project,["symbols"],reader="reader")
+        assert "confirmation" not in call("edition_source",**ref)
+
+
 def test_08_reading_cues_belong_to_the_exact_visible_edition():
     from northstar_agent_memory.decision_read import reading_cues
     row=dict(kind="decision",status="active",attribution="user_corrected",

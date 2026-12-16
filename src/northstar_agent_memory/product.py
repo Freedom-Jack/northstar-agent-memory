@@ -377,7 +377,12 @@ def _recall(root, project, args, session, thread_source=None, *, owner_prompt=No
                     found=authorship.linked(query,rows,archive,limit,args.get("_exclude_source")) or found
             if _CURRENT_AND_PAST.search(query) and _PAST.search(query):
                 from .retrieval import historical_comparison
-                found = historical_comparison(query,_records(root,scopes,args,project,session,history=True),found,limit)
+                history=_records(root,scopes,args,project,session,history=True)
+                found=historical_comparison(query,history,found,limit)
+                if (scopes==[project] and not args.get("as_of") and not args.get("include_assistant")
+                        and not asks_origin and not args.get("plain")):
+                    from . import prior_choice
+                    found=prior_choice.recover(query,history,found,limit,exclude=args.get("_exclude_source"))
             if draft_review.requested(query):
                 found = draft_review.evidence(query,rows,archive,found,limit)
             from . import contextual
@@ -386,6 +391,9 @@ def _recall(root, project, args, session, thread_source=None, *, owner_prompt=No
             if (not (_CURRENT_AND_PAST.search(query) and _PAST.search(query))
                     and (adopted:=authorship.accepted(query,ranked,rows))):
                 found=(adopted[:2]+[r for r in found if r not in adopted[:2]])[:limit]
+            if not asks_origin and not args.get("plain") and not args.get("include_assistant"):
+                from .retrieval import specific_attribute
+                found=specific_attribute(query,found)
     policy.signal(root,project,"delivered" if found else "abstained")
     result = {"items":[_public_row(row,args.get("as_of")) for row in found],"scopes":scopes}
     if inspect_work:

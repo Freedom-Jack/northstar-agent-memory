@@ -127,6 +127,82 @@ def test_connections_do_not_select_a_conversation_from_query_data(desk,monkeypat
     assert not readable(desk,Server(*desk[:2],READER,without_memory=True))
 
 
+def test_10_hook_process_requires_a_current_submission_even_for_direct_source(desk,monkeypatch):
+    runner=Server(*desk[:2],READER,hook_host="codex")
+    def denied(server):
+        assert not call(server,"read_status")["readable"]
+        assert not readable(desk,server)
+        assert call(server,"recall",query=SECRET,mode="pull")["status"]=="read_off"
+    denied(runner)
+    event(desk,"1","上次的纸样呢？")
+    pinned=Server(*desk[:2],READER,conversation=source(desk))
+    assert readable(desk,runner) and readable(desk,pinned)
+    denied(Server(*desk[:2],READER,hook_host="claude-code"))
+    event(desk,"2","另一项工作。",session="other")
+    denied(runner)
+    assert readable(desk,pinned)
+    event(desk,"2",kind="Stop",session="other")
+    event(desk,"1",kind="Stop")
+    denied(runner)
+    denied(pinned)
+    assert readable(desk)  # independent owner tool, no hook contract
+    event(desk,"3",DENY)
+    denied(runner)
+    event(desk,"3",kind="Stop")
+    event(desk,"4","重新查纸样。")
+    original=product.tool_call
+    def stop_during_read(*args,**kwargs):
+        data=original(*args,**kwargs)
+        assert SECRET in str(data)
+        monkeypatch.setattr(product,"tool_call",original)
+        event(desk,"4",kind="Stop")
+        event(desk,"5","其他问题")
+        return data
+    monkeypatch.setattr(product,"tool_call",stop_during_read)
+    assert not readable(desk,runner)
+
+
+def test_10_hook_binding_upgrade_only_matches_original_generated_config(desk):
+    root,pid,workspace,_=desk
+    host="claude-code"
+    spec=install.binding(root,pid,workspace,host,READER)
+    command=next(iter(spec["mcpServers"].values()))
+    args=command["args"]
+    index=args.index("--hook-host")
+    assert args[index+1]==host
+    legacy=json.loads(json.dumps(spec))
+    del next(iter(legacy["mcpServers"].values()))["args"][index:index+2]
+    install.install(legacy,host,workspace)
+    install.install(spec,host,workspace)
+    path=workspace/".mcp.json"
+    assert json.loads(path.read_bytes())["mcpServers"]==spec["mcpServers"]
+    command["args"].append("--allow-edit")
+    with pytest.raises(ValueError):
+        install.install(spec,host,workspace)
+
+
+def test_10_hook_rpc_reopens_protection_before_delivery_and_on_next_call(desk,monkeypatch):
+    from pathlib import Path
+    from northstar_agent_memory.core import vault
+    event(desk,"1","上次的纸样是什么？")
+    client=Server(*desk[:2],READER,hook_host="codex")
+    connect=vault.connect
+    opens=[]
+    def counted(path,**kwargs):
+        if Path(path).name=="profile.db":
+            opens.append(path)
+        return connect(path,**kwargs)
+    monkeypatch.setattr(vault,"connect",counted)
+    assert readable(desk,client)
+    assert len(opens)==2  # shared only within this request, then one fresh final check
+    assert readable(desk,client)
+    assert len(opens)==4
+    policy.select_sources(*desk[:2],[],reader=READER)
+    reply=rpc(client,"source",source_id=desk[3])["result"]
+    assert reply.get("isError") and SECRET not in str(reply)
+    assert reply["content"][0]["text"]=="source unavailable in this scope"
+
+
 def test_completion_order_retry_and_prior_confirmation(desk):
     event(desk,"1")
     event(desk,"1",kind="Stop")

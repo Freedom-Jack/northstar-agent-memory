@@ -87,6 +87,33 @@ def dated_plan(row, reference, outcomes=()):
     return row
 
 
+_ATTRIBUTE=re.compile(
+    r"^(?:请问|我想知道|帮我查一下|当时)?(?P<zh>[\u3400-\u9fff]{4,32}?)(?:当时|原来|后来|现在)?"
+    r"(?:采用|选用|用|选|定|配|换成|改成|设置成|是)(?:了|的|过)?(?:什么|哪种|哪[个款一]|多少)[^，,。;；?？]{0,16}[?？]?$|"
+    r"^(?:what|which) [\w -]{2,28} (?:did (?:i|we) (?:choose|use|pick) for|was (?:chosen|used) for) "
+    r"(?:the )?(?P<en>[\w -]{5,54})\??$",re.I)
+
+
+def specific_attribute(query,ranked):
+    """Require the whole named object when a single-attribute question has an exact hit."""
+    match=_ATTRIBUTE.fullmatch(query)
+    if not match:
+        return ranked
+    subject=match["zh"] or match["en"]
+    if re.search(r"和|跟|与|还是|分别|以及|或者|\b(?:and|or|versus)\b",subject,re.I):
+        return ranked
+    def clean(text):
+        return unicodedata.normalize("NFKC",text).casefold().replace("的","").strip()
+    target=clean(subject)
+    if (match["zh"] and len(target)<4) or (match["en"] and " " not in target):
+        return ranked
+    exact=[r for r in ranked if target in clean(r["text"])]
+    if not any(r.get("attribution") in {"user_stated","user_corrected","adopted_assistant","archived_user_turn"}
+               for r in exact):
+        return ranked
+    return exact
+
+
 def historical_comparison(query, history, ranked, limit):
     """Pair dated evidence with the last recorded goal state on explicit then-and-now questions."""
     import calendar

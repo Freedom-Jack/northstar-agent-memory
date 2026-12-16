@@ -34,6 +34,8 @@ def binding(root, project, workspace, host, session, allow_edit=False):
         raise ValueError("a project and a reader profile are required")
     command = [sys.executable, "-m", "northstar_agent_memory.connectors"]
     args = ["serve", "--project", project, "--session", session, "--data", str(root.resolve())]
+    if host in CODE_HOSTS:
+        args.extend(["--hook-host",host])
     if allow_edit:
         args.append("--allow-edit")
     spec = {"command": command[0], "args": command[1:] + args}
@@ -136,8 +138,19 @@ def install(spec, host, workspace, *, desktop_settings=None, remove=False):
     changes = []
     for path in [*json_files, *toml_files]:
         before = path.read_bytes() if path.exists() else b""
-        after = (_json_config(before, json_files[path], remove) if path in json_files
-                 else _toml_config(before, *toml_files[path], remove))
+        current = before
+        # An explicit install or uninstall can recognize the exact former
+        # generated stanza. Never replace a customized server of the same name.
+        args=server["args"]
+        if host in CODE_HOSTS and "--hook-host" in args:
+            i=args.index("--hook-host")
+            legacy={**server,"args":args[:i]+args[i+2:]}
+            if path in toml_files:
+                current=_toml_config(current,key,legacy,True)
+            elif "mcpServers" in json_files[path]:
+                current=_json_config(current,{"mcpServers":{key:legacy}},True)
+        after = (_json_config(current, json_files[path], remove) if path in json_files
+                 else _toml_config(current, *toml_files[path], remove))
         if before != after:
             changes.append((path, before, after))
     for path, before, after in changes:

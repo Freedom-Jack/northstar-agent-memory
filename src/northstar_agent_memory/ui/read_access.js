@@ -122,6 +122,10 @@ function readerAccess(){
           add(block,"small","这次没说清具体对象，先保留同类任务的读取限制。");
         if(item.matched && item.match_basis==="related")
           add(block,"small","对象的说法有变化，按相关任务保留读取限制。");
+        if(item.matched && item.match_basis==="purpose")
+          add(block,"small","这条偏好按文案的用途匹配。你可以核对它是否适用于这次任务。");
+        if(item.matched && item.match_basis==="parent")
+          add(block,"small","这次指定了场次或期次，沿用同一主体的偏好。");
         add(block,"blockquote",item.text);
         add(block,"small","本人 · "+item.occurred_at.slice(0,10)+(item.override?" · 已在此更正":""));
         if(!item.editable)continue;

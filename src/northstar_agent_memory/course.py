@@ -27,7 +27,7 @@ _FIXED=pattern(r"(?:已|都|重新|全部).{0,12}(?:改|修|更正|替换|恢复
                r"(?:问题|错误|故障).{0,6}(?:消失|排除|解决)|\b(?:fixed|corrected|repaired|resolved|patched|replaced|restored)\b")
 _INSPECTION=r"(?:验证|核对|复查|复核|实测|检查|测试|试跑|校验|回归|核验|对照|验收)"
 _OUTCOME=pattern(
-    rf"(?:已(?:经)?|全部|均|都|再次|重新|现已|经|的)*"
+    rf"(?:(?:这|本)(?:次|一?轮))?(?:已(?:经)?|全部|均|都|再次|重新|现已|经|的)*"
     rf"(?:{_INSPECTION}(?:结果)?(?:已(?:经)?|全部|均|都|现已|为|是|:|显示)*"
     r"(?:通过|一致|正确|正常|成功|相符|没问题|无误|全绿|符合|能用|都对)|"
     rf"通过了?(?:全部|所有|各项)?{_INSPECTION}|无误|正确|一致了|没有(?:问题|错误))了?|"
@@ -137,6 +137,28 @@ def _paired_object(parts,rows,index):
     return []
 
 
+def _reported_object(parts,text):
+    """Separate an explicitly completed output from its comparison input."""
+    mentions=set()
+    compared=False
+    for clause in _CLAUSE.split(text):
+        if not (targets:=_matches(parts,clause)):
+            continue
+        if (_CHECK.search(clause) and re.search(
+                r"^\s*(?:已(?:经)?|并|再)?(?:按(?:照)?|对照|参照|根据|依据|与|比对)|\bagainst\b",clause,re.I)
+                and not _COMPLETE.search(clause) and not _FAILED.search(clause)):
+            compared=True
+            continue
+        if len(targets)!=1 or not _COMPLETE.search(clause):
+            return None
+        target=targets[0]
+        core=_PREFIX.sub("",parts[target]).casefold()
+        if not core or core not in clause.casefold() or not list(_assertions(clause)):
+            return None
+        mentions.add(target)
+    return next(iter(mentions)) if compared and len(mentions)==1 else None
+
+
 def _closure(steps,edges,sealed,done):
     """Do not launder an unmet prerequisite through a reported intermediate."""
     remaining=set(done)-sealed
@@ -159,6 +181,8 @@ _ATTEMPT=pattern(r"我(?:先回答|的答案|试着|来答|写了|作答|答的�
 _WEAK=pattern(r"仍然?有|仍不会|卡在|卡了|不熟|不会|薄弱|不懂|没懂|有点弱|没过|没答|欠缺|不足|遗漏|漏掉|缺了|缺少|不合格|不及格|混淆|不太好|差一点|做不出|有困难|没有考虑|\b(?:stuck|struggling|missed|weak|wrong|failed|missing|overlooked)\b")
 _MORE=pattern(r"怎么|为什么|还有|再来|能否|能不能|多讲|能再|如何|那.{0,9}[呢吗]|what about|how |why |again")
 _PICK=pattern(r"重点|优先|最重要|占比最|权重最|最关键|更重要|\b(?:priority|most important|prioritize|emphasis)\b")
+_NOT_PRIORITY=pattern(r"不是重点|不(?:再|用|必|需|要)?优先|不再(?:是|作为)?(?:重点|最重要|最关键)|"
+                      r"\b(?:no longer|not|isn't|don't|do not)\b.{0,20}\b(?:priority|prioritize|most important)\b")
 _TIGHT=pattern(r"时间(?:紧|不多|有限)|马上开始|赶时间|快没时间|short on time|in a hurry")
 _FINAL=pattern(r"打包|验收|成品|最终交付|整合|合并|集成|终稿|\b(?:bundle|package|integrate|merge|finalize|final delivery)\b")
 _DEP=pattern(r"依赖|必须等|先等|要等|得等|等到|之前不能|通过后才|必须先|离不开|才(?:能|可以)|前置|depends? (?:solely |only )?on|requires?|only after|must wait|blocked by|\buntil\b|\bbefore\b|contingent on|cannot (?:start|begin|proceed) without|gated by|prerequisite for")
@@ -219,7 +243,7 @@ def _constraints(rows,parts):
                 continue
             hits=_matches(parts,sentence)
             if row["speaker"]=="user" and _PICK.search(sentence) and len(hits)==1:
-                priority[hits[0]]=2
+                priority[hits[0]]=1 if _NOT_PRIORITY.search(sentence) else 2
             bound=task_scope.prerequisite(sentence)
             if bound or (_ALL.search(sentence) and not _FREE.search(sentence) and
                     (_DEP.search(sentence) or re.search(
@@ -238,7 +262,7 @@ def _constraints(rows,parts):
             for clause in _CLAUSE.split(sentence):
                 hits=_matches(parts,clause)
                 if row["speaker"]=="user" and _PICK.search(clause) and len(hits)==1:
-                    priority[hits[0]]=2
+                    priority[hits[0]]=1 if _NOT_PRIORITY.search(clause) else 2
                 dep=_DEP.search(clause)
                 if not dep or _FREE.search(clause):
                     continue
@@ -283,10 +307,23 @@ def document(root,project,reader,rows,work):
 ACTION={"return","broaden","revisit"}
 
 
-def next_ready(candidates,priority,covered,anchor=None):
+def opens_priority(candidates,priority,edges,ready,targets):
+    """A tie-break only. Count a priority only at its last missing prerequisite."""
+    result={}
+    for child in sorted(targets):
+        missing=edges[child]-ready
+        if len(missing)!=1:
+            continue
+        parent=next(iter(missing))
+        if parent in candidates and priority[child]>priority[parent] and parent!=child:
+            result.setdefault(parent,[]).append(child)
+    return result
+
+
+def next_ready(candidates,priority,covered,anchor=None,*,opens=None):
     """Rank only feasible work. The caller must independently check evidence
     and permissions, even when a planned step has a completion claim."""
-    return min(candidates,key=lambda i:(-priority[i],i in covered,
+    return min(candidates,key=lambda i:(-priority[i],i in covered,-len((opens or {}).get(i,())),
                                         anchor is not None and i<anchor,i),default=None)
 
 
@@ -360,7 +397,10 @@ def inspect(rows,work,latest,document=None):
                 local=start[-1][0]
                 topic=_terms(t)
         # Checking one object against a different source does not shift focus.
-        if local is not None and _CHECK.search(t) and re.search(r"对照|参照|比对|against",t,re.I):
+        if (not user and len(hits)>1 and _COMPLETE.search(t) and not _HYPOTHETICAL_PASS.search(t)
+                and (output:=_reported_object(parts,t)) is not None):
+            hits=[output]
+        elif local is not None and _CHECK.search(t) and re.search(r"对照|参照|比对|against",t,re.I):
             hits=[local]
         if user:
             if len(hits)>1:
@@ -468,7 +508,10 @@ def inspect(rows,work,latest,document=None):
         elif _RISK.search(parts[i]):
             steps[i].update(status="permission",label="需要另核授权")
     available=[i for i in pending if steps[i]["status"] not in ("blocked","permission")]
-    target=next_ready(available,priority,covered,anchor)
+    targets=[i for i in pending if i not in sealed and not _RISK.search(parts[i])
+             and not _FINAL.search(parts[i])]
+    opens=opens_priority(available,priority,edges,usable,targets)
+    target=next_ready(available,priority,covered,anchor,opens=opens)
     course=dict(goal=goal,owner=owner,plan=plan,steps=steps,current=anchor,next=None,
                 issue=issue,verification=proof,repair=fix,limit=changed or limit or waiting or weak,
                 authorization="evidence_only",remaining=pending,budget=budget,spent=elapsed,practice=practice)
@@ -485,6 +528,9 @@ def inspect(rows,work,latest,document=None):
     def result(status,headline,message):
         if status in ACTION:
             course["next"]=target
+            if target in opens:
+                course["opens_priority"]=opens[target]
+                message+=f" 这一步也是优先项「{parts[opens[target][0]]}」尚缺的前置条件。"
         return dict(course,status=status,headline=headline,message=message)
 
     if not latest.get("answer"):

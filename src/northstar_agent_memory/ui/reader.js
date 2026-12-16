@@ -111,6 +111,7 @@ async function saveSnapshot(sourceId,work){
   }catch(e){if(stream)await stream.abort();throw e;}
 }
 function attribution(row){
+  if(row.attribution==="assistant_context")return "助手相邻原话 · 仅供核对，采纳情况未知";
   if(row.adoption_status==="partial")return "助手完整回答 · 本人仅确认了其中一部分";
   if(row.stance==="unconfirmed"){
     const who=row.attribution==="user_corrected"?"本人更正":"用户发言原文";
@@ -251,6 +252,17 @@ function decision(row){
   return ["decision","decision_change","needs_confirmation"].includes(row.kind)
     || row.attribution==="adopted_assistant" || Boolean(row.predecessor_evidence?.length);
 }
+function sameEdition(index,row){
+  const listed=exactEdition(index,row);
+  return Boolean(listed && ["kind","status","validity","attribution","text"].every(k=>listed[k]===row[k]));
+}
+function needsLinkedHistory(index,row){
+  // The result itself is fresh. Only avoid a second request when we
+  // will display that row alone and no older or secondary map evidence.
+  return row.status!=="active" || row.as_of || row.predecessor_evidence?.length ||
+    row.exception_evidence?.length || row.context_evidence || row.change_evidence ||
+    index.latest?.get(row.id)?.version!==row.version || !sameEdition(index,row);
+}
 function canUndo(row){
   if(row.version<=1 || row.status==="superseded")return false;
   const versions=map.editions?.get(row.id);
@@ -265,6 +277,13 @@ function canUndo(row){
 }
 function sourceRef(ref){
   return {source_id:ref.source_id,message_id:ref.message_id};
+}
+function identifyEvidence(element,row){
+  for(const [key,value] of Object.entries({sourceId:row.source_id,messageId:row.message_id,
+    itemId:row.id,version:row.version,attribution:row.attribution,start:row.start,end:row.end})){
+    if(value!==undefined && value!==null)element.dataset[key]=String(value);
+  }
+  return element;
 }
 async function detail(row,{readOnly=false,label=""}={}){
   const excerpt=row.evidence_type?row:null;
@@ -288,6 +307,9 @@ async function detail(row,{readOnly=false,label=""}={}){
     row=current;
   }
   if(!data)data=await api("source",sourceRef(row));
+  if(row.message_id && (data.source_id!==row.source_id ||
+      ![...data.messages,...(data.work||[])].some(item=>item.id===row.message_id)))
+    throw Error("无法核对这条原话，请刷新后再查。");
   const body=el("body");body.replaceChildren();
   add(body,"h2",label||"来源与变更");
   const title=data.title || (row.topic==="Conversation"?"对话":row.topic);
@@ -313,11 +335,19 @@ async function detail(row,{readOnly=false,label=""}={}){
       throw Error("采纳范围已变更，请重新查找。");
     add(body,"h3","本人采纳的部分");
     add(body,"p",row.text,"excerpt");
+    if(data.confirmation){
+      if(data.confirmation.id!==row.change_evidence?.message_id || data.confirmation.speaker!=="user")
+        throw Error("采纳依据已变更，请重新查找。");
+      const pair=identifyEvidence(add(body,"section","","confirmation"),row.change_evidence);
+      add(pair,"h3","本人采纳时的原话");
+      add(pair,"small",readableTime(data.confirmation.occurred_at));
+      add(pair,"p",data.confirmation.text);
+    }else if(!row.change_evidence)add(body,"small","本人在资料库中标记采纳，没有对应的对话确认。");
     add(body,"small","下方是助手的完整原话。其余内容的采纳情况需要分别核对。");
   }
   for(const m of data.messages){
     add(body,"h3",speakerOf(m));
-    add(body,"p",m.text);
+    identifyEvidence(add(body,"p",m.text,"original-message"),{source_id:data.source_id,message_id:m.id});
   }
   for(const w of data.work||[]){
     add(body,"h3",w.label||({file_version:"文件快照",commit:"代码提交"})[w.kind]||"工作记录");add(body,"p",w.ref);
@@ -344,7 +374,7 @@ async function detail(row,{readOnly=false,label=""}={}){
       review(add(body,"section","","interpretation"),source_id,result);
     });
   }
-  if(row.change_evidence){
+  if(row.change_evidence && !data.confirmation){
     const follow=button(body,adopted?"查看本人采纳时的原话":"查看导致变更的原文",async()=>{
       follow.disabled=true;
       const basis=await api("source",sourceRef(row.change_evidence));
@@ -440,7 +470,7 @@ function changeHistory(div,row){
   }
 }
 function entry(parent,row,{summary=false}={}){
-  const div=add(parent,"section","","entry");
+  const div=identifyEvidence(add(parent,"section","","entry"),row);
   const earlier=isPast(row);
   const current=row.status==="active" && !earlier;
   const marked=current && decision(row) && !row.basis;
@@ -464,7 +494,10 @@ function entry(parent,row,{summary=false}={}){
   const statement=add(div,"p",readable+(row.truncated?"…":""),"statement");
   markCues(statement,row);
   if(marked && row.kind==="needs_confirmation")add(div,"p","还不能确定这次变更指向哪项决定。","meta");
-  button(div,"查看依据",()=>detail(row));
+  const paired=row.attribution==="adopted_assistant" && row.change_evidence;
+  const evidence=button(div,paired?"查看建议与采纳原话":"查看依据",()=>detail(row));
+  identifyEvidence(evidence,row);
+  evidence.setAttribute("aria-haspopup","dialog");
   if(map.compare_enabled && row.anchors){
     for(const a of row.anchors){
       const span=Array.from(row.text).slice(a.start,a.end).join("");
@@ -699,12 +732,11 @@ async function search(plain){
   }
   // Only link versions against the current authorization. A query opting
   // out of memory returns above, without an extra overview request.
-  if(data.items.some(decision)){
+  const decisions=data.items.filter(decision);
+  if(decisions.some(row=>needsLinkedHistory(map,row))){
     map=indexMap(await api("overview"));
-    for(const row of data.items.filter(decision)){
-      const latest=exactEdition(map,row);
-      if(!latest || latest.status!==row.status || latest.kind!==row.kind ||
-         row.validity!==latest.validity || (row.status==="active" && isPast(row))){
+    for(const row of decisions){
+      if(!sameEdition(map,row) || (row.status==="active" && isPast(row))){
         throw Error("记录或可见范围已变更，请刷新后再查。");
       }
     }

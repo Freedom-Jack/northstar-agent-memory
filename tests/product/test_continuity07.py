@@ -187,6 +187,30 @@ def test_09_interview_tracks_remaining_time_and_requests_an_uncovered_priority()
     assert review(start,detail,("I have zero minutes left.","Understood."))["next"] is None
 
 
+def test_10_only_a_feasible_last_parent_inherits_the_tie_break():
+    request="请在本地制作整套展览资料，只有五分钟。导览页最重要。导览页依赖素材清单。"
+    plan="先制作人物卡，再生成场地索引，然后制作素材清单，然后编写导览页，最后打包展览。"
+    issue=("人物卡上姓氏拼错了，先改一下。","我试着修正人物卡，但回归检查仍失败。")
+    result=review((request,plan),issue)
+    assert result["next"]==2 and result["opens_priority"]==[3]
+    assert result["steps"][3]["requires"]==[2] and result["return_to"]["index"]==0
+    assert review((request+"导览页不再是重点。",plan),issue)["next"]==1
+    assert review((request+"导览页依赖人物卡。",plan),issue)["next"]==1
+    assert review((request,plan),issue,("只修人物卡。","好。"))["next"] is None
+    jobs=[execution.Job("人物卡"),execution.Job("场地索引"),execution.Job("素材清单"),
+          execution.Job("导览页",frozenset({2}),2)]
+    assert execution.next_action(jobs,set(),{1,2,3})==2
+    assert execution.next_action(jobs,set(),{1,2})==1
+    assert execution.next_action(jobs,set(),{1,3},route=result) is None
+    assert execution.next_action(jobs,set(),{1,2,3},failed={2})==1
+    after=review((request,plan),issue,("继续。","素材清单已制作完成，检查通过。"),
+                 ("继续。","导览页已制作完成，按素材逐项复核，检查通过。"))
+    assert after["steps"][3]["status"]=="reported" and after["next"]==1
+    proposed=review((request,plan),issue,("继续。","素材清单已制作完成，检查通过。"),
+                    ("继续。","导览页可能已经完成，按素材逐项复核。"))
+    assert proposed["steps"][3]["status"]!="reported"
+
+
 def test_09_repair_of_a_named_object_uses_both_sides_of_its_own_turn():
     start=("帮我做完整套借阅材料，剩三分钟。","先制作借阅卡，再整理书目，最后打包借阅材料。")
     detail=("借阅卡背面的两段顺序颠倒了，先处理一下。","我试着调换借阅卡的两段，复核仍失败。")

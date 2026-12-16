@@ -58,9 +58,24 @@ def _edition_source(root,project,session,args):
         return stale
     source=product.tool_call(root,project,"source",dict(source_id=args["source_id"],
                              message_id=args["message_id"],as_of=cutoff),session=session)
-    if (not source.get("messages") or source.get("source_id")!=args["source_id"] or
-            source["messages"][0]["id"]!=args["message_id"] or
-            prior!=policy.delivery_token(root,project,session)):
+    if (len(source.get("messages",[]))!=1 or source.get("source_id")!=args["source_id"] or
+            source["messages"][0]["id"]!=args["message_id"]):
+        return stale
+    edition=match[0]
+    if (edition.get("attribution")=="adopted_assistant" and edition.get("action")=="adopt"
+            and edition.get("change_evidence")):
+        message=source["messages"][0]
+        ref=edition.get("change_evidence") or {}
+        if (message["speaker"]!="assistant" or ref.get("source_id")!=args["source_id"]
+                or not ref.get("message_id") or message["text"][edition["start"]:edition["end"]]!=edition["text"]):
+            return stale
+        reply=product.tool_call(root,project,"source",dict(source_id=ref["source_id"],
+                                message_id=ref["message_id"],as_of=cutoff),session=session)
+        if (len(reply.get("messages",[]))!=1 or reply.get("source_id")!=ref["source_id"]
+                or reply["messages"][0]["id"]!=ref["message_id"] or reply["messages"][0]["speaker"]!="user"):
+            return stale
+        source=dict(source,confirmation=reply["messages"][0])
+    if prior!=policy.delivery_token(root,project,session):
         return stale
     return dict(source,edition=product._public_row(match[0],cutoff))
 

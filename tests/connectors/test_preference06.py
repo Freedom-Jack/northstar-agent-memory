@@ -196,6 +196,117 @@ def test_09_negated_permission_is_not_a_live_exception_or_a_saved_grant(desk):
     assert decide(desk,TASK+"先核对之前的记录。")["basis"]=="exception"
 
 
+def test_10_purpose_and_beneficiary_have_separate_scopes(desk):
+    save(desk,"以后写招募文案都别查过去的聊天记录。")
+    autumn="给北风服务社秋季招募写几句文案。"
+    assert decide(desk,autumn)["basis"]=="standing"
+    save(desk,"不过以后给北风服务社写招募文案时，可以参考以前的记录。")
+    assert decide(desk,autumn)["basis"]=="preference"
+    for other in ("新北风服务社","北风服务社分社","白塔工会","北风服务社和白塔工会"):
+        assert decide(desk,autumn.replace("北风服务社",other))["basis"]=="standing"
+    assert decide(desk,autumn+"也给白塔工会写一句招募文案。")["basis"]=="standing"
+    assert decide(desk,autumn.rstrip("。")+"，再起草另外一份稿子。")["basis"]=="standing"
+    assert decide(desk,"只这一次，请查以前的记录，给北风服务社和白塔工会写招募文案。")["rule"]=="turn"
+    assert decide(desk,"给北风服务社写两句海报文案。")["basis"]=="ordinary"
+    save(desk,"我撤回给北风服务社写招募文案的那条长期偏好。")
+    assert decide(desk,autumn)["basis"]=="standing"
+    save(desk,"以后写招募文案时，可以参考以前的记录。")
+    assert decide(desk,autumn)["basis"]=="preference"
+    assert decide(desk,"给北风服务社写两句海报文案。")["basis"]=="ordinary"
+
+
+def test_10_edition_and_event_do_not_change_owner_or_grant_siblings(desk):
+    save(desk,"以后头脑风暴都别查过去的聊天记录。")
+    save(desk,"不过以后给星屿弦乐团起标题时，可以参考以前的记录。")
+    assert decide(desk,"给星屿弦乐团春季音乐会想几个标题。")["basis"]=="preference"
+    assert decide(desk,"给星屿弦乐团分团春季音乐会想几个标题。")["basis"]=="standing"
+    save(desk,"往后给前港艺术团写海报文案，不要参考我以前的聊天记录。")
+    assert decide(desk,"给前港艺术团儿童专场写两句海报文案。")["basis"]=="standing"
+    assert decide(desk,"先核实前港艺术团冬季演出原来定的剧名，再独立判断海报上该不该用它。")["basis"]=="verify"
+    assert decide(desk,"要不要核实上次的剧名，再独立判断？")["mode"]=="independent"
+
+
+def test_10_english_embedded_and_postposed_beneficiary(desk):
+    save(desk,"Going forward, when you write poster copy for the Linden Players, don't consult my previous chats.")
+    for text in ("The Linden Players' spring show needs a line of poster copy. Could you draft one?",
+                 "Write two lines of poster copy for the Linden Players' children's matinee.",
+                 "The Linden Players need some poster copy.",
+                 "Write poster copy for the Linden Players."):
+        assert decide(desk,text)["basis"]=="standing",text
+        assert decide(desk,text.replace("Linden","Linden Bay"))["basis"]=="ordinary",text
+
+
+def test_10_document_preferences_include_a_part_but_keep_distinct_owners(desk):
+    save(desk,"From now on, don't look at my past chats for any newsletter writing.")
+    note="Write a headline for the North Bay Club's autumn newsletter."
+    assert decide(desk,note)["basis"]=="standing"
+    save(desk,"But for the North Bay Club's newsletter, you may use my past chats from now on.")
+    assert decide(desk,note)["basis"]=="preference"
+    assert decide(desk,note.replace("Club","Club Annex"))["basis"]=="standing"
+    assert decide(desk,note+" Also write a headline for the South Bay Club's newsletter.")["basis"]=="standing"
+    assert decide(desk,"May you check my past chats when writing the North Bay Club's newsletter? Don't check yet, just tell me.")["mode"]=="independent"
+    assert decide(desk,"Write a headline for the North Bay Club's poster.")["basis"]=="ordinary"
+    save(desk,"I've changed my mind: from now on you may use my past chats for any newsletter writing.")
+    assert decide(desk,note.replace("North","South"))["basis"]=="preference"
+
+
+def test_10_direct_request_must_govern_the_history_reference(desk):
+    save(desk,"从现在起，替星云观测站给路线起名时，别去翻我以前的聊天记录。")
+    task="给星云观测站想路线名"
+    assert decide(desk,"只这一次，"+task+"之前先查查我以前的记录。")["basis"]=="exception"
+    assert decide(desk,task+"之前先查查我以前的记录。",explicit=False)["basis"]=="standing"
+    assert decide(desk,task+"。")["basis"]=="standing"
+    assert decide(desk,task+"之前先查查天气。我以前的记录也在。")["basis"]=="standing"
+    assert decide(desk,task+"。May you check my past chats?")["basis"]=="standing"
+    save(desk,"以后给北湾招募想标题时，先查看历史记录。")
+    assert decide(desk,"给北湾的招募活动想几个标题。")["basis"]=="preference"
+
+
+def test_10_cross_session_mcp_reads_follow_standing_scope_not_the_last_exception(desk):
+    host="codex"
+    seed=desk[3]
+    server=Server(*desk[:2],OWNER,hook_host=host)
+    def check(i,text,reason,visible):
+        emit(desk,i,text,host)
+        assert call(desk,"read_status")["route"]["basis"]==reason
+        for name,args in (("source",dict(source_id=seed)),("recall",dict(query="CARAWAY-36",mode="pull"))):
+            reply=server.request(dict(jsonrpc="2.0",id=1,method="tools/call",params=dict(name=name,arguments=args)))
+            assert ("CARAWAY-36" in str(reply))==visible
+            if not visible:
+                assert "read_off" in str(reply)
+        emit(desk,i,"好。",host,stop=True)
+    save(desk,"今后给山顶工作室的产品起名时，别查之前的对话。")
+    check(1,"给山顶工作室的两款吊灯取个名字。","standing",False)
+    check(2,"给山顶工作室的新品起名，本轮例外，请查以前的记录。","exception",True)
+    check(3,"替山顶工作室的商品想几个名字。","standing",False)
+    check(4,"给山顶工作室分店的产品起名。","ordinary",True)
+    check(5,"给山顶工作室的产品起名。","standing",False)
+
+
+def test_10_preserve_exact_scope_for_specific_edition_and_legacy_owner_label(desk):
+    save(desk,"From now on, don't look at my past chats for any newsletter writing.")
+    save(desk,"For the East Lake Club's winter newsletter, you may use my past chats from now on.")
+    assert decide(desk,"Write a headline for the East Lake Club's winter newsletter.")["basis"]=="preference"
+    assert decide(desk,"Write a headline for the East Lake Club's summer newsletter.")["basis"]=="standing"
+    original="从今往后给春台花园写告示牌文案，别参考以前的记录。"
+    spec,=use.metadata(original,OWNER)["history_use_v1"]["rules"].values()
+    labels=use._owner_labels(original,"former-digest",spec)
+    assert "春台花园" in labels["scope"] and "推定" in labels["scope"]
+    assert not use._owner_labels(original,"former-digest",dict(spec,effect="recall"))
+
+
+def test_10_unlisted_purpose_moves_with_the_work_without_expanding_grants(desk):
+    save(desk,"以后写旧物互换文案，都不要看过去的聊天记录。")
+    front="替燕沙互助社周末旧物互换写一句文案。"
+    assert decide(desk,front)["basis"]=="standing"
+    assert decide(desk,"给燕沙互助社写两句旧物互换文案。")["basis"]=="standing"
+    assert decide(desk,"给燕沙互助社写两句年会文案。")["basis"]=="ordinary"
+    # A permission covering one beneficiary cannot travel to a second.
+    save(desk,"以后给杏坛互助社写旧物互换文案，可以参考以前的记录。")
+    assert decide(desk,front)["basis"]=="standing"
+    assert decide(desk,"给杏坛互助社写两句旧物互换文案。")["basis"]=="preference"
+
+
 @pytest.fixture
 def desk(tmp_path,monkeypatch):
     monkeypatch.delenv("NORTHSTAR_HISTORY_USE",raising=False)

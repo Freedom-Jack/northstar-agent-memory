@@ -159,6 +159,11 @@ def _enumerated(text):
             continue
         body = clause[(head or intro).end():].strip(_TRIM)
         body = re.sub(r"^(?:[一二三四五六七八九十\d]+(?:项|部分|步|块)\s*[:：]|先)", "", body)
+        # A governing verb can itself introduce a labelled list. Consume
+        # only a complete heading so a colon inside an actual task survives.
+        if head:
+            body = re.sub(r"^(?:(?:these|the|our|following|next|\d+|two|three|four|five)\s+){0,3}"
+                          r"(?:sections|parts|phases|stages|tasks|steps)\s*[:：]\s*", "", body, flags=re.I)
         fields = [_label(s) for s in _LIST.split(body) if s.strip()]
         if not head and not all(_ACTION.search(s) for s in fields):
             continue

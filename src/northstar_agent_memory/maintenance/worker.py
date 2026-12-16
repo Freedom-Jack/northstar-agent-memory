@@ -173,6 +173,9 @@ def _adoption(conn, row):
     selected=adoption.selected_span(previous["text"],choice) if choice else None
     if choice and not selected:
         return
+    if (immediate and not re.search(r"整条|整个|全部|\b(?:whole|entire)\b",words,re.I)
+            and adoption.multiple_suggestions(previous["text"])):
+        return
     for record in _active(conn,row["scope"],"assistant"):
         if (record["source_id"] == row["source_id"] and record["message_id"] == previous["id"]
                 and record["attribution"] == "not_adopted" and record["version"] == 1

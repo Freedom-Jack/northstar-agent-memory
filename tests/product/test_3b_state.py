@@ -203,6 +203,82 @@ def test_09_partial_adoption_requires_one_unambiguous_adjacent_suggestion(desk):
     assert item["source_id"]=="single" and item["attribution"]=="adopted_assistant"
 
 
+def test_10_numbered_proposals_need_one_explicit_in_range_choice(desk):
+    first="I suggest using linen for the cover."
+    second="I suggest using walnut for the stand."
+    proposal="1. "+first+"\n2. "+second
+    answer="I accept only your second suggestion, not the rest."
+    put(desk,"singular",("assistant",proposal),"I accept your suggestion.")
+    put(desk,"hypothetical",("assistant",proposal),"If possible, "+answer)
+    put(desk,"broken",("assistant",proposal.replace("2.","3.")),answer)
+    put(desk,"uncertain",("assistant",proposal+"\nIf the room is dry."),answer)
+    put(desk,"out",("assistant",proposal),"I accept the third suggestion.")
+    put(desk,"separated",("assistant",proposal),"Please wait.",answer)
+    assert not call(desk,"handoff")["state"].get("conclusion")
+    put(desk,"chosen",("assistant",proposal),answer)
+    item,=call(desk,"handoff")["state"]["conclusion"]
+    assert item["source_id"]=="chosen" and item["text"]==second
+    assert item["change_evidence"]==dict(source_id="chosen",message_id="chosen-1")
+    assert proposal[item["start"]:item["end"]]==second
+
+
+def test_10_then_and_now_keeps_separate_verified_roles_in_one_pull(desk):
+    # Three visits. A different event shares both a place and a material.
+    proposal="我建议雾岬义卖的号码牌用纸签。"
+    explanation="现场缺一张时可以手写补做。"
+    other="我建议雾岬义卖的窗帘用白色。"
+    confirmation="好，就按你说的，雾岬义卖号码牌用纸签。"
+    observed="雾岬义卖遇雨，两张纸签上的字模糊了。"
+    now="我决定把雾岬义卖的号码牌改为刻字木片。"
+    put(desk,"first","我的目标是让雾岬义卖的志愿者快速交班。",("assistant",proposal+explanation+other),confirmation)
+    put(desk,"second","我决定雾岬展览的号码牌用布带。","雾岬展览的纸签没有问题。",day=2)
+    put(desk,"last",observed,"我撤回雾岬义卖号码牌用纸签的决定。",now,day=3)
+    query="雾岬义卖的号码牌当时为什么这样选，现场出了什么问题，现在用什么？"
+    def recall():
+        rpc=Server(*desk,"r").request(dict(jsonrpc="2.0",id=1,method="tools/call",
+                                params=dict(name="recall",arguments=dict(query=query,mode="pull"))))
+        return json.loads(rpc["result"]["content"][0]["text"])["items"]
+    items=recall()[:6]
+    by_text={row["text"]:row for row in items}
+    assert {proposal,explanation,confirmation,observed,now}<=by_text.keys(),list(by_text)
+    assert not any(r["source_id"]=="second" for r in items)
+    assert other not in str(items)
+    old=by_text[proposal]
+    assert old["validity"]=="historical" and old["use"]=="evidence_only"
+    assert old["change_evidence"]["message_id"]=="first-2"
+    assert old["disposition"]["message_id"]=="last-1"
+    context=by_text[explanation]
+    assert context["speaker"]=="assistant" and context["attribution"]=="assistant_context"
+    assert context["use"]=="evidence_only" and context["validity"]!="current"
+    assert by_text[now]["validity"]=="current"
+    from northstar_agent_memory import prior_choice
+    history=product._records(desk[0],[desk[1]],{},desk[1],"r",history=True)
+    bare=[row for row in items if row["speaker"]=="user"]
+    missing=[{**r,"predecessor_evidence":[]} for r in bare]
+    assert prior_choice.recover(query,history,missing,6)==missing
+    for adjacent in ("我建议另一个摊位用塑料袋。","据说这样可以省钱。","如果下雨，现场可以补做。","花市的灯已经收好。"):
+        parent=dict(old,id="whole",kind="assistant",attribution="not_adopted",version=1,
+                    text=proposal+adjacent,source_quote=proposal+adjacent,start=0,
+                    end=len(proposal+adjacent),status="active")
+        assert prior_choice._context(query,old,[parent]) is None
+    assert proposal not in str(call(desk,"handoff")["state"].get("conclusion"))
+    assert explanation not in str(call(desk,"recall",query="雾岬义卖现在用什么？"))
+    policy.select_sources(*desk,["last","second"],reader="r")
+    restricted=recall()
+    assert not any(r["source_id"]=="first" for r in restricted)
+    assert explanation not in str(restricted) and confirmation not in str(restricted)
+    assert now in str(restricted)
+
+
+def test_10_exact_object_beats_shared_place_for_a_single_attribute(desk):
+    put(desk,"dock","我决定松屿码头的接待处采用蓝色。")
+    put(desk,"stall","我决定松屿价目牌用仿宋字体。",day=2)
+    rows=call(desk,"recall",query="松屿价目牌用了什么字体？")["items"]
+    assert {r["source_id"] for r in rows}=={"stall"}
+    together=call(desk,"recall",query="松屿码头与价目牌分别用了什么？")["items"]
+    assert {r["source_id"] for r in together}=={"dock","stall"}
+
+
 def test_session_progress_is_read_only_bound_and_off_by_default(desk,monkeypatch):
     root,p = desk
     put(desk,"demo","我的目标是练习制作节目，依次练习采访、剪辑和混音。","暂停练习。")

@@ -86,7 +86,7 @@ _NONPERSONAL=re.compile(r"\b(?:history (?:of|books?|class|course|exam|lesson)|me
 _UNCERTAIN=re.compile(r"可能|或许|还没决定|还在想|考虑一下|该不该|能否|要不要|不确定|也许|"
                       r"有必要|会不会|是不是|凭什么|怎么能|谁说|是否允许|是否应该|不是让你|不是要你|没让你|"
                       r"\b(?:maybe|perhaps|might|undecided|unsure|not sure|considering|should you|"
-                      r"do you think|would you normally|are you allowed|do you have (?:my )?permission|"
+                      r"do you think|would you normally|may you|are you allowed|do you have (?:my )?permission|"
                       r"not (?:saying|asking|suggesting)|didn't (?:ask|say)|did i (?:say|authorize|ask))\b")
 _EXCEPTION=re.compile(r"除非|例外|除了|但仅当|\b(?:unless|except(?: when)?|only if)\b")
 _NAMED=re.compile(r"(?:以后|今后|每次|每当)(?:做|进行|遇到)?(?:类似的?|同类的?)?([\u3400-\u9fff]{2,10}?)(?:时|都|一律|默认|请|不要|不能|别|先查)|"
@@ -146,10 +146,12 @@ def fingerprint(term):
     return hashlib.sha256(term.encode("utf8")).hexdigest()
 
 
-def activity(text):
+def activity(text,*,declaration=False):
     found=[k for k,pattern in _PATTERNS.items() if pattern.search(text)]
     if "ideas" not in found and scope.output_task(text):
         found.append("ideas")
+    if "writing" not in found and scope.writing_task(text,declaration=declaration):
+        found.append("writing")
     return found
 
 
@@ -186,7 +188,9 @@ def _positive(text):
         if imperative:=re.match(r"\s*(?:look|consult|read|check|use|review)\b",part):
             actions.append(imperative)
         for action in actions:
-            for target in _HISTORY.finditer(part):
+            # A temporal modifier before the verb may itself start a
+            # history phrase. Only match the object governed by this verb.
+            for target in _HISTORY.finditer(part,action.end()):
                 if target.start()>=action.end():
                     gap=part[action.end():target.start()].strip()
                     # Chinese verb reduplication softens a request. It does not
@@ -197,9 +201,20 @@ def _positive(text):
                     if re.fullmatch(r"(?:一下|看|出|找|用|取|回|阅|翻|我的|我|你的|我们的|所有|已保存的|之前的){0,4}|"
                                     r"(?:(?:at|into|through|back|up|the|my|our|your|saved|chat|conversation|relevant)\s*){0,5}",gap):
                         return True
-                elif action.start()<=target.end() and action.end()>=target.end():
-                    return True
+            if any(target.start()<=action.start()<target.end()<=action.end()
+                   for target in _HISTORY.finditer(part)):
+                return True
     return False
+
+
+def deferred_read(text):
+    """A separate instruction to wait still governs the preceding question."""
+    if not _HISTORY.search(text):
+        return False
+    return any(not _REFERRED.search(s) and _NEGATIVE.search(s) and re.search(
+        r"先(?:不|别)|暂时|等我|等到|只(?:问|说|回答|告诉)|"
+        r"\b(?:yet|for now|until|just (?:answer|tell)|not now)\b",s)
+        for s in speech._SENTENCE.split(text))
 
 
 def current(text):
@@ -215,10 +230,13 @@ def current(text):
 def fact_check(text):
     """A request for a particular past fact can accompany independent judgment."""
     for sentence in speech._SENTENCE.split(text):
-        if (not _REFERRED.search(sentence) and not _UNCERTAIN.search(sentence)
+        # Modality in the later judgement belongs to that judgement.
+        # Keep negative, conditional and reported language sentence-wide.
+        first=re.split(r",\s*(?:然后|接着|再|随后|then )?\s*(?=独立(?:判断|评估)|independently (?:judge|assess))",sentence,maxsplit=1)[0]
+        if (not _REFERRED.search(sentence) and not _UNCERTAIN.search(first)
                 and not re.search(r"如果|除非|要是|(?:不要|别|不用|无需|不必).{0,6}(?:告诉|提起|提到|提醒|说|核对|核实)|"
                                   r"\b(?:if|unless|never|don't|do not)\b",sentence)
-                and not _NEGATIVE.search(sentence) and speech._direct(sentence,_FACT)):
+                and not _NEGATIVE.search(sentence) and speech._direct(first,_FACT)):
             return True
     return False
 
@@ -245,12 +263,14 @@ def single_task(text,activities):
     """
     if not activities:
         return True
+    if scope.one_document_part(text,activities):
+        activities=["writing"]
     if len(activities)!=1:
         return False
     name=activities[0]
     bindings={(b.output,b.subject) for sentence in speech._SENTENCE.split(text)
               for b in scope.bindings(sentence,name,_PATTERNS[name])}
-    return len(bindings)<=1
+    return len(bindings)<=1 and not any(scope.compound(subject) for _,subject in bindings)
 
 
 def novel(text):
@@ -278,7 +298,7 @@ def declarations(text,*,describe=False):
             continue
         # Never promote an exception clause into the default.
         main=_EXCEPTION.split(sentence,maxsplit=1)[0]
-        activities=activity(main)
+        activities=activity(main,declaration=True)
         if not activities and _GLOBAL.search(main):
             activities=["all"]
         if not activities and (match:=_NAMED.search(main)):

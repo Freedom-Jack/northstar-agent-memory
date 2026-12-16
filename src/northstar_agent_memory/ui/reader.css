@@ -102,6 +102,13 @@ article #status:not(:empty){margin:.8rem 0}
 .skip:not(:focus){clip-path:inset(50%)}
 :focus-visible{outline:3px solid #b87226;outline-offset:3px}
 #title:focus{outline:0}
+#vault{grid-template-areas:"nav lead" "nav results";grid-template-rows:auto 1fr;row-gap:0}
+#vault>nav{grid-area:nav}
+#vault>.reader-lead{grid-area:lead;min-width:0}
+#vault>article{grid-area:results;min-width:0}
+.confirmation{background:#edf3ed;border-left:3px solid #33715a;padding:.7rem 1rem;margin:1rem 0}
+.confirmation h3,.confirmation p{margin:.15rem 0}
+@media(max-width:790px){.reader-lead{margin-bottom:1rem}}
 button[hidden]{display:none!important}
 #workspace-home,#workspace-pair,#workspace-links,#workspace-more{margin-block:.3rem}
 #workspace-home:not([hidden])~#decisions{margin-top:.3rem}

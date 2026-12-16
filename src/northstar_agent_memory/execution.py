@@ -71,7 +71,10 @@ def next_action(jobs,verified,allowed,*,pending=None,failed=(),route=None):
         if seen-confirmed:
             return None
         return i
-    return course.next_ready(candidates,[j.weight for j in jobs],set(),pending)
+    weights=[job.weight for job in jobs]
+    targets=[i for i in range(len(jobs)) if i in allowed and i not in failed and i not in verified]
+    opens=course.opens_priority(candidates,weights,[j.requires for j in jobs],ready,targets)
+    return course.next_ready(candidates,weights,set(),pending,opens=opens)
 
 
 class Listener:

@@ -80,6 +80,35 @@ def blocked(db,project,reader):
     return _muted(db,pair) or bool(_restrictions(db,pair,_current(db,pair)))
 
 
+def live_submission(root,project,reader,host):
+    """Compare a hook-driven tool call with its current trusted receipt.
+
+    A dedicated process must match its pin. A shared hook launch needs
+    one unambiguous submission. Never expose this stamp to the client.
+    """
+    pair=project,reader
+    with policy.settings(root) as db:
+        db.execute("BEGIN")
+        source=_current(db,pair)
+        if source is False or _muted(db,pair) or _restrictions(db,pair,source):
+            return None
+        rows=db.execute("""
+            SELECT r.source,r.turn,c.instance,c.host,c.head,r.phase
+              FROM read_receipt r JOIN read_conversation c USING(project,reader,source)
+             WHERE r.project=? AND r.reader=? AND c.ended=0
+               AND r.phase IN ('open','finishing') AND (? IS NULL OR r.source=?)
+             LIMIT 2""",(*pair,source,source)).fetchall()
+        if len(rows)!=1:
+            return None
+        sid,turn,instance,owner,head,phase=rows[0]
+        if phase!="open" or turn!=head or (host and owner!=host):
+            return None
+        if (policy.isolated(root) or not db.execute("SELECT 1 FROM project WHERE id=? AND read_on=1",
+                                                   (project,)).fetchone()):
+            return None
+        return sid,turn,instance,policy.versions_in(db,project,reader)
+
+
 def _deny(db,key,turn):
     # Even an already active exclusion can carry a *new* request. A stale
     # confirmation issued before it must no longer clear that exclusion.

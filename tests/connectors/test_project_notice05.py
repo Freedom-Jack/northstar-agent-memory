@@ -107,6 +107,29 @@ def test_only_the_completed_turn_is_eligible_once(desk):
     assert desk.take(client)=={"status":"quiet"}
 
 
+def test_10_after_stop_progress_is_timed_and_cannot_be_used_for_other_tools(desk):
+    from northstar_agent_memory import sessions
+    desk.submit(2,ISSUE)
+    desk.stop(2,NOTE)
+    client=desk.client()
+    def call(name,**kwargs):
+        reply=client.request(dict(id=1,jsonrpc="2.0",method="tools/call",params=dict(name=name,arguments=kwargs)))
+        assert not reply["result"].get("isError")
+        return json.loads(reply["result"]["content"][0]["text"])
+    assert call("session_progress")["state"]["course"]["next"] is not None
+    assert call("source",source_id=desk.source)["status"]=="read_off"
+    assert call("recall",query="上次有什么问题？")["status"]=="read_off"
+    assert desk.take(client)["status"]=="available"
+    assert call("session_progress")["state"]["course"]["next"] is not None
+    with policy.settings(desk.root) as db:
+        db.execute("UPDATE course_notice SET created=created-? WHERE project=?",(sessions.TTL,desk.pid))
+    assert call("session_progress")["status"]=="read_off"
+    assert desk.take(client)["status"]=="quiet"
+    desk.submit(3,"本轮不要读我以前的聊天记录。")
+    desk.stop(3,"明白。")
+    assert call("session_progress")["status"]=="read_off"
+
+
 @pytest.mark.parametrize("hold",["off_at_submit","read","capture","update","reader","source"])
 def test_permissions_must_hold_from_submission_to_stop(desk,hold):
     root,p=desk.root,desk.pid

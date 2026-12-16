@@ -6,6 +6,7 @@ from ..capture.origin import split_turn
 from ..capture.scope import hidden_run, project_id
 from ..capture.secrets import scrub
 from ..core.history import SQLiteHistoryStore
+from ..core import reader_handles
 from ..core.ids import utc_now
 from ..memory_intent import directive
 from .. import history_use
@@ -81,8 +82,9 @@ def callback(root: Path, project: str, workspace: Path, host: str, session: str,
             return {}
         if event.get("stop_hook_active") or event.get("synthetic"):
             return {}
-        route = history_use.decide(root,project,session,_typed_request(parts),source=source,
-                                   explicit=valid_session and valid_turn and not parts.paste_ranges)
+        with reader_handles.operation(root,controls_only=True):
+            route = history_use.decide(root,project,session,_typed_request(parts),source=source,
+                                       explicit=valid_session and valid_turn and not parts.paste_ranges)
         rule = route["rule"]
         if rule=="resume" and directive(raw)!="resume":
             rule=None
@@ -123,6 +125,7 @@ def callback(root: Path, project: str, workspace: Path, host: str, session: str,
             read_access.finish(root,project,session,source,turn)
 
 
+@reader_handles.control_operation
 def _message(root, project, workspace, host, session, event, natural_session, turn, kind):
     from .. import policy, product, sessions
     role = "user" if kind == "UserPromptSubmit" else "assistant"
@@ -204,7 +207,8 @@ def _message(root, project, workspace, host, session, event, natural_session, tu
                                   + " (Northstar notice " + suggestion["id"] + ")"}
                     else:
                         output = {"systemMessage": suggestion["reason"]+suggestion["action"]}
-    if output and (not product.enabled(root,project,"read",session)
-                   or policy.delivery_token(root,project,session) != token):
-        return {}
+    if output:
+        with reader_handles.fresh():
+            if not product.enabled(root,project,"read",session) or policy.delivery_token(root,project,session)!=token:
+                return {}
     return output

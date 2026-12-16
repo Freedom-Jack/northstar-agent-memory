@@ -12,6 +12,16 @@
   <button id="read-retry" hidden>重新核对</button>
 </section>
 <main id="vault" hidden>
+  <div class="reader-lead">
+    <h1 id="title" tabindex="-1">知识地图</h1>
+    <form id="search" role="search">
+      <input id="query" autocomplete="off" aria-label="检索当前项目" placeholder="找回一个决定、依据或问题">
+      <button>查找</button>
+      <button type="button" id="plain" hidden>仅查原话</button>
+      <button type="button" id="compare" hidden>对照经历</button>
+      <button type="button" id="recollect" hidden>先自己想想</button>
+    </form>
+  </div>
   <nav aria-label="知识主题">
     <button id="workspace-home" hidden>工作全貌</button>
     <button id="progress-home" hidden>会话进展</button>
@@ -21,15 +31,7 @@
     <button id="workspace-more" aria-controls="topics candidates" aria-expanded="false" hidden>全部主题</button>
     <h2>主题</h2><div id="topics"></div><button id="candidates">候选联系</button>
   </nav>
-  <article>
-    <h1 id="title" tabindex="-1">知识地图</h1>
-    <form id="search">
-      <input id="query" autocomplete="off" aria-label="检索当前项目" placeholder="找回一个决定、依据或问题">
-      <button>查找</button>
-      <button type="button" id="plain" hidden>仅查原话</button>
-      <button type="button" id="compare" hidden>对照经历</button>
-      <button type="button" id="recollect" hidden>先自己想想</button>
-    </form>
+  <article aria-labelledby="title">
     <div role="status" id="status"></div><div id="result"></div>
   </article>
 </main>

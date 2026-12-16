@@ -127,6 +127,19 @@ def _permitted(db,project,reader,source):
             and not read_access._restrictions(db,pair,source or read_access._current(db,pair)))
 
 
+def _owner_labels(text,code,spec):
+    """Describe an old opaque key without assigning new authority to it."""
+    parsed=intent.declarations(intent.request(text),describe=True)
+    if code in parsed:
+        return parsed[code]
+    if spec.get("operation") and len(parsed)==1:
+        candidate=next(iter(parsed.values()))
+        if (candidate.get("operation")==spec["operation"] and candidate["effect"]==spec["effect"]
+                and candidate.get("output")==spec.get("output") and candidate.get("target")):
+            return dict(activity=candidate["activity"],scope=candidate["scope"]+"（按原话推定，请核对）")
+    return {}
+
+
 def _visible(root,project,reader,source,text,activities,*,owner=False,restrict_only=False):
     """Resolve live settings, optionally including evidence for the local owner.
 
@@ -199,10 +212,16 @@ def _visible(root,project,reader,source,text,activities,*,owner=False,restrict_o
                 matched=bool(basis) and not (effect=="recall" and restrict_only)
                 if not owner and not matched:
                     continue
+                # A purpose alone ("recruiting copy") is broader than
+                # the same purpose for a particular beneficiary. A
+                # different operation must never cancel its restriction.
                 priority=2*bool(spec.get("target"))+bool(spec.get("output"))
-                item=dict(effect=effect,matched=matched,priority=priority)
+                if (spec.get("medium") or basis=="purpose") and not spec.get("entity"):
+                    priority-=1
+                operation=intent.fingerprint(spec["operation"]) if spec.get("operation") else code
+                item=dict(effect=effect,matched=matched,priority=priority,operation=operation)
                 if owner:
-                    labels=intent.declarations(intent.request(row[2]),describe=True).get(code,{})
+                    labels=_owner_labels(row[2],code,spec)
                     item.update(id=code,seq=seq,source_id=sid,message_id=mid,text=row[2],occurred_at=row[3],
                                 match_basis=basis,
                                 activity=labels.get("activity","指定活动"),scope=labels.get("scope","请核对原话"),
@@ -219,8 +238,14 @@ def _visible(root,project,reader,source,text,activities,*,owner=False,restrict_o
     # A cleared narrow preference has no vote. In particular it cannot
     # mask a wider refusal still in force for the same operation.
     highest=max((r["priority"] for r in rows if r["matched"] and r["effect"]!="clear"),default=0)
+    exceptions={r["operation"] for r in rows if r["matched"] and r["effect"]=="recall"
+                and r["priority"]==highest}
     for item in rows:
-        item["matched"]=item["effect"]!="clear" and item["priority"]==highest and item["matched"]
+        independent=(exceptions and item["effect"] in {"independent","conflict"}
+                     and item["operation"]!=intent.fingerprint("all") and exceptions!={item["operation"]})
+        item["matched"]=bool(item["matched"] and item["effect"]!="clear"
+                             and (item["priority"]==highest or independent))
+        item.pop("operation")
     return "ok",rows,token
 
 
@@ -306,6 +331,8 @@ def decide(root,project,reader,text,*,source=None,explicit=False):
         return result("normal","disabled")
     clean,task,limited = intent.work_request(text)
     activities = intent.activity(task)
+    if intent.deferred_read(clean):
+        return result("independent","direct","turn")
     authority=intent.task(clean) if limited else task
     review,fresh = intent.current(authority)
     verify = intent.fact_check(authority)

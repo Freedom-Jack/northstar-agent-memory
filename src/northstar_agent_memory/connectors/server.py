@@ -50,7 +50,7 @@ def _valid(value, field):
 
 class Server:
     def __init__(self, root: Path, project: str, session: str, allow_edit=False, *, without_memory=False,
-                 conversation=None):
+                 conversation=None, hook_host=None):
         self.root = root
         self.project = project
         self.session = session
@@ -60,6 +60,7 @@ class Server:
         # CURRENT_SOURCE can point at an imported work item. It is never proof
         # of which live native conversation is making a request.
         self.conversation = conversation
+        self.hook_host = hook_host
         from .. import read_access
         self.instance = (read_access.pin(root,project,session,conversation)
                          if conversation is not None and not without_memory else None)
@@ -104,7 +105,11 @@ class Server:
 
     def request(self, msg):
         from .. import read_access
+        from ..core import reader_handles
         with read_access.conversation(self.project,self.session,self.conversation,self.instance):
+            if (self.conversation is not None or self.hook_host is not None) and not self.without_memory:
+                with reader_handles.operation(self.root,controls_only=True):
+                    return self._request(msg)
             return self._request(msg)
 
     def _request(self, msg):
@@ -140,6 +145,23 @@ class Server:
                 return error(-32602, "arguments do not match the advertised schema")
             from .. import product
             try:
+                from .. import read_access
+                # project_next has a separate, one-use gate after Stop.
+                # Standalone owner readers have no native callback contract.
+                guarded=(not self.without_memory and name!="project_next"
+                         and (self.hook_host is not None or self.conversation is not None))
+                def live():
+                    if name=="session_progress" and self.conversation:
+                        from .. import course_notice
+                        report=course_notice.progress_stamp(self.root,self.project,self.session,self.conversation)
+                        if report is not None:
+                            return report
+                    return read_access.live_submission(self.root,self.project,self.session,self.hook_host)
+                def still_live():
+                    from ..core import reader_handles
+                    with reader_handles.fresh():
+                        return live()==stamp
+                stamp=live() if guarded else None
                 if name in {"compare","recall","workspace","handoff"} and self.thread:
                     args = {**args, "_exclude_source": self.thread}
                 if name=="read_status" and self.without_memory:
@@ -147,9 +169,12 @@ class Server:
                                 recovery="Only the local launcher can start a different connection.",
                                 limits="No profile opened. Previously delivered material cannot be recalled.")
                 elif name=="read_status":
-                    from .. import read_access
                     data = read_access.status(self.root,self.project,self.session)
-                elif self.without_memory:
+                    if guarded and data["readable"] and (stamp is None or not still_live()):
+                        data.update(readable=False,scope="inactive",expiry="single live submission required",
+                                    recovery="Wait for a matching native prompt. A tool call cannot open a turn.")
+                        data.pop("route",None)
+                elif self.without_memory or (guarded and stamp is None):
                     data = {"items": [], "status": "read_off"}
                 elif name=="project_next":
                     from .. import course_notice
@@ -167,6 +192,8 @@ class Server:
                                              session=self.session,thread_source=self.thread)
                 else:
                     data = product.tool_call(self.root, self.project, name, args, session=self.session)
+                if guarded and stamp is not None and name!="read_status" and not still_live():
+                    data = {"items": [], "status": "read_off"}
                 result = {"content": [{"type": "text", "text": json.dumps(data, ensure_ascii=False, default=str)}]}
             except (ValueError, KeyError, PermissionError) as exc:
                 result = {"isError": True, "content": [{"type": "text", "text": str(exc)}]}

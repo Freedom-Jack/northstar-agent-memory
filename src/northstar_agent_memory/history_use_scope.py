@@ -17,7 +17,7 @@ _LABELS = {
     "interview":"面试练习", "research":"调研", "planning":"制订计划", "debug":"排查问题",
     "writing":"起草", "all":"各类工作",
 }
-_MEDIA = r"节目|栏目|专栏|播客|系列|活动|课程|作品|展览|刊物|专辑|短片|影片|视频|路线|线路|项目|产品|场次|作品集|方案"
+_MEDIA = r"节目|栏目|专栏|播客|系列|活动|课程|作品|展览|刊物|专辑|短片|影片|视频|路线|线路|项目|产品|新品|商品|场次|作品集|方案"
 _OUTPUTS = {
     "title": ("拟标题", r"标题|题目|篇名|题名|\b(?:titles?|headlines?)\b"),
     "name": ("起名", rf"(?:{_MEDIA})名(?:字|称)?|名字|名称|命名|取名|起名|书名|\b(?:names?|naming)\b"),
@@ -51,6 +51,8 @@ def digest(text):
 def label(operation,output=""):
     if output=="copy":
         return "写文案"
+    if output in _DOCUMENTS:
+        return "起草"+_DOCUMENTS[output][0]
     return _OUTPUTS[output][0] if output in _OUTPUTS else _LABELS.get(operation,"指定活动")
 
 
@@ -124,6 +126,8 @@ def _outputs(text,*,declaration=False):
             elif (boundary:=_noun_frame(prefix,text[obj.end():])) is not None:
                 yield kind,boundary,obj.end()
             elif (_STANDALONE.fullmatch(obj[0])
+                  or (obj[0]=="name" and re.fullmatch(r"\s*(?:(?:please|help me|could you|can you|now) )*",prefix)
+                      and not re.match(r"\s+of\b",text[obj.end():]))
                   or declaration and re.search(r"(?:时|偏好|规则|要求|习惯|约定|限制|默认)",text[obj.end():])
                   or re.match(r"(?:怎么(?:起|写|拟|取)|如何(?:起|写|拟|取)|有什么(?:灵感|想法)|给点灵感|\s+(?:ideas|suggestions)\b)",text[obj.end():])):
                 yield kind,obj.start(),obj.end()
@@ -161,12 +165,31 @@ def _subject(main,start,end):
 _COPY = re.compile(
     r"(?:起草|撰写|编写|写|拟)(?:出|点|个|几句|[几一两三四五六七八九十\d]+[句条段版份行种款])?"
     r"(?P<object>[^,。;!?:\n]{0,64}?)文案|"
-    r"\b(?:draft(?:ing)?|writ(?:e|ing)|compos(?:e|ing)|creat(?:e|ing)|need)\b[^,.;!?:\n]{0,80}?\bcopy\b")
+    r"\b(?:draft(?:ing)?|writ(?:e|ing)|compos(?:e|ing)|creat(?:e|ing)|needs?|wants?)\b[^,.;!?:\n]{0,80}?\bcopy\b")
 _EN_FOR = re.compile(r"\b(?:for|about|on)\s+([^,.;!?]{2,140})")
 _EN_KIND = re.compile(
     r"\b(routes?|trails?|products?|shows?|episodes?|programs?|posters?|flyers?|brochures?|newsletters?|ads?)"
     r"(?=\s+(?:names?|titles?|headlines?|slogans?|copy|for)\b|$)")
 _EN_STOP = re.compile(r"\s+(?:please|do not|don't|always|never|without|before|after|when|unless|i (?:want|prefer))\b")
+
+# A publication can be the grammatical object, or the enclosing document
+# of a requested headline. The author/beneficiary remains a separate role.
+_DOCUMENTS = {
+    "newsletter":("通讯",r"通讯稿|简报|\bnewsletters?\b"),
+    "description":("描述",r"描述|介绍(?:词|文)?|简介|说明文|\b(?:descriptions?|blurbs?)\b"),
+    "caption":("配文",r"配文|图注|\bcaptions?\b"),
+    "invitation":("邀请函",r"邀请函|请柬|\binvitations?\b"),
+    "notice":("公告",r"公告|通告|通知稿|\bannouncements?\b"),
+}
+_DOCUMENT=re.compile("|".join(f"(?P<{key}>{p})" for key,(_,p) in _DOCUMENTS.items()))
+_WRITING=re.compile(
+    r"(?:起草|撰写|编写|写|拟)(?:出|点|个|[几一两三四五六七八九十\d]+[句条段版份行种款篇])?|"
+    r"\b(?:draft(?:ing)?|writ(?:e|ing)|compos(?:e|ing)|creat(?:e|ing)|needs?|wants?)\b")
+_DOC_LEAD=re.compile(
+    r"^.*?\b(?:for|about|regarding|writing|write|draft|compose|create|when)\s+|"
+    r"^(?:but |and )?(?:any |every |all )?")
+_DOC_PROLOGUE=re.compile(r"^(?:(?:any|all|every|a|an|the|our|new|next|short|fresh|brief|some|few|one|two|\d+) )+")
+_DOC_EDITION=re.compile(r"(?:^| )(?:(?:this|next|last|new|monthly|weekly|annual|summer|fall|autumn|winter|spring) )+$")
 
 
 @dataclass(frozen=True)
@@ -176,6 +199,46 @@ class Binding:
     # The verb and output bound the possible legacy spellings.
     start: int
     end: int
+
+
+def _documents(text,*,declaration):
+    for obj in _DOCUMENT.finditer(text):
+        left=text[:obj.start()]
+        clause=re.split(r"[,。;!?：:.\n]",left)[-1]
+        right=text[obj.end():].split(",")[0]
+        verbs=list(_WRITING.finditer(clause))
+        if _OTHER_WORK.search(clause) or _OTHER_WORK.match(right):
+            continue
+        if not verbs and not (declaration and (
+                re.search(r"\b(?:for|regarding|about)\s+",clause)
+                or re.match(r"\s+(?:writing|drafting)\b|(?:写作|起草)",right))):
+            continue
+        start=len(left)-len(clause)+(verbs[-1].start() if verbs else 0)
+        if obj[0].isascii():
+            tail=_EN_FOR.match(right.lstrip())
+            # Prefer an explicit beneficiary. In "a title for X's
+            # newsletter", the owner appears after the production verb.
+            lead=re.split(r"\b(?:for|about|regarding)\s+",clause)[-1]
+            lead=_DOC_LEAD.sub("",lead,count=1)
+            lead=_DOC_PROLOGUE.sub("",lead)
+            lead=lead.strip()
+            owner=re.sub(r"'s$|'$","",lead)
+            if tail:
+                beneficiary=_EN_STOP.split(tail[1])[0].strip()
+                owner=(beneficiary+" "+owner).strip()
+            elif not owner:
+                front=_EN_FOR.search(text[:start])
+                if front:
+                    owner=front[1].strip()
+        else:
+            inside=clause[verbs[-1].end():] if verbs else clause
+            owner=_subject(text,start,obj.end())+_trim(inside)
+        yield Binding(obj.lastgroup,owner,start,obj.end())
+
+
+def writing_task(text,*,declaration=False):
+    return (any(not _OTHER_WORK.search(text[:m.start()].rsplit(",",1)[-1]) for m in _COPY.finditer(text))
+            or any(_documents(text,declaration=declaration)))
 
 
 def _english_subject(text,start,end):
@@ -190,12 +253,13 @@ def _english_subject(text,start,end):
         # Fronted beneficiary, e.g. "For the theatre, write ...".
         lead=_EN_FOR.search(text[:start])
         subject=lead[1].strip() if lead else ""
+        if not subject and re.match(r"(?:needs?|wants?)\b",text[start:]):
+            subject=text[:start].rsplit(",",1)[-1].strip()
     if _GENERIC.fullmatch(subject):
         subject=""
     if medium:
-        # Keep possessives inside proper names. Only detach a trailing
-        # event when the phrase explicitly names that role.
-        subject=_EN_EVENT.sub("",subject).strip()
+        # Preserve the complete identity for editing and supersession.
+        # Project onto an organizer only when matching a later task.
         return (subject+" "+medium[1].rstrip("s")).strip()
     return subject
 
@@ -206,9 +270,23 @@ def bindings(text,operation,pattern,*,declaration=False):
     if operation=="ideas":
         outputs=list(_outputs(text,declaration=declaration))
     elif operation=="writing":
+        documents=list(_documents(text,declaration=declaration))
+        yield from documents
         for match in _COPY.finditer(text):
             if not _OTHER_WORK.search(text[:match.start()].rsplit(",",1)[-1]):
                 outputs.append(("copy",match.start(),match.end()))
+        if (documents or outputs) and pattern:
+            # A second clause with an unclassified deliverable is still
+            # a separate task. The named exception cannot cover it.
+            spans=[(b.start,b.end) for b in documents]+[(a,b) for _,a,b in outputs]
+            for verb in pattern.finditer(text):
+                if not any(a<=verb.start()<b for a,b in spans):
+                    if declaration and re.match(r"writing\b",verb[0]) and any(
+                            text[b.end:verb.start()].strip()=="" and b.end<=verb.start() for b in documents):
+                        continue
+                    outputs.append(("",*verb.span()))
+            if not outputs:
+                return
     if not outputs and pattern:
         outputs=[("",*m.span()) for m in pattern.finditer(text)]
     for kind,start,end in outputs:
@@ -233,6 +311,15 @@ def selectors(main,operation,pattern):
 
 def resolved(text,binding):
     """Missing evidence of scope is not evidence of unrestricted scope."""
+    if binding.output in _DOCUMENTS and not binding.subject:
+        # Explicit generic quantifier, not a failed owner parse.
+        return bool(re.search(r"\b(?:any|all|every)\s+\w+$",text[:binding.end])
+                    and not re.match(r"\s+(?:writing\s+)?(?:in|for|about|with|of|from|during)\b",
+                                     text[binding.end:]))
+    if binding.output=="copy" and binding.subject in _PURPOSES:
+        # A deliberate change to a purpose-wide rule is different from
+        # dropping an unparsed name. Require an unqualified control prefix.
+        return not _trim(text[:binding.start])
     if binding.output:
         return bool(_roles(binding.subject,"")[0])
     if binding.subject or not binding.start:
@@ -287,13 +374,43 @@ def _candidates(text,start,end):
 
 _ATTACHED = re.compile(rf"({_MEDIA})名(?:字|称)?$")
 _EDITION = re.compile(r"(?:第[一二三四五六七八九十百\d]+|[这本下上新]一?|下个|下一个)(?:期|季|集|届|版|月|周|回)$")
-_FORMAT = re.compile(rf"(?:的(?:新|下一个|下一期|本期)?)?(?P<kind>{_MEDIA}|导览牌|指示牌|告示牌|宣传册|海报|展板|招牌)$")
+_PURPOSES=("招募","招聘","招生","征集","招新","报名","募捐")
+_FORMAT = re.compile(rf"(?:的(?:新|下一个|下一期|本期)?)?(?P<kind>{_MEDIA}|导览牌|指示牌|告示牌|宣传册|海报|展板|招牌|{'|'.join(_PURPOSES)})$")
 _QUALIFIER = re.compile(
     r"(?:的?(?:上|本|这|下|下下)(?:一?个)?(?:月|周|季|年|期|场|轮|次|届|回)|"
     r"(?:的|给|为|替)(?:新|下次|下期|本次|本期))的?[^,。;!?:]{0,10}$")
 _EN_EVENT=re.compile(
-    r"'s (?:(?:new|upcoming|summer|fall|autumn|winter|spring|weekly|monthly|annual|next) ){0,3}"
-    r"(?:ride|trek|walk|hike|trip|outing|concert|show|production|event|festival|season|tour|campaign)$")
+    r"'s? (?:(?:new|upcoming|summer|fall|autumn|winter|spring|weekly|monthly|annual|next|children's|family) ){0,3}"
+    r"(?:ride|trek|walk|hike|trip|outing|concert|show|production|event|festival|season|tour|campaign|matinee|performance)$")
+_ORG_END=r"(?:团|队|社|局|组|院|馆|站|厂|校|店|协会|工作室|中心|俱乐部|公司|基金会|研究所)"
+_ORGANIZATION=re.compile(_ORG_END+r"$")
+_ORG_PURPOSE=re.compile(rf"(?P<org>[\u3400-\u9fff]{{1,48}}{_ORG_END})的?"
+                        r"(?:(?:[春夏秋冬]季|年度|周末|下周|本周|本月|下月)的?)?(?P<purpose>[\u3400-\u9fff]{2,18})")
+_SEASON=re.compile(r"(?:[春夏秋冬]季?|本季|当季|年度|季度|每月|每周|本期|下一期)$")
+_EVENT=re.compile(r"(?:[春夏秋冬]季?|年度|新年|儿童|亲子|公益|周末)(?:音乐会|演出|公演|演唱会|展览|专场|演奏会|活动)$")
+_CAMPAIGN=re.compile(rf"({'|'.join(_PURPOSES)})活动$")
+
+
+def _parent_scope(subject):
+    """One directional projection from an event to its named organizer.
+
+    Never reduce a declaration or a withdrawal to a parent. For permission
+    the complete remaining role must be a named organization.
+    """
+    subject=_CAMPAIGN.sub(r"\1",subject)
+    root,kind=_roles(subject,"")
+    if root.isascii():
+        if "'s " in root or "' " in root:
+            parent=_EN_EVENT.sub("",root)
+            parent=re.sub(r"'s?$","",_DOC_EDITION.sub("",parent+" ").strip())
+            if parent and parent!=root:
+                return (parent+" "+kind).strip()
+        return subject
+    parent=_EVENT.sub("",root) if not kind else _SEASON.sub("",root)
+    parent=parent.rstrip("的")
+    if parent!=root and _ORGANIZATION.search(parent):
+        return parent+kind
+    return subject
 
 
 def _roles(subject,phrase):
@@ -323,9 +440,9 @@ def _restricted_targets(subject,phrase,rule):
         return
     # A free adjective or an event is weak evidence. Only a restriction
     # may use this shorter form. Neither clearance nor recall can use it.
-    roots={root,_QUALIFIER.sub("",root).rstrip("的")}
-    if "'s " in root:
-        roots.add(root.rsplit("'s ",1)[0])
+    roots={root,_QUALIFIER.sub("",root).rstrip("的"),_EVENT.sub("",root).rstrip("的")}
+    for split in re.finditer(r"'s? ",root):
+        roots.add(root[:split.start()])
     roots.update(re.split(r"以及|和|与|、| & | and ",root))
     forms=set()
     for name in roots:
@@ -350,6 +467,50 @@ def _restricted_targets(subject,phrase,rule):
                 yield prefix+marker+form
 
 
+def _uncertain_owner(subject,rule):
+    """Only veto on a complete, grammatically separated beneficiary.
+
+    A product can be specified by a concrete object instead of a category.
+    Never index proper-name substrings or grant on this lossy projection.
+    """
+    if rule.get("output") not in {"name","title","copy",*_DOCUMENTS}:
+        return False
+    owner=rule.get("entity") or rule["target"]
+    root,_=_roles(subject,"")
+    if not owner or not root:
+        return False
+    if re.match(r"^(?:this|these|those|that)\s+",root) and not re.search(r"'s? | for ",root):
+        return True
+    if re.match(r"^(?:这|那)(?:一|几|两|\d+)?(?:批|款|个|套|件|组|条|份)",root):
+        return True
+    boundaries=re.finditer(r"'s? |的|(?:新|这|那)?[一两三四五六七八九十几\d]+(?:款|种|件|套|批)",root)
+    for boundary in boundaries:
+        left=root[:boundary.start()].rstrip("的 ")
+        right=root[boundary.end():]
+        if not left or not right or re.search(r"^(?:分店|分部|分团|分社|分校|分园|分站|分会|子公司|branch|annex)",right):
+            continue
+        if left.isascii() or _ORGANIZATION.search(left):
+            if digest(_identity(left))==owner:
+                return True
+    return False
+
+
+def _purpose_variants(sentence,binding):
+    """Conservative reordering of the output modifier and beneficiary.
+
+    Recover unfamiliar purposes from an actual verb slot or a complete
+    organizational role. No name fragments, stored text or permission.
+    """
+    phrase=_COPY.match(sentence,binding.start)
+    if phrase and phrase["object"]:
+        obj=_trim(phrase["object"])
+        if len(obj)>=2:
+            yield obj,"purpose"
+    if (roles:=_ORG_PURPOSE.fullmatch(binding.subject)) and not _ORGANIZATION.search(roles["purpose"]):
+        yield roles["purpose"],"purpose"
+        yield roles["org"]+roles["purpose"],"related"
+
+
 def _match_one(rule,sentence,binding,restrictive):
     if rule["output"] and rule["output"]!=binding.output:
         return None
@@ -362,16 +523,36 @@ def _match_one(rule,sentence,binding,restrictive):
     subject=binding.subject
     if subject and digest(_identity(subject) if current else _normalize(subject))==target:
         return "exact"
+    parent=_parent_scope(subject)
+    if current and parent!=subject and digest(_identity(parent))==target:
+        return "parent"
+    if (current and not rule.get("entity") and rule.get("medium")==target
+            and binding.output=="copy" and (purpose:=_roles(subject,"")[1]) in _PURPOSES
+            and digest(purpose)==target):
+        return "purpose"
     if not restrictive:
         return None
+    if binding.output=="copy":
+        for purpose,basis in _purpose_variants(sentence,binding):
+            if digest(_identity(purpose) if current else _normalize(purpose))==target:
+                return basis
     root,medium=_roles(subject,"")
     if medium and rule.get("medium") and digest(medium)!=rule["medium"]:
+        if any(medium in group and rule["medium"] in {digest(k) for k in group}
+               for group in (("商品","产品","新品"),("路线","线路"),("product","item"))):
+            if not rule.get("entity") or not root or digest(_identity(root))==rule["entity"]:
+                return "related"
         return None
     if not root and (binding.output or rule.get("entity")):
         return "ambiguous"
     if rule.get("medium") and not rule.get("entity") and medium:
         return "related"
+    if medium and digest(_identity(medium) if current else _normalize(medium))==target:
+        # Older rules may store the entire purpose as one opaque subject.
+        return "related"
     if rule.get("entity") and not medium and digest(_identity(root))==rule["entity"]:
+        return "ambiguous"
+    if _uncertain_owner(subject,rule):
         return "ambiguous"
     # The alternatives below help recognise paraphrases and old receipts.
     # They are never used to grant, edit or clear preferences.
@@ -383,16 +564,38 @@ def _match_one(rule,sentence,binding,restrictive):
     return None
 
 
+def one_document_part(text,activities):
+    """Writing one heading of a publication is a single deliverable."""
+    if set(activities)!={"writing","ideas"}:
+        return False
+    if re.search(r"[,;。.!?\n].*\b(?:write|draft|give|suggest|name|create|brainstorm)\b|\b(?:and|also|plus|or)\b",text):
+        return False
+    documents=list(_documents(text,declaration=False))
+    outputs=list(_outputs(text))
+    if len(documents)!=1 or len(outputs)!=1 or outputs[0][0]!="title":
+        return False
+    first=outputs[0]
+    return bool(re.fullmatch(r"\s+for\s+[^,.;?!]+",text[first[2]:documents[0].end]))
+
+
+def compound(subject):
+    """A narrow exception cannot be shared between named beneficiaries."""
+    return bool(re.search(r"、|以及|[&+]|\b(?:and|or|plus)\b",subject)
+                or any(_ORGANIZATION.search(subject[:m.start()]) for m in re.finditer(r"[与和及]",subject)))
+
+
 def match_basis(rule,text,activities,patterns):
     operation=rule["operation"]
     if operation not in activities:
         return None
     restrictive=rule.get("effect") in {"independent","conflict"}
-    if not restrictive and len(activities)>1:
+    if not restrictive and len(activities)>1 and not (operation=="writing" and one_document_part(text,activities)):
         return None
     result=None
     for sentence in re.split(r"[。.!?;\n]",text):
         for binding in bindings(sentence,operation,patterns[operation]):
+            if not restrictive and rule.get("entity") and compound(binding.subject):
+                return None
             basis=_match_one(rule,sentence,binding,restrictive)
             if restrictive and basis=="exact":
                 return basis

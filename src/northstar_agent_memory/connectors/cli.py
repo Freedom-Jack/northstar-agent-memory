@@ -45,6 +45,8 @@ def _subcommands(parser):
             p.add_argument("--allow-edit", action="store_true", help="let this reader request versioned corrections")
         if name in ("serve", "serve-http"):
             p.add_argument("--conversation",help="dedicated process only: exact live hook source from desk read-status")
+            p.add_argument("--hook-host",choices=CODE_HOSTS,
+                           help="require one open native prompt on this hook host for ordinary reads")
         if name in ("serve", "serve-http", "run"):
             p.add_argument("--without-memory", action="store_true",
                            help="deny memory access for this server process, including calls without a query")
@@ -69,7 +71,7 @@ def run(args):
             root = args.data or data_root()
             if op.startswith("serve"):
                 server = Server(root, args.project, args.session, args.allow_edit, without_memory=args.without_memory,
-                                conversation=args.conversation)
+                                conversation=args.conversation,hook_host=args.hook_host)
                 if op == "serve":
                     serve(server)
                 else:

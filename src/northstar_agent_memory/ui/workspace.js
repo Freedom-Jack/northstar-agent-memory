@@ -427,7 +427,8 @@ const workReader=(()=>{
       });
       more.setAttribute("aria-expanded","false");
     }
-    mark(item,referenceOf(row),()=>inspect(work,row));
+    identifyEvidence(item,row);
+    identifyEvidence(mark(item,referenceOf(row),()=>inspect(work,row)),row);
     if(belongs(row) && (row.membership_reason || canAssign(row)) && data.detail?.id===work.id){
       const why=add(body,"details","","intent-why");
       add(why,"summary",row.membership==="accepted"?"你已归入":"为何归入这件工作");
@@ -514,7 +515,7 @@ const workReader=(()=>{
     add(body,"p",row.kind==="work"?workText(row):row.text||row.display||"","work-folded");
     if(row.membership_reason)add(body,"small",row.membership_reason);
     const controls=add(body,"div","","intent-controls");
-    mark(controls,referenceOf(row),()=>inspect(work,row));
+    identifyEvidence(mark(controls,referenceOf(row),()=>inspect(work,row)),row);
     memberActions(controls,work,row);
   }
   function candidateList(container,work,rows){

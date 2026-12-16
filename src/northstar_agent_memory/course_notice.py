@@ -9,6 +9,10 @@ import time
 from . import course, policy, read_access, session_check, sessions, task_scope
 
 _KEY = "project=? AND reader=? AND source=?"
+# A paired progress report can be read without eligibility for an action.
+# Only used=0 may ever be consumed by take(). A reservation alone (-1)
+# cannot be read after an interrupt, lost Stop or failed capture.
+_REVIEW_ONLY = -2
 
 
 def _on(root,p,r):
@@ -45,18 +49,48 @@ def reserve(db,key,number):
 
 
 def mark(root,p,r,source,turn):
-    if not _on(root,p,r):
+    if not sessions.progress_enabled() or not policy.enabled(root,p,"read",r):
         return
+    actionable=_on(root,p,r)
     key=p,r,source
     number=read_access._digest(turn)
     token=policy.delivery_token(root,p,r)
     with policy.settings(root) as db:
         db.execute("BEGIN IMMEDIATE")
-        if not _head(db,key,number,"finishing") or policy.versions_in(db,p,r)!=token[0]:
+        if policy.versions_in(db,p,r)!=token[0] or read_access._active(db,key)!=[number]:
             return
-        db.execute(f"""UPDATE course_notice SET version=?,created=?,used=0
+        state=0 if actionable and _head(db,key,number,"finishing") else _REVIEW_ONLY
+        db.execute(f"""UPDATE course_notice SET version=?,created=?,used=?
                        WHERE {_KEY} AND turn=? AND version=? AND used=-1""",
-                   (sessions._digest(token),time.time(),*key,number,sessions._digest(token[0])))
+                   (sessions._digest(token),time.time(),state,*key,number,sessions._digest(token[0])))
+
+
+def progress_stamp(root,p,r,source):
+    """Pin read-only progress to a successful answer. Never open general recall."""
+    if not source or not sessions.progress_enabled() or policy.isolated(root):
+        return None
+    key=p,r,source
+    with policy.settings(root) as db:
+        db.execute("BEGIN")
+        if (read_access._current(db,key[:2])!=source or read_access.blocked(db,p,r)
+                or read_access._active(db,key)):
+            return None
+        row=db.execute("""SELECT n.turn,c.instance,n.created,n.version FROM course_notice n
+                JOIN read_conversation c USING(project,reader,source)
+                JOIN read_receipt t USING(project,reader,source,turn)
+                JOIN project p ON p.id=n.project
+                WHERE n.project=? AND n.reader=? AND n.source=? AND n.used IN (?,0,1)
+                  AND c.ended=0 AND c.head=n.turn AND t.phase='done'
+                  AND p.read_on AND p.update_on AND p.capture""",(*key,_REVIEW_ONLY)).fetchone()
+        selected=policy.sources_in(db,p,r)
+        if (not row or not 0<=time.time()-row[2]<sessions.TTL
+                or selected is not None and source not in selected):
+            return None
+        auth=policy.versions_in(db,p,r)
+    token=policy.delivery_token(root,p,r)
+    if token[0]!=auth or sessions._digest(token)!=row[3] or not 0<=time.time()-row[2]<sessions.TTL:
+        return None
+    return "report",tuple(row),auth
 
 
 def unobstructed(root,p,r,source,*,question_id,instance):
@@ -136,8 +170,10 @@ def take(root,p,r,source):
     if (not current() or old["version"]!=sessions._digest(policy.delivery_token(root,p,r))
             or not _on(root,p,r)):
         return empty
-    with policy.settings(root) as db:
-        if not _head(db,key,old["turn"],"done"):
+    from .core import reader_handles
+    with reader_handles.fresh(), policy.settings(root) as db:
+        if (not _head(db,key,old["turn"],"done") or
+                not 0<=time.time()-old["created"]<sessions.TTL):
             return empty
     return dict(status="available",course=route,latest=latest,source_id=source,
                 use="evidence_only",expires=old["created"]+sessions.TTL,
