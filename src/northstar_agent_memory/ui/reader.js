@@ -257,11 +257,20 @@ function sameEdition(index,row){
   return Boolean(listed && ["kind","status","validity","attribution","text"].every(k=>listed[k]===row[k]));
 }
 function needsLinkedHistory(index,row){
-  // The result itself is fresh. Only avoid a second request when we
-  // will display that row alone and no older or secondary map evidence.
+  // A stand-alone hit needs no history. Linked evidence requires a
+  // fresh check of every referenced version before using the open map.
   return row.status!=="active" || row.as_of || row.predecessor_evidence?.length ||
     row.exception_evidence?.length || row.context_evidence || row.change_evidence ||
     index.latest?.get(row.id)?.version!==row.version || !sameEdition(index,row);
+}
+function checkedOnPage(index,decisions,checks){
+  if(!Array.isArray(checks) || !checks.length || checks.length>48)return false;
+  const refs=decisions.flatMap(row=>[row,...(row.predecessor_evidence||[]),...(row.exception_evidence||[])]);
+  return decisions.every(row=>sameEdition(index,row) && (row.status!=="active" ||
+      index.latest.get(row.id)?.version===row.version)) &&
+    refs.every(ref=>checks.some(c=>c.id===ref.id && c.version===ref.version &&
+      c.message_id===ref.message_id && c.source_id===ref.source_id &&
+      c.latest===index.latest.get(c.id)?.version && sameEdition(index,c)));
 }
 function canUndo(row){
   if(row.version<=1 || row.status==="superseded")return false;
@@ -764,7 +773,7 @@ async function search(plain){
   const result=el("result");
   result.replaceChildren();
   el("status").textContent="正在查找…";
-  const data=await api("recall",{query,mode:"pull",...(plain?{plain:true}:prior)});
+  const data=await api("recall",{query,mode:"pull",...(plain?{plain:true}:{...prior,check_editions:true})});
   if(!plain && data.workspace && map.workspace_enabled){
     workReader.answer(query,data.workspace,prior);
     return;
@@ -772,7 +781,7 @@ async function search(plain){
   // Only link versions against the current authorization. A query opting
   // out of memory returns above, without an extra overview request.
   const decisions=data.items.filter(decision);
-  if(decisions.some(row=>needsLinkedHistory(map,row))){
+  if(decisions.some(row=>needsLinkedHistory(map,row)) && !checkedOnPage(map,decisions,data.checked_editions)){
     map=indexMap(await api("overview"));
     for(const row of decisions){
       if(!sameEdition(map,row) || (row.status==="active" && isPast(row))){

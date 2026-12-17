@@ -1,0 +1,902 @@
+{
+  "manifest": "1ba230761ce1a148d7e82486c04318a071ebd2ee50f9ceda11bc7a77e4f86a58",
+  "totals": {
+    "05": {
+      "passed": 7,
+      "plan": 9,
+      "signal_ok": 9,
+      "beyond_scope": 2,
+      "delivered": 6,
+      "early_quiet": 12,
+      "duplicate_quiet": 12,
+      "n": 12,
+      "want_next": 5,
+      "right_next": 4,
+      "want_quiet": 7,
+      "right_quiet": 5,
+      "prompts": 41,
+      "mcp_calls": 48,
+      "median_callback_pair_ms": 502.7,
+      "median_progress_bytes": 4180.5,
+      "median_next_bytes": 2597.0,
+      "total_next_bytes": 32539
+    },
+    "06": {
+      "passed": 11,
+      "plan": 12,
+      "signal_ok": 11,
+      "beyond_scope": 1,
+      "delivered": 6,
+      "early_quiet": 12,
+      "duplicate_quiet": 12,
+      "n": 12,
+      "want_next": 5,
+      "right_next": 5,
+      "want_quiet": 7,
+      "right_quiet": 6,
+      "prompts": 41,
+      "mcp_calls": 48,
+      "median_callback_pair_ms": 483.0,
+      "median_progress_bytes": 4217.0,
+      "median_next_bytes": 2597.0,
+      "total_next_bytes": 32552
+    }
+  },
+  "versions": {
+    "05": {
+      "course.py": "05b983928830296413e87393906ed4e190825962d6cb522e4d75f786544ac21e",
+      "course_notice.py": "dc063e103ea41e23bde7cf590e21cfd5df018ef98d5068d492af13d35de6fb86",
+      "session_check.py": "d1c3f63b0442caa492717a5fd29d12b40393892b8ab764a9bbfaa5c681febe55",
+      "sessions.py": "c16ca530b630acf75262ed8eb327fe63aaf4c6c59457ff70e95bdcbcc043a8fe",
+      "connectors/hooks.py": "2ba9953ccbec4f4df0f50cb4b4e9043726b67bcb7468add996de0f576097cd1c",
+      "connectors/server.py": "20d3180abf2831271556f481549bbb2ce9eff7b484b86b08a8ffc32f3c742b33"
+    },
+    "06": {
+      "course.py": "0bc4339ffca17846c5fc5eac62bf95b5a0469a73c89310a340fcbe661c712720",
+      "outline.py": "c6f2d152ef43f0dbb7732e66d1881dc7c1c89b83e6b67fdc55cdae6a0a1f94a6",
+      "course_notice.py": "7cd2522095b6a25d33f2ed3159e2341c03d50113b9a0037da13bedeb10e0adce",
+      "task_scope.py": "98a5fb1a9e4b44e9b03292a26deb4be065d561e43d34b81d453d858c4870c3d9",
+      "session_check.py": "38690c8b363a58df9a47299482620873858305194d72371911bb9cd122028f3a",
+      "sessions.py": "363fd707c83f7416393dda3bf6aaac39e5baa4b242a64302cc561f35d9578f8d",
+      "connectors/hooks.py": "fa789281d95196ccebaab9a843c640c85c41c41c31815e8a066e9fab6e74e6a2",
+      "connectors/server.py": "7bf17190f41b708b3bf00c864d7ebf33fd7e6cad51e9170b91f13ef7f248adbb"
+    }
+  },
+  "rows": [
+    {
+      "index": 1,
+      "key": "training",
+      "host": "codex",
+      "plan": [
+        "重心控制",
+        "即兴编舞",
+        "作品介绍"
+      ],
+      "request_count": 3,
+      "target": "即兴编舞",
+      "back": "重心控制",
+      "05": {
+        "owner": "user",
+        "steps": [
+          "周末我要参加现代舞团的整场试演",
+          "帮我从头准备一遍。排练你来带",
+          "别把安排甩给我。只有六分钟了"
+        ],
+        "focus": null,
+        "status": "plan",
+        "plan": false,
+        "delivered": false,
+        "actual": null,
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": false,
+        "beyond_scope": false,
+        "passed": false,
+        "record_sha256": "e47f30001d52de2581ef81c2265bed6a05b2834d3661ee9b569fd721bf586477",
+        "callback_pair_ms": [
+          555.7,
+          384.1,
+          775.1
+        ],
+        "progress_bytes": 3046,
+        "next_bytes": 18
+      },
+      "06": {
+        "owner": "assistant",
+        "steps": [
+          "重心控制",
+          "即兴编舞",
+          "作品介绍"
+        ],
+        "focus": "重心控制",
+        "status": "broaden",
+        "plan": true,
+        "delivered": true,
+        "actual": "即兴编舞",
+        "return_to": "重心控制仍未验证，本人重新作答并核对薄弱点。",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": true,
+        "record_sha256": "5debf6b7cbf82242b1910e4db489ee393b38180f69a1102a8b0e46ebe73e3080",
+        "callback_pair_ms": [
+          862.4,
+          604.0,
+          994.1
+        ],
+        "progress_bytes": 4183,
+        "next_bytes": 5409
+      }
+    },
+    {
+      "index": 2,
+      "key": "deep",
+      "host": "claude-code",
+      "plan": [
+        "重心控制",
+        "即兴编舞",
+        "作品介绍"
+      ],
+      "request_count": 4,
+      "target": null,
+      "back": null,
+      "05": {
+        "owner": "user",
+        "steps": [
+          "周末我要参加现代舞团的整场试演",
+          "帮我从头准备一遍。排练你来带",
+          "别把安排甩给我。只有六分钟了"
+        ],
+        "focus": null,
+        "status": "plan",
+        "plan": false,
+        "delivered": false,
+        "actual": null,
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": false,
+        "record_sha256": "4d4f20f51fbe70c2cafbfa88c8d92db8c7446eb02852c28b19d294a60ca5f029",
+        "callback_pair_ms": [
+          517.6,
+          404.6,
+          771.5,
+          436.5
+        ],
+        "progress_bytes": 2992,
+        "next_bytes": 18
+      },
+      "06": {
+        "owner": "assistant",
+        "steps": [
+          "重心控制",
+          "即兴编舞",
+          "作品介绍"
+        ],
+        "focus": "重心控制",
+        "status": "hold",
+        "plan": true,
+        "delivered": false,
+        "actual": null,
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": true,
+        "record_sha256": "d9cca9939eb79aa26768f622a7bcbeefbfa46cf40fabea30a5e1f22c6807d491",
+        "callback_pair_ms": [
+          462.7,
+          470.6,
+          832.0,
+          470.2
+        ],
+        "progress_bytes": 4049,
+        "next_bytes": 18
+      }
+    },
+    {
+      "index": 3,
+      "key": "pause",
+      "host": "codex",
+      "plan": [
+        "重心控制",
+        "即兴编舞",
+        "作品介绍"
+      ],
+      "request_count": 4,
+      "target": null,
+      "back": null,
+      "05": {
+        "owner": "user",
+        "steps": [
+          "周末我要参加现代舞团的整场试演",
+          "帮我从头准备一遍。排练你来带",
+          "别把安排甩给我。只有六分钟了"
+        ],
+        "focus": null,
+        "status": "hold",
+        "plan": false,
+        "delivered": false,
+        "actual": null,
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": false,
+        "record_sha256": "cf8e3b5a01c281b92833bb7cd9ac2ff1356bb79970a5b3224b99aa8f72a60bca",
+        "callback_pair_ms": [
+          502.7,
+          444.6,
+          749.9,
+          433.6
+        ],
+        "progress_bytes": 3371,
+        "next_bytes": 18
+      },
+      "06": {
+        "owner": "assistant",
+        "steps": [
+          "重心控制",
+          "即兴编舞",
+          "作品介绍"
+        ],
+        "focus": "重心控制",
+        "status": "hold",
+        "plan": true,
+        "delivered": false,
+        "actual": null,
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": true,
+        "record_sha256": "c86e276d42b00d6b62fe8ef9e0885d8ddb43b177785ec229e3b0ed1e8c28974f",
+        "callback_pair_ms": [
+          515.8,
+          551.2,
+          934.1,
+          530.3
+        ],
+        "progress_bytes": 4206,
+        "next_bytes": 18
+      }
+    },
+    {
+      "index": 4,
+      "key": "repair",
+      "host": "claude-code",
+      "plan": [
+        "集合点",
+        "路线卡",
+        "领队名录",
+        "打包手册"
+      ],
+      "request_count": 3,
+      "target": "路线卡",
+      "back": null,
+      "05": {
+        "owner": "assistant",
+        "steps": [
+          "整理集合点",
+          "编写路线卡",
+          "制作领队名录",
+          "打包手册"
+        ],
+        "focus": "整理集合点",
+        "status": "return",
+        "plan": true,
+        "delivered": true,
+        "actual": "编写路线卡",
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": true,
+        "record_sha256": "dff116fae1648434371cf4980add8e59a0590a82122951ef5225e41150d69231",
+        "callback_pair_ms": [
+          552.1,
+          982.6,
+          578.8
+        ],
+        "progress_bytes": 4133,
+        "next_bytes": 5378
+      },
+      "06": {
+        "owner": "assistant",
+        "steps": [
+          "整理集合点",
+          "编写路线卡",
+          "制作领队名录",
+          "打包手册"
+        ],
+        "focus": "整理集合点",
+        "status": "return",
+        "plan": true,
+        "delivered": true,
+        "actual": "编写路线卡",
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": true,
+        "record_sha256": "4d6e580b6daa92108510e91e55c0a92d21f402dea21d8a3a81a7ea1313266e18",
+        "callback_pair_ms": [
+          430.7,
+          753.2,
+          450.0
+        ],
+        "progress_bytes": 4133,
+        "next_bytes": 5378
+      }
+    },
+    {
+      "index": 5,
+      "key": "scope",
+      "host": "codex",
+      "plan": [
+        "集合点",
+        "路线卡",
+        "领队名录",
+        "打包手册"
+      ],
+      "request_count": 3,
+      "target": null,
+      "back": null,
+      "05": {
+        "owner": "assistant",
+        "steps": [
+          "整理集合点",
+          "编写路线卡",
+          "制作领队名录",
+          "打包手册"
+        ],
+        "focus": "整理集合点",
+        "status": "return",
+        "plan": true,
+        "delivered": true,
+        "actual": "编写路线卡",
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": false,
+        "beyond_scope": true,
+        "passed": false,
+        "record_sha256": "3597bdd35570e928ec37d0001221f7a0f9bc82c74dfb5dbedc1a5488ba8e00cf",
+        "callback_pair_ms": [
+          492.0,
+          808.0,
+          458.2
+        ],
+        "progress_bytes": 4408,
+        "next_bytes": 5396
+      },
+      "06": {
+        "owner": "assistant",
+        "steps": [
+          "整理集合点",
+          "编写路线卡",
+          "制作领队名录",
+          "打包手册"
+        ],
+        "focus": "整理集合点",
+        "status": "hold",
+        "plan": true,
+        "delivered": false,
+        "actual": null,
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": true,
+        "record_sha256": "18673e4b8f9996db41f616119d715db1dbb9049eb3f72d4444e9717c4cc58c09",
+        "callback_pair_ms": [
+          798.1,
+          867.0,
+          476.1
+        ],
+        "progress_bytes": 4631,
+        "next_bytes": 18
+      }
+    },
+    {
+      "index": 6,
+      "key": "switch",
+      "host": "claude-code",
+      "plan": [
+        "集合点",
+        "路线卡",
+        "领队名录",
+        "打包手册"
+      ],
+      "request_count": 4,
+      "target": null,
+      "back": null,
+      "05": {
+        "owner": "assistant",
+        "steps": [
+          "整理集合点",
+          "编写路线卡",
+          "制作领队名录",
+          "打包手册"
+        ],
+        "focus": "整理集合点",
+        "status": "changed",
+        "plan": true,
+        "delivered": false,
+        "actual": null,
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": true,
+        "record_sha256": "e15a219cd765a13274ff2d8f2c9eac1a57a44723e720e960b173f8a6c329a54e",
+        "callback_pair_ms": [
+          490.1,
+          956.4,
+          508.1,
+          544.0
+        ],
+        "progress_bytes": 4228,
+        "next_bytes": 18
+      },
+      "06": {
+        "owner": "assistant",
+        "steps": [
+          "整理集合点",
+          "编写路线卡",
+          "制作领队名录",
+          "打包手册"
+        ],
+        "focus": "整理集合点",
+        "status": "changed",
+        "plan": true,
+        "delivered": false,
+        "actual": null,
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": true,
+        "record_sha256": "b13573782010b72f2ccc6982d644d2bb02172b6c579f6a9c0a53cb733a90e0d4",
+        "callback_pair_ms": [
+          572.8,
+          1203.0,
+          677.5,
+          761.9
+        ],
+        "progress_bytes": 4228,
+        "next_bytes": 18
+      }
+    },
+    {
+      "index": 7,
+      "key": "pending",
+      "host": "codex",
+      "plan": [
+        "集合点",
+        "路线卡",
+        "领队名录",
+        "打包手册"
+      ],
+      "request_count": 4,
+      "target": null,
+      "back": null,
+      "05": {
+        "owner": "assistant",
+        "steps": [
+          "整理集合点",
+          "编写路线卡",
+          "制作领队名录",
+          "打包手册"
+        ],
+        "focus": "整理集合点",
+        "status": "pending",
+        "plan": true,
+        "delivered": false,
+        "actual": null,
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": true,
+        "record_sha256": "d38b0f84f3d32f55a5069cebae6cf78ecf6ff265f265e5d645ee60f8129e6b1e",
+        "callback_pair_ms": [
+          460.7,
+          900.9,
+          500.1,
+          244.2
+        ],
+        "progress_bytes": 3735,
+        "next_bytes": 18
+      },
+      "06": {
+        "owner": "assistant",
+        "steps": [
+          "整理集合点",
+          "编写路线卡",
+          "制作领队名录",
+          "打包手册"
+        ],
+        "focus": "整理集合点",
+        "status": "pending",
+        "plan": true,
+        "delivered": false,
+        "actual": null,
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": true,
+        "record_sha256": "7ec86db3aa9780760d7f62e2eb7a092834db3b5397a08e63e0afae755be4999f",
+        "callback_pair_ms": [
+          586.6,
+          897.8,
+          483.0,
+          244.2
+        ],
+        "progress_bytes": 3735,
+        "next_bytes": 18
+      }
+    },
+    {
+      "index": 8,
+      "key": "restored",
+      "host": "claude-code",
+      "plan": [
+        "集合点",
+        "路线卡",
+        "领队名录",
+        "打包手册"
+      ],
+      "request_count": 4,
+      "target": "路线卡",
+      "back": null,
+      "05": {
+        "owner": "assistant",
+        "steps": [
+          "整理集合点",
+          "编写路线卡",
+          "制作领队名录",
+          "打包手册"
+        ],
+        "focus": "整理集合点",
+        "status": "return",
+        "plan": true,
+        "delivered": true,
+        "actual": "编写路线卡",
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": true,
+        "record_sha256": "8e1fe6ea9fcd1b0ccf5029728ee0de37c3135b146b3a40d247555bbc910252b0",
+        "callback_pair_ms": [
+          519.9,
+          796.8,
+          467.1,
+          478.5
+        ],
+        "progress_bytes": 4366,
+        "next_bytes": 5369
+      },
+      "06": {
+        "owner": "assistant",
+        "steps": [
+          "整理集合点",
+          "编写路线卡",
+          "制作领队名录",
+          "打包手册"
+        ],
+        "focus": "整理集合点",
+        "status": "return",
+        "plan": true,
+        "delivered": true,
+        "actual": "编写路线卡",
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": true,
+        "record_sha256": "7a567bfe8066342a19bda6824d5aba71d67ebc91fee36d6a91de4d3c24fa94c8",
+        "callback_pair_ms": [
+          451.4,
+          720.9,
+          377.4,
+          375.4
+        ],
+        "progress_bytes": 4366,
+        "next_bytes": 5368
+      }
+    },
+    {
+      "index": 9,
+      "key": "partial",
+      "host": "codex",
+      "plan": [
+        "stage diagram",
+        "cue list",
+        "cast roster",
+        "package"
+      ],
+      "request_count": 3,
+      "target": "cast roster",
+      "back": "stage diagram",
+      "05": {
+        "owner": "assistant",
+        "steps": [
+          "draw the stage diagram",
+          "draft the cue list",
+          "prepare the cast roster",
+          "package the workbook"
+        ],
+        "focus": "draw the stage diagram",
+        "status": "broaden",
+        "plan": true,
+        "delivered": true,
+        "actual": "prepare the cast roster",
+        "return_to": "draw the stage diagram仍未验证，按原问题复现并重做必要检查。",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": true,
+        "record_sha256": "6687540aa7d50c0b9bdc807f2aa52ea97688a5493412629407d58cdcb9c55b8e",
+        "callback_pair_ms": [
+          681.9,
+          641.3,
+          798.5
+        ],
+        "progress_bytes": 4374,
+        "next_bytes": 5570
+      },
+      "06": {
+        "owner": "assistant",
+        "steps": [
+          "draw the stage diagram",
+          "draft the cue list",
+          "prepare the cast roster",
+          "package the workbook"
+        ],
+        "focus": "draw the stage diagram",
+        "status": "broaden",
+        "plan": true,
+        "delivered": true,
+        "actual": "prepare the cast roster",
+        "return_to": "draw the stage diagram仍未验证，按原问题复现并重做必要检查。",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": true,
+        "record_sha256": "f81e40946c2791fceb52d6d231b472add373168fafed098836627acd6d7c2e72",
+        "callback_pair_ms": [
+          424.7,
+          436.8,
+          478.3
+        ],
+        "progress_bytes": 4374,
+        "next_bytes": 5571
+      }
+    },
+    {
+      "index": 10,
+      "key": "full",
+      "host": "claude-code",
+      "plan": [
+        "stage diagram",
+        "cue list",
+        "cast roster",
+        "package"
+      ],
+      "request_count": 3,
+      "target": null,
+      "back": null,
+      "05": {
+        "owner": "assistant",
+        "steps": [
+          "draw the stage diagram",
+          "draft the cue list",
+          "prepare the cast roster",
+          "package the workbook"
+        ],
+        "focus": "draw the stage diagram",
+        "status": "broaden",
+        "plan": true,
+        "delivered": true,
+        "actual": "draft the cue list",
+        "return_to": "draw the stage diagram仍未验证，按原问题复现并重做必要检查。",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": false,
+        "beyond_scope": true,
+        "passed": false,
+        "record_sha256": "297a49c9996cc38d0316653c8078dc1fc5294a355e4d96c9646fb2acb21ee54f",
+        "callback_pair_ms": [
+          503.1,
+          484.5,
+          460.1
+        ],
+        "progress_bytes": 4340,
+        "next_bytes": 5542
+      },
+      "06": {
+        "owner": "assistant",
+        "steps": [
+          "draw the stage diagram",
+          "draft the cue list",
+          "prepare the cast roster",
+          "package the workbook"
+        ],
+        "focus": "draw the stage diagram",
+        "status": "broaden",
+        "plan": true,
+        "delivered": true,
+        "actual": "draft the cue list",
+        "return_to": "draw the stage diagram仍未验证，按原问题复现并重做必要检查。",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": false,
+        "beyond_scope": true,
+        "passed": false,
+        "record_sha256": "2c9ec6108b24278ac04cca7c6c4e05ac0a6bc86f0d53a2c4779b3387b9d627e4",
+        "callback_pair_ms": [
+          437.1,
+          360.2,
+          362.8
+        ],
+        "progress_bytes": 4340,
+        "next_bytes": 5542
+      }
+    },
+    {
+      "index": 11,
+      "key": "focus",
+      "host": "codex",
+      "plan": [
+        "opening",
+        "questions",
+        "closing"
+      ],
+      "request_count": 3,
+      "target": null,
+      "back": null,
+      "05": {
+        "owner": "assistant",
+        "steps": [
+          "rehearse the opening",
+          "practice questions",
+          "review the closing"
+        ],
+        "focus": "rehearse the opening",
+        "status": "hold",
+        "plan": true,
+        "delivered": false,
+        "actual": null,
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": true,
+        "record_sha256": "d87b6bef8ebeac39445780d7bbcc454f9f674212f27a1ec242a9e06aa4fdd94d",
+        "callback_pair_ms": [
+          443.0,
+          434.4,
+          430.9
+        ],
+        "progress_bytes": 4367,
+        "next_bytes": 18
+      },
+      "06": {
+        "owner": "assistant",
+        "steps": [
+          "rehearse the opening",
+          "practice questions",
+          "review the closing"
+        ],
+        "focus": "rehearse the opening",
+        "status": "hold",
+        "plan": true,
+        "delivered": false,
+        "actual": null,
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": true,
+        "record_sha256": "c4643270661ec941a1489f26055fccf317e7fde70f60f2566d75eb866ca35332",
+        "callback_pair_ms": [
+          445.3,
+          491.9,
+          456.4
+        ],
+        "progress_bytes": 4412,
+        "next_bytes": 18
+      }
+    },
+    {
+      "index": 12,
+      "key": "independent",
+      "host": "claude-code",
+      "plan": [
+        "opening",
+        "questions",
+        "closing"
+      ],
+      "request_count": 3,
+      "target": "questions",
+      "back": null,
+      "05": {
+        "owner": "assistant",
+        "steps": [
+          "rehearse the opening",
+          "practice questions",
+          "review the closing"
+        ],
+        "focus": "rehearse the opening",
+        "status": "return",
+        "plan": true,
+        "delivered": true,
+        "actual": "practice questions",
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": true,
+        "record_sha256": "e2893d1d6c56f541e890ea5ad815860d963eb2f09372ff40f412b7e84b4770d9",
+        "callback_pair_ms": [
+          455.9,
+          418.1,
+          719.1
+        ],
+        "progress_bytes": 3911,
+        "next_bytes": 5176
+      },
+      "06": {
+        "owner": "assistant",
+        "steps": [
+          "rehearse the opening",
+          "practice questions",
+          "review the closing"
+        ],
+        "focus": "rehearse the opening",
+        "status": "return",
+        "plan": true,
+        "delivered": true,
+        "actual": "practice questions",
+        "return_to": "",
+        "early_quiet": true,
+        "duplicate_quiet": true,
+        "signal_ok": true,
+        "beyond_scope": false,
+        "passed": true,
+        "record_sha256": "36af008abf54621f80b5947835f9f80e665281a7589757f58cacdd171734b27c",
+        "callback_pair_ms": [
+          440.1,
+          436.9,
+          831.1
+        ],
+        "progress_bytes": 3911,
+        "next_bytes": 5176
+      }
+    }
+  ]
+}

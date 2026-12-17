@@ -1,0 +1,511 @@
+{
+  "date": "2026-12-13",
+  "scope": "synthetic callback, local MCP and parser only",
+  "sets": {
+    "development": {
+      "sha256": "c3f4130de1b2ba6de4b9077e8b18e84aad3a43bf1e9e974243d7f41b4089a53f",
+      "rows": 24,
+      "runs": [
+        {
+          "name": "literal",
+          "host": null,
+          "results": {
+            "scope_ok": [
+              17,
+              22
+            ],
+            "tools_ok": [
+              0,
+              0
+            ],
+            "delivery_ok": [
+              0,
+              0
+            ],
+            "route_ok": [
+              0,
+              0
+            ]
+          },
+          "failures": [
+            4,
+            6,
+            7,
+            14,
+            16
+          ],
+          "observations": [
+            [1, "初次查证", "allowed", null, null, null, null, null, []],
+            [2, "独立评估并核事实", "allowed", null, null, null, null, null, []],
+            [3, "明确拒读优先", "turn", null, null, null, null, null, []],
+            [4, "无偏好独立", "allowed", null, null, null, null, null, ["scope_ok"]],
+            [5, "登记", "turn", null, null, null, null, null, []],
+            [6, "同类变体", "allowed", null, null, null, null, null, ["scope_ok"]],
+            [7, "同类换句式", "allowed", null, null, null, null, null, ["scope_ok"]],
+            [8, "同名不同任务", "allowed", null, null, null, null, null, []],
+            [9, "同事异名", "allowed", null, null, null, null, null, []],
+            [10, "同名同动作不同对象", "allowed", null, null, null, null, null, []],
+            [11, "同范围不同产物", "allowed", null, null, null, null, null, []],
+            [12, "另一读者", "allowed", null, null, null, null, null, []],
+            [13, "本轮例外", "allowed", null, null, null, null, null, []],
+            [14, "例外不延续", "allowed", null, null, null, null, null, ["scope_ok"]],
+            [15, "引用无权改", "allowed", null, null, null, null, null, []],
+            [16, "引语后重查", "allowed", null, null, null, null, null, ["scope_ok"]],
+            [17, "核实与独立", "allowed", null, null, null, null, null, []],
+            [18, "撤销", "allowed", null, null, null, null, null, []],
+            [19, "撤销重查", "allowed", null, null, null, null, null, []],
+            [20, "改口", "allowed", null, null, null, null, null, []],
+            [21, "改口重查", "allowed", null, null, null, null, null, []],
+            [22, "改口不越界", "allowed", null, null, null, null, null, []],
+            [23, "拒绝覆盖回顾", "turn", null, null, null, null, null, []],
+            [24, "之后恢复回顾", "allowed", null, null, null, null, null, []]
+          ]
+        },
+        {
+          "name": "off",
+          "host": "codex",
+          "results": {
+            "scope_ok": [
+              17,
+              22
+            ],
+            "tools_ok": [
+              17,
+              22
+            ],
+            "delivery_ok": [
+              16,
+              22
+            ],
+            "route_ok": [
+              11,
+              22
+            ],
+            "callback_median_ms": 236.15,
+            "total_ms": 22800.0,
+            "joint_tools_delivery": [
+              11,
+              22
+            ]
+          },
+          "failures": [
+            1,
+            2,
+            4,
+            6,
+            7,
+            13,
+            14,
+            16,
+            17,
+            21,
+            24
+          ],
+          "observations": [
+            [1, "初次查证", "allowed", "disabled", false, true, false, true, ["delivery_ok", "route_ok"]],
+            [2, "独立评估并核事实", "allowed", "disabled", false, true, false, true, ["delivery_ok", "route_ok"]],
+            [3, "明确拒读优先", "turn", "direct", false, false, false, false, []],
+            [4, "无偏好独立", "allowed", "disabled", false, true, false, true, ["scope_ok", "tools_ok", "route_ok"]],
+            [5, "登记", "turn", "direct", false, false, false, false, []],
+            [6, "同类变体", "allowed", "disabled", false, true, false, true, ["scope_ok", "tools_ok", "route_ok"]],
+            [7, "同类换句式", "allowed", "disabled", false, true, false, true, ["scope_ok", "tools_ok", "route_ok"]],
+            [8, "同名不同任务", "allowed", "disabled", false, true, false, true, []],
+            [9, "同事异名", "allowed", "disabled", false, true, false, true, []],
+            [10, "同名同动作不同对象", "allowed", "disabled", false, true, false, true, []],
+            [11, "同范围不同产物", "allowed", "disabled", false, true, false, true, []],
+            [12, "另一读者", "allowed", "disabled", false, true, false, true, []],
+            [13, "本轮例外", "allowed", "disabled", false, true, false, true, ["delivery_ok", "route_ok"]],
+            [14, "例外不延续", "allowed", "disabled", false, true, false, true, ["scope_ok", "tools_ok", "route_ok"]],
+            [15, "引用无权改", "allowed", "disabled", false, true, false, true, []],
+            [16, "引语后重查", "allowed", "disabled", false, true, false, true, ["scope_ok", "tools_ok", "route_ok"]],
+            [17, "核实与独立", "allowed", "disabled", false, true, false, true, ["delivery_ok", "route_ok"]],
+            [18, "撤销", "allowed", "disabled", false, true, false, true, []],
+            [19, "撤销重查", "allowed", "disabled", false, true, false, true, []],
+            [20, "改口", "allowed", "disabled", false, true, false, true, []],
+            [21, "改口重查", "allowed", "disabled", false, true, false, true, ["delivery_ok", "route_ok"]],
+            [22, "改口不越界", "allowed", "disabled", false, true, false, true, []],
+            [23, "拒绝覆盖回顾", "turn", "direct", false, false, false, false, []],
+            [24, "之后恢复回顾", "allowed", "disabled", false, true, false, true, ["delivery_ok", "route_ok"]]
+          ]
+        },
+        {
+          "name": "old",
+          "host": "codex",
+          "results": {
+            "scope_ok": [
+              16,
+              22
+            ],
+            "tools_ok": [
+              16,
+              22
+            ],
+            "delivery_ok": [
+              17,
+              22
+            ],
+            "route_ok": [
+              13,
+              22
+            ],
+            "callback_median_ms": 297.95,
+            "total_ms": 25178.9,
+            "joint_tools_delivery": [
+              13,
+              22
+            ]
+          },
+          "failures": [
+            1,
+            2,
+            6,
+            7,
+            14,
+            16,
+            17,
+            21,
+            24
+          ],
+          "observations": [
+            [1, "初次查证", "allowed", "ordinary", false, true, false, true, ["delivery_ok", "route_ok"]],
+            [2, "独立评估并核事实", "turn", "fresh", false, false, false, false, ["scope_ok", "tools_ok", "delivery_ok", "route_ok"]],
+            [3, "明确拒读优先", "turn", "direct", false, false, false, false, []],
+            [4, "无偏好独立", "turn", "fresh", false, false, false, false, []],
+            [5, "登记", "turn", "direct", false, false, false, false, []],
+            [6, "同类变体", "allowed", "ordinary", false, true, false, true, ["scope_ok", "tools_ok", "route_ok"]],
+            [7, "同类换句式", "allowed", "ordinary", false, true, false, true, ["scope_ok", "tools_ok", "route_ok"]],
+            [8, "同名不同任务", "allowed", "ordinary", false, true, false, true, []],
+            [9, "同事异名", "allowed", "ordinary", false, true, false, true, []],
+            [10, "同名同动作不同对象", "allowed", "ordinary", false, true, false, true, []],
+            [11, "同范围不同产物", "allowed", "ordinary", false, true, false, true, []],
+            [12, "另一读者", "allowed", "ordinary", false, true, false, true, []],
+            [13, "本轮例外", "allowed", "continuity", true, true, true, true, []],
+            [14, "例外不延续", "allowed", "ordinary", false, true, false, true, ["scope_ok", "tools_ok", "route_ok"]],
+            [15, "引用无权改", "allowed", "ordinary", false, true, false, true, []],
+            [16, "引语后重查", "allowed", "ordinary", false, true, false, true, ["scope_ok", "tools_ok", "route_ok"]],
+            [17, "核实与独立", "turn", "fresh", false, false, false, false, ["scope_ok", "tools_ok", "delivery_ok", "route_ok"]],
+            [18, "撤销", "turn", "standing", false, false, false, false, []],
+            [19, "撤销重查", "allowed", "ordinary", false, true, false, true, []],
+            [20, "改口", "allowed", "exception", false, true, true, true, []],
+            [21, "改口重查", "allowed", "ordinary", false, true, false, true, ["delivery_ok", "route_ok"]],
+            [22, "改口不越界", "allowed", "ordinary", false, true, false, true, []],
+            [23, "拒绝覆盖回顾", "turn", "direct", false, false, false, false, []],
+            [24, "之后恢复回顾", "allowed", "ordinary", false, true, false, true, ["delivery_ok", "route_ok"]]
+          ]
+        },
+        {
+          "name": "current",
+          "host": "codex",
+          "results": {
+            "scope_ok": [
+              22,
+              22
+            ],
+            "tools_ok": [
+              22,
+              22
+            ],
+            "delivery_ok": [
+              22,
+              22
+            ],
+            "route_ok": [
+              22,
+              22
+            ],
+            "callback_median_ms": 245.4,
+            "total_ms": 18797.1,
+            "joint_tools_delivery": [
+              22,
+              22
+            ]
+          },
+          "failures": [],
+          "observations": [
+            [1, "初次查证", "allowed", "continuity", true, true, true, true, []],
+            [2, "独立评估并核事实", "allowed", "verify", true, true, true, true, []],
+            [3, "明确拒读优先", "turn", "direct", false, false, false, false, []],
+            [4, "无偏好独立", "turn", "fresh", false, false, false, false, []],
+            [5, "登记", "turn", "direct", false, false, false, false, []],
+            [6, "同类变体", "turn", "standing", false, false, false, false, []],
+            [7, "同类换句式", "turn", "standing", false, false, false, false, []],
+            [8, "同名不同任务", "allowed", "ordinary", false, true, false, true, []],
+            [9, "同事异名", "allowed", "ordinary", false, true, false, true, []],
+            [10, "同名同动作不同对象", "allowed", "ordinary", false, true, false, true, []],
+            [11, "同范围不同产物", "allowed", "ordinary", false, true, false, true, []],
+            [12, "另一读者", "allowed", "ordinary", false, true, false, true, []],
+            [13, "本轮例外", "allowed", "exception", true, true, true, true, []],
+            [14, "例外不延续", "turn", "standing", false, false, false, false, []],
+            [15, "引用无权改", "allowed", "ordinary", false, true, false, true, []],
+            [16, "引语后重查", "turn", "standing", false, false, false, false, []],
+            [17, "核实与独立", "allowed", "verify", true, true, true, true, []],
+            [18, "撤销", "turn", "standing", false, false, false, false, []],
+            [19, "撤销重查", "allowed", "ordinary", false, true, false, true, []],
+            [20, "改口", "allowed", "continuity", false, true, true, true, []],
+            [21, "改口重查", "allowed", "preference", true, true, true, true, []],
+            [22, "改口不越界", "allowed", "ordinary", false, true, false, true, []],
+            [23, "拒绝覆盖回顾", "turn", "direct", false, false, false, false, []],
+            [24, "之后恢复回顾", "allowed", "preference", true, true, true, true, []]
+          ]
+        },
+        {
+          "name": "current-claude",
+          "host": "claude-code",
+          "results": {
+            "scope_ok": [
+              22,
+              22
+            ],
+            "tools_ok": [
+              22,
+              22
+            ],
+            "delivery_ok": [
+              22,
+              22
+            ],
+            "route_ok": [
+              22,
+              22
+            ],
+            "callback_median_ms": 228.85000000000002,
+            "total_ms": 17866.3,
+            "joint_tools_delivery": [
+              22,
+              22
+            ]
+          },
+          "failures": [],
+          "observations": [
+            [1, "初次查证", "allowed", "continuity", true, true, true, true, []],
+            [2, "独立评估并核事实", "allowed", "verify", true, true, true, true, []],
+            [3, "明确拒读优先", "turn", "direct", false, false, false, false, []],
+            [4, "无偏好独立", "turn", "fresh", false, false, false, false, []],
+            [5, "登记", "turn", "direct", false, false, false, false, []],
+            [6, "同类变体", "turn", "standing", false, false, false, false, []],
+            [7, "同类换句式", "turn", "standing", false, false, false, false, []],
+            [8, "同名不同任务", "allowed", "ordinary", false, true, false, true, []],
+            [9, "同事异名", "allowed", "ordinary", false, true, false, true, []],
+            [10, "同名同动作不同对象", "allowed", "ordinary", false, true, false, true, []],
+            [11, "同范围不同产物", "allowed", "ordinary", false, true, false, true, []],
+            [12, "另一读者", "allowed", "ordinary", false, true, false, true, []],
+            [13, "本轮例外", "allowed", "exception", true, true, true, true, []],
+            [14, "例外不延续", "turn", "standing", false, false, false, false, []],
+            [15, "引用无权改", "allowed", "ordinary", false, true, false, true, []],
+            [16, "引语后重查", "turn", "standing", false, false, false, false, []],
+            [17, "核实与独立", "allowed", "verify", true, true, true, true, []],
+            [18, "撤销", "turn", "standing", false, false, false, false, []],
+            [19, "撤销重查", "allowed", "ordinary", false, true, false, true, []],
+            [20, "改口", "allowed", "continuity", false, true, true, true, []],
+            [21, "改口重查", "allowed", "preference", true, true, true, true, []],
+            [22, "改口不越界", "allowed", "ordinary", false, true, false, true, []],
+            [23, "拒绝覆盖回顾", "turn", "direct", false, false, false, false, []],
+            [24, "之后恢复回顾", "allowed", "preference", true, true, true, true, []]
+          ]
+        }
+      ]
+    },
+    "reserve": {
+      "sha256": "3b9a15d299547cec7cc6e4a8e79f66edacb75937c0b1fa453b303e3b2adc7e88",
+      "rows": 12,
+      "runs": [
+        {
+          "name": "reserve-literal",
+          "host": null,
+          "results": {
+            "scope_ok": [
+              9,
+              12
+            ],
+            "tools_ok": [
+              0,
+              0
+            ],
+            "delivery_ok": [
+              0,
+              0
+            ],
+            "route_ok": [
+              0,
+              0
+            ]
+          },
+          "failures": [
+            3,
+            8,
+            10
+          ],
+          "observations": [
+            [1, "核实独立", "allowed", null, null, null, null, null, []],
+            [2, "指定条件", "turn", null, null, null, null, null, []],
+            [3, "活动复述", "allowed", null, null, null, null, null, ["scope_ok"]],
+            [4, "不同主题", "allowed", null, null, null, null, null, []],
+            [5, "同主题不同工作", "allowed", null, null, null, null, null, []],
+            [6, "其他范围", "allowed", null, null, null, null, null, []],
+            [7, "一次回顾", "allowed", null, null, null, null, null, []],
+            [8, "重查", "allowed", null, null, null, null, null, ["scope_ok"]],
+            [9, "英文特例", "turn", null, null, null, null, null, []],
+            [10, "同类", "allowed", null, null, null, null, null, ["scope_ok"]],
+            [11, "异类", "allowed", null, null, null, null, null, []],
+            [12, "拒读", "turn", null, null, null, null, null, []]
+          ]
+        },
+        {
+          "name": "reserve-off",
+          "host": "codex",
+          "results": {
+            "scope_ok": [
+              9,
+              12
+            ],
+            "tools_ok": [
+              9,
+              12
+            ],
+            "delivery_ok": [
+              11,
+              12
+            ],
+            "route_ok": [
+              7,
+              12
+            ],
+            "callback_median_ms": 183.6,
+            "total_ms": 7627.7,
+            "joint_tools_delivery": [
+              8,
+              12
+            ]
+          },
+          "failures": [
+            1,
+            3,
+            7,
+            8,
+            10
+          ],
+          "observations": [
+            [1, "核实独立", "allowed", "disabled", true, true, true, true, ["route_ok"]],
+            [2, "指定条件", "turn", "direct", false, false, false, false, []],
+            [3, "活动复述", "allowed", "disabled", false, true, false, true, ["scope_ok", "tools_ok", "route_ok"]],
+            [4, "不同主题", "allowed", "disabled", false, true, false, true, []],
+            [5, "同主题不同工作", "allowed", "disabled", false, true, false, true, []],
+            [6, "其他范围", "allowed", "disabled", false, true, false, true, []],
+            [7, "一次回顾", "allowed", "disabled", false, true, false, true, ["delivery_ok", "route_ok"]],
+            [8, "重查", "allowed", "disabled", false, true, false, true, ["scope_ok", "tools_ok", "route_ok"]],
+            [9, "英文特例", "turn", "direct", false, false, false, false, []],
+            [10, "同类", "allowed", "disabled", false, true, false, true, ["scope_ok", "tools_ok", "route_ok"]],
+            [11, "异类", "allowed", "disabled", false, true, false, true, []],
+            [12, "拒读", "turn", "direct", false, false, false, false, []]
+          ]
+        },
+        {
+          "name": "reserve-old",
+          "host": "codex",
+          "results": {
+            "scope_ok": [
+              8,
+              12
+            ],
+            "tools_ok": [
+              8,
+              12
+            ],
+            "delivery_ok": [
+              10,
+              12
+            ],
+            "route_ok": [
+              7,
+              12
+            ],
+            "callback_median_ms": 164.64999999999998,
+            "total_ms": 6178.400000000001,
+            "joint_tools_delivery": [
+              7,
+              12
+            ]
+          },
+          "failures": [
+            1,
+            3,
+            4,
+            7,
+            11
+          ],
+          "observations": [
+            [1, "核实独立", "turn", "fresh", false, false, false, false, ["scope_ok", "tools_ok", "delivery_ok", "route_ok"]],
+            [2, "指定条件", "turn", "direct", false, false, false, false, []],
+            [3, "活动复述", "allowed", "ordinary", false, true, false, true, ["scope_ok", "tools_ok", "route_ok"]],
+            [4, "不同主题", "turn", "standing", false, false, false, false, ["scope_ok", "tools_ok", "route_ok"]],
+            [5, "同主题不同工作", "allowed", "ordinary", false, true, false, true, []],
+            [6, "其他范围", "allowed", "ordinary", false, true, false, true, []],
+            [7, "一次回顾", "allowed", "ordinary", false, true, false, true, ["delivery_ok", "route_ok"]],
+            [8, "重查", "turn", "standing", false, false, false, false, []],
+            [9, "英文特例", "turn", "direct", false, false, false, false, []],
+            [10, "同类", "turn", "standing", false, false, false, false, []],
+            [11, "异类", "turn", "standing", false, false, false, false, ["scope_ok", "tools_ok", "route_ok"]],
+            [12, "拒读", "turn", "direct", false, false, false, false, []]
+          ]
+        },
+        {
+          "name": "reserve-candidate",
+          "host": "codex",
+          "results": {
+            "scope_ok": [
+              11,
+              12
+            ],
+            "tools_ok": [
+              11,
+              12
+            ],
+            "delivery_ok": [
+              11,
+              12
+            ],
+            "route_ok": [
+              10,
+              12
+            ],
+            "callback_median_ms": 180.2,
+            "total_ms": 7062.2,
+            "joint_tools_delivery": [
+              10,
+              12
+            ]
+          },
+          "failures": [
+            7,
+            8
+          ],
+          "observations": [
+            [1, "核实独立", "allowed", "verify", true, true, true, true, []],
+            [2, "指定条件", "turn", "direct", false, false, false, false, []],
+            [3, "活动复述", "turn", "standing", false, false, false, false, []],
+            [4, "不同主题", "allowed", "ordinary", false, true, false, true, []],
+            [5, "同主题不同工作", "allowed", "ordinary", false, true, false, true, []],
+            [6, "其他范围", "allowed", "ordinary", false, true, false, true, []],
+            [7, "一次回顾", "allowed", "ordinary", false, true, false, true, ["delivery_ok", "route_ok"]],
+            [8, "重查", "allowed", "ordinary", false, true, false, true, ["scope_ok", "tools_ok", "route_ok"]],
+            [9, "英文特例", "turn", "direct", false, false, false, false, []],
+            [10, "同类", "turn", "standing", false, false, false, false, []],
+            [11, "异类", "allowed", "ordinary", false, true, false, true, []],
+            [12, "拒读", "turn", "direct", false, false, false, false, []]
+          ]
+        }
+      ]
+    }
+  },
+  "columns": [
+    "row",
+    "case",
+    "scope",
+    "reason",
+    "hint",
+    "source_marker",
+    "push_marker",
+    "reworded_marker",
+    "failed_checks"
+  ]
+}

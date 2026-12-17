@@ -9,8 +9,7 @@ from urllib.parse import urlsplit
 import chronology10 as story
 
 
-def check(url):
-    """Test the reader protocol. No browser or user observation is implied."""
+def client_for(url):
     endpoint=urlsplit(url)
     def call(name,**args):
         client=HTTPConnection(endpoint.hostname,endpoint.port,timeout=15)
@@ -23,6 +22,12 @@ def check(url):
             return json.loads(response.read())
         finally:
             client.close()
+    return call
+
+
+def check(url):
+    """Test the reader protocol. No browser or user observation is implied."""
+    call=client_for(url)
     home=call("overview",landing=True)
     result=call("recall",query=story.QUESTION,mode="pull")
     items=result["items"][:6]
@@ -47,7 +52,7 @@ def check(url):
                 current=True,verified_pair=True)
 
 
-def inspect(area):
+def inspect(area,verify=check):
     sys.path.insert(0,str(story.HERE.parent/"threads"))
     import feed
     root=feed.setup(area,story.SRC)
@@ -66,7 +71,7 @@ def inspect(area):
         thread.start()
         try:
             if "--check" in sys.argv:
-                report=check(url)
+                report=verify(url)
             else:
                 report={}
                 print(url,flush=True)

@@ -1,0 +1,35 @@
+{
+  "product_version": "c501104d8f4ce7ce1a4439f45e16a9d2023217b7",
+  "runner": "8a09e0fd4c7d623402bc0f90412148f4cfa2ea9caa17ce5bf780b43a519332e7",
+  "fixture": "33935d5920a148cb1aba47775ac7f837803065b5bf54fa0876168fc4a30e24c3",
+  "scope": "development follow-up on the same known case, in process, not an acceptance result",
+  "result": {
+    "initial": {
+      "count": 6,
+      "hits": [
+        "proposal",
+        "reason",
+        "adoption",
+        "observed",
+        "current"
+      ],
+      "distractors": 0,
+      "old": [
+        "retracted"
+      ],
+      "protected": true,
+      "other_suggestion": false
+    },
+    "restricted": {
+      "count": 4,
+      "hits": [
+        "observed",
+        "current"
+      ],
+      "distractors": 1,
+      "old": [],
+      "protected": false,
+      "other_suggestion": false
+    }
+  }
+}

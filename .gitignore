@@ -14,6 +14,16 @@ wheels/
 *.sqlite-wal
 *.sqlite-shm
 runs/
+# Private experiment runs and local migration material
+/debug.log
+/Northstar-private*
+/Northstar-recovery*
+*.gpg
+*.age
+*.dpapi
+*.keyfile
+*.macos-keyfile
+*.db-*
 normal_use/
 settings.toml
 

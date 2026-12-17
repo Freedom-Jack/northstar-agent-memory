@@ -2,7 +2,27 @@
 
 **Status: authoritative. This file overrides every other document in this repo.**
 Every research, design, review and build step reads this file first and is checked against it before it is accepted.
-Last confirmed with the user: 2026-10-28. Later answers (§1, §2) take precedence over earlier ones: those of 2026-10-28 first, then 2026-10-27, 2026-10-25, 2026-10-24, 2026-10-15, 2026-10-14, 2026-10-10, 2026-10-09 and 2026-10-08.
+The latest clarification appears first. The original October record was last confirmed with the user on 2026-10-28. Within that record, later answers in §§1–2 take precedence, in order of 2026-10-28, 2026-10-27, 2026-10-25, 2026-10-24, 2026-10-15, 2026-10-14, 2026-10-10, 2026-10-09 and 2026-10-08.
+
+## Project focus and use of history
+
+**2026-12-13.** The user relayed these requirements and a follow-up clarification about unfinished work through the project coordination conversation on this date. This section paraphrases that clarification. It takes precedence where it refines §§3, 4 and 6. The dated discussions below retain their original meaning. The [acceptance scenarios](ACCEPTANCE.md) and [current plan](../ROADMAP.md) are engineering interpretations. They do not prescribe a particular architecture.
+
+### Allocate effort across the whole goal
+
+The user may ask for one complete project. An assistant, a plan, a brief or a design document may supply a sequence of steps. Each step serves the same outcome. Keep track of who proposed each step, whether it is still useful, what remains to achieve the outcome and what the user actually authorized. A proposed step does not grant permission or bind the user to a plan.
+
+Keep the whole outcome in view during a long conversation or autonomous run. A local correction, a weak area or a series of ordinary follow-up questions does not by itself narrow the goal. **An unfinished step can be worth leaving for now.** Whether the current part is improving, stuck or complete, use the available effort to give important parts substantive coverage. In an interview with a written component, coding and architecture, a weak coding performance may call for returning to it later while other parts still deserve practice now. The user should not have to keep switching the assistant between them.
+
+Address the current request and use natural stopping points to reconsider the work. Take account of the goal, relative importance, effort already spent, remaining time when known, uncovered work, results and dependencies. No timetable from the user, equal-time split or fixed turn count is required. When switching from unfinished work, retain the concrete weakness, current evidence, unresolved check and a way back. Continue with useful authorized work and revisit the gap when capacity and dependencies permit. A blocker constrains only the work that depends on it. Keep required checks outstanding and never count an unverified result as passed.
+
+When a local repair has been verified, protect the rest of the project from endless polishing too. Respect explicit requests to concentrate on one thing, pauses, changes of goal and an obsolete plan. Do not interrupt an assistant already making the right change. Help the executing assistant proceed without waiting for a new user prompt. Judge progress by the actions actually taken, what they covered and whether deferred work was resumed appropriately. Keep existing limits on actions requiring consent. Retain comparison of successive versions and review against the original intent as distinct uses.
+
+### Decide when prior context helps
+
+Northstar should decide when the current problem benefits from prior evidence and when independent thought is more useful. People should not have to issue a read or skip command on every turn. Carry a user's expressed preferences into comparable situations across conversations, with their stated scope. Distinguish a single exception from a lasting preference, a later correction from an earlier default, and a person's own direction from a quotation or an assistant's proposal. Keep an unrelated task independent of that preference.
+
+An explicit refusal and current permissions take priority. A preference for using history cannot expand access, restore revoked sources or lift a restriction. Keep explicit controls available. Evaluate both needless disclosure and missed continuity, including what happens when the situation or authority is unclear. Preserve the separation between supplying evidence and deciding what to do with it. Existing requirements for source attribution, user correction, the human view and automatic maintenance still apply.
 
 ---
 
@@ -409,6 +429,8 @@ The end state is a working system that has been built and tested.
 | Where Northstar's hidden model calls run | **Ideally on the apps or harness Northstar runs in** (Claude Desktop, ChatGPT desktop, "or whatever harness it is on"), on the user's own plans, **not on separate API keys and spend**, which "kind of defeat the purposes". This supersedes the route the design chose on 2026-10-25 (the vendors' APIs), which the user had left to the design |
 
 ## 3. What we are building
+
+Apply the [2026-12-13 clarification](#project-focus-and-use-of-history) to the AI architecture, the non-negotiables in §4 and the success measures in §6. It covers an executing assistant's return to the whole project and the contextual choice of history across sessions.
 
 A **memory system**: an architected product, not a practice. It has these parts.
 

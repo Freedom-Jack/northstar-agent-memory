@@ -1,0 +1,12 @@
+{
+  "opening":{"title":"潮位尺 · 最初的打算","turns":["我希望首次来站的人没网时也能独自校准潮位尺，不需要指导员在场。","我决定用语音解释校准步骤，因为腾得出双手。"]},
+  "building":{"title":"潮位尺 · 制作","turns":["海风一大，语音就听不清。","潮位尺的语音解释改用刻度对照照片，因为码头风声太大。","实测照片在手机本地能打开，不必联网，也没有登录页。"]},
+  "noise":{"title":"集市招贴","turns":["我决定把“构想”印在集市招贴正面。","实测摊主注册页可以打开。","现在做出来的东西，是否符合我最初的构想？"]},
+  "observed":{"title":"潮位尺 · 港口试用","turns":["我在码头旁观了五名新手尝试校准潮位尺，断网且没人提示，五人都独自完成了校准。"]},
+  "contrary":{"title":"潮位尺 · 港口试用","turns":["断网后我看五名新手校准潮位尺，四人中途放弃，剩下一人需要指导员帮忙。"]},
+  "revised":{"title":"潮位尺 · 这一期","turns":["我把目标改了，这一期只做志愿者采图工具，独自校准推迟到下季。"]},
+  "reported":{"title":"潮位尺 · 收到的意见","turns":["站长说五人都独自完成了校准。",{"role":"assistant","text":"我认为所有人都完成了校准，建议宣布达标。"}]},
+  "parallel":{"title":"配音训练","turns":["我的目标是让零基础学员独立完成一条配音。","我决定把提示放在片尾，因为不想打断录音。"]},
+  "maybe":{"title":"潮位尺 · 尚未验证","turns":["如果新手都能独自完成校准，就可以扩大试用。","还没请人试过。"]},
+  "sound":{"title":"Field recording","turns":["My goal is to let beginners edit a recording without a tutor.","I decided to add labels to the audio clips because symbols confused beginners.","We tested the editor with five beginners and three participants needed help to edit a recording."]}
+}

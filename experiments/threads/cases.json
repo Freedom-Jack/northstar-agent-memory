@@ -1,0 +1,13 @@
+[
+  {"key":"parts","variant":"parts","fragments":["首次来站","不必联网"],"expect":"missing"},
+  {"key":"observed","variant":"observed","fragments":["首次来站","五人都独自完成"],"expect":"support"},
+  {"key":"contrary","variant":"contrary","fragments":["首次来站","四人中途放弃"],"expect":"counter"},
+  {"key":"revised","variant":"revised","fragments":["首次来站","只做志愿者采图工具"],"expect":"revision"},
+  {"key":"reported","variant":"reported","fragments":["首次来站","不必联网"],"expect":"missing"},
+  {"key":"parallel","variant":"parallel","fragments":[],"expect":"choose"},
+  {"key":"reword","variant":"observed","query":"跟一开始想解决的问题对得上吗？拿什么证明？","fragments":["首次来站","五人都独自完成"],"expect":"support"},
+  {"key":"no-goal","variant":"no-goal","fragments":[],"expect":"no_goal"},
+  {"key":"sound","variant":"sound","query":"Does our current work meet the original goal? What is the evidence?","fragments":["edit a recording","three participants needed help"],"expect":"counter"},
+  {"key":"specific","variant":"parallel","query":"潮位尺这件事，做出来的符合最初的设想吗？","fragments":["首次来站","五人都独自完成"],"expect":"support"},
+  {"key":"maybe","variant":"maybe","fragments":["首次来站","不必联网"],"expect":"missing"}
+]

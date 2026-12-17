@@ -131,6 +131,14 @@ def test_11_reader_opens_a_verified_change_with_both_original_voices(isolated_ho
         recalled=call("recall",query="白榆义卖的号码牌当时为什么这样选，现场出了什么问题，现在用什么？",mode="pull")
         prior,=[r for r in recalled["items"] if r.get("id")==ref["id"]]
         assert prior["disposition"]["message_id"]=="later-1" and prior["validity"]=="historical"
+        checked=call("recall",query="白榆义卖的号码牌当时为什么这样选，现场出了什么问题，现在用什么？",
+                     mode="pull",check_editions=True)
+        assert checked["items"]==recalled["items"] and "checked_editions" not in recalled
+        verified=checked["checked_editions"]
+        assert {r["text"] for r in verified}<={proposal,changed,current}
+        assert any(r["id"]==ref["id"] and r["version"]==ref["version"]
+                   and r["latest"]==ref["version"]+1 for r in verified)
+        assert reason not in str(verified) and other not in str(verified)
         assert {r["choice_part"]:r["text"] for r in recalled["items"] if "choice_part" in r}=={
             "proposal":proposal,"context":reason,"confirmation":acceptance,"disposition":changed}
         assert call("edition_source",**ref,latest=old["version"])["status"]=="selection_changed"

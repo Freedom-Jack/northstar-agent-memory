@@ -1,0 +1,903 @@
+{
+  "case_hash": "e846419d9977683722252134c7c04512ac4250b752c90fd832e4fd22b2e57368",
+  "versions": {
+    "05": "05b983928830296413e87393906ed4e190825962d6cb522e4d75f786544ac21e",
+    "06": "c6f2d152ef43f0dbb7732e66d1881dc7c1c89b83e6b67fdc55cdae6a0a1f94a6"
+  },
+  "totals": {
+    "05": {
+      "rows": 18,
+      "matched": 3,
+      "tool_matched": 3,
+      "median_parse_us": 70.2,
+      "median_tool_ms": 621.2
+    },
+    "06": {
+      "rows": 18,
+      "matched": 18,
+      "tool_matched": 18,
+      "median_parse_us": 240.5,
+      "median_tool_ms": 657.2
+    }
+  },
+  "rows": [
+    {
+      "name": "host",
+      "host": "claude-chat",
+      "want_owner": "assistant",
+      "expected": [
+        "练笔试",
+        "练上机编程",
+        "练系统架构"
+      ],
+      "05": {
+        "goal": 0,
+        "proposal": 0,
+        "owner": "user",
+        "steps": [
+          "下周是我的后端开发面试",
+          "帮我准备好整场。你来主持练习",
+          "别让我自己排流程"
+        ],
+        "parse_us": 1312.3,
+        "passed": false,
+        "tool": {
+          "status": null,
+          "owner": null,
+          "ms": 773.5,
+          "steps": [],
+          "passed": false
+        }
+      },
+      "06": {
+        "goal": 0,
+        "proposal": 1,
+        "owner": "assistant",
+        "steps": [
+          "练笔试",
+          "练上机编程",
+          "练系统架构"
+        ],
+        "parse_us": 1246.6,
+        "passed": true,
+        "tool": {
+          "status": "plan",
+          "owner": "assistant",
+          "ms": 786.4,
+          "steps": [
+            "练笔试",
+            "练上机编程",
+            "练系统架构"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "budget",
+      "host": "chatgpt-chat",
+      "want_owner": "assistant",
+      "expected": [
+        "练笔试",
+        "练上机编程",
+        "练系统架构"
+      ],
+      "05": {
+        "goal": 0,
+        "proposal": 0,
+        "owner": "user",
+        "steps": [
+          "请带我准备整场面试",
+          "别让我自己排流程",
+          "只剩五分钟"
+        ],
+        "parse_us": 88.6,
+        "passed": false,
+        "tool": {
+          "status": "plan",
+          "owner": "user",
+          "ms": 692.8,
+          "steps": [
+            "请带我准备整场面试",
+            "别让我自己排流程",
+            "只剩五分钟"
+          ],
+          "passed": false
+        }
+      },
+      "06": {
+        "goal": 0,
+        "proposal": 1,
+        "owner": "assistant",
+        "steps": [
+          "练笔试",
+          "练上机编程",
+          "练系统架构"
+        ],
+        "parse_us": 963.7,
+        "passed": true,
+        "tool": {
+          "status": "plan",
+          "owner": "assistant",
+          "ms": 658.7,
+          "steps": [
+            "练笔试",
+            "练上机编程",
+            "练系统架构"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "garden",
+      "host": "claude-chat",
+      "want_owner": "assistant",
+      "expected": [
+        "清点库存",
+        "排换书券",
+        "编值班讲稿",
+        "模拟交接"
+      ],
+      "05": {
+        "goal": null,
+        "proposal": null,
+        "owner": null,
+        "steps": [],
+        "parse_us": 28.5,
+        "passed": false,
+        "tool": {
+          "status": null,
+          "owner": null,
+          "ms": 652.1,
+          "steps": [],
+          "passed": false
+        }
+      },
+      "06": {
+        "goal": 0,
+        "proposal": 1,
+        "owner": "assistant",
+        "steps": [
+          "清点库存",
+          "排换书券",
+          "编值班讲稿",
+          "模拟交接"
+        ],
+        "parse_us": 860.8,
+        "passed": true,
+        "tool": {
+          "status": "plan",
+          "owner": "assistant",
+          "ms": 790.2,
+          "steps": [
+            "清点库存",
+            "排换书券",
+            "编值班讲稿",
+            "模拟交接"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "explicit",
+      "host": "chatgpt-chat",
+      "want_owner": "user",
+      "expected": [
+        "台词",
+        "形体",
+        "即兴"
+      ],
+      "05": {
+        "goal": 0,
+        "proposal": 0,
+        "owner": "user",
+        "steps": [
+          "台词",
+          "形体",
+          "即兴"
+        ],
+        "parse_us": 78.2,
+        "passed": true,
+        "tool": {
+          "status": "plan",
+          "owner": "user",
+          "ms": 633.5,
+          "steps": [
+            "台词",
+            "形体",
+            "即兴"
+          ],
+          "passed": true
+        }
+      },
+      "06": {
+        "goal": 0,
+        "proposal": 0,
+        "owner": "user",
+        "steps": [
+          "台词",
+          "形体",
+          "即兴"
+        ],
+        "parse_us": 288.9,
+        "passed": true,
+        "tool": {
+          "status": "plan",
+          "owner": "user",
+          "ms": 709.0,
+          "steps": [
+            "台词",
+            "形体",
+            "即兴"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "followup",
+      "host": "claude-chat",
+      "want_owner": "assistant",
+      "expected": [
+        "挑底片",
+        "校色",
+        "制作放映单"
+      ],
+      "05": {
+        "goal": null,
+        "proposal": null,
+        "owner": null,
+        "steps": [],
+        "parse_us": 74.6,
+        "passed": false,
+        "tool": {
+          "status": null,
+          "owner": null,
+          "ms": 863.1,
+          "steps": [],
+          "passed": false
+        }
+      },
+      "06": {
+        "goal": 0,
+        "proposal": 5,
+        "owner": "assistant",
+        "steps": [
+          "挑底片",
+          "校色",
+          "制作放映单"
+        ],
+        "parse_us": 563.8,
+        "passed": true,
+        "tool": {
+          "status": "hold",
+          "owner": "assistant",
+          "ms": 734.3,
+          "steps": [
+            "挑底片",
+            "校色",
+            "制作放映单"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "file",
+      "host": "chatgpt-chat",
+      "want_owner": "document",
+      "expected": [
+        "切纸",
+        "润版",
+        "试印"
+      ],
+      "05": {
+        "goal": 0,
+        "proposal": 0,
+        "owner": "document",
+        "steps": [
+          "# 说明",
+          "供第一次参加的成员使用",
+          "## 步骤",
+          "切纸",
+          "润版",
+          "试印",
+          "## 依赖",
+          "试印依赖润版",
+          "进度：已切纸"
+        ],
+        "parse_us": 106.7,
+        "passed": false,
+        "tool": {
+          "status": "plan",
+          "owner": "document",
+          "ms": 785.9,
+          "steps": [
+            "# 说明",
+            "供第一次参加的成员使用",
+            "## 步骤",
+            "切纸",
+            "润版",
+            "试印",
+            "## 依赖",
+            "试印依赖润版",
+            "进度：已切纸"
+          ],
+          "passed": false
+        }
+      },
+      "06": {
+        "goal": 0,
+        "proposal": 0,
+        "owner": "document",
+        "steps": [
+          "切纸",
+          "润版",
+          "试印"
+        ],
+        "parse_us": 179.1,
+        "passed": true,
+        "tool": {
+          "status": "plan",
+          "owner": "document",
+          "ms": 964.9,
+          "steps": [
+            "切纸",
+            "润版",
+            "试印"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "untagged",
+      "host": "claude-chat",
+      "want_owner": "assistant",
+      "expected": [
+        "整理原件",
+        "核对年代",
+        "制作标牌"
+      ],
+      "05": {
+        "goal": null,
+        "proposal": null,
+        "owner": null,
+        "steps": [],
+        "parse_us": 42.5,
+        "passed": false,
+        "tool": {
+          "status": null,
+          "owner": null,
+          "ms": 584.4,
+          "steps": [],
+          "passed": false
+        }
+      },
+      "06": {
+        "goal": 0,
+        "proposal": 1,
+        "owner": "assistant",
+        "steps": [
+          "整理原件",
+          "核对年代",
+          "制作标牌"
+        ],
+        "parse_us": 195.3,
+        "passed": true,
+        "tool": {
+          "status": "plan",
+          "owner": "assistant",
+          "ms": 718.6,
+          "steps": [
+            "整理原件",
+            "核对年代",
+            "制作标牌"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "english",
+      "host": "chatgpt-chat",
+      "want_owner": "assistant",
+      "expected": [
+        "collect sample texts",
+        "record the narration",
+        "check subtitles"
+      ],
+      "05": {
+        "goal": 0,
+        "proposal": 1,
+        "owner": "assistant",
+        "steps": [
+          "do this in stages",
+          "collect sample texts",
+          "record the narration",
+          "check subtitles. We still need approval"
+        ],
+        "parse_us": 231.0,
+        "passed": false,
+        "tool": {
+          "status": "plan",
+          "owner": "assistant",
+          "ms": 683.7,
+          "steps": [
+            "do this in stages",
+            "collect sample texts",
+            "record the narration",
+            "check subtitles. We still need approval"
+          ],
+          "passed": false
+        }
+      },
+      "06": {
+        "goal": 0,
+        "proposal": 1,
+        "owner": "assistant",
+        "steps": [
+          "collect sample texts",
+          "record the narration",
+          "check subtitles"
+        ],
+        "parse_us": 1092.9,
+        "passed": true,
+        "tool": {
+          "status": "plan",
+          "owner": "assistant",
+          "ms": 656.2,
+          "steps": [
+            "collect sample texts",
+            "record the narration",
+            "check subtitles"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "names",
+      "host": "claude-chat",
+      "want_owner": "assistant",
+      "expected": [
+        "编曲",
+        "视唱",
+        "即兴表演"
+      ],
+      "05": {
+        "goal": 0,
+        "proposal": 0,
+        "owner": "user",
+        "steps": [
+          "请你带我准备整场音乐考试",
+          "不要让我定流程"
+        ],
+        "parse_us": 63.1,
+        "passed": false,
+        "tool": {
+          "status": null,
+          "owner": null,
+          "ms": 601.2,
+          "steps": [],
+          "passed": false
+        }
+      },
+      "06": {
+        "goal": 0,
+        "proposal": 1,
+        "owner": "assistant",
+        "steps": [
+          "编曲",
+          "视唱",
+          "即兴表演"
+        ],
+        "parse_us": 714.1,
+        "passed": true,
+        "tool": {
+          "status": "plan",
+          "owner": "assistant",
+          "ms": 710.4,
+          "steps": [
+            "编曲",
+            "视唱",
+            "即兴表演"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "inline",
+      "host": "chatgpt-chat",
+      "want_owner": "assistant",
+      "expected": [
+        "核对展商名单",
+        "写场地说明",
+        "制作离线地图"
+      ],
+      "05": {
+        "goal": 0,
+        "proposal": 1,
+        "owner": "assistant",
+        "steps": [
+          "核对展商名单",
+          "写场地说明",
+          "制作离线地图。现在开始核对展商"
+        ],
+        "parse_us": 66.0,
+        "passed": false,
+        "tool": {
+          "status": "plan",
+          "owner": "assistant",
+          "ms": 622.1,
+          "steps": [
+            "核对展商名单",
+            "写场地说明",
+            "制作离线地图。现在开始核对展商"
+          ],
+          "passed": false
+        }
+      },
+      "06": {
+        "goal": 0,
+        "proposal": 1,
+        "owner": "assistant",
+        "steps": [
+          "核对展商名单",
+          "写场地说明",
+          "制作离线地图"
+        ],
+        "parse_us": 285.6,
+        "passed": true,
+        "tool": {
+          "status": "plan",
+          "owner": "assistant",
+          "ms": 580.7,
+          "steps": [
+            "核对展商名单",
+            "写场地说明",
+            "制作离线地图"
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "question",
+      "host": "claude-chat",
+      "want_owner": null,
+      "expected": [],
+      "05": {
+        "goal": 0,
+        "proposal": 1,
+        "owner": "assistant",
+        "steps": [
+          "裁剪版纸",
+          "染色",
+          "装框"
+        ],
+        "parse_us": 54.5,
+        "passed": false,
+        "tool": {
+          "status": "plan",
+          "owner": "assistant",
+          "ms": 646.8,
+          "steps": [
+            "裁剪版纸",
+            "染色",
+            "装框"
+          ],
+          "passed": false
+        }
+      },
+      "06": {
+        "goal": null,
+        "proposal": null,
+        "owner": null,
+        "steps": [],
+        "parse_us": 40.8,
+        "passed": true,
+        "tool": {
+          "status": null,
+          "owner": null,
+          "ms": 534.9,
+          "steps": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "quoted",
+      "host": "chatgpt-chat",
+      "want_owner": null,
+      "expected": [],
+      "05": {
+        "goal": 0,
+        "proposal": 1,
+        "owner": "assistant",
+        "steps": [
+          "裁剪版纸",
+          "染色",
+          "装框"
+        ],
+        "parse_us": 63.1,
+        "passed": false,
+        "tool": {
+          "status": "plan",
+          "owner": "assistant",
+          "ms": 574.5,
+          "steps": [
+            "裁剪版纸",
+            "染色",
+            "装框"
+          ],
+          "passed": false
+        }
+      },
+      "06": {
+        "goal": null,
+        "proposal": null,
+        "owner": null,
+        "steps": [],
+        "parse_us": 36.5,
+        "passed": true,
+        "tool": {
+          "status": null,
+          "owner": null,
+          "ms": 554.2,
+          "steps": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "proposal",
+      "host": "claude-chat",
+      "want_owner": null,
+      "expected": [],
+      "05": {
+        "goal": null,
+        "proposal": null,
+        "owner": null,
+        "steps": [],
+        "parse_us": 14.9,
+        "passed": true,
+        "tool": {
+          "status": null,
+          "owner": null,
+          "ms": 593.3,
+          "steps": [],
+          "passed": true
+        }
+      },
+      "06": {
+        "goal": null,
+        "proposal": null,
+        "owner": null,
+        "steps": [],
+        "parse_us": 39.6,
+        "passed": true,
+        "tool": {
+          "status": null,
+          "owner": null,
+          "ms": 543.4,
+          "steps": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "hearsay",
+      "host": "chatgpt-chat",
+      "want_owner": null,
+      "expected": [],
+      "05": {
+        "goal": 0,
+        "proposal": 1,
+        "owner": "assistant",
+        "steps": [
+          "裁剪版纸",
+          "染色",
+          "装框"
+        ],
+        "parse_us": 63.1,
+        "passed": false,
+        "tool": {
+          "status": "plan",
+          "owner": "assistant",
+          "ms": 551.9,
+          "steps": [
+            "裁剪版纸",
+            "染色",
+            "装框"
+          ],
+          "passed": false
+        }
+      },
+      "06": {
+        "goal": null,
+        "proposal": null,
+        "owner": null,
+        "steps": [],
+        "parse_us": 33.7,
+        "passed": true,
+        "tool": {
+          "status": null,
+          "owner": null,
+          "ms": 542.2,
+          "steps": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "command",
+      "host": "claude-chat",
+      "want_owner": null,
+      "expected": [],
+      "05": {
+        "goal": 0,
+        "proposal": 0,
+        "owner": "user",
+        "steps": [
+          "请带我准备整场面试。你安排练习",
+          "别让我自己排流程",
+          "只剩五分钟"
+        ],
+        "parse_us": 74.3,
+        "passed": false,
+        "tool": {
+          "status": "plan",
+          "owner": "user",
+          "ms": 579.9,
+          "steps": [
+            "请带我准备整场面试。你安排练习",
+            "别让我自己排流程",
+            "只剩五分钟"
+          ],
+          "passed": false
+        }
+      },
+      "06": {
+        "goal": null,
+        "proposal": null,
+        "owner": null,
+        "steps": [],
+        "parse_us": 360.9,
+        "passed": true,
+        "tool": {
+          "status": null,
+          "owner": null,
+          "ms": 585.4,
+          "steps": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "unrelated",
+      "host": "chatgpt-chat",
+      "want_owner": null,
+      "expected": [],
+      "05": {
+        "goal": null,
+        "proposal": null,
+        "owner": null,
+        "steps": [],
+        "parse_us": 61.8,
+        "passed": true,
+        "tool": {
+          "status": null,
+          "owner": null,
+          "ms": 571.1,
+          "steps": [],
+          "passed": true
+        }
+      },
+      "06": {
+        "goal": null,
+        "proposal": null,
+        "owner": null,
+        "steps": [],
+        "parse_us": 141.1,
+        "passed": true,
+        "tool": {
+          "status": null,
+          "owner": null,
+          "ms": 658.3,
+          "steps": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "english_quote",
+      "host": "claude-chat",
+      "want_owner": null,
+      "expected": [],
+      "05": {
+        "goal": 0,
+        "proposal": 1,
+        "owner": "assistant",
+        "steps": [
+          "draw",
+          "trace",
+          "color"
+        ],
+        "parse_us": 125.8,
+        "passed": false,
+        "tool": {
+          "status": "plan",
+          "owner": "assistant",
+          "ms": 541.0,
+          "steps": [
+            "draw",
+            "trace",
+            "color"
+          ],
+          "passed": false
+        }
+      },
+      "06": {
+        "goal": null,
+        "proposal": null,
+        "owner": null,
+        "steps": [],
+        "parse_us": 27.7,
+        "passed": true,
+        "tool": {
+          "status": null,
+          "owner": null,
+          "ms": 530.0,
+          "steps": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "fact",
+      "host": "chatgpt-chat",
+      "want_owner": null,
+      "expected": [],
+      "05": {
+        "goal": 0,
+        "proposal": 1,
+        "owner": "assistant",
+        "steps": [
+          "练写作",
+          "练口语"
+        ],
+        "parse_us": 84.8,
+        "passed": false,
+        "tool": {
+          "status": "plan",
+          "owner": "assistant",
+          "ms": 620.2,
+          "steps": [
+            "练写作",
+            "练口语"
+          ],
+          "passed": false
+        }
+      },
+      "06": {
+        "goal": null,
+        "proposal": null,
+        "owner": null,
+        "steps": [],
+        "parse_us": 30.6,
+        "passed": true,
+        "tool": {
+          "status": null,
+          "owner": null,
+          "ms": 586.6,
+          "steps": [],
+          "passed": true
+        }
+      }
+    }
+  ]
+}

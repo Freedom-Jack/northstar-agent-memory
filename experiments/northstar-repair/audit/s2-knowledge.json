@@ -1,0 +1,1140 @@
+{
+  "records": {
+    "rec05": {
+      "topic": "功能验证",
+      "text": "我决定开工先把最细的一条链路跑起来，早点知道哪个环节会卡住，暂时不补整张系统图。"
+    },
+    "rec16": {
+      "topic": "展会复盘",
+      "text": "我认为满意度不能只采访逛到闭馆的观众，刚进场就走的人可能体验更糟。"
+    },
+    "rec27": {
+      "topic": "翻译流程",
+      "text": "我决定让第二位译者看不到上一稿的数字，先独立估算字数，避免被第一个报价牵着走。"
+    },
+    "rec09": {
+      "topic": "展品运输",
+      "text": "我决定装车前拍下展品四个角和封条，免得交接后说不清损伤发生在哪一程。"
+    },
+    "rec20": {
+      "topic": "线下读书会",
+      "text": "我决定租场地前先开一次小范围线上活动，看看大家是否真的愿意来，再签长约。"
+    },
+    "rec02": {
+      "topic": "排班管理",
+      "text": "我决定把每月加班总时长除以当月实际到岗人数，团队规模一直在变，单看总量容易误判。"
+    },
+    "rec13": {
+      "topic": "录音整理",
+      "text": "我决定保留录音原件，只在副本上降噪，因为处理失真时还能回到原件。"
+    },
+    "rec24": {
+      "topic": "合同流程",
+      "text": "我决定合同发出前由第二个人复核金额和日期，因为手工录入容易出错。"
+    },
+    "rec06": {
+      "topic": "求职演练",
+      "text": "我认为给面试官讲方案时应先交代组件关系和分工，再展开代码细节，方便他判断取舍。"
+    },
+    "rec17": {
+      "topic": "线上课程",
+      "text": "我决定访谈名单也要抽取中途退课的学员，光看拿到证书的人容易高估教学质量。"
+    },
+    "rec28": {
+      "topic": "招人",
+      "text": "我认为面试官应该各自先给评分再讨论，否则第一个开口的资深同事会影响大家。"
+    },
+    "rec10": {
+      "topic": "租住",
+      "text": "我决定接房时就与房东一起拍好已有划痕，退房时才能判断哪些是后来新增的。"
+    },
+    "rec21": {
+      "topic": "印刷",
+      "text": "我认为正式印两千份之前要先拿打样给几位读者看，趁着还能改时发现错误。"
+    },
+    "rec03": {
+      "topic": "路况记录",
+      "text": "我认为比较不同路段的故障风险时要按经过的车辆数折算，不能直接比较事故总数。"
+    },
+    "rec14": {
+      "topic": "图片编辑",
+      "text": "我决定保留照片原件，只在副本上调色，方便重新开始。"
+    },
+    "rec25": {
+      "topic": "报销流程",
+      "text": "我决定报销付款前由第二个人复核金额和收款人，避免打错款。"
+    }
+  },
+  "results": {
+    "k1": {
+      "bm25": [
+        "rec28",
+        "rec27"
+      ],
+      "candidates": [
+        "rec28",
+        "rec27"
+      ],
+      "shown": [],
+      "ms": 401,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "pull": [
+        "rec28",
+        "rec27"
+      ],
+      "want": [
+        "rec05",
+        "rec06"
+      ]
+    },
+    "k1a": {
+      "bm25": [],
+      "candidates": [
+        "rec06",
+        "rec20"
+      ],
+      "shown": [],
+      "ms": 308,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "want": [
+        "rec06"
+      ]
+    },
+    "k1b": {
+      "bm25": [
+        "rec28",
+        "rec14"
+      ],
+      "candidates": [
+        "rec28",
+        "rec10"
+      ],
+      "shown": [
+        "rec28"
+      ],
+      "ms": 516,
+      "product": {
+        "status": "compared",
+        "comparison": {
+          "status": "hypothesis",
+          "detail": "一处先「交代组件关系和分工」，另一处先「给评分再讨论」。",
+          "boundary": "对象、时间或预期效果变化时，哪种顺序更合适？"
+        },
+        "items": [
+          {
+            "id": "cea98c773b57a920032e79dfce4fa437",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec06",
+            "message_id": "rec06-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "view",
+            "occurred_at": "2026-08-01T10:56:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.037Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我认为给面试官讲方案时应先交代组件关系和分工，再展开代码细节，方便他判断取舍。",
+            "end": 39
+          },
+          {
+            "id": "559ab8e889ce74818bcc6b103fdbc126",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec28",
+            "message_id": "rec28-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "view",
+            "occurred_at": "2026-08-01T11:10:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.056Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我认为面试官应该各自先给评分再讨论，否则第一个开口的资深同事会影响大家。",
+            "end": 36
+          }
+        ]
+      },
+      "want": [
+        "rec05"
+      ]
+    },
+    "k2": {
+      "bm25": [
+        "rec21",
+        "rec16"
+      ],
+      "candidates": [
+        "rec09",
+        "rec21"
+      ],
+      "shown": [],
+      "ms": 301,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "pull": [
+        "rec21",
+        "rec16"
+      ],
+      "want": [
+        "rec16",
+        "rec17"
+      ]
+    },
+    "k2a": {
+      "bm25": [
+        "rec17",
+        "rec03"
+      ],
+      "candidates": [
+        "rec17",
+        "rec21"
+      ],
+      "shown": [],
+      "ms": 320,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "want": [
+        "rec17"
+      ]
+    },
+    "k2b": {
+      "bm25": [
+        "rec16",
+        "rec24"
+      ],
+      "candidates": [
+        "rec16",
+        "rec24"
+      ],
+      "shown": [],
+      "ms": 313,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "want": [
+        "rec16"
+      ]
+    },
+    "k3": {
+      "bm25": [
+        "rec27",
+        "rec28"
+      ],
+      "candidates": [
+        "rec27",
+        "rec28"
+      ],
+      "shown": [],
+      "ms": 300,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "pull": [
+        "rec27",
+        "rec25"
+      ],
+      "want": [
+        "rec27",
+        "rec28"
+      ]
+    },
+    "k3a": {
+      "bm25": [
+        "rec28",
+        "rec25"
+      ],
+      "candidates": [
+        "rec25",
+        "rec21"
+      ],
+      "shown": [],
+      "ms": 282,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "want": [
+        "rec28"
+      ]
+    },
+    "k3b": {
+      "bm25": [
+        "rec06",
+        "rec27"
+      ],
+      "candidates": [
+        "rec06",
+        "rec20"
+      ],
+      "shown": [
+        "rec06"
+      ],
+      "ms": 491,
+      "product": {
+        "status": "compared",
+        "comparison": {
+          "status": "hypothesis",
+          "detail": "一处先「交代组件关系和分工」，另一处先「给评分再讨论」。",
+          "boundary": "对象、时间或预期效果变化时，哪种顺序更合适？"
+        },
+        "items": [
+          {
+            "id": "cea98c773b57a920032e79dfce4fa437",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec06",
+            "message_id": "rec06-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "view",
+            "occurred_at": "2026-08-01T10:56:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.037Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我认为给面试官讲方案时应先交代组件关系和分工，再展开代码细节，方便他判断取舍。",
+            "end": 39
+          },
+          {
+            "id": "559ab8e889ce74818bcc6b103fdbc126",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec28",
+            "message_id": "rec28-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "view",
+            "occurred_at": "2026-08-01T11:10:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.056Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我认为面试官应该各自先给评分再讨论，否则第一个开口的资深同事会影响大家。",
+            "end": 36
+          }
+        ]
+      },
+      "want": [
+        "rec27"
+      ]
+    },
+    "k4": {
+      "bm25": [
+        "rec09"
+      ],
+      "candidates": [
+        "rec09",
+        "rec25"
+      ],
+      "shown": [
+        "rec09",
+        "rec25"
+      ],
+      "ms": 535,
+      "product": {
+        "status": "compared",
+        "comparison": {
+          "status": "hypothesis",
+          "detail": "这两处的限制可能相似。一处提到「免得交接后说不清损伤发生在哪一程」，另一处提到「避免打错款」。",
+          "boundary": "当时的对象和预期后果今天也相同吗？具体做法未必能照搬。"
+        },
+        "items": [
+          {
+            "id": "500e7d0b4e95928e745d0484febb38e8",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec09",
+            "message_id": "rec09-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "decision",
+            "occurred_at": "2026-08-01T10:21:00+00:00",
+            "recorded_at": "2026-12-12T05:06:57.993Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我决定装车前拍下展品四个角和封条，免得交接后说不清损伤发生在哪一程。",
+            "end": 34
+          },
+          {
+            "id": "99b3fb0140fa4ba8402f99e47d44dca5",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec25",
+            "message_id": "rec25-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "decision",
+            "occurred_at": "2026-08-01T11:45:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.102Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我决定报销付款前由第二个人复核金额和收款人，避免打错款。",
+            "end": 28
+          }
+        ]
+      },
+      "pull": [
+        "rec09"
+      ],
+      "want": [
+        "rec09",
+        "rec10"
+      ]
+    },
+    "k4a": {
+      "bm25": [],
+      "candidates": [
+        "rec25",
+        "rec24"
+      ],
+      "shown": [
+        "rec25"
+      ],
+      "ms": 574,
+      "product": {
+        "status": "compared",
+        "comparison": {
+          "status": "hypothesis",
+          "detail": "这两处的限制可能相似。一处提到「免得交接后说不清损伤发生在哪一程」，另一处提到「避免打错款」。",
+          "boundary": "当时的对象和预期后果今天也相同吗？具体做法未必能照搬。"
+        },
+        "items": [
+          {
+            "id": "500e7d0b4e95928e745d0484febb38e8",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec09",
+            "message_id": "rec09-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "decision",
+            "occurred_at": "2026-08-01T10:21:00+00:00",
+            "recorded_at": "2026-12-12T05:06:57.993Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我决定装车前拍下展品四个角和封条，免得交接后说不清损伤发生在哪一程。",
+            "end": 34
+          },
+          {
+            "id": "99b3fb0140fa4ba8402f99e47d44dca5",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec25",
+            "message_id": "rec25-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "decision",
+            "occurred_at": "2026-08-01T11:45:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.102Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我决定报销付款前由第二个人复核金额和收款人，避免打错款。",
+            "end": 28
+          }
+        ]
+      },
+      "want": [
+        "rec10"
+      ]
+    },
+    "k4b": {
+      "bm25": [
+        "rec06"
+      ],
+      "candidates": [
+        "rec06",
+        "rec28"
+      ],
+      "shown": [],
+      "ms": 330,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "want": [
+        "rec09"
+      ]
+    },
+    "k5": {
+      "bm25": [
+        "rec21",
+        "rec20"
+      ],
+      "candidates": [
+        "rec27",
+        "rec25"
+      ],
+      "shown": [],
+      "ms": 307,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "pull": [
+        "rec21",
+        "rec20"
+      ],
+      "want": [
+        "rec20",
+        "rec21"
+      ]
+    },
+    "k5a": {
+      "bm25": [
+        "rec28",
+        "rec17"
+      ],
+      "candidates": [
+        "rec28",
+        "rec05"
+      ],
+      "shown": [],
+      "ms": 334,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "want": [
+        "rec21"
+      ]
+    },
+    "k5b": {
+      "bm25": [
+        "rec13",
+        "rec27"
+      ],
+      "candidates": [
+        "rec27",
+        "rec13"
+      ],
+      "shown": [],
+      "ms": 321,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "want": [
+        "rec20"
+      ]
+    },
+    "k6": {
+      "bm25": [
+        "rec02",
+        "rec03"
+      ],
+      "candidates": [
+        "rec03",
+        "rec02"
+      ],
+      "shown": [],
+      "ms": 319,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "pull": [
+        "rec02",
+        "rec13"
+      ],
+      "want": [
+        "rec02",
+        "rec03"
+      ]
+    },
+    "k6a": {
+      "bm25": [
+        "rec24",
+        "rec17"
+      ],
+      "candidates": [
+        "rec24",
+        "rec17"
+      ],
+      "shown": [],
+      "ms": 303,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "want": [
+        "rec03"
+      ]
+    },
+    "k6b": {
+      "bm25": [
+        "rec16"
+      ],
+      "candidates": [
+        "rec16"
+      ],
+      "shown": [],
+      "ms": 319,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "want": [
+        "rec02"
+      ]
+    },
+    "k7": {
+      "bm25": [
+        "rec13",
+        "rec14"
+      ],
+      "candidates": [
+        "rec13",
+        "rec14"
+      ],
+      "shown": [
+        "rec13",
+        "rec14"
+      ],
+      "ms": 513,
+      "product": {
+        "status": "compared",
+        "comparison": {
+          "status": "hypothesis",
+          "detail": "两次做法可能相近。一处提到「因为处理失真时还能回到原件」，另一处提到「方便重新开始」。",
+          "boundary": "两次表达可能只是在重述同一个想法。有没有独立验证过效果？"
+        },
+        "items": [
+          {
+            "id": "4553d785ee2f136bcd72e412f5f173ba",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec13",
+            "message_id": "rec13-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "decision",
+            "occurred_at": "2026-08-01T10:42:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.019Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我决定保留录音原件，只在副本上降噪，因为处理失真时还能回到原件。",
+            "end": 32
+          },
+          {
+            "id": "e217c327388041a367c544c1602a7ed9",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec14",
+            "message_id": "rec14-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "decision",
+            "occurred_at": "2026-08-01T11:38:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.094Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我决定保留照片原件，只在副本上调色，方便重新开始。",
+            "end": 25
+          }
+        ]
+      },
+      "pull": [
+        "rec13",
+        "rec14"
+      ],
+      "want": [
+        "rec13",
+        "rec14"
+      ]
+    },
+    "k7a": {
+      "bm25": [
+        "rec14",
+        "rec21"
+      ],
+      "candidates": [
+        "rec14",
+        "rec24"
+      ],
+      "shown": [
+        "rec14"
+      ],
+      "ms": 544,
+      "product": {
+        "status": "compared",
+        "comparison": {
+          "status": "hypothesis",
+          "detail": "两次做法可能相近。一处提到「因为处理失真时还能回到原件」，另一处提到「方便重新开始」。",
+          "boundary": "两次表达可能只是在重述同一个想法。有没有独立验证过效果？"
+        },
+        "items": [
+          {
+            "id": "4553d785ee2f136bcd72e412f5f173ba",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec13",
+            "message_id": "rec13-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "decision",
+            "occurred_at": "2026-08-01T10:42:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.019Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我决定保留录音原件，只在副本上降噪，因为处理失真时还能回到原件。",
+            "end": 32
+          },
+          {
+            "id": "e217c327388041a367c544c1602a7ed9",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec14",
+            "message_id": "rec14-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "decision",
+            "occurred_at": "2026-08-01T11:38:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.094Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我决定保留照片原件，只在副本上调色，方便重新开始。",
+            "end": 25
+          }
+        ]
+      },
+      "want": [
+        "rec14"
+      ]
+    },
+    "k7b": {
+      "bm25": [
+        "rec13",
+        "rec06"
+      ],
+      "candidates": [
+        "rec13",
+        "rec06"
+      ],
+      "shown": [
+        "rec13"
+      ],
+      "ms": 528,
+      "product": {
+        "status": "compared",
+        "comparison": {
+          "status": "hypothesis",
+          "detail": "两次做法可能相近。一处提到「因为处理失真时还能回到原件」，另一处提到「方便重新开始」。",
+          "boundary": "两次表达可能只是在重述同一个想法。有没有独立验证过效果？"
+        },
+        "items": [
+          {
+            "id": "4553d785ee2f136bcd72e412f5f173ba",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec13",
+            "message_id": "rec13-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "decision",
+            "occurred_at": "2026-08-01T10:42:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.019Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我决定保留录音原件，只在副本上降噪，因为处理失真时还能回到原件。",
+            "end": 32
+          },
+          {
+            "id": "e217c327388041a367c544c1602a7ed9",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec14",
+            "message_id": "rec14-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "decision",
+            "occurred_at": "2026-08-01T11:38:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.094Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我决定保留照片原件，只在副本上调色，方便重新开始。",
+            "end": 25
+          }
+        ]
+      },
+      "want": [
+        "rec13"
+      ]
+    },
+    "k8": {
+      "bm25": [
+        "rec25",
+        "rec24"
+      ],
+      "candidates": [
+        "rec25",
+        "rec24"
+      ],
+      "shown": [
+        "rec24",
+        "rec25"
+      ],
+      "ms": 570,
+      "product": {
+        "status": "compared",
+        "comparison": {
+          "status": "hypothesis",
+          "detail": "两次做法可能相近。一处提到「因为手工录入容易出错」，另一处提到「避免打错款」。",
+          "boundary": "两次表达可能只是在重述同一个想法。有没有独立验证过效果？"
+        },
+        "items": [
+          {
+            "id": "8fe3ef1397d5c22ed4194ccbbb8b4a26",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec24",
+            "message_id": "rec24-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "decision",
+            "occurred_at": "2026-08-01T10:49:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.028Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我决定合同发出前由第二个人复核金额和日期，因为手工录入容易出错。",
+            "end": 32
+          },
+          {
+            "id": "99b3fb0140fa4ba8402f99e47d44dca5",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec25",
+            "message_id": "rec25-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "decision",
+            "occurred_at": "2026-08-01T11:45:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.102Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我决定报销付款前由第二个人复核金额和收款人，避免打错款。",
+            "end": 28
+          }
+        ]
+      },
+      "pull": [
+        "rec25",
+        "rec03"
+      ],
+      "want": [
+        "rec24",
+        "rec25"
+      ]
+    },
+    "k8a": {
+      "bm25": [
+        "rec25",
+        "rec13"
+      ],
+      "candidates": [
+        "rec25",
+        "rec13"
+      ],
+      "shown": [
+        "rec25"
+      ],
+      "ms": 520,
+      "product": {
+        "status": "compared",
+        "comparison": {
+          "status": "hypothesis",
+          "detail": "两次做法可能相近。一处提到「因为手工录入容易出错」，另一处提到「避免打错款」。",
+          "boundary": "两次表达可能只是在重述同一个想法。有没有独立验证过效果？"
+        },
+        "items": [
+          {
+            "id": "8fe3ef1397d5c22ed4194ccbbb8b4a26",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec24",
+            "message_id": "rec24-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "decision",
+            "occurred_at": "2026-08-01T10:49:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.028Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我决定合同发出前由第二个人复核金额和日期，因为手工录入容易出错。",
+            "end": 32
+          },
+          {
+            "id": "99b3fb0140fa4ba8402f99e47d44dca5",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec25",
+            "message_id": "rec25-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "decision",
+            "occurred_at": "2026-08-01T11:45:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.102Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我决定报销付款前由第二个人复核金额和收款人，避免打错款。",
+            "end": 28
+          }
+        ]
+      },
+      "want": [
+        "rec25"
+      ]
+    },
+    "k8b": {
+      "bm25": [
+        "rec24",
+        "rec27"
+      ],
+      "candidates": [
+        "rec24",
+        "rec27"
+      ],
+      "shown": [
+        "rec24"
+      ],
+      "ms": 561,
+      "product": {
+        "status": "compared",
+        "comparison": {
+          "status": "hypothesis",
+          "detail": "两次做法可能相近。一处提到「因为手工录入容易出错」，另一处提到「避免打错款」。",
+          "boundary": "两次表达可能只是在重述同一个想法。有没有独立验证过效果？"
+        },
+        "items": [
+          {
+            "id": "8fe3ef1397d5c22ed4194ccbbb8b4a26",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec24",
+            "message_id": "rec24-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "decision",
+            "occurred_at": "2026-08-01T10:49:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.028Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我决定合同发出前由第二个人复核金额和日期，因为手工录入容易出错。",
+            "end": 32
+          },
+          {
+            "id": "99b3fb0140fa4ba8402f99e47d44dca5",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec25",
+            "message_id": "rec25-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "decision",
+            "occurred_at": "2026-08-01T11:45:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.102Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我决定报销付款前由第二个人复核金额和收款人，避免打错款。",
+            "end": 28
+          }
+        ]
+      },
+      "want": [
+        "rec24"
+      ]
+    },
+    "n1": {
+      "bm25": [
+        "rec24",
+        "rec25"
+      ],
+      "candidates": [
+        "rec24",
+        "rec25"
+      ],
+      "shown": [
+        "rec24",
+        "rec25"
+      ],
+      "ms": 506,
+      "product": {
+        "status": "compared",
+        "comparison": {
+          "status": "hypothesis",
+          "detail": "两次做法可能相近。一处提到「因为手工录入容易出错」，另一处提到「避免打错款」。",
+          "boundary": "两次表达可能只是在重述同一个想法。有没有独立验证过效果？"
+        },
+        "items": [
+          {
+            "id": "8fe3ef1397d5c22ed4194ccbbb8b4a26",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec24",
+            "message_id": "rec24-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "decision",
+            "occurred_at": "2026-08-01T10:49:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.028Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我决定合同发出前由第二个人复核金额和日期，因为手工录入容易出错。",
+            "end": 32
+          },
+          {
+            "id": "99b3fb0140fa4ba8402f99e47d44dca5",
+            "scope": "project:synthetic-stage2-01",
+            "source_id": "rec25",
+            "message_id": "rec25-0",
+            "speaker": "user",
+            "attribution": "user_stated",
+            "version": 1,
+            "kind": "decision",
+            "occurred_at": "2026-08-01T11:45:00+00:00",
+            "recorded_at": "2026-12-12T05:06:58.102Z",
+            "basis": "message",
+            "start": 0,
+            "text": "我决定报销付款前由第二个人复核金额和收款人，避免打错款。",
+            "end": 28
+          }
+        ]
+      },
+      "pull": [
+        "rec24",
+        "rec09"
+      ],
+      "want": []
+    },
+    "n2": {
+      "bm25": [
+        "rec14",
+        "rec16"
+      ],
+      "candidates": [
+        "rec14"
+      ],
+      "shown": [],
+      "ms": 318,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "pull": [
+        "rec14",
+        "rec16"
+      ],
+      "want": []
+    },
+    "n3": {
+      "bm25": [
+        "rec09",
+        "rec20"
+      ],
+      "candidates": [
+        "rec20",
+        "rec09"
+      ],
+      "shown": [],
+      "ms": 346,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "pull": [
+        "rec20",
+        "rec05"
+      ],
+      "want": []
+    },
+    "n4": {
+      "bm25": [
+        "rec10",
+        "rec16"
+      ],
+      "candidates": [
+        "rec10",
+        "rec16"
+      ],
+      "shown": [],
+      "ms": 325,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "pull": [
+        "rec10",
+        "rec16"
+      ],
+      "want": []
+    },
+    "n5": {
+      "bm25": [
+        "rec09"
+      ],
+      "candidates": [
+        "rec09"
+      ],
+      "shown": [],
+      "ms": 442,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "pull": [
+        "rec09"
+      ],
+      "want": []
+    },
+    "n6": {
+      "bm25": [
+        "rec13",
+        "rec14"
+      ],
+      "candidates": [
+        "rec14",
+        "rec13"
+      ],
+      "shown": [],
+      "ms": 491,
+      "product": {
+        "status": "abstained",
+        "comparison": null,
+        "items": []
+      },
+      "pull": [
+        "rec14",
+        "rec03"
+      ],
+      "want": []
+    }
+  }
+}

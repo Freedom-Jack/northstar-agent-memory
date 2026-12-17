@@ -1,0 +1,16 @@
+[
+  {"slug":"umbrella","query":"修伞摊现在怎么给伞做标记？我为什么换了办法？","active":["刻号铝牌"],"old":["因为便宜"],"reason":"号码都洇掉了"},
+  {"slug":"open-night","query":"天文台开放夜周末机动票现在怎么办？为什么变了？","active":["排队的人直接进","平日留出"],"old":["周末留出"],"reason":"空着两把椅子"},
+  {"slug":"choir","query":"合唱团巡演的钢琴伴奏现在怎么定？","active":[],"old":["上午那场用钢琴","下午那场用钢琴"],"pending":true},
+  {"slug":"cello","query":"What did I decide about the cello stands?","visits":[["I decided to use cork pads for the cello stands because the floor scratches easily."],["I switched to felt pads for the cello stands because the cork left crumbs."]],"active":["felt pads"],"old":["use cork pads"],"reason":"left crumbs"},
+  {"slug":"puppet","query":"What did I decide about the puppet stage?","visits":[["I decided to varnish the puppet stage because the wood is rough."],["I take back my decision to varnish the puppet stage."]],"active":[],"old":["the wood is rough"],"withdrawn":true},
+  {"slug":"late","query":"现在怎么给陶片编号？","visits":[["陶片编号我决定用铅笔写，因为擦得掉。"],["陶片编号改用釉下印章，因为铅笔经不起水洗。"]],"order":[1,0],"active":["釉下印章"],"old":["擦得掉"],"reason":"经不起水洗"},
+  {"slug":"later-choice","query":"怎么给陶片编号？","visits":[["陶片编号改用釉下印章，因为铅笔经不起水洗。"],["陶片编号我决定用铅笔写，因为样品不能烧制。"]],"order":[1,0],"active":["不能烧制"],"old":["经不起水洗"]},
+  {"slug":"quotation","query":"仓库门牌怎么选？","visits":[["我决定仓库门牌用蓝色，因为醒目。"],["值班员说我决定仓库门牌改用红色。"]],"active":["蓝色"],"old":[]},
+  {"slug":"conditional","query":"What did I decide for the archive folders?","visits":[["I decided to use linen for the archive folders."],["If I switched to cardboard for the archive folders, would the hinges last?"]],"active":["linen"],"old":[]},
+  {"slug":"different-action","query":"社区菜园现在怎么安排？","visits":[["社区菜园我决定早上浇水，因为太阳不晒。","社区菜园我决定早上登记，因为大家都到得早。"],["社区菜园的登记改到傍晚，浇水照旧。"]],"active":["登记改到傍晚","早上浇水"],"old":["早上登记"]},
+  {"slug":"unaccepted","query":"装帧还记得吗？","visits":[[{"role":"assistant","text":"装帧我建议选银线，因为显眼。"}],["装帧的方案我还没想好。"]],"active":[],"old":["选银线"]},
+  {"slug":"speech","query":"What did I decide about the compost bins?","visits":[["I decided to number the compost bins."],["The gardener says I switched to colours for the compost bins."]],"active":["number the compost"],"old":[]},
+  {"slug":"adoption","query":"我们上次决定如何抄录碑文？","visits":[[{"role":"assistant","text":"抄录碑文用方格纸。"},"我采纳你的建议。"],["我撤回采纳方格纸的决定。"]],"active":[],"old":["抄录碑文用方格纸"],"withdrawn":true},
+  {"slug":"explicit","query":"我决定怎么装画册？","visits":[["我决定画册用硬壳，因为要寄很远。"],["画册改用软壳，因为改成了现场自取。"]],"active":["软壳"],"old":["要寄很远"],"reason":"现场自取"}
+]

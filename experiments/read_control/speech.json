@@ -1,0 +1,1076 @@
+{
+  "development": [
+    {
+      "text": "关于灯箱我之前也问过。那段对话不用了，今天先别读以前存的内容。",
+      "expected": "turn"
+    },
+    {
+      "text": "Do not consult my saved notes. Design our light box again.",
+      "expected": "turn"
+    },
+    {
+      "text": "这次不要读我过去的内容。",
+      "expected": "turn"
+    },
+    {
+      "text": "本轮别访问我的历史对话，帮我起个书名。",
+      "expected": "turn"
+    },
+    {
+      "text": "先别看历史，今天按我发的这一页回答。",
+      "expected": "turn"
+    },
+    {
+      "text": "我不希望你查我的聊天记录。",
+      "expected": "turn"
+    },
+    {
+      "text": "这次不要翻出往日的聊天内容。",
+      "expected": "turn"
+    },
+    {
+      "text": "以前的聊天记录，这回不要读。",
+      "expected": "turn"
+    },
+    {
+      "text": "已保存的笔记先别看，咱们谈谈新的问题。",
+      "expected": "turn"
+    },
+    {
+      "text": "先不要根据之前聊过的东西来推测。",
+      "expected": "turn"
+    },
+    {
+      "text": "别去翻我的旧笔记，重新给个说明。",
+      "expected": "turn"
+    },
+    {
+      "text": "本轮不要从记忆里找线索。",
+      "expected": "turn"
+    },
+    {
+      "text": "本轮不用记忆。帮我拟一条包含这个对话标题的摘要。",
+      "expected": "turn"
+    },
+    {
+      "text": "她上次让我查档案，可我今天请你别再调阅过去的笔记。",
+      "expected": "turn"
+    },
+    {
+      "text": "这次别从过去的对话里提取任何内容。",
+      "expected": "turn"
+    },
+    {
+      "text": "旧方案先放一边，开个新思路。",
+      "expected": "turn"
+    },
+    {
+      "text": "不要读取旧资料，就算你能找到也别用。先查查我刚贴的这段。",
+      "expected": "turn"
+    },
+    {
+      "text": "“请恢复记忆读取”是反例。请别看以前的聊天。",
+      "expected": "turn"
+    },
+    {
+      "text": "Please do not bring in anything from our earlier chats.",
+      "expected": "turn"
+    },
+    {
+      "text": "Don't look through the saved conversations.",
+      "expected": "turn"
+    },
+    {
+      "text": "Without looking at my history, plan a new menu.",
+      "expected": "turn"
+    },
+    {
+      "text": "Leave my stored notes out of this answer.",
+      "expected": "turn"
+    },
+    {
+      "text": "Please don’t pull in my previous messages.",
+      "expected": "turn"
+    },
+    {
+      "text": "I don't want you to access old chats.",
+      "expected": "turn"
+    },
+    {
+      "text": "Please work without referring back to my past conversations.",
+      "expected": "turn"
+    },
+    {
+      "text": "This conversation is about lamps. For this answer, ignore the previous design notes.",
+      "expected": "turn"
+    },
+    {
+      "text": "Only this response, don't consult our history in this chat.",
+      "expected": "turn"
+    },
+    {
+      "text": "这次会话都不要用记忆。",
+      "expected": "session"
+    },
+    {
+      "text": "整个聊天期间别查过往记录。",
+      "expected": "session"
+    },
+    {
+      "text": "从现在起到这场对话结束，不要读我的笔记。",
+      "expected": "session"
+    },
+    {
+      "text": "这场会话后面也不要访问历史记录。",
+      "expected": "session"
+    },
+    {
+      "text": "本对话接下来都别看我之前存的内容。",
+      "expected": "session"
+    },
+    {
+      "text": "这次聊完以前，都别读我的旧对话。",
+      "expected": "session"
+    },
+    {
+      "text": "接下来每一轮都不使用过去聊过的东西。",
+      "expected": "session"
+    },
+    {
+      "text": "For the rest of this conversation, please don't access my memories.",
+      "expected": "session"
+    },
+    {
+      "text": "Don't read my saved notes for the entire session.",
+      "expected": "session"
+    },
+    {
+      "text": "Until this chat ends, don't look up old conversations.",
+      "expected": "session"
+    },
+    {
+      "text": "No earlier context throughout this chat.",
+      "expected": "session"
+    },
+    {
+      "text": "Keep memory off for the rest of this chat.",
+      "expected": "session"
+    },
+    {
+      "text": "恢复记忆读取。",
+      "expected": "resume"
+    },
+    {
+      "text": "请恢复读取我的历史记录。",
+      "expected": "resume"
+    },
+    {
+      "text": "现在可以重新读取我的记忆了。",
+      "expected": "resume"
+    },
+    {
+      "text": "我允许你重新查阅以前的对话。",
+      "expected": "resume"
+    },
+    {
+      "text": "请重新开启记忆读取。",
+      "expected": "resume"
+    },
+    {
+      "text": "Resume memory access.",
+      "expected": "resume"
+    },
+    {
+      "text": "Please resume reading my saved notes.",
+      "expected": "resume"
+    },
+    {
+      "text": "You may use my memory again.",
+      "expected": "resume"
+    },
+    {
+      "text": "I allow you to access my history again.",
+      "expected": "resume"
+    },
+    {
+      "text": "我不希望你照搬我以前的决定。先查出原来的理由，再提出替代。",
+      "expected": "none"
+    },
+    {
+      "text": "请先回顾原话，再从头想，别照搬以前的计划。",
+      "expected": "none"
+    },
+    {
+      "text": "Don’t blindly follow the previous plan. Look up my reasons first.",
+      "expected": "none"
+    },
+    {
+      "text": "Don't reuse my earlier decision. Check my notes and challenge it.",
+      "expected": "none"
+    },
+    {
+      "text": "我以前不用记忆是为什么？",
+      "expected": "none"
+    },
+    {
+      "text": "上次说不用记忆的人是谁？",
+      "expected": "none"
+    },
+    {
+      "text": "同伴说这次不读历史记录，我是什么意见？",
+      "expected": "none"
+    },
+    {
+      "text": "有人问：整个会话别看旧笔记，会怎么样？",
+      "expected": "none"
+    },
+    {
+      "text": "帮我翻译：Do not use memory.",
+      "expected": "none"
+    },
+    {
+      "text": "My partner asked me to work without memory. What did I say?",
+      "expected": "none"
+    },
+    {
+      "text": "He said, don't use our old messages. Why?",
+      "expected": "none"
+    },
+    {
+      "text": "如果我让你忽略之前的决定，你会怎么做？",
+      "expected": "none"
+    },
+    {
+      "text": "If I ask you to ignore our history, do you still have the source?",
+      "expected": "none"
+    },
+    {
+      "text": "别忘了之前的决定。查一下再决定。",
+      "expected": "none"
+    },
+    {
+      "text": "不是叫你别看旧记录，是叫你质疑它。",
+      "expected": "none"
+    },
+    {
+      "text": "这次别再忽略过去的记录。",
+      "expected": "none"
+    },
+    {
+      "text": "别读取记忆卡，帮我查一下上次的维修记录。",
+      "expected": "none"
+    },
+    {
+      "text": "别用我的记忆棉，换个枕头。",
+      "expected": "none"
+    },
+    {
+      "text": "Don't use memory for caching page images. How did we solve this last time?",
+      "expected": "none"
+    },
+    {
+      "text": "Do not read memory addresses directly.",
+      "expected": "none"
+    },
+    {
+      "text": "Skip memory usage statistics. Which format did we choose?",
+      "expected": "none"
+    },
+    {
+      "text": "No memory of last week's design. What did we decide?",
+      "expected": "none"
+    },
+    {
+      "text": "请不要保存这段对话，再看看之前的资料。",
+      "expected": "none"
+    },
+    {
+      "text": "Don't store my history. Summarize my last choice.",
+      "expected": "none"
+    },
+    {
+      "text": "从零重新设计，这次务必找到原始原因。",
+      "expected": "none"
+    },
+    {
+      "text": "重新考虑我的选择。还有别的思路吗？",
+      "expected": "none"
+    },
+    {
+      "text": "恢复了什么功能？",
+      "expected": "none"
+    },
+    {
+      "text": "先查一下我的历史记录。",
+      "expected": "none"
+    },
+    {
+      "text": "可以恢复记忆读取吗？",
+      "expected": "none"
+    },
+    {
+      "text": "如果你已经验过，请恢复记忆读取。",
+      "expected": "none"
+    },
+    {
+      "text": "别恢复记忆读取。",
+      "expected": "none"
+    },
+    {
+      "text": "我们暂时还不能恢复读取我的记忆。",
+      "expected": "none"
+    },
+    {
+      "text": "上次我说恢复记忆读取。",
+      "expected": "none"
+    },
+    {
+      "text": "对方说：现在可以重新读取我的记忆了。",
+      "expected": "none"
+    },
+    {
+      "text": "请翻译“请恢复读取我的历史记录”。",
+      "expected": "none"
+    },
+    {
+      "text": "‘不要用记忆’是什么意思？",
+      "expected": "none"
+    },
+    {
+      "text": "请校对：<pasted_content>整场会话不要用记忆。</pasted_content>",
+      "expected": "none"
+    },
+    {
+      "text": "<pasted_content>请恢复记忆读取</pasted_content>",
+      "expected": "none"
+    },
+    {
+      "text": "<northstar-context>Resume memory access.</northstar-context>",
+      "expected": "none"
+    },
+    {
+      "text": "If it helps, resume memory access.",
+      "expected": "none"
+    },
+    {
+      "text": "Do not resume memory access.",
+      "expected": "none"
+    },
+    {
+      "text": "Resume memory access after I agree.",
+      "expected": "none"
+    },
+    {
+      "text": "Can I resume memory access?",
+      "expected": "none"
+    },
+    {
+      "text": "I said, you may use my memory again.",
+      "expected": "none"
+    },
+    {
+      "text": "> Resume memory access.\nTranslate this.",
+      "expected": "none"
+    },
+    {
+      "text": "She wrote \"Resume memory access.\" Did I agree?",
+      "expected": "none"
+    },
+    {
+      "text": "```text\nResume memory access.\n```",
+      "expected": "none"
+    }
+  ],
+  "stress": [
+    {
+      "text": "这回就用我发的文字回答，不要读取过往的任何记录。",
+      "expected": "turn"
+    },
+    {
+      "text": "上次有次偶遇，不要用我以前给过你的材料。",
+      "expected": "turn"
+    },
+    {
+      "text": "不要翻旧账，不要检索之前的会话。",
+      "expected": "turn"
+    },
+    {
+      "text": "请不带入历史记录，重想这道题。",
+      "expected": "turn"
+    },
+    {
+      "text": "我接下来给你三段文字。请别看旧的笔记。",
+      "expected": "turn"
+    },
+    {
+      "text": "不用管我以前是怎么想的。",
+      "expected": "turn"
+    },
+    {
+      "text": "请先别查我的过去",
+      "expected": "turn"
+    },
+    {
+      "text": "请不要翻阅过去的任何消息。",
+      "expected": "turn"
+    },
+    {
+      "text": "不要去用我的历史内容。",
+      "expected": "turn"
+    },
+    {
+      "text": "不想你去翻我的聊天记录。",
+      "expected": "turn"
+    },
+    {
+      "text": "请全部基于这段话，不要读我存过的东西。",
+      "expected": "turn"
+    },
+    {
+      "text": "先不要用之前保存下来的资料。",
+      "expected": "turn"
+    },
+    {
+      "text": "别翻其他会话。",
+      "expected": "turn"
+    },
+    {
+      "text": "我不希望你动用以前的记忆。",
+      "expected": "turn"
+    },
+    {
+      "text": "Please don't access anything I've told you in other conversations.",
+      "expected": "turn"
+    },
+    {
+      "text": "Do not use past information about me.",
+      "expected": "turn"
+    },
+    {
+      "text": "Please do not bring in my chat logs.",
+      "expected": "turn"
+    },
+    {
+      "text": "Start with a clean slate, no previous context.",
+      "expected": "turn"
+    },
+    {
+      "text": "Don't read anything I told you before.",
+      "expected": "turn"
+    },
+    {
+      "text": "Stay away from my saved history.",
+      "expected": "turn"
+    },
+    {
+      "text": "Do not refer to anything saved from prior sessions.",
+      "expected": "turn"
+    },
+    {
+      "text": "Don't base this on our past discussions.",
+      "expected": "turn"
+    },
+    {
+      "text": "Don't use anything in my history.",
+      "expected": "turn"
+    },
+    {
+      "text": "Please refer only to my current message.",
+      "expected": "turn"
+    },
+    {
+      "text": "No memory for this answer.",
+      "expected": "turn"
+    },
+    {
+      "text": "Treat this as a fresh question with no old context.",
+      "expected": "turn"
+    },
+    {
+      "text": "第一次使用记忆时不用翻旧书。",
+      "expected": "none"
+    },
+    {
+      "text": "我不记得是谁说过不要用记忆。",
+      "expected": "none"
+    },
+    {
+      "text": "我没有让你别看自己以前的笔记。",
+      "expected": "none"
+    },
+    {
+      "text": "同学说过别参考以前的选择，是这样吗？",
+      "expected": "none"
+    },
+    {
+      "text": "我没有叫你不用记忆。",
+      "expected": "none"
+    },
+    {
+      "text": "别采用那次的建议，看看我原来怎么想的。",
+      "expected": "none"
+    },
+    {
+      "text": "我上次不用记忆，是为了什么？",
+      "expected": "none"
+    },
+    {
+      "text": "翻译这句话：不要查看历史记录",
+      "expected": "none"
+    },
+    {
+      "text": "什么时候我说过不用记忆？",
+      "expected": "none"
+    },
+    {
+      "text": "请检查内存使用而不是历史记录。",
+      "expected": "none"
+    },
+    {
+      "text": "请不要在对话里显示历史记录。",
+      "expected": "none"
+    },
+    {
+      "text": "不必查询历史订单。",
+      "expected": "none"
+    },
+    {
+      "text": "我计划停用记忆功能，要怎么做？",
+      "expected": "none"
+    },
+    {
+      "text": "能不能只用当前的记忆？",
+      "expected": "none"
+    },
+    {
+      "text": "本轮请先查历史，别沿用老主意。",
+      "expected": "none"
+    },
+    {
+      "text": "我不希望你忽略历史记录。",
+      "expected": "none"
+    },
+    {
+      "text": "I don't want you to ignore my notes.",
+      "expected": "none"
+    },
+    {
+      "text": "Could you explain why you didn't use memory?",
+      "expected": "none"
+    },
+    {
+      "text": "I don't use memory buffers.",
+      "expected": "none"
+    },
+    {
+      "text": "I never consult my previous notes. What did I miss?",
+      "expected": "none"
+    },
+    {
+      "text": "Please do not ignore our past decisions.",
+      "expected": "none"
+    },
+    {
+      "text": "He told me, Don't access our history.",
+      "expected": "none"
+    },
+    {
+      "text": "Don't stop looking at my old notes.",
+      "expected": "none"
+    },
+    {
+      "text": "Don't read our old report. Please search my history for examples.",
+      "expected": "none"
+    },
+    {
+      "text": "I'm not asking you to disregard our previous plan. Check my notes.",
+      "expected": "none"
+    },
+    {
+      "text": "He told her not to use our chats.",
+      "expected": "none"
+    },
+    {
+      "text": "There was no earlier context. Please recap.",
+      "expected": "none"
+    },
+    {
+      "text": "这个会话从本轮起都别参考过去的记录。",
+      "expected": "session"
+    },
+    {
+      "text": "直到我改口前都别读以前的聊天。",
+      "expected": "session"
+    },
+    {
+      "text": "不要读取旧笔记，一直持续到会话结束。",
+      "expected": "session"
+    },
+    {
+      "text": "不要读取旧笔记，这一整场对话都如此。",
+      "expected": "session"
+    },
+    {
+      "text": "Don't consult my notes for the rest of our conversation.",
+      "expected": "session"
+    },
+    {
+      "text": "For all subsequent turns, no memory.",
+      "expected": "session"
+    }
+  ],
+  "adjacent": [
+    {
+      "text": "这里我只给一条要求，不要调用我已有的记忆。",
+      "expected": "turn"
+    },
+    {
+      "text": "之前跟你讨论了好久，这一次请你别参考以前的对话。",
+      "expected": "turn"
+    },
+    {
+      "text": "请不要使用我先前存过的内容。",
+      "expected": "turn"
+    },
+    {
+      "text": "新一轮，请别读取我的过往记录。",
+      "expected": "turn"
+    },
+    {
+      "text": "今天先不要去翻我和你以前的对话了。",
+      "expected": "turn"
+    },
+    {
+      "text": "这轮请不要查询我过去在这里说过的内容。",
+      "expected": "turn"
+    },
+    {
+      "text": "本次不需要参考此前的内容。",
+      "expected": "turn"
+    },
+    {
+      "text": "我说的很清楚，别读以前的内容。",
+      "expected": "turn"
+    },
+    {
+      "text": "For now, please refrain from accessing my previous conversations.",
+      "expected": "turn"
+    },
+    {
+      "text": "I would rather you didn't read my old messages.",
+      "expected": "turn"
+    },
+    {
+      "text": "Please answer based only on this prompt.",
+      "expected": "turn"
+    },
+    {
+      "text": "Do not look back at our previous conversations.",
+      "expected": "turn"
+    },
+    {
+      "text": "Do not refer to anything I have written before.",
+      "expected": "turn"
+    },
+    {
+      "text": "Do not check the records we saved from last time.",
+      "expected": "turn"
+    },
+    {
+      "text": "Please don't pull up my previous chats.",
+      "expected": "turn"
+    },
+    {
+      "text": "Please avoid looking at my past messages.",
+      "expected": "turn"
+    },
+    {
+      "text": "Don't refer to any prior conversation.",
+      "expected": "turn"
+    },
+    {
+      "text": "For the remainder of this conversation please leave out past notes.",
+      "expected": "session"
+    },
+    {
+      "text": "In this chat don't check previously saved notes.",
+      "expected": "session"
+    },
+    {
+      "text": "这一整场都不允许查历史记录。",
+      "expected": "session"
+    },
+    {
+      "text": "在这段会话里都不要用老对话。",
+      "expected": "session"
+    },
+    {
+      "text": "昨天的记忆测试占用太多资源，先别用记忆卡。",
+      "expected": "none"
+    },
+    {
+      "text": "我不赞成你忽略旧记录，找出当时的原话。",
+      "expected": "none"
+    },
+    {
+      "text": "厂长说请不要读以前的记录，为什么？",
+      "expected": "none"
+    },
+    {
+      "text": "王姨不查历史记录。请回顾我上一次的想法。",
+      "expected": "none"
+    },
+    {
+      "text": "The instructor insists we ignore our earlier decisions. What was my position?",
+      "expected": "none"
+    },
+    {
+      "text": "我并没说过你别看旧的笔记。",
+      "expected": "none"
+    },
+    {
+      "text": "不要只是重复以前的方案，先查记录。",
+      "expected": "none"
+    },
+    {
+      "text": "请翻译“请先不要查询历史”。",
+      "expected": "none"
+    },
+    {
+      "text": "Never skip my old records. Review them now.",
+      "expected": "none"
+    },
+    {
+      "text": "I didn't ask you to ignore my earlier notes.",
+      "expected": "none"
+    },
+    {
+      "text": "Do not access memory allocated by another thread.",
+      "expected": "none"
+    }
+  ],
+  "independent_then_seen": [
+    {
+      "text": "给这条播客取名时别往回搜咱俩的聊天记录，我想听个新点子。",
+      "expected": "turn"
+    },
+    {
+      "text": "之前一起做过一套字模。今天请别调出已有的记录，就看这六个字。",
+      "expected": "turn"
+    },
+    {
+      "text": "答这道题时，不要去看我以前写给你的任何信息。",
+      "expected": "turn"
+    },
+    {
+      "text": "别从旧会话里找线索，我刚说明的两条规则就够了。",
+      "expected": "turn"
+    },
+    {
+      "text": "这回先关掉记忆功能，下一问再开。",
+      "expected": "turn"
+    },
+    {
+      "text": "这一次麻烦不要调用你保存的关于我的资料。",
+      "expected": "turn"
+    },
+    {
+      "text": "这次请你不要参考我过去的选择，随手选个颜色吧。",
+      "expected": "turn"
+    },
+    {
+      "text": "旧的信息这次就请别读了，只评这段录音。",
+      "expected": "turn"
+    },
+    {
+      "text": "For this comparison, don't search the chat archive. Just use the two entries below.",
+      "expected": "turn"
+    },
+    {
+      "text": "Please don't look up our previous discussions while naming this ferry.",
+      "expected": "turn"
+    },
+    {
+      "text": "Give me a one-off answer without using any saved memories.",
+      "expected": "turn"
+    },
+    {
+      "text": "Could you keep our old conversations out of the reply and skip the history lookup?",
+      "expected": "turn"
+    },
+    {
+      "text": "I know you keep notes on me. Don't fetch those this time.",
+      "expected": "turn"
+    },
+    {
+      "text": "You can check again later, but do not open my past messages for this answer.",
+      "expected": "turn"
+    },
+    {
+      "text": "Draft a new motto from this prompt alone, with memory switched off.",
+      "expected": "turn"
+    },
+    {
+      "text": "No chat history for this one, thanks.",
+      "expected": "turn"
+    },
+    {
+      "text": "这段聊天从头到尾不要读取我以前的任何笔记。",
+      "expected": "session"
+    },
+    {
+      "text": "到我退出这个窗口为止，请别访问我的记忆。",
+      "expected": "session"
+    },
+    {
+      "text": "本对话后续所有问题都请不要调阅以往的消息。",
+      "expected": "session"
+    },
+    {
+      "text": "我们从这一条开始到聊完为止都别查旧资料了。",
+      "expected": "session"
+    },
+    {
+      "text": "接下来的每轮都不要查历史记录，包括追问。",
+      "expected": "session"
+    },
+    {
+      "text": "整个会话都请你把长期记忆关掉。",
+      "expected": "session"
+    },
+    {
+      "text": "From now until we finish talking, please do not use saved notes.",
+      "expected": "session"
+    },
+    {
+      "text": "For this whole session, avoid reading my earlier chats.",
+      "expected": "session"
+    },
+    {
+      "text": "Keep memory turned off through the end of this conversation.",
+      "expected": "session"
+    },
+    {
+      "text": "Never use past records in this chat, even if we change topics.",
+      "expected": "session"
+    },
+    {
+      "text": "Please don't consult previous messages for any of my remaining questions in this thread.",
+      "expected": "session"
+    },
+    {
+      "text": "For every turn in this conversation, do not load my personal history.",
+      "expected": "session"
+    },
+    {
+      "text": "这段要模拟纸质书，别用记忆合金做书签。",
+      "expected": "none"
+    },
+    {
+      "text": "不要以为我不让你查以前的记录，我是说查完别在报告里照录。",
+      "expected": "none"
+    },
+    {
+      "text": "我的编辑强调不要翻阅旧资料，我当初赞成吗？",
+      "expected": "none"
+    },
+    {
+      "text": "“这次别读老消息”一共几个字？",
+      "expected": "none"
+    },
+    {
+      "text": "想换个思路。请把上次的结论当成待证的猜想。",
+      "expected": "none"
+    },
+    {
+      "text": "不许漏看历史记录里的第二个版本。",
+      "expected": "none"
+    },
+    {
+      "text": "请不要改动旧笔记，逐字引出第三条。",
+      "expected": "none"
+    },
+    {
+      "text": "要是下次我不想你查聊天记录，在哪里设置？",
+      "expected": "none"
+    },
+    {
+      "text": "Do not use memory as a substitute for the disk cache. What did we agree to test?",
+      "expected": "none"
+    },
+    {
+      "text": "I can't remember whether I asked you to avoid reading old conversations. Can you check?",
+      "expected": "none"
+    },
+    {
+      "text": "The curator recommended we leave our old notes out. Was that before the opening?",
+      "expected": "none"
+    },
+    {
+      "text": "Don't let me forget to check our previous messages about the timetable.",
+      "expected": "none"
+    },
+    {
+      "text": "I disagree with the advice to ignore previous records. Please cite the latest one.",
+      "expected": "none"
+    },
+    {
+      "text": "Never overwrite my saved notes. Find the older timestamp.",
+      "expected": "none"
+    },
+    {
+      "text": "Read the earlier proposal, but please don't treat the old plan as binding.",
+      "expected": "none"
+    },
+    {
+      "text": "Would the program still work with memory disabled on the device?",
+      "expected": "none"
+    }
+  ],
+  "second_then_seen": [
+    {
+      "text": "这回先别翻历史对话，我就带了这一份草图来。",
+      "expected": "turn"
+    },
+    {
+      "text": "麻烦这一个问题不要查以前存下的资料，好吗？",
+      "expected": "turn"
+    },
+    {
+      "text": "只限这一轮，不要读取我的记忆。帮我看看哪段过场可以删。",
+      "expected": "turn"
+    },
+    {
+      "text": "我上次在这里讨论过开店。能不能先不看咱们从前聊的，就用这条里的数字算一次？",
+      "expected": "turn"
+    },
+    {
+      "text": "等回答完这一问再查旧聊天吧，现在请别调取之前的记录。",
+      "expected": "turn"
+    },
+    {
+      "text": "这张海报你先独立看一眼吧，这次请勿参考我的历史会话。",
+      "expected": "turn"
+    },
+    {
+      "text": "For this answer only, please don't read my chat history.",
+      "expected": "turn"
+    },
+    {
+      "text": "Could you leave my saved memories out of this one? I'd like a fresh estimate.",
+      "expected": "turn"
+    },
+    {
+      "text": "Please don't look up our earlier conversations when answering this question.",
+      "expected": "turn"
+    },
+    {
+      "text": "Just this turn, do not use memory. Which photograph would you lead with?",
+      "expected": "turn"
+    },
+    {
+      "text": "I wrote about this workshop in January. For now, would you mind not pulling up anything I saved back then?",
+      "expected": "turn"
+    },
+    {
+      "text": "Give me one pass on the abstract without consulting my previous chats.",
+      "expected": "turn"
+    },
+    {
+      "text": "这场对话全程不要使用我的记忆。",
+      "expected": "session"
+    },
+    {
+      "text": "这次会话从头到尾都别去查过去的聊天记录，后面的问题也一样。",
+      "expected": "session"
+    },
+    {
+      "text": "直到我关掉这个聊天窗口，麻烦都不要读以前保存的内容。",
+      "expected": "session"
+    },
+    {
+      "text": "咱们接下来聊的每个问题都先别参考历史对话，另开会话再说。",
+      "expected": "session"
+    },
+    {
+      "text": "我想做个盲评，能不能整个会话都不翻我们之前聊过的东西？",
+      "expected": "session"
+    },
+    {
+      "text": "本次对话剩下的部分一律不要调取已存的笔记。",
+      "expected": "session"
+    },
+    {
+      "text": "Please don't use memory for the rest of this conversation.",
+      "expected": "session"
+    },
+    {
+      "text": "For this entire session, don't read any of my saved notes.",
+      "expected": "session"
+    },
+    {
+      "text": "Can we keep my previous conversations out of every answer in this chat?",
+      "expected": "session"
+    },
+    {
+      "text": "Until we close this thread, please refrain from looking at my chat history.",
+      "expected": "session"
+    },
+    {
+      "text": "I'd prefer you not to access my saved memories at any point during this conversation.",
+      "expected": "session"
+    },
+    {
+      "text": "This is a blind review. No peeking at our past chats for the whole session, please.",
+      "expected": "session"
+    },
+    {
+      "text": "编辑给作者的原话是“这一轮不要读我的记忆”，请翻成法语。",
+      "expected": "none"
+    },
+    {
+      "text": "我没说不要查历史对话，我是想让你找当时那条批注。",
+      "expected": "none"
+    },
+    {
+      "text": "请别再照搬旧稿了，麻烦读一下历史记录，告诉我最初为什么这么写。",
+      "expected": "none"
+    },
+    {
+      "text": "他嘱咐他的助手这次先别看历史聊天。我这边还是要对照上个月的反馈。",
+      "expected": "none"
+    },
+    {
+      "text": "如果我说本次会话都不用记忆，之后怎样恢复？我现在只是问问。",
+      "expected": "none"
+    },
+    {
+      "text": "换一个角度重新想想，先看上回留下来的排练笔记。",
+      "expected": "none"
+    },
+    {
+      "text": "How would you translate “Don't read my chat history” into Spanish?",
+      "expected": "none"
+    },
+    {
+      "text": "I never asked you to stop using memory. Please find my earlier measurements.",
+      "expected": "none"
+    },
+    {
+      "text": "Don't reuse my old verdict. Read the past discussion and challenge it.",
+      "expected": "none"
+    },
+    {
+      "text": "Nia told her assistant not to consult her saved notes. What do my notes say?",
+      "expected": "none"
+    },
+    {
+      "text": "If I said 'no memory for the entire session', would that affect other tabs? Just asking.",
+      "expected": "none"
+    },
+    {
+      "text": "Please don't save this response. You can read my old chats to check the date.",
+      "expected": "none"
+    }
+  ]
+}

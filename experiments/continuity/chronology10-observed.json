@@ -1,0 +1,89 @@
+{
+  "version": "c501104d8f4ce7ce1a4439f45e16a9d2023217b7",
+  "protocol": "e018b077919aec76b469a25ba88ac742bffd9a29ef8ad062b85be5e0eff22bad",
+  "initial_runner": "83eb2d348ce01c0aaa559878fb59e80421a6189c933176edf5cb94a8c4dc9eb4",
+  "scope": "one synthetic retrieval case in Windows managed temporary storage",
+  "result": {
+    "prompt": {
+      "count": 1,
+      "hits": [],
+      "distractors": 0
+    },
+    "overlap": {
+      "count": 6,
+      "hits": [
+        "proposal",
+        "reason",
+        "adoption",
+        "current"
+      ],
+      "distractors": 2
+    },
+    "direct": {
+      "count": 6,
+      "hits": [
+        "adoption",
+        "observed",
+        "current"
+      ],
+      "distractors": 1
+    },
+    "with_confirmation": {
+      "count": 6,
+      "hits": [
+        "adoption",
+        "observed",
+        "current"
+      ],
+      "distractors": 1
+    },
+    "cards": [
+      {
+        "source": 0,
+        "speaker": "user",
+        "kind": "goal",
+        "status": "active",
+        "attribution": "user_stated"
+      },
+      {
+        "source": 2,
+        "speaker": "user",
+        "kind": "decision",
+        "status": "active",
+        "attribution": "user_stated"
+      },
+      {
+        "source": 2,
+        "speaker": "user",
+        "kind": "decision_change",
+        "status": "active",
+        "attribution": "user_stated"
+      },
+      {
+        "source": 1,
+        "speaker": "user",
+        "kind": "source_passage",
+        "status": "archive",
+        "attribution": "archived_user_turn"
+      },
+      {
+        "source": 0,
+        "speaker": "user",
+        "kind": "source_passage",
+        "status": "archive",
+        "attribution": "archived_user_turn"
+      },
+      {
+        "source": 2,
+        "speaker": "user",
+        "kind": "source_passage",
+        "status": "archive",
+        "attribution": "archived_user_turn"
+      }
+    ],
+    "handoff_has_old": false,
+    "handoff_has_new": true,
+    "restricted_has_prior": false,
+    "restricted_has_new": true
+  }
+}

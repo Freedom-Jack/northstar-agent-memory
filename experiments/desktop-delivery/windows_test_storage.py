@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 import tempfile
 
-from northstar_agent_memory import __version__
+from northstar_agent_memory import __version__, paths
 from northstar_agent_memory.core import db
 
 
@@ -18,7 +18,9 @@ def main():
     if sys.platform != "win32":
         raise SystemExit("requires Windows")
     other = Path(__file__).absolute().parent / "hypothetical-profile"
-    with tempfile.TemporaryDirectory(prefix="northstar-storage-proof-") as directory:
+    parent = paths.windows_test_parent()
+    parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=parent, prefix="northstar-storage-proof-") as directory:
         fixture = Path(directory) / "synthetic-profile"
         os.environ["NORTHSTAR_HOME"] = str(fixture)
         os.environ.pop(db.TEST_MARKER, None)

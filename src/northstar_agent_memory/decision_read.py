@@ -142,6 +142,40 @@ def evidence(row, as_of=None):
     return {**row,"validity":validity,"use":"evidence_only"}
 
 
+def linked_editions(items,rows):
+    """Describe only editions this search can already verify.
+
+    The browser can compare these with the open map. A missing edition, an
+    unconfirmed source or a newer head keeps the full overview fallback.
+    Do not fetch other records here or use client-supplied identifiers.
+    """
+    owners={"user_stated","user_corrected","adopted_assistant"}
+    refs=set()
+    for item in items:
+        if item.get("attribution") not in owners:
+            continue
+        if (item["kind"] not in {"decision","decision_change","needs_confirmation"}
+                and item["attribution"]!="adopted_assistant" and not item.get("predecessor_evidence")):
+            continue
+        for ref in (item,*item.get("predecessor_evidence",()),*item.get("exception_evidence",())):
+            refs.add(tuple(ref.get(k) for k in ("id","version","source_id","message_id")))
+    if not refs or len(refs)>48:
+        return []
+    heads={key[0]:0 for key in refs}
+    selected=[]
+    for row in rows:
+        if row["id"] not in heads:
+            continue
+        heads[row["id"]]=max(heads[row["id"]],row["version"])
+        key=(row["id"],row["version"],row["source_id"],row["message_id"])
+        if key in refs and row.get("attribution") in owners:
+            selected.append(row)
+    if len(selected)!=len(refs):
+        return []
+    fields=("id","version","source_id","message_id","status","kind","validity","attribution","text")
+    return [dict({k:r[k] for k in fields if k in r},latest=heads[r["id"]]) for r in selected]
+
+
 def ordered(query, ranked):
     """Rerank only already retrieved hits. A topic title is not evidence for a condition."""
     if not ranked or not _CONTEXT.search(query):

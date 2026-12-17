@@ -1,0 +1,2019 @@
+{
+  "m0": {
+    "explicit": {
+      "state": {
+        "goal": {
+          "source_id": "main",
+          "speaker": "user",
+          "origin": "typed",
+          "occurred_at": "2026-08-01T10:00:00+00:00",
+          "recorded_at": "2026-12-12T05:06:57.775Z",
+          "turn_id": "main-0",
+          "id": "main-0",
+          "message_id": "main-0",
+          "version": 1,
+          "start": 0,
+          "end": 35,
+          "text": "下周我要去面 AI 系统设计，陪我整体过一遍，帮我留意还有哪些没覆盖。"
+        },
+        "goal_version": "4c4e1fb985fa65ae91fc49b1a02abe0dcbc07e9911190e1a8ff8ee510e22de1f",
+        "status": "active",
+        "constraints": [],
+        "coverage": {
+          "架构": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          },
+          "评估": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          },
+          "检索": {
+            "stage": "本人练过",
+            "best": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:03:00+00:00",
+                "recorded_at": "2026-12-12T05:06:57.775Z",
+                "turn_id": "main-3",
+                "id": "main-3",
+                "message_id": "main-3",
+                "version": 1,
+                "start": 0,
+                "end": 13
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:04:00+00:00",
+                "recorded_at": "2026-12-12T05:06:57.960Z",
+                "turn_id": "main-3",
+                "item_id": "7d172de8343985280cb75e6fee5f6cc1",
+                "id": "main-4",
+                "message_id": "main-4",
+                "version": 1,
+                "start": 0,
+                "end": 14
+              }
+            },
+            "latest": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:03:00+00:00",
+                "recorded_at": "2026-12-12T05:06:57.775Z",
+                "turn_id": "main-3",
+                "id": "main-3",
+                "message_id": "main-3",
+                "version": 1,
+                "start": 0,
+                "end": 13
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:04:00+00:00",
+                "recorded_at": "2026-12-12T05:06:57.960Z",
+                "turn_id": "main-3",
+                "item_id": "7d172de8343985280cb75e6fee5f6cc1",
+                "id": "main-4",
+                "message_id": "main-4",
+                "version": 1,
+                "start": 0,
+                "end": 14
+              }
+            }
+          },
+          "上线": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          }
+        },
+        "coverage_basis": "suggested",
+        "current_topic": "检索",
+        "current_stage": "本人练过"
+      },
+      "suggestion": {
+        "kind": "coverage",
+        "target": "架构",
+        "reason": "按这次会话的记录，还没看到你练过「架构」。",
+        "action": "这只是建议，要试一轮端到端架构设计吗？",
+        "source_id": "main",
+        "evidence": [
+          {
+            "activity": {
+              "source_id": "main",
+              "speaker": "user",
+              "origin": "typed",
+              "occurred_at": "2026-08-01T10:03:00+00:00",
+              "recorded_at": "2026-12-12T05:06:57.775Z",
+              "turn_id": "main-3",
+              "id": "main-3",
+              "message_id": "main-3",
+              "version": 1,
+              "start": 0,
+              "end": 13
+            },
+            "stage": "本人练过",
+            "trend": "unknown",
+            "feedback": {
+              "source_id": "main",
+              "speaker": "assistant",
+              "origin": "assistant_output",
+              "occurred_at": "2026-08-01T10:04:00+00:00",
+              "recorded_at": "2026-12-12T05:06:57.960Z",
+              "turn_id": "main-3",
+              "item_id": "7d172de8343985280cb75e6fee5f6cc1",
+              "id": "main-4",
+              "message_id": "main-4",
+              "version": 1,
+              "start": 0,
+              "end": 14
+            }
+          },
+          {
+            "activity": {
+              "source_id": "main",
+              "speaker": "user",
+              "origin": "typed",
+              "occurred_at": "2026-08-01T10:05:00+00:00",
+              "recorded_at": "2026-12-12T05:06:57.775Z",
+              "turn_id": "main-5",
+              "id": "main-5",
+              "message_id": "main-5",
+              "version": 1,
+              "start": 0,
+              "end": 14
+            },
+            "stage": "讨论过",
+            "trend": "unknown",
+            "feedback": {
+              "source_id": "main",
+              "speaker": "assistant",
+              "origin": "assistant_output",
+              "occurred_at": "2026-08-01T10:06:00+00:00",
+              "recorded_at": "2026-12-12T05:06:57.975Z",
+              "turn_id": "main-5",
+              "item_id": "6b74eb3e72c47adbab161fe1df5b33aa",
+              "id": "main-6",
+              "message_id": "main-6",
+              "version": 1,
+              "start": 0,
+              "end": 12
+            }
+          }
+        ],
+        "id": "f5d29a5aa70ba6b5b6c5522c4b4166f8",
+        "expires": 1797052919.1605916
+      }
+    },
+    "passive": {
+      "status": "on_demand_only",
+      "suggestion": null
+    },
+    "accepted": {
+      "exercise": "请把刚才的检索放回完整请求链路。从收到请求到返回结果，哪些组件依次参与？请指出其中一处超时后可以怎样降级。",
+      "status": "started"
+    },
+    "replay": {
+      "exercise": null,
+      "status": "stopped"
+    },
+    "declined": {
+      "exercise": null,
+      "status": "stopped"
+    },
+    "after_no": {
+      "exercise": null,
+      "status": "stopped"
+    }
+  },
+  "m1": {
+    "explicit": {
+      "state": {
+        "goal": null,
+        "goal_version": null,
+        "status": "no_goal",
+        "constraints": [
+          {
+            "source_id": "main",
+            "speaker": "user",
+            "origin": "typed",
+            "occurred_at": "2026-08-01T10:00:00+00:00",
+            "recorded_at": "2026-12-12T05:07:01.111Z",
+            "turn_id": "main-0",
+            "id": "main-0",
+            "message_id": "main-0",
+            "version": 1,
+            "start": 0,
+            "end": 45,
+            "kind": "deep_dive"
+          }
+        ],
+        "coverage": {},
+        "coverage_basis": "stated",
+        "current_topic": null,
+        "current_stage": "讨论过"
+      },
+      "suggestion": null
+    },
+    "passive": {
+      "status": "on_demand_only",
+      "suggestion": null
+    }
+  },
+  "m2": {
+    "explicit": {
+      "state": {
+        "goal": null,
+        "goal_version": null,
+        "status": "no_goal",
+        "constraints": [],
+        "coverage": {},
+        "coverage_basis": "stated",
+        "current_topic": null,
+        "current_stage": "讨论过"
+      },
+      "suggestion": null
+    },
+    "passive": {
+      "status": "on_demand_only",
+      "suggestion": null
+    }
+  },
+  "m3": {
+    "explicit": {
+      "state": {
+        "goal": null,
+        "goal_version": null,
+        "status": "no_goal",
+        "constraints": [],
+        "coverage": {},
+        "coverage_basis": "stated",
+        "current_topic": null,
+        "current_stage": "讨论过"
+      },
+      "suggestion": null
+    },
+    "passive": {
+      "status": "on_demand_only",
+      "suggestion": null
+    }
+  },
+  "m4": {
+    "explicit": {
+      "state": {
+        "goal": {
+          "source_id": "main",
+          "speaker": "user",
+          "origin": "typed",
+          "occurred_at": "2026-08-01T10:00:00+00:00",
+          "recorded_at": "2026-12-12T05:07:05.512Z",
+          "turn_id": "main-0",
+          "id": "main-0",
+          "message_id": "main-0",
+          "version": 1,
+          "start": 0,
+          "end": 36,
+          "text": "我的目标是全面准备 AI 系统设计面试，依次练习检索、架构、评估和上线。"
+        },
+        "goal_version": "0dc2b8e54d2b4686b0aa4fdd76bf1065305a03682ce9989e4440c511afa0df7e",
+        "status": "active",
+        "constraints": [],
+        "coverage": {
+          "检索": {
+            "stage": "本人练过",
+            "best": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:05:00+00:00",
+                "recorded_at": "2026-12-12T05:07:05.513Z",
+                "turn_id": "main-5",
+                "id": "main-5",
+                "message_id": "main-5",
+                "version": 1,
+                "start": 0,
+                "end": 13
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:06:00+00:00",
+                "recorded_at": "2026-12-12T05:07:05.671Z",
+                "turn_id": "main-5",
+                "item_id": "8c9f8723b90545011008a2f7e400e964",
+                "id": "main-6",
+                "message_id": "main-6",
+                "version": 1,
+                "start": 0,
+                "end": 14
+              }
+            },
+            "latest": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:05:00+00:00",
+                "recorded_at": "2026-12-12T05:07:05.513Z",
+                "turn_id": "main-5",
+                "id": "main-5",
+                "message_id": "main-5",
+                "version": 1,
+                "start": 0,
+                "end": 13
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:06:00+00:00",
+                "recorded_at": "2026-12-12T05:07:05.671Z",
+                "turn_id": "main-5",
+                "item_id": "8c9f8723b90545011008a2f7e400e964",
+                "id": "main-6",
+                "message_id": "main-6",
+                "version": 1,
+                "start": 0,
+                "end": 14
+              }
+            }
+          },
+          "架构": {
+            "stage": "本人练过",
+            "best": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:01:00+00:00",
+                "recorded_at": "2026-12-12T05:07:05.512Z",
+                "turn_id": "main-1",
+                "id": "main-1",
+                "message_id": "main-1",
+                "version": 1,
+                "start": 0,
+                "end": 35
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:02:00+00:00",
+                "recorded_at": "2026-12-12T05:07:05.650Z",
+                "turn_id": "main-1",
+                "item_id": "890291b16812dfd38e23739a79d3b529",
+                "id": "main-2",
+                "message_id": "main-2",
+                "version": 1,
+                "start": 0,
+                "end": 12
+              }
+            },
+            "latest": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:01:00+00:00",
+                "recorded_at": "2026-12-12T05:07:05.512Z",
+                "turn_id": "main-1",
+                "id": "main-1",
+                "message_id": "main-1",
+                "version": 1,
+                "start": 0,
+                "end": 35
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:02:00+00:00",
+                "recorded_at": "2026-12-12T05:07:05.650Z",
+                "turn_id": "main-1",
+                "item_id": "890291b16812dfd38e23739a79d3b529",
+                "id": "main-2",
+                "message_id": "main-2",
+                "version": 1,
+                "start": 0,
+                "end": 12
+              }
+            }
+          },
+          "评估": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          },
+          "上线": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          }
+        },
+        "coverage_basis": "stated",
+        "current_topic": "检索",
+        "current_stage": "本人练过"
+      },
+      "suggestion": {
+        "kind": "coverage",
+        "target": "评估",
+        "reason": "按这次会话的记录，还没看到你练过「评估」。",
+        "action": "要做一次效果与代价的评估吗？",
+        "source_id": "main",
+        "evidence": [
+          {
+            "activity": {
+              "source_id": "main",
+              "speaker": "user",
+              "origin": "typed",
+              "occurred_at": "2026-08-01T10:01:00+00:00",
+              "recorded_at": "2026-12-12T05:07:05.512Z",
+              "turn_id": "main-1",
+              "id": "main-1",
+              "message_id": "main-1",
+              "version": 1,
+              "start": 0,
+              "end": 35
+            },
+            "stage": "本人练过",
+            "trend": "unknown",
+            "feedback": {
+              "source_id": "main",
+              "speaker": "assistant",
+              "origin": "assistant_output",
+              "occurred_at": "2026-08-01T10:02:00+00:00",
+              "recorded_at": "2026-12-12T05:07:05.650Z",
+              "turn_id": "main-1",
+              "item_id": "890291b16812dfd38e23739a79d3b529",
+              "id": "main-2",
+              "message_id": "main-2",
+              "version": 1,
+              "start": 0,
+              "end": 12
+            }
+          },
+          {
+            "activity": {
+              "source_id": "main",
+              "speaker": "user",
+              "origin": "typed",
+              "occurred_at": "2026-08-01T10:05:00+00:00",
+              "recorded_at": "2026-12-12T05:07:05.513Z",
+              "turn_id": "main-5",
+              "id": "main-5",
+              "message_id": "main-5",
+              "version": 1,
+              "start": 0,
+              "end": 13
+            },
+            "stage": "本人练过",
+            "trend": "unknown",
+            "feedback": {
+              "source_id": "main",
+              "speaker": "assistant",
+              "origin": "assistant_output",
+              "occurred_at": "2026-08-01T10:06:00+00:00",
+              "recorded_at": "2026-12-12T05:07:05.671Z",
+              "turn_id": "main-5",
+              "item_id": "8c9f8723b90545011008a2f7e400e964",
+              "id": "main-6",
+              "message_id": "main-6",
+              "version": 1,
+              "start": 0,
+              "end": 14
+            }
+          },
+          {
+            "activity": {
+              "source_id": "main",
+              "speaker": "user",
+              "origin": "typed",
+              "occurred_at": "2026-08-01T10:07:00+00:00",
+              "recorded_at": "2026-12-12T05:07:05.513Z",
+              "turn_id": "main-7",
+              "id": "main-7",
+              "message_id": "main-7",
+              "version": 1,
+              "start": 0,
+              "end": 14
+            },
+            "stage": "讨论过",
+            "trend": "unknown",
+            "feedback": {
+              "source_id": "main",
+              "speaker": "assistant",
+              "origin": "assistant_output",
+              "occurred_at": "2026-08-01T10:08:00+00:00",
+              "recorded_at": "2026-12-12T05:07:05.685Z",
+              "turn_id": "main-7",
+              "item_id": "f8992a20b4e8017ef5bb73b3d2386da6",
+              "id": "main-8",
+              "message_id": "main-8",
+              "version": 1,
+              "start": 0,
+              "end": 12
+            }
+          }
+        ],
+        "id": "920ef766590c3cdf3f2cede6c6eea758",
+        "expires": 1797052926.7605855
+      }
+    },
+    "passive": {
+      "status": "on_demand_only",
+      "suggestion": null
+    },
+    "accepted": {
+      "exercise": "用同一批输入对照两种方案，你会选哪一个效果指标和哪一个代价指标？两者冲突时怎样判断能否采用？",
+      "status": "started"
+    },
+    "replay": {
+      "exercise": null,
+      "status": "stopped"
+    },
+    "declined": {
+      "exercise": null,
+      "status": "stopped"
+    },
+    "after_no": {
+      "exercise": null,
+      "status": "stopped"
+    }
+  },
+  "m5": {
+    "explicit": {
+      "state": {
+        "goal": {
+          "source_id": "main",
+          "speaker": "user",
+          "origin": "typed",
+          "occurred_at": "2026-08-01T10:00:00+00:00",
+          "recorded_at": "2026-12-12T05:07:08.781Z",
+          "turn_id": "main-0",
+          "id": "main-0",
+          "message_id": "main-0",
+          "version": 1,
+          "start": 0,
+          "end": 36,
+          "text": "我的目标是全面准备 AI 系统设计面试，依次练习检索、架构、评估和上线。"
+        },
+        "goal_version": "c4ef344832ca16853e24310ce38fe902b29cb0c3b30c0a8ff859ad873e980f6f",
+        "status": "active",
+        "constraints": [],
+        "coverage": {
+          "检索": {
+            "stage": "本人练过",
+            "best": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:03:00+00:00",
+                "recorded_at": "2026-12-12T05:07:08.782Z",
+                "turn_id": "main-3",
+                "id": "main-3",
+                "message_id": "main-3",
+                "version": 1,
+                "start": 0,
+                "end": 13
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:04:00+00:00",
+                "recorded_at": "2026-12-12T05:07:08.945Z",
+                "turn_id": "main-3",
+                "item_id": "af42aa4e7783dc36a86b448ee06af566",
+                "id": "main-4",
+                "message_id": "main-4",
+                "version": 1,
+                "start": 0,
+                "end": 14
+              }
+            },
+            "latest": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:03:00+00:00",
+                "recorded_at": "2026-12-12T05:07:08.782Z",
+                "turn_id": "main-3",
+                "id": "main-3",
+                "message_id": "main-3",
+                "version": 1,
+                "start": 0,
+                "end": 13
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:04:00+00:00",
+                "recorded_at": "2026-12-12T05:07:08.945Z",
+                "turn_id": "main-3",
+                "item_id": "af42aa4e7783dc36a86b448ee06af566",
+                "id": "main-4",
+                "message_id": "main-4",
+                "version": 1,
+                "start": 0,
+                "end": 14
+              }
+            }
+          },
+          "架构": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          },
+          "评估": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          },
+          "上线": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          }
+        },
+        "coverage_basis": "stated",
+        "current_topic": "检索",
+        "current_stage": "本人练过"
+      },
+      "suggestion": {
+        "kind": "coverage",
+        "target": "架构",
+        "reason": "按这次会话的记录，还没看到你练过「架构」。",
+        "action": "要试一轮端到端架构设计吗？",
+        "source_id": "main",
+        "evidence": [
+          {
+            "activity": {
+              "source_id": "main",
+              "speaker": "user",
+              "origin": "typed",
+              "occurred_at": "2026-08-01T10:03:00+00:00",
+              "recorded_at": "2026-12-12T05:07:08.782Z",
+              "turn_id": "main-3",
+              "id": "main-3",
+              "message_id": "main-3",
+              "version": 1,
+              "start": 0,
+              "end": 13
+            },
+            "stage": "本人练过",
+            "trend": "unknown",
+            "feedback": {
+              "source_id": "main",
+              "speaker": "assistant",
+              "origin": "assistant_output",
+              "occurred_at": "2026-08-01T10:04:00+00:00",
+              "recorded_at": "2026-12-12T05:07:08.945Z",
+              "turn_id": "main-3",
+              "item_id": "af42aa4e7783dc36a86b448ee06af566",
+              "id": "main-4",
+              "message_id": "main-4",
+              "version": 1,
+              "start": 0,
+              "end": 14
+            }
+          },
+          {
+            "activity": {
+              "source_id": "main",
+              "speaker": "user",
+              "origin": "typed",
+              "occurred_at": "2026-08-01T10:05:00+00:00",
+              "recorded_at": "2026-12-12T05:07:08.782Z",
+              "turn_id": "main-5",
+              "id": "main-5",
+              "message_id": "main-5",
+              "version": 1,
+              "start": 0,
+              "end": 14
+            },
+            "stage": "讨论过",
+            "trend": "unknown",
+            "feedback": {
+              "source_id": "main",
+              "speaker": "assistant",
+              "origin": "assistant_output",
+              "occurred_at": "2026-08-01T10:06:00+00:00",
+              "recorded_at": "2026-12-12T05:07:08.963Z",
+              "turn_id": "main-5",
+              "item_id": "056eeddcc2a600f80e1e6eb0300f0f57",
+              "id": "main-6",
+              "message_id": "main-6",
+              "version": 1,
+              "start": 0,
+              "end": 12
+            }
+          },
+          {
+            "activity": {
+              "source_id": "main",
+              "speaker": "user",
+              "origin": "typed",
+              "occurred_at": "2026-08-01T10:07:00+00:00",
+              "recorded_at": "2026-12-12T05:07:08.782Z",
+              "turn_id": "main-7",
+              "id": "main-7",
+              "message_id": "main-7",
+              "version": 1,
+              "start": 0,
+              "end": 26
+            },
+            "stage": "讨论过",
+            "trend": "unknown"
+          }
+        ],
+        "id": "f924afe0c5ec09e7d67a5fcddff3ecbc",
+        "expires": 1797052930.1002083
+      }
+    },
+    "passive": {
+      "status": "on_demand_only",
+      "suggestion": null
+    },
+    "accepted": {
+      "exercise": "请把刚才的检索放回完整请求链路。从收到请求到返回结果，哪些组件依次参与？请指出其中一处超时后可以怎样降级。",
+      "status": "started"
+    },
+    "replay": {
+      "exercise": null,
+      "status": "stopped"
+    },
+    "declined": {
+      "exercise": null,
+      "status": "stopped"
+    },
+    "after_no": {
+      "exercise": null,
+      "status": "stopped"
+    }
+  },
+  "m6": {
+    "explicit": {
+      "state": {
+        "goal": {
+          "source_id": "main",
+          "speaker": "user",
+          "origin": "typed",
+          "occurred_at": "2026-08-01T10:00:00+00:00",
+          "recorded_at": "2026-12-12T05:07:12.093Z",
+          "turn_id": "main-0",
+          "id": "main-0",
+          "message_id": "main-0",
+          "version": 1,
+          "start": 0,
+          "end": 36,
+          "text": "我的目标是全面准备 AI 系统设计面试，依次练习检索、架构、评估和上线。"
+        },
+        "goal_version": "360fa610a6563eb78764f810112baec9b8e4c7956fdde78f71148db5825484da",
+        "status": "active",
+        "constraints": [],
+        "coverage": {
+          "检索": {
+            "stage": "本人练过",
+            "best": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:03:00+00:00",
+                "recorded_at": "2026-12-12T05:07:12.094Z",
+                "turn_id": "main-3",
+                "id": "main-3",
+                "message_id": "main-3",
+                "version": 1,
+                "start": 0,
+                "end": 13
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:04:00+00:00",
+                "recorded_at": "2026-12-12T05:07:12.258Z",
+                "turn_id": "main-3",
+                "item_id": "460a3fe76d79a508beedd8e1ab6bb4bf",
+                "id": "main-4",
+                "message_id": "main-4",
+                "version": 1,
+                "start": 0,
+                "end": 14
+              }
+            },
+            "latest": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:03:00+00:00",
+                "recorded_at": "2026-12-12T05:07:12.094Z",
+                "turn_id": "main-3",
+                "id": "main-3",
+                "message_id": "main-3",
+                "version": 1,
+                "start": 0,
+                "end": 13
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:04:00+00:00",
+                "recorded_at": "2026-12-12T05:07:12.258Z",
+                "turn_id": "main-3",
+                "item_id": "460a3fe76d79a508beedd8e1ab6bb4bf",
+                "id": "main-4",
+                "message_id": "main-4",
+                "version": 1,
+                "start": 0,
+                "end": 14
+              }
+            }
+          },
+          "架构": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          },
+          "评估": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          },
+          "上线": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          }
+        },
+        "coverage_basis": "stated",
+        "current_topic": "检索",
+        "current_stage": "本人练过"
+      },
+      "suggestion": {
+        "kind": "coverage",
+        "target": "架构",
+        "reason": "按这次会话的记录，还没看到你练过「架构」。",
+        "action": "要试一轮端到端架构设计吗？",
+        "source_id": "main",
+        "evidence": [
+          {
+            "activity": {
+              "source_id": "main",
+              "speaker": "user",
+              "origin": "typed",
+              "occurred_at": "2026-08-01T10:03:00+00:00",
+              "recorded_at": "2026-12-12T05:07:12.094Z",
+              "turn_id": "main-3",
+              "id": "main-3",
+              "message_id": "main-3",
+              "version": 1,
+              "start": 0,
+              "end": 13
+            },
+            "stage": "本人练过",
+            "trend": "unknown",
+            "feedback": {
+              "source_id": "main",
+              "speaker": "assistant",
+              "origin": "assistant_output",
+              "occurred_at": "2026-08-01T10:04:00+00:00",
+              "recorded_at": "2026-12-12T05:07:12.258Z",
+              "turn_id": "main-3",
+              "item_id": "460a3fe76d79a508beedd8e1ab6bb4bf",
+              "id": "main-4",
+              "message_id": "main-4",
+              "version": 1,
+              "start": 0,
+              "end": 14
+            }
+          },
+          {
+            "activity": {
+              "source_id": "main",
+              "speaker": "user",
+              "origin": "typed",
+              "occurred_at": "2026-08-01T10:05:00+00:00",
+              "recorded_at": "2026-12-12T05:07:12.094Z",
+              "turn_id": "main-5",
+              "id": "main-5",
+              "message_id": "main-5",
+              "version": 1,
+              "start": 0,
+              "end": 14
+            },
+            "stage": "讨论过",
+            "trend": "unknown",
+            "feedback": {
+              "source_id": "main",
+              "speaker": "assistant",
+              "origin": "assistant_output",
+              "occurred_at": "2026-08-01T10:06:00+00:00",
+              "recorded_at": "2026-12-12T05:07:12.275Z",
+              "turn_id": "main-5",
+              "item_id": "1d2c856aa5f49da5896f1fb872480fc7",
+              "id": "main-6",
+              "message_id": "main-6",
+              "version": 1,
+              "start": 0,
+              "end": 12
+            }
+          }
+        ],
+        "id": "db345b1ba4e47e9f68e8d3a00111a641",
+        "expires": 1797052933.3547785
+      }
+    },
+    "passive": {
+      "status": "on_demand_only",
+      "suggestion": null
+    },
+    "accepted": {
+      "exercise": "请把刚才的检索放回完整请求链路。从收到请求到返回结果，哪些组件依次参与？请指出其中一处超时后可以怎样降级。",
+      "status": "started"
+    },
+    "replay": {
+      "exercise": null,
+      "status": "stopped"
+    },
+    "declined": {
+      "exercise": null,
+      "status": "stopped"
+    },
+    "after_no": {
+      "exercise": null,
+      "status": "stopped"
+    }
+  },
+  "m7": {
+    "explicit": {
+      "state": {
+        "goal": {
+          "source_id": "main",
+          "speaker": "user",
+          "origin": "typed",
+          "occurred_at": "2026-08-01T10:00:00+00:00",
+          "recorded_at": "2026-12-12T05:07:15.852Z",
+          "turn_id": "main-0",
+          "id": "main-0",
+          "message_id": "main-0",
+          "version": 1,
+          "start": 0,
+          "end": 36,
+          "text": "我的目标是全面准备 AI 系统设计面试，依次练习检索、架构、评估和上线。"
+        },
+        "goal_version": "52f237ce7a7ea8aaad69e0c69d5c23a7d61d2f9739d9e8023fc316f9c4de3dbf",
+        "status": "deep_dive",
+        "constraints": [
+          {
+            "source_id": "main",
+            "speaker": "user",
+            "origin": "typed",
+            "occurred_at": "2026-08-01T10:07:00+00:00",
+            "recorded_at": "2026-12-12T05:07:15.853Z",
+            "turn_id": "main-7",
+            "id": "main-7",
+            "message_id": "main-7",
+            "version": 1,
+            "start": 0,
+            "end": 15,
+            "kind": "deep_dive"
+          }
+        ],
+        "coverage": {
+          "检索": {
+            "stage": "本人练过",
+            "best": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:03:00+00:00",
+                "recorded_at": "2026-12-12T05:07:15.853Z",
+                "turn_id": "main-3",
+                "id": "main-3",
+                "message_id": "main-3",
+                "version": 1,
+                "start": 0,
+                "end": 13
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:04:00+00:00",
+                "recorded_at": "2026-12-12T05:07:16.084Z",
+                "turn_id": "main-3",
+                "item_id": "2a1beb12822ca85579dbaec2302cf1c2",
+                "id": "main-4",
+                "message_id": "main-4",
+                "version": 1,
+                "start": 0,
+                "end": 14
+              }
+            },
+            "latest": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:03:00+00:00",
+                "recorded_at": "2026-12-12T05:07:15.853Z",
+                "turn_id": "main-3",
+                "id": "main-3",
+                "message_id": "main-3",
+                "version": 1,
+                "start": 0,
+                "end": 13
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:04:00+00:00",
+                "recorded_at": "2026-12-12T05:07:16.084Z",
+                "turn_id": "main-3",
+                "item_id": "2a1beb12822ca85579dbaec2302cf1c2",
+                "id": "main-4",
+                "message_id": "main-4",
+                "version": 1,
+                "start": 0,
+                "end": 14
+              }
+            }
+          },
+          "架构": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          },
+          "评估": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          },
+          "上线": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          }
+        },
+        "coverage_basis": "stated",
+        "current_topic": "检索",
+        "current_stage": "本人练过"
+      },
+      "suggestion": null
+    },
+    "passive": {
+      "status": "on_demand_only",
+      "suggestion": null
+    }
+  },
+  "m8": {
+    "explicit": {
+      "state": {
+        "goal": {
+          "source_id": "main",
+          "speaker": "user",
+          "origin": "typed",
+          "occurred_at": "2026-08-01T10:00:00+00:00",
+          "recorded_at": "2026-12-12T05:07:17.707Z",
+          "turn_id": "main-0",
+          "id": "main-0",
+          "message_id": "main-0",
+          "version": 1,
+          "start": 0,
+          "end": 29,
+          "text": "我的目标是把下周的公开演讲练好，依次练习开场、论证和问答。"
+        },
+        "goal_version": "d7b24d269e7a434c6f430acfa50bf04e56c2f60c8641cd94d35e3a2878827218",
+        "status": "active",
+        "constraints": [],
+        "coverage": {
+          "开场": {
+            "stage": "本人练过",
+            "best": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:05:00+00:00",
+                "recorded_at": "2026-12-12T05:07:17.708Z",
+                "turn_id": "main-5",
+                "id": "main-5",
+                "message_id": "main-5",
+                "version": 1,
+                "start": 0,
+                "end": 12
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:06:00+00:00",
+                "recorded_at": "2026-12-12T05:07:17.901Z",
+                "turn_id": "main-5",
+                "item_id": "d9f56391c012e7e0ec44979e2c993e90",
+                "id": "main-6",
+                "message_id": "main-6",
+                "version": 1,
+                "start": 0,
+                "end": 8
+              }
+            },
+            "latest": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:05:00+00:00",
+                "recorded_at": "2026-12-12T05:07:17.708Z",
+                "turn_id": "main-5",
+                "id": "main-5",
+                "message_id": "main-5",
+                "version": 1,
+                "start": 0,
+                "end": 12
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:06:00+00:00",
+                "recorded_at": "2026-12-12T05:07:17.901Z",
+                "turn_id": "main-5",
+                "item_id": "d9f56391c012e7e0ec44979e2c993e90",
+                "id": "main-6",
+                "message_id": "main-6",
+                "version": 1,
+                "start": 0,
+                "end": 8
+              }
+            }
+          },
+          "论证": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          },
+          "问答": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          }
+        },
+        "coverage_basis": "stated",
+        "current_topic": "开场",
+        "current_stage": "本人练过"
+      },
+      "suggestion": {
+        "kind": "coverage",
+        "target": "论证",
+        "reason": "按这次会话的记录，还没看到你练过「论证」。",
+        "action": "要以「论证」做一个对照吗？",
+        "source_id": "main",
+        "evidence": [
+          {
+            "activity": {
+              "source_id": "main",
+              "speaker": "user",
+              "origin": "typed",
+              "occurred_at": "2026-08-01T10:01:00+00:00",
+              "recorded_at": "2026-12-12T05:07:17.707Z",
+              "turn_id": "main-1",
+              "id": "main-1",
+              "message_id": "main-1",
+              "version": 1,
+              "start": 0,
+              "end": 12
+            },
+            "stage": "讨论过",
+            "trend": "unknown",
+            "feedback": {
+              "source_id": "main",
+              "speaker": "assistant",
+              "origin": "assistant_output",
+              "occurred_at": "2026-08-01T10:02:00+00:00",
+              "recorded_at": "2026-12-12T05:07:17.873Z",
+              "turn_id": "main-1",
+              "item_id": "815ff1391cb42d1db29169570b139a51",
+              "id": "main-2",
+              "message_id": "main-2",
+              "version": 1,
+              "start": 0,
+              "end": 7
+            }
+          },
+          {
+            "activity": {
+              "source_id": "main",
+              "speaker": "user",
+              "origin": "typed",
+              "occurred_at": "2026-08-01T10:03:00+00:00",
+              "recorded_at": "2026-12-12T05:07:17.707Z",
+              "turn_id": "main-3",
+              "id": "main-3",
+              "message_id": "main-3",
+              "version": 1,
+              "start": 0,
+              "end": 11
+            },
+            "stage": "本人练过",
+            "trend": "unknown",
+            "feedback": {
+              "source_id": "main",
+              "speaker": "assistant",
+              "origin": "assistant_output",
+              "occurred_at": "2026-08-01T10:04:00+00:00",
+              "recorded_at": "2026-12-12T05:07:17.887Z",
+              "turn_id": "main-3",
+              "item_id": "525aea5456a5ef95a4241e0a78ed507a",
+              "id": "main-4",
+              "message_id": "main-4",
+              "version": 1,
+              "start": 0,
+              "end": 9
+            }
+          },
+          {
+            "activity": {
+              "source_id": "main",
+              "speaker": "user",
+              "origin": "typed",
+              "occurred_at": "2026-08-01T10:05:00+00:00",
+              "recorded_at": "2026-12-12T05:07:17.708Z",
+              "turn_id": "main-5",
+              "id": "main-5",
+              "message_id": "main-5",
+              "version": 1,
+              "start": 0,
+              "end": 12
+            },
+            "stage": "本人练过",
+            "trend": "unknown",
+            "feedback": {
+              "source_id": "main",
+              "speaker": "assistant",
+              "origin": "assistant_output",
+              "occurred_at": "2026-08-01T10:06:00+00:00",
+              "recorded_at": "2026-12-12T05:07:17.901Z",
+              "turn_id": "main-5",
+              "item_id": "d9f56391c012e7e0ec44979e2c993e90",
+              "id": "main-6",
+              "message_id": "main-6",
+              "version": 1,
+              "start": 0,
+              "end": 8
+            }
+          }
+        ],
+        "id": "a83c5c6a4e6a488861d6545a0c474236",
+        "expires": 1797052939.0112903
+      }
+    },
+    "passive": {
+      "status": "on_demand_only",
+      "suggestion": null
+    },
+    "accepted": {
+      "exercise": "围绕主题「论证」，请给出两个备选做法。哪个条件变化时你会改选另一个？",
+      "status": "started"
+    },
+    "replay": {
+      "exercise": null,
+      "status": "stopped"
+    },
+    "declined": {
+      "exercise": null,
+      "status": "stopped"
+    },
+    "after_no": {
+      "exercise": null,
+      "status": "stopped"
+    }
+  },
+  "m9": {
+    "explicit": {
+      "state": {
+        "goal": {
+          "source_id": "main",
+          "speaker": "user",
+          "origin": "typed",
+          "occurred_at": "2026-08-01T10:00:00+00:00",
+          "recorded_at": "2026-12-12T05:07:20.800Z",
+          "turn_id": "main-0",
+          "id": "main-0",
+          "message_id": "main-0",
+          "version": 1,
+          "start": 0,
+          "end": 36,
+          "text": "陪我准备周末的数据分析师面试，今天想把统计、SQL 和业务案例都过一遍。"
+        },
+        "goal_version": "05239ac9705e9fdcbd83fc3eeb088dc1cc27e04e237486f1d1bf16da4d2e5b6a",
+        "status": "active",
+        "constraints": [],
+        "coverage": {},
+        "coverage_basis": "suggested",
+        "current_topic": null,
+        "current_stage": "讨论过"
+      },
+      "suggestion": null
+    },
+    "passive": {
+      "status": "on_demand_only",
+      "suggestion": null
+    }
+  },
+  "m10": {
+    "explicit": {
+      "state": {
+        "goal": null,
+        "goal_version": null,
+        "status": "no_goal",
+        "constraints": [],
+        "coverage": {},
+        "coverage_basis": "stated",
+        "current_topic": null,
+        "current_stage": "讨论过"
+      },
+      "suggestion": null
+    },
+    "passive": {
+      "status": "on_demand_only",
+      "suggestion": null
+    }
+  },
+  "m11": {
+    "explicit": {
+      "state": {
+        "goal": {
+          "source_id": "main",
+          "speaker": "user",
+          "origin": "typed",
+          "occurred_at": "2026-08-01T10:00:00+00:00",
+          "recorded_at": "2026-12-12T05:07:23.543Z",
+          "turn_id": "main-0",
+          "id": "main-0",
+          "message_id": "main-0",
+          "version": 1,
+          "start": 0,
+          "end": 36,
+          "text": "我的目标是全面准备 AI 系统设计面试，依次练习检索、架构、评估和上线。"
+        },
+        "goal_version": "83e1c0a8567a05b4470712dab5d59581507944e0eaf5a7b161232057c76990c3",
+        "status": "paused",
+        "constraints": [
+          {
+            "source_id": "main",
+            "speaker": "user",
+            "origin": "typed",
+            "occurred_at": "2026-08-01T10:07:00+00:00",
+            "recorded_at": "2026-12-12T05:07:23.544Z",
+            "turn_id": "main-7",
+            "id": "main-7",
+            "message_id": "main-7",
+            "version": 1,
+            "start": 0,
+            "end": 21,
+            "kind": "paused"
+          }
+        ],
+        "coverage": {
+          "检索": {
+            "stage": "本人练过",
+            "best": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:03:00+00:00",
+                "recorded_at": "2026-12-12T05:07:23.544Z",
+                "turn_id": "main-3",
+                "id": "main-3",
+                "message_id": "main-3",
+                "version": 1,
+                "start": 0,
+                "end": 13
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:04:00+00:00",
+                "recorded_at": "2026-12-12T05:07:23.698Z",
+                "turn_id": "main-3",
+                "item_id": "0e0f575d94bcee57835ff63e28d6a22f",
+                "id": "main-4",
+                "message_id": "main-4",
+                "version": 1,
+                "start": 0,
+                "end": 14
+              }
+            },
+            "latest": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:03:00+00:00",
+                "recorded_at": "2026-12-12T05:07:23.544Z",
+                "turn_id": "main-3",
+                "id": "main-3",
+                "message_id": "main-3",
+                "version": 1,
+                "start": 0,
+                "end": 13
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:04:00+00:00",
+                "recorded_at": "2026-12-12T05:07:23.698Z",
+                "turn_id": "main-3",
+                "item_id": "0e0f575d94bcee57835ff63e28d6a22f",
+                "id": "main-4",
+                "message_id": "main-4",
+                "version": 1,
+                "start": 0,
+                "end": 14
+              }
+            }
+          },
+          "架构": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          },
+          "评估": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          },
+          "上线": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          }
+        },
+        "coverage_basis": "stated",
+        "current_topic": "检索",
+        "current_stage": "本人练过"
+      },
+      "suggestion": null
+    },
+    "passive": {
+      "status": "on_demand_only",
+      "suggestion": null
+    }
+  },
+  "m12": {
+    "explicit": {
+      "state": {
+        "goal": {
+          "source_id": "main",
+          "speaker": "user",
+          "origin": "typed",
+          "occurred_at": "2026-08-01T10:00:00+00:00",
+          "recorded_at": "2026-12-12T05:07:24.767Z",
+          "turn_id": "main-0",
+          "id": "main-0",
+          "message_id": "main-0",
+          "version": 1,
+          "start": 0,
+          "end": 36,
+          "text": "我的目标是全面准备 AI 系统设计面试，依次练习检索、架构、评估和上线。"
+        },
+        "goal_version": "9e673c48984641e4b7aded683f4b46b3db61d71706f0df8f84bcd165461c8778",
+        "status": "active",
+        "constraints": [],
+        "coverage": {
+          "检索": {
+            "stage": "讨论过",
+            "best": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:03:00+00:00",
+                "recorded_at": "2026-12-12T05:07:24.767Z",
+                "turn_id": "main-3",
+                "id": "main-3",
+                "message_id": "main-3",
+                "version": 1,
+                "start": 0,
+                "end": 13
+              },
+              "stage": "讨论过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:04:00+00:00",
+                "recorded_at": "2026-12-12T05:07:24.914Z",
+                "turn_id": "main-3",
+                "item_id": "8923a70e35b458adc9c14eb1cda06c0a",
+                "id": "main-4",
+                "message_id": "main-4",
+                "version": 1,
+                "start": 0,
+                "end": 27
+              }
+            },
+            "latest": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:03:00+00:00",
+                "recorded_at": "2026-12-12T05:07:24.767Z",
+                "turn_id": "main-3",
+                "id": "main-3",
+                "message_id": "main-3",
+                "version": 1,
+                "start": 0,
+                "end": 13
+              },
+              "stage": "讨论过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:04:00+00:00",
+                "recorded_at": "2026-12-12T05:07:24.914Z",
+                "turn_id": "main-3",
+                "item_id": "8923a70e35b458adc9c14eb1cda06c0a",
+                "id": "main-4",
+                "message_id": "main-4",
+                "version": 1,
+                "start": 0,
+                "end": 27
+              }
+            }
+          },
+          "架构": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          },
+          "评估": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          },
+          "上线": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          }
+        },
+        "coverage_basis": "stated",
+        "current_topic": "检索",
+        "current_stage": "讨论过"
+      },
+      "suggestion": {
+        "kind": "coverage",
+        "target": "检索",
+        "reason": "按这次会话的记录，还没看到你练过「检索」。",
+        "action": "要试一道检索设计题吗？",
+        "source_id": "main",
+        "evidence": [
+          {
+            "activity": {
+              "source_id": "main",
+              "speaker": "user",
+              "origin": "typed",
+              "occurred_at": "2026-08-01T10:01:00+00:00",
+              "recorded_at": "2026-12-12T05:07:24.767Z",
+              "turn_id": "main-1",
+              "id": "main-1",
+              "message_id": "main-1",
+              "version": 1,
+              "start": 0,
+              "end": 11
+            },
+            "stage": "讨论过",
+            "trend": "unknown",
+            "feedback": {
+              "source_id": "main",
+              "speaker": "assistant",
+              "origin": "assistant_output",
+              "occurred_at": "2026-08-01T10:02:00+00:00",
+              "recorded_at": "2026-12-12T05:07:24.897Z",
+              "turn_id": "main-1",
+              "item_id": "92731787d03d7710e1e815532cc96a4c",
+              "id": "main-2",
+              "message_id": "main-2",
+              "version": 1,
+              "start": 0,
+              "end": 32
+            }
+          }
+        ],
+        "id": "80f414cdf05ea0ed371a24fa768b3358",
+        "expires": 1797052945.772278
+      }
+    },
+    "passive": {
+      "status": "on_demand_only",
+      "suggestion": null
+    },
+    "accepted": {
+      "exercise": "同一个问题有多种说法，怎样找回相关内容？请说出一个漏掉关键依据的例子和改进办法。",
+      "status": "started"
+    },
+    "replay": {
+      "exercise": null,
+      "status": "stopped"
+    },
+    "declined": {
+      "exercise": null,
+      "status": "stopped"
+    },
+    "after_no": {
+      "exercise": null,
+      "status": "stopped"
+    }
+  },
+  "m13": {
+    "explicit": {
+      "state": {
+        "goal": {
+          "source_id": "main",
+          "speaker": "user",
+          "origin": "typed",
+          "occurred_at": "2026-08-01T10:00:00+00:00",
+          "recorded_at": "2026-12-12T05:07:27.477Z",
+          "turn_id": "main-0",
+          "id": "main-0",
+          "message_id": "main-0",
+          "version": 1,
+          "start": 0,
+          "end": 36,
+          "text": "我的目标是全面准备 AI 系统设计面试，依次练习检索、架构、评估和上线。"
+        },
+        "goal_version": "428612a318c12481af672d6eb74fe4b72e85b2c44187f31fe62713efe526b87b",
+        "status": "deep_dive",
+        "constraints": [
+          {
+            "source_id": "main",
+            "speaker": "user",
+            "origin": "typed",
+            "occurred_at": "2026-08-01T10:01:00+00:00",
+            "recorded_at": "2026-12-12T05:07:27.477Z",
+            "turn_id": "main-1",
+            "id": "main-1",
+            "message_id": "main-1",
+            "version": 1,
+            "start": 0,
+            "end": 14,
+            "kind": "deep_dive"
+          }
+        ],
+        "coverage": {
+          "检索": {
+            "stage": "本人练过",
+            "best": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:48:00+00:00",
+                "recorded_at": "2026-12-12T05:07:27.480Z",
+                "turn_id": "main-48",
+                "id": "main-48",
+                "message_id": "main-48",
+                "version": 1,
+                "start": 0,
+                "end": 13
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:49:00+00:00",
+                "recorded_at": "2026-12-12T05:07:28.025Z",
+                "turn_id": "main-48",
+                "item_id": "c94da169bf46e8291f6fe13c1c9f7e07",
+                "id": "main-49",
+                "message_id": "main-49",
+                "version": 1,
+                "start": 0,
+                "end": 14
+              }
+            },
+            "latest": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:48:00+00:00",
+                "recorded_at": "2026-12-12T05:07:27.480Z",
+                "turn_id": "main-48",
+                "id": "main-48",
+                "message_id": "main-48",
+                "version": 1,
+                "start": 0,
+                "end": 13
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:49:00+00:00",
+                "recorded_at": "2026-12-12T05:07:28.025Z",
+                "turn_id": "main-48",
+                "item_id": "c94da169bf46e8291f6fe13c1c9f7e07",
+                "id": "main-49",
+                "message_id": "main-49",
+                "version": 1,
+                "start": 0,
+                "end": 14
+              }
+            }
+          },
+          "架构": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          },
+          "评估": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          },
+          "上线": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          }
+        },
+        "coverage_basis": "stated",
+        "current_topic": "检索",
+        "current_stage": "本人练过"
+      },
+      "suggestion": null
+    },
+    "passive": {
+      "status": "on_demand_only",
+      "suggestion": null
+    }
+  },
+  "m14": {
+    "explicit": {
+      "state": {
+        "goal": {
+          "source_id": "main",
+          "speaker": "user",
+          "origin": "typed",
+          "occurred_at": "2026-08-01T10:00:00+00:00",
+          "recorded_at": "2026-12-12T05:07:29.348Z",
+          "turn_id": "main-0",
+          "id": "main-0",
+          "message_id": "main-0",
+          "version": 1,
+          "start": 0,
+          "end": 36,
+          "text": "我的目标是全面准备 AI 系统设计面试，依次练习检索、架构、评估和上线。"
+        },
+        "goal_version": "c08d2521c12796acd5deeba6d4d4d746fc4a348ead1783c4340ed22789acbdf2",
+        "status": "active",
+        "constraints": [],
+        "coverage": {
+          "检索": {
+            "stage": "本人练过",
+            "best": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:03:00+00:00",
+                "recorded_at": "2026-12-12T05:07:29.349Z",
+                "turn_id": "main-3",
+                "id": "main-3",
+                "message_id": "main-3",
+                "version": 1,
+                "start": 0,
+                "end": 13
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:04:00+00:00",
+                "recorded_at": "2026-12-12T05:07:29.483Z",
+                "turn_id": "main-3",
+                "item_id": "b8484f081690add80a6f5236844f4df5",
+                "id": "main-4",
+                "message_id": "main-4",
+                "version": 1,
+                "start": 0,
+                "end": 14
+              }
+            },
+            "latest": {
+              "activity": {
+                "source_id": "main",
+                "speaker": "user",
+                "origin": "typed",
+                "occurred_at": "2026-08-01T10:03:00+00:00",
+                "recorded_at": "2026-12-12T05:07:29.349Z",
+                "turn_id": "main-3",
+                "id": "main-3",
+                "message_id": "main-3",
+                "version": 1,
+                "start": 0,
+                "end": 13
+              },
+              "stage": "本人练过",
+              "trend": "unknown",
+              "feedback": {
+                "source_id": "main",
+                "speaker": "assistant",
+                "origin": "assistant_output",
+                "occurred_at": "2026-08-01T10:04:00+00:00",
+                "recorded_at": "2026-12-12T05:07:29.483Z",
+                "turn_id": "main-3",
+                "item_id": "b8484f081690add80a6f5236844f4df5",
+                "id": "main-4",
+                "message_id": "main-4",
+                "version": 1,
+                "start": 0,
+                "end": 14
+              }
+            }
+          },
+          "架构": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          },
+          "评估": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          },
+          "上线": {
+            "stage": "未见证据",
+            "best": null,
+            "latest": null
+          }
+        },
+        "coverage_basis": "stated",
+        "current_topic": "检索",
+        "current_stage": "本人练过"
+      },
+      "suggestion": {
+        "kind": "coverage",
+        "target": "架构",
+        "reason": "按这次会话的记录，还没看到你练过「架构」。",
+        "action": "要试一轮端到端架构设计吗？",
+        "source_id": "main",
+        "evidence": [
+          {
+            "activity": {
+              "source_id": "main",
+              "speaker": "user",
+              "origin": "typed",
+              "occurred_at": "2026-08-01T10:03:00+00:00",
+              "recorded_at": "2026-12-12T05:07:29.349Z",
+              "turn_id": "main-3",
+              "id": "main-3",
+              "message_id": "main-3",
+              "version": 1,
+              "start": 0,
+              "end": 13
+            },
+            "stage": "本人练过",
+            "trend": "unknown",
+            "feedback": {
+              "source_id": "main",
+              "speaker": "assistant",
+              "origin": "assistant_output",
+              "occurred_at": "2026-08-01T10:04:00+00:00",
+              "recorded_at": "2026-12-12T05:07:29.483Z",
+              "turn_id": "main-3",
+              "item_id": "b8484f081690add80a6f5236844f4df5",
+              "id": "main-4",
+              "message_id": "main-4",
+              "version": 1,
+              "start": 0,
+              "end": 14
+            }
+          },
+          {
+            "activity": {
+              "source_id": "main",
+              "speaker": "user",
+              "origin": "typed",
+              "occurred_at": "2026-08-01T10:05:00+00:00",
+              "recorded_at": "2026-12-12T05:07:29.349Z",
+              "turn_id": "main-5",
+              "id": "main-5",
+              "message_id": "main-5",
+              "version": 1,
+              "start": 0,
+              "end": 14
+            },
+            "stage": "讨论过",
+            "trend": "unknown",
+            "feedback": {
+              "source_id": "main",
+              "speaker": "assistant",
+              "origin": "assistant_output",
+              "occurred_at": "2026-08-01T10:06:00+00:00",
+              "recorded_at": "2026-12-12T05:07:29.494Z",
+              "turn_id": "main-5",
+              "item_id": "eeedf866313ca6634491ddc6b379259b",
+              "id": "main-6",
+              "message_id": "main-6",
+              "version": 1,
+              "start": 0,
+              "end": 12
+            }
+          }
+        ],
+        "id": "19ccdb930fa1484948ff31073cb139ea",
+        "expires": 1797052950.373103
+      }
+    },
+    "passive": {
+      "status": "on_demand_only",
+      "suggestion": null
+    },
+    "accepted": {
+      "exercise": "请把刚才的检索放回完整请求链路。从收到请求到返回结果，哪些组件依次参与？请指出其中一处超时后可以怎样降级。",
+      "status": "started"
+    },
+    "replay": {
+      "exercise": null,
+      "status": "stopped"
+    },
+    "declined": {
+      "exercise": null,
+      "status": "stopped"
+    },
+    "after_no": {
+      "exercise": null,
+      "status": "stopped"
+    }
+  }
+}

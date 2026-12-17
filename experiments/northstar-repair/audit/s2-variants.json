@@ -1,0 +1,398 @@
+{
+  "same_material": {
+    "0": {
+      "raw": [
+        "我决定真实开发先跑通一条工作流，因为要尽早发现交付障碍，不急着画完整架构。",
+        "我认为面试先解释全局架构有助于对方理解取舍，然后才讲局部实现。"
+      ],
+      "source_count": 2,
+      "eligible": [
+        "a",
+        "b"
+      ],
+      "direct_search": [
+        "a",
+        "b"
+      ],
+      "checks": [
+        {
+          "query": "给新同事第一天先讲全貌，还是先做小任务？",
+          "status": "compared",
+          "detail": {
+            "status": "hypothesis",
+            "detail": "若优先考虑「尽早发现交付障碍」，对应的做法是「先跑通一条工作流」。若优先考虑「对方理解取舍」，对应的做法是「先解释全局架构」。",
+            "boundary": "眼前更需要先解决哪一个问题？如果目标或前提不同，顺序也可能改变。"
+          },
+          "shown": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "query": "第一天带实习生，先说清各个模块怎样配合，还是先让他动手做完一个很小的改动？",
+          "status": "abstained",
+          "detail": null,
+          "shown": []
+        }
+      ]
+    },
+    "versions": {
+      "v1": {
+        "current_texts": [
+          "我决定真实开发先跑通一条工作流，因为要尽早发现交付障碍，不急着画完整架构。"
+        ],
+        "owner_original": "我决定真实开发先跑通一条工作流，因为要尽早发现交付障碍，不急着画完整架构。",
+        "displayed": [
+          "我决定真实开发先跑通一条工作流，因为要尽早发现交付障碍，不急着画完整架构。",
+          "我认为面试先解释全局架构有助于对方理解取舍，然后才讲局部实现。"
+        ],
+        "pull": [
+          "我决定真实开发先跑通一条工作流，因为要尽早发现交付障碍，不急着画完整架构。"
+        ]
+      },
+      "correct": {
+        "current_texts": [
+          "我决定旅行时用紫色行李牌，因为机场取件更容易辨认。"
+        ],
+        "owner_original": "我决定真实开发先跑通一条工作流，因为要尽早发现交付障碍，不急着画完整架构。",
+        "displayed": [],
+        "pull": [
+          "我决定旅行时用紫色行李牌，因为机场取件更容易辨认。"
+        ]
+      },
+      "withdraw": {
+        "current_texts": [],
+        "owner_original": "我决定真实开发先跑通一条工作流，因为要尽早发现交付障碍，不急着画完整架构。",
+        "displayed": [],
+        "pull": []
+      }
+    },
+    "1": {
+      "raw": [
+        "真实开发先跑通一条工作流，因为要尽早发现交付障碍，不急着画完整架构。",
+        "面试先解释全局架构有助于对方理解取舍，然后才讲局部实现。"
+      ],
+      "source_count": 2,
+      "eligible": [],
+      "direct_search": [
+        "a",
+        "b"
+      ],
+      "checks": [
+        {
+          "query": "给新同事第一天先讲全貌，还是先做小任务？",
+          "status": "abstained",
+          "detail": null,
+          "shown": []
+        },
+        {
+          "query": "第一天带实习生，先说清各个模块怎样配合，还是先让他动手做完一个很小的改动？",
+          "status": "abstained",
+          "detail": null,
+          "shown": []
+        }
+      ]
+    },
+    "2": {
+      "raw": [
+        "我觉得真实开发先跑通一条工作流，因为要尽早发现交付障碍，不急着画完整架构。",
+        "我觉得面试先解释全局架构有助于对方理解取舍，然后才讲局部实现。"
+      ],
+      "source_count": 2,
+      "eligible": [
+        "a",
+        "b"
+      ],
+      "direct_search": [
+        "a",
+        "b"
+      ],
+      "checks": [
+        {
+          "query": "给新同事第一天先讲全貌，还是先做小任务？",
+          "status": "compared",
+          "detail": {
+            "status": "hypothesis",
+            "detail": "若优先考虑「尽早发现交付障碍」，对应的做法是「先跑通一条工作流」。若优先考虑「对方理解取舍」，对应的做法是「先解释全局架构」。",
+            "boundary": "眼前更需要先解决哪一个问题？如果目标或前提不同，顺序也可能改变。"
+          },
+          "shown": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "query": "第一天带实习生，先说清各个模块怎样配合，还是先让他动手做完一个很小的改动？",
+          "status": "abstained",
+          "detail": null,
+          "shown": []
+        }
+      ]
+    },
+    "3": {
+      "raw": [
+        "我决定开工先把最细的一条链路跑起来，早点知道哪个环节会卡住，暂时不补整张系统图。",
+        "我认为给面试官讲方案时应先交代组件关系和分工，再展开代码细节，方便他判断取舍。"
+      ],
+      "source_count": 2,
+      "eligible": [
+        "a",
+        "b"
+      ],
+      "direct_search": [
+        "b",
+        "a"
+      ],
+      "checks": [
+        {
+          "query": "给新同事第一天先讲全貌，还是先做小任务？",
+          "status": "abstained",
+          "detail": null,
+          "shown": []
+        },
+        {
+          "query": "第一天带实习生，先说清各个模块怎样配合，还是先让他动手做完一个很小的改动？",
+          "status": "abstained",
+          "detail": null,
+          "shown": []
+        }
+      ]
+    }
+  },
+  "phrasing": {
+    "我得": {
+      "opening": "我得准备下周的 AI 系统设计面试。陪我全面复习一下，看看还有什么短板。",
+      "goal": null,
+      "target": null
+    },
+    "我要": {
+      "opening": "我要准备下周的 AI 系统设计面试。陪我全面复习一下，看看还有什么短板。",
+      "goal": "我要准备下周的 AI 系统设计面试。",
+      "target": "架构"
+    },
+    "帮我": {
+      "opening": "帮我准备下周的 AI 系统设计面试。陪我全面复习一下，看看还有什么短板。",
+      "goal": "帮我准备下周的 AI 系统设计面试。",
+      "target": "架构"
+    },
+    "我想": {
+      "opening": "我想准备下周的 AI 系统设计面试。陪我全面复习一下，看看还有什么短板。",
+      "goal": "我想准备下周的 AI 系统设计面试。",
+      "target": "架构"
+    },
+    "我需要": {
+      "opening": "我需要准备下周的 AI 系统设计面试。陪我全面复习一下，看看还有什么短板。",
+      "goal": null,
+      "target": null
+    }
+  },
+  "matched_baselines": {
+    "k1": {
+      "text_bm25": [
+        "rec28",
+        "rec27"
+      ],
+      "plain_rank": [
+        "rec28",
+        "rec27"
+      ],
+      "title_bm25": [
+        "rec28",
+        "rec27"
+      ],
+      "expanded": [
+        "rec28",
+        "rec27"
+      ]
+    },
+    "k2": {
+      "text_bm25": [
+        "rec16",
+        "rec09"
+      ],
+      "plain_rank": [
+        "rec09",
+        "rec21"
+      ],
+      "title_bm25": [
+        "rec21",
+        "rec16"
+      ],
+      "expanded": [
+        "rec09",
+        "rec21"
+      ]
+    },
+    "k3": {
+      "text_bm25": [
+        "rec27",
+        "rec28"
+      ],
+      "plain_rank": [
+        "rec27",
+        "rec28"
+      ],
+      "title_bm25": [
+        "rec27",
+        "rec28"
+      ],
+      "expanded": [
+        "rec27",
+        "rec28"
+      ]
+    },
+    "k4": {
+      "text_bm25": [
+        "rec09"
+      ],
+      "plain_rank": [
+        "rec09"
+      ],
+      "title_bm25": [
+        "rec09"
+      ],
+      "expanded": [
+        "rec09",
+        "rec25"
+      ]
+    },
+    "k5": {
+      "text_bm25": [
+        "rec20",
+        "rec21"
+      ],
+      "plain_rank": [
+        "rec20",
+        "rec21"
+      ],
+      "title_bm25": [
+        "rec21",
+        "rec20"
+      ],
+      "expanded": [
+        "rec27",
+        "rec25"
+      ]
+    },
+    "k6": {
+      "text_bm25": [
+        "rec02",
+        "rec03"
+      ],
+      "plain_rank": [
+        "rec02",
+        "rec13"
+      ],
+      "title_bm25": [
+        "rec02",
+        "rec03"
+      ],
+      "expanded": [
+        "rec03",
+        "rec02"
+      ]
+    },
+    "k7": {
+      "text_bm25": [
+        "rec13",
+        "rec14"
+      ],
+      "plain_rank": [
+        "rec13",
+        "rec14"
+      ],
+      "title_bm25": [
+        "rec13",
+        "rec14"
+      ],
+      "expanded": [
+        "rec13",
+        "rec14"
+      ]
+    },
+    "k8": {
+      "text_bm25": [
+        "rec25",
+        "rec24"
+      ],
+      "plain_rank": [
+        "rec25",
+        "rec24"
+      ],
+      "title_bm25": [
+        "rec25",
+        "rec24"
+      ],
+      "expanded": [
+        "rec25",
+        "rec24"
+      ]
+    }
+  },
+  "ideal_input": {
+    "k1": {
+      "supplied_two": "abstained",
+      "supported_pair": false,
+      "query_matches": [
+        false,
+        false
+      ]
+    },
+    "k2": {
+      "supplied_two": "abstained",
+      "supported_pair": false,
+      "query_matches": [
+        false,
+        false
+      ]
+    },
+    "k3": {
+      "supplied_two": "abstained",
+      "supported_pair": false,
+      "query_matches": [
+        true,
+        true
+      ]
+    },
+    "k4": {
+      "supplied_two": "abstained",
+      "supported_pair": false,
+      "query_matches": [
+        true,
+        false
+      ]
+    },
+    "k5": {
+      "supplied_two": "abstained",
+      "supported_pair": false,
+      "query_matches": [
+        false,
+        false
+      ]
+    },
+    "k6": {
+      "supplied_two": "abstained",
+      "supported_pair": false,
+      "query_matches": [
+        false,
+        false
+      ]
+    },
+    "k7": {
+      "supplied_two": "compared",
+      "supported_pair": true,
+      "query_matches": [
+        true,
+        true
+      ]
+    },
+    "k8": {
+      "supplied_two": "compared",
+      "supported_pair": true,
+      "query_matches": [
+        true,
+        true
+      ]
+    }
+  }
+}

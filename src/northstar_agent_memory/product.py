@@ -314,6 +314,7 @@ def _recall(root, project, args, session, thread_source=None, *, owner_prompt=No
     rows = _thread_goals(root,scopes,args,project,session,rows,archive if mode=="pull" else None)
     rows = [r for r in rows if r["status"]=="active"]
     visible = rows
+    history = None
     asks_origin = bool(_ASKS_ASSISTANT.search(query) or _OWNERSHIP.search(query) or draft_review.requested(query))
     if mode=="pull" and not asks_origin:
         # Avoid widening a typed quotation or a machine-categorized proposal
@@ -409,6 +410,12 @@ def _recall(root, project, args, session, thread_source=None, *, owner_prompt=No
                     found=prior_choice.explain(query,subject,visible,archive,found,limit,exclude=exclude)
     policy.signal(root,project,"delivered" if found else "abstained")
     result = {"items":[_public_row(row,args.get("as_of")) for row in found],"scopes":scopes}
+    if (args.get("_review") and args.get("check_editions") is True and mode=="pull"
+            and scopes==[project] and not inspect_work and not args.get("as_of")
+            and not args.get("plain") and not args.get("include_assistant")):
+        editions=decision_read.linked_editions(result["items"],history if history is not None else visible)
+        if editions:
+            result["checked_editions"]=editions
     if inspect_work:
         result["workspace"] = workspace.read(root,project,args,session)
     if (mode=="pull" and scopes==[project] and not args.get("as_of")
